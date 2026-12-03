@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centro LinkedIn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style id="css">
+/* VOICE: calm, practical, a desk planner you work from every morning.
+   IDEA: an editorial publishing schedule: one post per day, ticked off when it goes live.
+   PICTURE: the post of the day, its real image large beside the copy you paste.
+   COLOUR and TYPE: stone ground, black ink, white panels, brick accent, LinkedIn blue only on "publicada"; Schibsted Grotesk.
+   LAYOUT: tabs Hoy / Plan / Perfil; on phones everything stacks: image, buttons, copy. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--sunk:light-dark(#f3f1ed,#2a2622);--ink:light-dark(#151311,#efebe5);--mute:light-dark(#6a645c,#a69e93);--line:light-dark(#d6d1c9,#3a352f);--acc:light-dark(#c8371e,#f0674c);--acc-soft:light-dark(#f7ddd6,#3d211a);--li:light-dark(#0a66c2,#5aa3ec);--li-soft:light-dark(#dbe9f8,#16283b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.hin{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.me{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand b{display:block;font-weight:800;font-size:18px;line-height:1.1}.brand span{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:4px;margin-left:auto;background:var(--sunk);padding:4px;border-radius:12px}
+nav a{padding:9px 16px;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:700;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 80px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.bar{flex:1;max-width:340px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--li);border-radius:99px;transition:width .5s}
+.prog b{font-size:15px}
+.day{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(18px,3vw,36px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.4vw,26px)}
+.pic{border-radius:14px;overflow:hidden;background:var(--sunk);aspect-ratio:4/5}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sunk);color:var(--mute)}
+.pill.acc{background:var(--acc-soft);color:var(--acc)}.pill.ok{background:var(--li-soft);color:var(--li)}
+.ttl{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;margin:0 0 14px}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--sunk);border-radius:12px;padding:8px 10px}
+.steps li>i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps li span{font-size:15px;line-height:1.3}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.li{background:var(--li);border-color:var(--li);color:#fff}
+.copy{font-family:inherit;white-space:pre-wrap;background:var(--sunk);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;max-height:420px;overflow:auto;margin:0}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+.done{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:20px;padding:40px 24px;text-align:center}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px 10px 10px;cursor:pointer;text-align:left;width:100%}
+.row:hover{border-color:var(--ink)}
+.row img{width:72px;height:90px;object-fit:cover;border-radius:8px;background:var(--sunk)}
+.row b{display:block;font-size:17px;line-height:1.2}.row small{color:var(--mute);font-size:14px}
+.row .when{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.row .when strong{display:block;font-size:15px;color:var(--ink)}
+.row.pub{opacity:.82}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+label{font-size:13px;color:var(--mute);font-weight:600;display:grid;gap:4px}
+input,textarea{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--li)}
+.chk b{display:block}.chk span{font-size:14px;color:var(--mute)}
+.rules{margin:0;padding-left:20px;display:grid;gap:8px}
+.idea{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.idea p{margin:0;flex:1}.idea button{min-height:36px;padding:4px 10px}
+.add{display:flex;gap:8px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:11px 18px;border-radius:12px;font-weight:700;font-size:15px;z-index:20;box-shadow:0 8px 24px #0004}
+.sync{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(1100px,96vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dx{display:flex;justify-content:flex-end;padding:10px 10px 0}
+dialog .day{border:0;border-radius:0}
+@media(max-width:820px){.day{grid-template-columns:minmax(0,1fr)}.pic{max-width:420px;width:100%;margin:0 auto}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{width:100%;margin:0}nav a{flex:1;justify-content:center;padding:9px 6px}.row{grid-template-columns:56px minmax(0,1fr)}.row img{width:56px;height:70px;grid-row:span 2}.row{row-gap:4px}.hin{gap:10px}.brand span{display:none}.row .when{grid-column:2;text-align:left}.row .when strong{display:inline;margin-right:6px}.stats{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:30px minmax(0,1fr)}.steps li .btn{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head><body>
+<div id="shell"><header><div class="hin"><img class="me" id="meimg" alt=""><div class="brand"><b>Centro LinkedIn</b><span id="sync" class="sync">Plan de publicaciones</span></div>
+<nav aria-label="Secciones"><a href="#hoy">Hoy</a><a href="#plan">Plan</a><a href="#perfil">Perfil</a></nav></div></header>
+<main id="app"><p>Cargando tu plan…</p></main>
+<dialog id="dlg"><div class="dx"><button class="btn" id="dlgx">✕ Cerrar</button></div><div id="dlb"></div></dialog>
+<div class="toast" id="toast" hidden></div></div>
+<script type="application/json" id="state">__STATE__</script>
+<script type="application/json" id="imgs">__IMGS__</script>
+<script id="main">
+{
+const KEEP={shell:document.getElementById('shell').innerHTML,css:document.getElementById('css').outerHTML,imgs:document.getElementById('imgs').outerHTML,main:document.getElementById('main').outerHTML};
+const IMG=JSON.parse(document.getElementById('imgs').textContent);
+const S=JSON.parse(document.getElementById('state').textContent);
+const PORT='https://claude.ai/artifact/XDSGGdREgtPLE7tUkKEua8';
+const COMMENT='Aquí te dejo mi portafolio con los proyectos reales, capturas y cómo trabajo 👉 '+PORT;
+const P=[
+{id:'p1',tema:'Procesos',titulo:'Excel, PDFs y datos por todos lados',file:'dia1_procesos.jpg',texto:`¿Tu equipo trabaja con Excel por aquí, PDFs por allá y datos por todos lados?
+
+El archivo «v3_FINAL» que ya no es el final.
+El email con la versión «con IVA, porque la de ayer no vale».
+La información buena guardada en la cabeza de una sola persona.
+
+Lo viví en primera persona. Cada vez que un cliente pedía precio, tocaba abrir cuadernos, buscar tablas y cruzar datos a mano.
+
+Así que lo ordené. Lo junté todo en una sola herramienta: un buscador con 230 coches de varios proveedores, filtros, precios con y sin IVA y una ficha clara lista para el cliente.
+
+Lo que antes eran minutos por cliente, ahora son segundos. Y ese tiempo vuelve a donde tiene que estar: en vender.
+
+No hace falta un gran proyecto para empezar. Hace falta alguien que mire cómo trabaja el equipo y se pregunte: «¿esto se puede hacer mejor?».
+
+Si en tu empresa la información está por todos lados, me encantaría escucharte.
+
+#Productividad #Procesos #Organización #Ventas`},
+{id:'p2',tema:'Ventas',titulo:'Leads que no se convierten en ventas',file:'dia2_ventas.jpg',texto:`Te entran leads… pero no se convierten en ventas.
+
+Casi nunca es culpa del producto. Normalmente la venta se escapa en uno de estos tres puntos:
+
+1️⃣ Se llama tarde. Para entonces el cliente ya habló con otros tres.
+2️⃣ La propuesta es confusa. Cuotas, plazos e IVA que nadie entiende, y si no lo entiende, no confía.
+3️⃣ No hay seguimiento. El lead se queda olvidado en un Excel.
+
+Mi forma de trabajar es sencilla:
+→ Llamo rápido y escucho antes de ofrecer.
+→ Mando una propuesta que se entiende en el móvil, a la primera.
+→ Hago seguimiento en CRM hasta la firma, y después también.
+
+Lo he aplicado vendiendo renting, coches y telefonía para empresas. Distintos productos, el mismo principio: la confianza se gana con claridad.
+
+¿En cuál de los tres puntos se le escapan más ventas a tu equipo?
+
+#Ventas #EquiposComerciales #CRM #VentaConsultiva`},
+{id:'p3',tema:'Contenido',titulo:'Marcas que publican y nadie ve',file:'dia3_contenido.jpg',texto:`Tu marca publica cada día… y nadie la ve.
+
+Es uno de los problemas más comunes que veo: mucho esfuerzo, poco resultado. Y casi siempre por lo mismo: se publica sin un método.
+
+El mío tiene tres pasos:
+
+1. Antes de grabar, puntúo. Cada guion recibe una nota de 0 a 100. Si no llega, no se graba.
+2. Pruebo en pequeño. Primero un vídeo corto. Solo hago el largo si supera las 1.000 vistas.
+3. Mido y repito. Lo que funciona se repite; lo que no, se cambia.
+
+Con este método he llegado a más de 3 millones de vistas en YouTube y a 25.000 personas en un solo directo, retransmitiendo para un club de fútbol.
+
+El contenido no va de publicar más. Va de publicar mejor.
+
+Si tu marca siente que habla y nadie escucha, cuéntamelo en comentarios.
+
+#MarketingDigital #Contenido #RedesSociales #Marca`},
+{id:'p4',tema:'Solar',titulo:'Los clientes compran ahorro',file:'dia4_solar.jpg',texto:`Tus clientes no compran placas solares. Compran ahorro.
+
+Muchas veces la venta se pierde porque al cliente se le habla en otro idioma: kilovatios pico, inversores, rendimiento del módulo…
+
+Y el cliente solo quiere saber dos cosas:
+💶 ¿Cuánto me voy a ahorrar?
+🏠 ¿Cómo va a quedar en mi casa o en mi negocio?
+
+Por eso me formé como técnico: 540 horas del certificado ENAE0108, con replanteo, montaje, mantenimiento y prácticas en instalación real.
+
+Ahora junto las dos partes: entiendo la instalación por dentro y sé explicarla en euros. Técnico y comercial en una sola persona.
+
+Si tu empresa de energía necesita a alguien que convierta lo técnico en ventas, hablemos.
+
+#EnergíaSolar #Fotovoltaica #Autoconsumo #Ventas`},
+{id:'p5',tema:'Certificado',titulo:'Certificado de fotovoltaica ENAE0108',file:'certificado_fotovoltaica_ENAE0108.jpg',texto:`540 horas después: ya soy técnico certificado en instalaciones solares fotovoltaicas. ☀️
+
+Acabo de obtener el Certificado de Profesionalidad ENAE0108, Montaje y mantenimiento de instalaciones solares fotovoltaicas, con calificación de APTO.
+
+Han sido nueve meses de formación presencial en Alcorcón:
+📐 Replanteo de instalaciones (150 h)
+🔧 Montaje (210 h)
+⚙️ Mantenimiento (60 h)
+🏗️ Prácticas profesionales en instalación real (120 h)
+
+¿Por qué alguien que viene de ventas se forma como técnico?
+
+Porque en energía el cliente no compra placas: compra ahorro y tranquilidad. Y para explicarlo con confianza, quería entender de verdad lo que hay detrás de cada instalación, desde el tejado hasta el inversor.
+
+Ahora puedo hablar con un instalador en su idioma y con un cliente en el suyo.
+
+Gracias a todo el equipo docente y a mis compañeros de promoción por estos meses. 🙌
+
+Si tu empresa del sector solar busca a alguien que una lo técnico y lo comercial, me encantará conversar.
+
+#EnergíaSolar #Fotovoltaica #Autoconsumo #FormaciónProfesional #EnergíasRenovables`},
+{id:'p6',tema:'Certificado',titulo:'Inglés en EE. UU. (ELS)',file:'certificado_ingles_ELS.jpg',texto:`Hay certificados que hablan de lo que sabes. Este habla de cómo trabajo. 🇺🇸
+
+En 2017 hice un programa intensivo de inglés en ELS, en McNeese State University (Lake Charles, Louisiana). Al terminar la sesión me dieron este reconocimiento: asistencia perfecta.
+
+Puede parecer algo pequeño. Para mí no lo es.
+
+Estaba en otro país, con otro idioma y otra cultura, empezando de cero. No falté ni un solo día. Esa experiencia me enseñó algo que aplico hasta hoy:
+
+→ La constancia gana al talento cuando el talento no aparece.
+→ Salir de tu zona de confort es la forma más rápida de crecer.
+→ Adaptarte rápido es una habilidad, no un rasgo de personalidad.
+
+Desde entonces he trabajado en España, Venezuela, Perú y EE. UU., y el inglés ha sido una herramienta más de mi día a día.
+
+¿Cuál es el aprendizaje que más te marcó fuera de tu país?
+
+#Inglés #ExperienciaInternacional #Constancia #DesarrolloProfesional`}];
+const PROF=[
+['otw','Activa «Abierto a trabajar»','Ajustes de empleo → visible solo para reclutadores. Puestos: Comercial, Técnico-comercial solar, Marketing y contenido.'],
+['dest','Pon el portafolio en «Destacados»','Perfil → Añadir sección → Destacado → Enlace. Pega el enlace del portafolio.'],
+['cert','Añade el certificado ENAE0108','Licencias y certificaciones · Emisor: CDM Desarrollo Integral de Proyectos Formativos · julio 2026.'],
+['tit','Titular claro','Ej.: «Comercial · Técnico solar ENAE0108 · Ordeno procesos y creo contenido | Madrid».'],
+['foto','Foto profesional y portada','Usa tu foto formal; de portada, una imagen con tus 4 pilares.'],
+['exp','Experiencia con cifras','Total Renting 26 coches/mes · RentingCoches 20/mes · Entel 30 portabilidades/mes · Autohero 17 en un mes.']];
+const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const st=id=>S.posts[id]||(S.posts[id]={status:'pendiente'});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
+$('#meimg').src=IMG.me||'';
+
+/* guardar: se reescribe la página con el estado nuevo */
+let art=null,dirty=false,saveT;
+use('artifact').then(a=>{art=a;$('#sync').textContent=a?'Cambios guardados al momento':'Solo lectura: los cambios no se guardan'});
+const doc=()=>'<!DOCTYPE html>\n<html lang="es"><head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Centro LinkedIn</title>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">\n'+KEEP.css+'\n</head><body>\n<div id="shell">'+KEEP.shell+'</div>'+'\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script>\n'+KEEP.imgs+'\n'+KEEP.main+'\n</body></html>';
+const save=(now)=>{dirty=true;clearTimeout(saveT);$('#sync').textContent='Guardando…';saveT=setTimeout(async()=>{if(!art){$('#sync').textContent='No se pudo guardar (solo lectura)';return}try{await art.publish(doc());dirty=false}catch(e){$('#sync').textContent=e?.code==='conflict'?'Actualizado desde otro dispositivo':'No se pudo guardar';}},now?50:1200)};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault()}});
+
+const next=()=>P.filter(p=>st(p.id).status!=='publicada').sort((a,b)=>(st(a.id).date||'9')<(st(b.id).date||'9')?-1:1)[0];
+const nPub=()=>P.filter(p=>st(p.id).status==='publicada').length;
+
+const postCard=(p,inDlg)=>{const s=st(p.id),pub=s.status==='publicada';return `<article class="day" data-id="${p.id}">
+<div class="pic"><img src="${IMG[p.id]}" alt="Imagen de la publicación: ${esc(p.titulo)}"></div>
+<div><div class="meta"><span class="pill acc">${esc(p.tema)}</span>${pub?`<span class="pill ok">✓ Publicada ${esc(fdate(s.pubDate))}</span>`:`<span class="pill">Prevista: ${esc(fdate(s.date))||'sin fecha'}</span>`}</div>
+<h2 class="ttl">${esc(p.titulo)}</h2>
+<ol class="steps">
+<li><i>1</i><span>Guarda la imagen</span><button class="btn" data-dl="${p.id}">⬇ Imagen</button></li>
+<li><i>2</i><span>Copia el texto y pégalo en LinkedIn con la imagen</span><button class="btn pri" data-copy="t" data-p="${p.id}">Copiar texto</button></li>
+<li><i>3</i><span>Nada más publicar, deja el primer comentario con el portafolio</span><button class="btn" data-copy="c">Copiar comentario</button></li>
+<li><i>4</i><span>Responde a todos los comentarios durante la primera hora</span></li></ol>
+<details ${inDlg||!pub?'open':''}><summary>Ver el texto</summary><pre class="copy">${esc(p.texto)}</pre></details>
+<div class="done">${pub?`<button class="btn" data-undo="${p.id}">Desmarcar</button>`:`<button class="btn li" data-pub="${p.id}">✓ Marcar como publicada</button>`}
+<label style="flex:1;min-width:170px">Fecha prevista<input type="date" data-date="${p.id}" value="${esc(s.date||'')}"></label></div>
+${pub?`<div class="stats"><label>Impresiones<input inputmode="numeric" data-f="imp" data-p="${p.id}" value="${esc(s.imp||'')}"></label><label>Reacciones<input inputmode="numeric" data-f="rea" data-p="${p.id}" value="${esc(s.rea||'')}"></label><label>Comentarios<input inputmode="numeric" data-f="com" data-p="${p.id}" value="${esc(s.com||'')}"></label></div>
+<label style="margin-top:10px">Notas (quién comentó, mensajes recibidos…)<textarea data-f="note" data-p="${p.id}">${esc(s.note||'')}</textarea></label>`:''}
+</div></article>`};
+
+const views={
+hoy(){const n=next(),k=nPub();return `<h1>${n?'Lo que toca publicar':'¡Plan completado!'}</h1>
+<p class="lead">Una publicación al día, entre las 8:00 y las 9:30. El enlace al portafolio va siempre en el primer comentario, nunca en el texto.</p>
+<div class="prog"><div class="bar"><i style="width:${k/P.length*100}%"></i></div><b>${k} de ${P.length} publicadas</b></div>
+${n?postCard(n):`<div class="empty"><h2>Has publicado las ${P.length}</h2><p class="lead" style="margin:0 auto">Apunta en «Plan» los resultados de cada una y pídeme la siguiente tanda.</p></div>`}`},
+plan(){return `<h1>Plan de publicaciones</h1><p class="lead">Toca una para abrirla, copiar el texto o apuntar sus resultados.</p>
+<div class="list">${P.slice().sort((a,b)=>(st(a.id).date||'9')<(st(b.id).date||'9')?-1:1).map(p=>{const s=st(p.id),pub=s.status==='publicada';return `<button class="row ${pub?'pub':''}" data-open="${p.id}"><img src="${IMG[p.id]}" alt=""><div><b>${esc(p.titulo)}</b><small>${esc(p.tema)}${pub&&s.imp?' · '+esc(s.imp)+' impresiones':''}</small></div><div class="when"><strong>${pub?'✓ Publicada':'Pendiente'}</strong>${esc(fdate(pub?s.pubDate:s.date))}</div></button>`}).join('')}</div>`},
+perfil(){const pr=S.profile;return `<h1>Tu perfil y tu rutina</h1><p class="lead">Lo que hace que quien llegue por tus publicaciones acabe escribiéndote.</p>
+<div class="grid2"><section class="card"><h2>Perfil de LinkedIn</h2>${PROF.map(([k,t,d])=>`<label class="chk"><input type="checkbox" data-prof="${k}" ${pr[k]?'checked':''}><span><b>${esc(t)}</b><span>${esc(d)}</span></span></label>`).join('')}</section>
+<div style="display:grid;gap:clamp(14px,2vw,22px);align-content:start"><section class="card"><h2>Reglas de cada día</h2><ol class="rules"><li>Publica entre las 8:00 y las 9:30.</li><li>Sube la imagen tal cual, sin recortar.</li><li>Enlace al portafolio en el primer comentario.</li><li>Responde a todo en la primera hora.</li><li>Comenta 3 publicaciones de reclutadores o empresas del sector ese mismo día.</li></ol>
+<button class="btn" data-copy="c" style="margin-top:14px">Copiar comentario del portafolio</button></section>
+<section class="card"><h2>Ideas para próximas publicaciones</h2>${S.ideas.length?S.ideas.map((t,i)=>`<div class="idea"><p>${esc(t)}</p><button class="btn" data-delidea="${i}" aria-label="Borrar idea">✕</button></div>`).join(''):'<p class="lead" style="margin:0">Aún no hay ideas apuntadas.</p>'}
+<form class="add" id="ideaf"><input id="ideai" placeholder="Apunta una idea…" aria-label="Nueva idea"><button class="btn pri">Añadir</button></form></section></div></div>`}};
+
+const route=()=>{let v=location.hash.slice(1);if(!views[v])v='hoy';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));$('#app').innerHTML=views[v]()};
+addEventListener('hashchange',route);route();
+
+const copyTxt=async(t,b)=>{try{await navigator.clipboard.writeText(t);toast('Copiado ✓')}catch(e){const pre=b.closest('article')?.querySelector('pre');if(pre){const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r)}toast('Mantén pulsado el texto para copiarlo')}};
+let dl;
+document.addEventListener('click',async e=>{const t=e.target;
+ const c=t.closest('[data-copy]');if(c){copyTxt(c.dataset.copy==='c'?COMMENT:P.find(p=>p.id===c.dataset.p).texto,c);return}
+ const d=t.closest('[data-dl]');if(d){const p=P.find(x=>x.id===d.dataset.dl);try{if(dl===undefined)dl=await use('downloads');const blob=await (await fetch(IMG[p.id])).blob();if(!dl)throw {code:'na'};await dl.save({filename:p.file,data:blob})}catch(err){if(err?.code!=='dismissed')toast('Mantén pulsada la imagen para guardarla')}return}
+ const pb=t.closest('[data-pub]');if(pb){const s=st(pb.dataset.pub);s.status='publicada';s.pubDate=today();route();if($('#dlg').open)openDlg(pb.dataset.pub);toast('¡Publicada! Apunta sus resultados en «Plan»');save(true);return}
+ const u=t.closest('[data-undo]');if(u){const s=st(u.dataset.undo);s.status='pendiente';delete s.pubDate;route();if($('#dlg').open)openDlg(u.dataset.undo);save(true);return}
+ const o=t.closest('[data-open]');if(o){openDlg(o.dataset.open);return}
+ const di=t.closest('[data-delidea]');if(di){S.ideas.splice(+di.dataset.delidea,1);route();save();return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.date){st(t.dataset.date).date=t.value;save();return}
+ if(t.dataset.prof){S.profile[t.dataset.prof]=t.checked;save();return}
+ if(t.dataset.f){st(t.dataset.p)[t.dataset.f]=t.value.trim();save()}});
+document.addEventListener('submit',e=>{if(e.target.id==='ideaf'){e.preventDefault();const v=$('#ideai').value.trim();if(!v)return;S.ideas.push(v);route();save()}});
+const openDlg=id=>{$('#dlb').innerHTML=postCard(P.find(p=>p.id===id),true);if(!$('#dlg').open)$('#dlg').showModal()};
+$('#dlgx').addEventListener('click',()=>{$('#dlg').close();route()});
+$('#dlg').addEventListener('close',route);
+}
+</script>
+</body></html>
