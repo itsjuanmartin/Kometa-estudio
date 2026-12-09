@@ -99,13 +99,13 @@ def ass_captions(path, words, ranges, y=1200):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--project', required=True); ap.add_argument('--name', required=True)
     ap.add_argument('--ranges', required=True); ap.add_argument('--title', required=True); ap.add_argument('--end', required=True)
-    ap.add_argument('--endvoice', required=True); ap.add_argument('--video'); ap.add_argument('--endaudio', help='audio file for the closing card (instead of cutting --endvoice from --video)'); ap.add_argument('--logo'); ap.add_argument('--brand', default='ytt', choices=list(BRANDS)); ap.add_argument('--vertical', action='store_true', help='input video is already 9:16 full frame (3D shorts)')
+    ap.add_argument('--endvoice', required=True); ap.add_argument('--video'); ap.add_argument('--endaudio', help='audio file for the closing card (instead of cutting --endvoice from --video)'); ap.add_argument('--logo'); ap.add_argument('--brand', default='ytt', choices=list(BRANDS)); ap.add_argument('--nocaps', action='store_true', help='video already has burned-in captions: skip ours and show it full width'); ap.add_argument('--vertical', action='store_true', help='input video is already 9:16 full frame (3D shorts)')
     a = ap.parse_args(); P = a.project
     global BR; BR = BRANDS[a.brand]; a.logo = a.logo or os.path.join(ROOT, BR['logo'])
     video = a.video or sorted(glob.glob(os.path.join(P, 'out', '*.mp4')), key=os.path.getmtime)[-1]
     tmp = os.path.join(P, 'build', 'short_' + a.name); os.makedirs(tmp, exist_ok=True); os.makedirs(os.path.join(P, 'out', 'shorts'), exist_ok=True)
     ranges = [tuple(map(float, r.split(':'))) for r in a.ranges.split(',')]
-    words = json.load(open(os.path.join(P, 'timeline', 'words.json')))['words']
+    words = json.load(open(os.path.join(P, 'timeline', 'words.json'))); words = words['words'] if isinstance(words, dict) else words
     overlay_png(f'{tmp}/overlay.png', a.title, a.logo, a.vertical); endcard_png(f'{tmp}/end.png', a.end, a.logo)
     body = ass_captions(f'{tmp}/cap.ass', words, ranges, 1390 if a.vertical else 1200)
     # 1) cut + join the ranges (16:9)
@@ -118,6 +118,7 @@ def main():
     fc = (f"[0:v]scale=1080:1920,setsar=1[b0];[b0][1:v]overlay=0:0[v2];[v2]subtitles={tmp}/cap.ass:fontsdir={ROOT}/assets/fonts[v]") if a.vertical else ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
           "[b]crop=1440:1080:240:0,scale=1000:750[fg];[bg][fg]overlay=40:550[v1];[v1][1:v]overlay=0:0[v2];"
           f"[v2]subtitles={tmp}/cap.ass:fontsdir={ROOT}/assets/fonts[v]")
+    if a.nocaps: fc = fc.replace(f";[v2]subtitles={tmp}/cap.ass:fontsdir={ROOT}/assets/fonts[v]", ';[v2]null[v]').replace(f"[v2]subtitles={tmp}/cap.ass:fontsdir={ROOT}/assets/fonts[v]", '[v2]null[v]').replace('scale=1000:750[fg];[bg][fg]overlay=40:550', 'scale=1080:810[fg];[bg][fg]overlay=0:520')
     run(['ffmpeg', '-v', 'error', '-y', '-i', f'{tmp}/body169.mp4', '-i', f'{tmp}/overlay.png', '-filter_complex', fc, '-map', '[v]', '-map', '0:a',
          '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', f'{tmp}/body916.mp4'])
     # 3) closing card: logo + call to action, with the narrator's sign-off line

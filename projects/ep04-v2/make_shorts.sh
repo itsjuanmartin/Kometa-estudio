@@ -2,7 +2,7 @@
 # EP04 Sudamérica: 5 reels cortados del largo (bloques completos del guion, ver guiones/ep04-sudamerica/produccion.md).
 cd "$(dirname "$0")/../.."; P=projects/ep04-v2; A=assets/cierres_shorts/audio
 V=${1:-$P/out/YSiTeTocara_EP04_Sudamerica_v3.mp4}
-mk() { python3 tools/make_short.py --brand ytt --project $P --video "$V" --endvoice 0:1 "$@" || exit 1; }
+mk() { python3 tools/make_short.py --brand ytt --project $P --video "$V" --endvoice 0:1 --nocaps "$@" || exit 1; }
 mkdir -p $P/out/shorts
 mk --name 1_mas_grande_que_rusia --endaudio $A/cierre_siguiente_parte.mp3 --ranges 48.0:142.3  --title "SUDAMÉRICA UNIDA|SERÍA UN GIGANTE" --end "¿TE MUDARÍAS|A ESTE PAÍS?"
 mk --name 2_la_capital           --endaudio $A/cierre_comenta.mp3         --ranges 147.1:235.3 --title "¿DÓNDE PONDRÍAS|LA CAPITAL?" --end "¿QUÉ CIUDAD|ELIGES TÚ?"
