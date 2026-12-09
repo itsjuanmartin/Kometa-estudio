@@ -1,6 +1,6 @@
 {
  "title": "EP04 v2 piloto",
- "duration": 64.0,
+ "duration": 91.6,
  "shots": [
   {
    "id": "v001",
@@ -825,98 +825,12 @@
    "id": "v029",
    "start": 53.9,
    "end": 55.45,
-   "scene": "compare",
+   "scene": "overlay",
    "params": {
     "who": "rusia",
-    "scene": "compare"
-   },
-   "bars": "none",
-   "vignette": false,
-   "sfx": [
-    {
-     "at": 0.0,
-     "name": "hit",
-     "gain": -8
-    }
-   ]
-  },
-  {
-   "id": "v030",
-   "start": 55.45,
-   "end": 56.65,
-   "scene": "compare",
-   "params": {
-    "who": "canada",
-    "scene": "compare"
-   },
-   "bars": "none",
-   "vignette": false,
-   "sfx": [
-    {
-     "at": 0.0,
-     "name": "hit",
-     "gain": -8
-    }
-   ]
-  },
-  {
-   "id": "v031",
-   "start": 56.65,
-   "end": 59.25,
-   "scene": "compare",
-   "params": {
-    "who": "chus",
-    "crown": 1.6,
-    "scene": "compare"
-   },
-   "bars": "none",
-   "vignette": false,
-   "sfx": [
-    {
-     "at": 0.0,
-     "name": "hit",
-     "gain": -8
-    },
-    {
-     "at": 0.3,
-     "name": "hit",
-     "gain": -10
-    },
-    {
-     "at": 1.6,
-     "name": "ding",
-     "gain": -12
-    }
-   ]
-  },
-  {
-   "id": "v032",
-   "start": 59.25,
-   "end": 64.0,
-   "scene": "globe",
-   "params": {
-    "keys": [
-     {
-      "t": 0,
-      "lon": -75,
-      "lat": -20,
-      "d": 3.0
-     },
-     {
-      "t": 4.7,
-      "lon": -50,
-      "lat": -16,
-      "d": 3.6
-     }
-    ],
-    "gold": 0.0,
-    "big": {
-     "s": "ESPAÑOL + PORTUGUÉS",
-     "size": 120,
-     "y": 170,
-     "at": 2.3
-    },
-    "scene": "globe"
+    "note": "CASI DEL MISMO TAMAÑO",
+    "noteAt": 0.7,
+    "scene": "overlay"
    },
    "bars": "none",
    "vignette": false,
@@ -927,13 +841,352 @@
    "sfx": [
     {
      "at": 0.0,
-     "name": "shimmer",
+     "name": "whoosh",
+     "gain": -8
+    },
+    {
+     "at": 0.5,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v030",
+   "start": 55.45,
+   "end": 56.65,
+   "scene": "overlay",
+   "params": {
+    "who": "canada",
+    "note": "CANADÁ: LA MITAD",
+    "noteAt": 0.5,
+    "scene": "overlay"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -8
+    },
+    {
+     "at": 0.4,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v031",
+   "start": 56.65,
+   "end": 59.25,
+   "scene": "overlay",
+   "params": {
+    "who": "chus",
+    "note": "CADA UNO: LA MITAD DE SUDAMÉRICA",
+    "noteAt": 1.4,
+    "scene": "overlay"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -8
+    },
+    {
+     "at": 0.35,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 1.4,
+     "name": "ding",
      "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v032",
+   "start": 59.25,
+   "end": 63.3,
+   "scene": "langMap",
+   "params": {
+    "scene": "langMap"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
     },
     {
      "at": 2.3,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v033",
+   "start": 63.3,
+   "end": 64.3,
+   "scene": "card",
+   "params": {
+    "img": "saopaulo",
+    "kicker": "PÁGINA 2",
+    "title": "LA GENTE",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v034",
+   "start": 64.3,
+   "end": 67.19,
+   "scene": "people",
+   "params": {
+    "solo": 1,
+    "scene": "people"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "counter",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v035",
+   "start": 67.19,
+   "end": 72.3,
+   "scene": "people",
+   "params": {
+    "us": 0.2,
+    "eu": 2.7,
+    "note": "MÁS QUE EE. UU.",
+    "noteAt": 1.4,
+    "scene": "people"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 1.4,
+     "name": "ding",
+     "gain": -12
+    },
+    {
+     "at": 2.7,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v036",
+   "start": 72.3,
+   "end": 73.6,
+   "scene": "card",
+   "params": {
+    "img": "bsas",
+    "kicker": "CAPÍTULO 2",
+    "title": "LA ECONOMÍA",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    },
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v037",
+   "start": 73.6,
+   "end": 81.13,
+   "scene": "gdp",
+   "params": {
+    "scene": "gdp"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 2.05,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 2.7,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 3.2,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 3.7,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 4.1,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 5.6,
      "name": "impact",
      "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v038",
+   "start": 81.13,
+   "end": 85.33,
+   "scene": "rank",
+   "params": {
+    "scene": "rank"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "riser",
+     "gain": -14
+    },
+    {
+     "at": 1.2,
+     "name": "ding",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v039",
+   "start": 85.33,
+   "end": 87.98,
+   "scene": "perCapita",
+   "params": {
+    "scene": "perCapita"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "at": 0.25,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "at": 0.4,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "at": 0.55,
+     "name": "blip",
+     "gain": -10
+    },
+    {
+     "at": 1.3,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v040",
+   "start": 87.98,
+   "end": 91.6,
+   "scene": "table",
+   "params": {
+    "scene": "table"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.9,
+     "name": "footsteps",
+     "gain": -14
+    },
+    {
+     "at": 2.0,
+     "name": "impact",
+     "gain": -12
     }
    ]
   }
@@ -941,7 +1194,7 @@
  "music": [
   {
    "start": 0,
-   "end": 64.0,
+   "end": 91.6,
    "mood": "epic",
    "intensity": 0.75
   }

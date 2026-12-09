@@ -231,14 +231,82 @@ const SC = {
       TX(g, 'MISMA ESCALA · IMAGEN SATELITAL NASA', 960, 1045, 26, 'rgba(255,255,255,.7)', { font: 'Bebas', ls: 4, stroke: 0 }); if (p.crown) { const k = pop(t, p.crown, 0.35); if (k > 0) tag(g, 'Nº 1 DEL MUNDO', 470, 790, 54, t, p.crown); } flash(g, t, 0, 0.12); vignette(g, 0.4); } },
   // area counter over satellite map
   counter: { draw(g, t, p) { space(g, t, 3); const k = sm(t / p.dur); g.save(); g.translate(1180, 545); g.scale(lerp(0.82, 0.9, k), lerp(0.82, 0.9, k)); satMap(g, t, { oceanA: 0.15, borders: 0.2, gold: 0.8 }); g.restore();
-      const v = 17800000 * ease.out(prog(t, 0.1, p.dur - 0.5)); TX(g, fmt(v), 520, 470, 150, '#fff', { align: 'center' }); TX(g, 'KM²', 520, 590, 80, YEL, { font: 'Bebas', ls: 10 }); TX(g, 'CASI 18 MILLONES', 520, 690, 56, '#fff', { font: 'Bebas', ls: 6, alpha: inn(t, p.dur - 0.6) }); vignette(g, 0.4); } },
+      const v = 17800000 * ease.out(prog(t, 0.1, p.dur - 0.5)); TX(g, fmt(v), 520, 470, 150, '#fff', { align: 'center' }); TX(g, 'KM²', 520, 590, 80, YEL, { font: 'Bebas', ls: 10 }); TX(g, 'CASI 18 MILLONES', 520, 690, 56, '#fff', { font: 'Bebas', ls: 6, alpha: inn(t, p.dur - 0.6) }); tag(g, '≈ 1 DE CADA 8 KM² DE TIERRA DEL PLANETA', 520, 790, 40, t, 1.4); chapter(g, t, 'CAPÍTULO 1 · LO QUE TIENES'); source(g, 'CIA WORLD FACTBOOK'); vignette(g, 0.4); } },
   // fly line Colombia -> Tierra del Fuego over satellite map
   route: { draw(g, t, p) { space(g, t); const k = sm(t / p.dur); g.save(); g.translate(960, 545 + lerp(250, -250, k)); const s = 1.35; g.scale(s, s); satMap(g, t, { oceanA: 0.3, borders: 0.3 });
       const a = [-74, 11], b = [-68.5, -54.8]; const ll = (lon, lat) => [((lon - GEO.lon0) * Math.cos(lat * D2R) - GEO.cx) * GEO.S, -(lat - GEO.cy) * GEO.S];
       const N = 80, pr = ease.inOut(prog(t, 0.2, p.dur - 0.2)); g.beginPath(); for (let i = 0; i <= N * pr; i++) { const u = i / N, lon = lerp(a[0], b[0], u) + Math.sin(u * Math.PI) * 6, lat = lerp(a[1], b[1], u); const [x, y] = ll(lon, lat); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.strokeStyle = YEL; g.lineWidth = 5 / s; g.setLineDash([16, 10]); g.shadowColor = YEL; g.shadowBlur = 16; g.stroke(); g.setLineDash([]);
-      const [ax, ay] = ll(...a); TX(g, 'COLOMBIA', ax + 10, ay - 40, 34, '#fff', { stroke: 6 }); if (pr > 0.95) { const [bx, by] = ll(...b); TX(g, 'TIERRA DEL FUEGO', bx + 30, by + 40, 30, '#fff', { stroke: 6 }); } g.restore(); vignette(g, 0.5); } },
+      const [ax, ay] = ll(...a); TX(g, 'COLOMBIA', ax + 10, ay - 40, 34, '#fff', { stroke: 6 }); if (pr > 0.95) { const [bx, by] = ll(...b); TX(g, 'TIERRA DEL FUEGO', bx + 30, by + 40, 30, '#fff', { stroke: 6 }); } g.restore(); tag(g, '≈ 7.600 KM DE NORTE A SUR', 1450, 540, 52, t, 1.2); chapter(g, t, 'CAPÍTULO 1 · LO QUE TIENES'); vignette(g, 0.5); } },
 };
 function halo(g, d) { const r = 0.97 * (H / 2) / Math.tan(15 * D2R) / Math.sqrt(d * d - 1), R = r * 1.22; const gr = g.createRadialGradient(960, 540, 0, 960, 540, R); gr.addColorStop(0, 'rgba(110,170,255,0)'); gr.addColorStop(0.97 * r / R, 'rgba(110,170,255,0)'); gr.addColorStop(r / R, 'rgba(120,180,255,.6)'); gr.addColorStop(1.05 * r / R, 'rgba(80,140,255,.22)'); gr.addColorStop(1, 'rgba(60,120,255,0)'); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
+
+// ================= v3: explanatory data scenes =================
+function source(g, s) { TX(g, 'FUENTE: ' + s, 40, 1052, 22, 'rgba(255,255,255,.7)', { font: 'Bebas', align: 'left', stroke: 0, shadow: 6, ls: 2 }); }
+function chapter(g, t, s) { const k = inn(t, 0, 0.3); g.save(); g.globalAlpha = k; box(g, 40, 34, tw(g, s, 30, 'Bebas') + 40, 46, 'rgba(0,0,0,.55)', 6); g.fillStyle = YEL; g.fillRect(40, 34, 6, 46); TX(g, s, 62, 58, 30, '#fff', { font: 'Bebas', align: 'left', stroke: 0, shadow: 0, ls: 3 }); g.restore(); }
+function person(g, x, y, s, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y - 26 * s, 11 * s, 0, 7); g.fill(); g.beginPath(); g.roundRect(x - 13 * s, y - 12 * s, 26 * s, 34 * s, [12 * s, 12 * s, 3 * s, 3 * s]); g.fill(); }
+function hbar(g, x, y, w, h, col, label, val, o = {}) { box(g, x, y - h / 2, Math.max(w, 4), h, col, 6); TX(g, label, x - 18, y, o.ls || 40, o.lc || '#fff', { font: 'Bebas', align: 'right', stroke: 0, ls: 2 }); TX(g, val, x + w + 16, y, o.vs || 44, o.vc || '#fff', { align: 'left', stroke: 0 }); }
+const AREA = [['SUDAMÉRICA UNIDA', 17.8, YEL], ['RUSIA', 17.1, '#e8504a'], ['CANADÁ', 10.0, '#e8504a'], ['EE. UU.', 9.8, '#e8504a'], ['CHINA', 9.6, '#e8504a']];
+Object.assign(SC, {
+  // overlay the rival country ON TOP of South America at the same scale + live ranking
+  overlay: { draw(g, t, p) { space(g, t, 7); chapter(g, t, 'CAPÍTULO 1 · LO QUE TIENES');
+      const sc = 0.74; g.save(); g.translate(600, 560); g.scale(sc, sc); satMap(g, t, { oceanA: 0, borders: 0.2, gold: 0.7 });
+      const who = p.who === 'chus' ? ['china', 'eeuu'] : [p.who];
+      who.forEach((k, i) => { const a = ease.out(prog(t, 0.1 + i * 0.35, 0.6 + i * 0.35)); if (a <= 0) return; const off = p.who === 'chus' ? [[-60, -150], [60, 260]][i] : [0, 0];
+        g.save(); g.translate(lerp(900, off[0], a), off[1]); g.globalAlpha = 0.8; satShape(g, k, 1); pathOf(g, CMP[k]); g.fillStyle = 'rgba(232,80,74,.35)'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#ff6a5a'; g.stroke(); g.restore(); });
+      g.restore();
+      const order = { rusia: 2, canada: 3, chus: 5 }[p.who]; const x0 = 1260, bw = 520;
+      TX(g, 'SUPERFICIE (MILLONES DE KM²)', x0 + 180, 250, 40, '#fff', { font: 'Bebas', ls: 3, stroke: 0 });
+      AREA.slice(0, order).forEach(([n, v, c], i) => { const k = ease.out(prog(t, i < order - (p.who === 'chus' ? 2 : 1) ? 0 : 0.15, 0.7)); hbar(g, x0, 330 + i * 95, bw * v / 17.8 * k, 56, c, n, (v * k).toFixed(1).replace('.', ','), { ls: 36 }); });
+      if (p.note) tag(g, p.note, 1460, 840, 50, t, p.noteAt ?? 0.8);
+      source(g, 'ONU / CIA WORLD FACTBOOK · MAPA: NASA'); vignette(g, 0.35); flash(g, t, 0, 0.1); } },
+  // which language: Brazil portuguese, rest spanish
+  langMap: { draw(g, t, p) { space(g, t, 2); const k = sm(t / p.dur); g.save(); g.translate(760, 560); const s = lerp(0.8, 0.86, k); g.scale(s, s);
+      for (const c of COUNTRIES) { g.save(); pathOf(g, SA[c]); g.clip(); satImg(g, 'sa'); const br = c === 'brasil', en = c === 'guyana' || c === 'surinam' || c === 'guayana'; const a = inn(t, br ? 0.9 : 0.2, 0.4) * 0.55; g.globalAlpha = a; g.fillStyle = br ? '#20b36a' : en ? '#8a8a9a' : '#f0b81a'; g.fillRect(-800, -800, 1600, 1600); g.restore(); pathOf(g, SA[c]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.stroke(); }
+      g.restore(); const L = [['ESPAÑOL', '#f0b81a', '9 PAÍSES · ~230 M', 0.2], ['PORTUGUÉS', '#20b36a', 'BRASIL · ~215 M', 0.9]];
+      L.forEach(([n, c, sub, at], i) => { const a = inn(t, at, 0.3); g.save(); g.globalAlpha = a; box(g, 1290, 330 + i * 190, 40, 40, c, 6); TX(g, n, 1350, 350 + i * 190, 80, '#fff', { align: 'left', stroke: 0 }); TX(g, sub, 1352, 420 + i * 190, 40, '#c8d0e0', { font: 'Bebas', align: 'left', ls: 3, stroke: 0 }); g.restore(); });
+      TX(g, '(+ INGLÉS EN GUYANA Y NEERLANDÉS EN SURINAM)', 1350, 720, 30, '#9aa3b5', { font: 'Bebas', align: 'left', ls: 2, stroke: 0, alpha: inn(t, 1.6) }); chapter(g, t, 'CAPÍTULO 1 · LO QUE TIENES'); vignette(g, 0.4); } },
+  // population: 1 icon = 10 million people
+  people: { draw(g, t, p) { g.fillStyle = '#07080d'; g.fillRect(0, 0, W, H); chapter(g, t, 'CAPÍTULO 1 · LO QUE TIENES');
+      const rows = p.solo ? [['SUDAMÉRICA', 44, YEL, 0.3, '440 M']] : [['SUDAMÉRICA', 44, YEL, -9, '440 M'], ['EE. UU.', 34, '#e8eef8', p.us ?? 0.2, '340 M'], ['UNIÓN EUROPEA', 45, '#4a8ef0', p.eu ?? 2.7, '450 M']];
+      const s = p.solo ? 1.5 : 1.0, dx = p.solo ? 70 : 26.5, y0 = p.solo ? 470 : 300, dy = 220;
+      rows.forEach(([n, cnt, col, at, lab], r) => { const y = y0 + r * dy, x0 = p.solo ? 130 : 400; const shown = Math.floor(clamp((t - at) / 1.1) * cnt + (t > at ? 1 : 0));
+        if (t < at) return; TX(g, n, p.solo ? 960 : 380, y - (p.solo ? 150 : 0) - 0, p.solo ? 70 : 44, col === YEL ? YEL : '#fff', { font: 'Bebas', align: p.solo ? 'center' : 'right', ls: 3, stroke: 0 });
+        const perRow = p.solo ? 24 : 45; for (let i = 0; i < Math.min(shown, cnt); i++) { const cx = x0 + (i % perRow) * dx, cy = y + Math.floor(i / perRow) * 90 * s * 0.9 + 20; const k = ease.outBack(clamp((t - at - i / cnt * 1.1) / 0.2)); g.save(); g.translate(cx, cy); g.scale(k, k); person(g, 0, 0, s, col); g.restore(); }
+        const lx = p.solo ? 960 : x0 + Math.min(shown, perRow) * dx + 30; TX(g, lab, lx, p.solo ? y + 260 : y, p.solo ? 110 : 64, col, { align: p.solo ? 'center' : 'left', alpha: inn(t, at + 0.9) }); });
+      box(g, 1480, 100, 400, 54, 'rgba(255,255,255,.08)', 27); person(g, 1520, 140, 0.8, '#fff'); TX(g, '= 10 MILLONES DE PERSONAS', 1705, 128, 32, '#fff', { font: 'Bebas', ls: 2, stroke: 0 });
+      if (p.note) tag(g, p.note, 1500, 870, 50, t, p.noteAt); source(g, 'ONU, WORLD POPULATION PROSPECTS 2024 (APROX.)'); vignette(g, 0.4); flash(g, t, 0, 0.1); } },
+  // chapter card
+  card: { draw(g, t, p) { cover(g, IMG[p.img], t, p.dur, { z: [1.15, 1.3], filter: 'brightness(.45) saturate(.9)' }); const k = pop(t, 0.05, 0.3); g.save(); g.translate(960, 520); g.scale(k, k); TX(g, p.kicker, 0, -110, 50, YEL, { font: 'Bebas', ls: 12, stroke: 0 }); TX(g, p.title, 0, 20, 190, '#fff'); g.restore(); g.fillStyle = YEL; g.fillRect(960 - 300 * inn(t, 0.2, 0.5), 650, 600 * inn(t, 0.2, 0.5), 8); vignette(g, 0.6); flash(g, t, 0, 0.12); } },
+  // GDP tower: blocks stack country by country
+  gdp: { draw(g, t, p) { g.fillStyle = '#07080d'; g.fillRect(0, 0, W, H); chapter(g, t, 'CAPÍTULO 2 · LA ECONOMÍA');
+      const B = [['BRASIL', 2.17, '#20b36a', 1.45], ['ARGENTINA', 0.63, '#74acdf', 2.0], ['COLOMBIA', 0.42, '#f6c21a', 2.65], ['CHILE', 0.33, '#e8504a', 3.15], ['PERÚ', 0.29, '#d0303a', 3.65], ['RESTO (7 PAÍSES)', 0.43, '#8a93a8', 4.05]];
+      const base = 960, sc = 175, x = 560, w = 360; let y = base, sum = 0;
+      g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { const yy = base - i * sc; g.beginPath(); g.moveTo(300, yy); g.lineTo(1100, yy); g.stroke(); TX(g, String(i), 280, yy, 30, '#7a8296', { font: 'Bebas', align: 'right', stroke: 0 }); }
+      B.forEach(([n, v, c, at]) => { const k = ease.outBounce ? ease.out(prog(t, at, at + 0.35)) : ease.out(prog(t, at, at + 0.35)); if (k <= 0) { return; } const hgt = v * sc, yy = lerp(-200, y - hgt, k); box(g, x, yy, w, hgt - 4, c, 6); if (hgt > 40) TX(g, n, x + w / 2, yy + hgt / 2, Math.min(46, hgt * 0.6), '#fff', { font: 'Bebas', ls: 2, stroke: 0 }); TX(g, v.toFixed(2).replace('.', ','), x + w + 20, yy + hgt / 2, 38, c, { align: 'left', stroke: 0, alpha: k }); y -= hgt; sum += v * k; });
+      const tot = clamp((t - 5.6) / 0.6); if (tot > 0) { const ty = base - 4.27 * sc; g.setLineDash([14, 10]); g.strokeStyle = YEL; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 40, ty); g.lineTo(1500, ty); g.stroke(); g.setLineDash([]); TX(g, '4,3 BILLONES $', 1480, ty - 70, 96, YEL, { align: 'right', alpha: tot }); TX(g, 'AL AÑO, TODOS JUNTOS', 1480, ty + 40, 40, '#fff', { font: 'Bebas', align: 'right', ls: 3, stroke: 0, alpha: tot }); }
+      TX(g, '1 BILLÓN = 1.000.000 DE MILLONES', 1480, 900, 34, '#9aa3b5', { font: 'Bebas', align: 'right', ls: 2, stroke: 0, alpha: inn(t, 6.2) }); TX(g, 'BILLONES DE DÓLARES AL AÑO', 300, 150, 36, '#9aa3b5', { font: 'Bebas', align: 'left', ls: 3, stroke: 0 }); source(g, 'FMI, PIB NOMINAL 2024 (DÓLARES)'); vignette(g, 0.35); } },
+  // world ranking with SA sliding into place
+  rank: { draw(g, t, p) { g.fillStyle = '#07080d'; g.fillRect(0, 0, W, H); chapter(g, t, 'CAPÍTULO 2 · LA ECONOMÍA'); TX(g, 'LAS ECONOMÍAS MÁS GRANDES DEL MUNDO (BILLONES DE $ AL AÑO)', 960, 140, 50, '#fff', { font: 'Bebas', ls: 4, stroke: 0 });
+      const R = [['1', 'EE. UU.', 29.2], ['2', 'CHINA', 18.7], ['3', 'ALEMANIA', 4.7], ['4', 'SUDAMÉRICA', 4.3, 1], ['5', 'JAPÓN', 4.0], ['6', 'INDIA', 3.9]];
+      const ins = ease.inOut(prog(t, 0.5, 1.2)), bw = 1150 / 29.2;
+      let slot = 0; R.forEach(([pos, n, v, sa]) => { const target = 250 + (+pos - 1) * 115; let y; if (sa) y = lerp(1100, target, ins); else { const before = +pos <= 3 ? +pos - 1 : lerp(+pos - 2, +pos - 1, ins); y = 250 + before * 115; }
+        const col = sa ? YEL : '#5a6478'; const k = sa ? 1 : inn(t, 0, 0.4); hbar(g, 560, y, bw * v * (sa ? ins : k), 76, col, n, v.toString().replace('.', ','), { lc: sa ? YEL : '#fff', ls: 44, vc: sa ? YEL : '#fff' }); TX(g, sa ? String(Math.round(lerp(7, 4, ins))) : pos, 120, y, 60, sa ? YEL : '#7a8296', { stroke: 0 }); });
+      if (t > 1.4) tag(g, 'TOP 6 MUNDIAL', 1450, 720, 60, t, 1.4); source(g, 'FMI 2024 · UNIÓN EUROPEA NO INCLUIDA COMO PAÍS'); vignette(g, 0.35); flash(g, t, 0, 0.1); } },
+  // income per person
+  perCapita: { draw(g, t, p) { g.fillStyle = '#07080d'; g.fillRect(0, 0, W, H); chapter(g, t, 'CAPÍTULO 2 · LA ECONOMÍA'); TX(g, 'RIQUEZA POR PERSONA (PIB PER CÁPITA, $ AL AÑO)', 960, 150, 50, '#fff', { font: 'Bebas', ls: 3, stroke: 0 });
+      const D = [['EE. UU.', 86000, '#5a6478'], ['ALEMANIA', 55000, '#5a6478'], ['JAPÓN', 33000, '#5a6478'], ['SUDAMÉRICA', 9800, YEL]]; const base = 900, sc = 600 / 86000;
+      D.forEach(([n, v, c], i) => { const x = 420 + i * 360, k = ease.out(prog(t, 0.1 + i * 0.15, 0.8 + i * 0.15)); const h = v * sc * k; box(g, x - 110, base - h, 220, h, c, 8); person(g, x, base + 70, 1.4, c === YEL ? YEL : '#c8d0e0'); TX(g, n, x, base + 135, 40, c === YEL ? YEL : '#fff', { font: 'Bebas', ls: 3, stroke: 0 }); TX(g, '$' + fmt(v * k), x, base - h - 45, 54, c === YEL ? YEL : '#fff', { stroke: 0 }); });
+      if (t > 1.3) tag(g, '≈ 9 VECES MENOS QUE UN ESTADOUNIDENSE', 1240, 300, 46, t, 1.3, { bg: '#e8504a', col: '#fff' }); source(g, 'FMI 2024 (APROX.)'); vignette(g, 0.35); } },
+  // the world's table: SA moves from the back row to the table
+  table: { draw(g, t, p) { g.fillStyle = '#0a0b12'; g.fillRect(0, 0, W, H); chapter(g, t, 'CAPÍTULO 2 · LA ECONOMÍA'); const sp = g.createRadialGradient(960, 420, 50, 960, 420, 800); sp.addColorStop(0, 'rgba(255,230,170,.22)'); sp.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sp; g.fillRect(0, 0, W, H);
+      g.save(); g.translate(960, 460); g.scale(1, 0.42); g.beginPath(); g.arc(0, 0, 560, 0, 7); g.fillStyle = '#4a2e1e'; g.fill(); g.lineWidth = 14; g.strokeStyle = '#2a1a10'; g.stroke(); g.restore(); TX(g, 'DONDE SE DECIDE EL MUNDO', 960, 460, 40, 'rgba(255,230,180,.8)', { font: 'Bebas', ls: 6, stroke: 0 });
+      const seats = [['EE. UU.', -420, 0], ['CHINA', 420, 0], ['UE', -300, 150], ['JAPÓN', 300, 150], ['INDIA', -300, -150], ['ALEMANIA', 300, -150]];
+      seats.forEach(([n, dx, dy]) => { const x = 960 + dx * 1.15, y = 460 + dy * 0.95; box(g, x - 100, y - 32, 200, 64, 'rgba(20,22,30,.92)', 32); TX(g, n, x, y + 2, 40, '#fff', { font: 'Bebas', ls: 2, stroke: 0 }); });
+      const k = ease.inOut(prog(t, 0.9, 2.0)); const x = lerp(960, 960, k), y = lerp(960, 460 + 190, k), s = lerp(0.8, 1.15, k);
+      g.save(); g.translate(x, y); g.scale(s, s); g.shadowColor = YEL; g.shadowBlur = 30 * k; box(g, -150, -34, 300, 68, YEL, 34); g.shadowColor = 'transparent'; TX(g, 'SUDAMÉRICA', 0, 3, 44, INK, { stroke: 0, shadow: 0 }); g.restore();
+      TX(g, 'FILA DE ATRÁS', 960, 1030, 30, '#7a8296', { font: 'Bebas', ls: 4, stroke: 0, alpha: 1 - k }); vignette(g, 0.45); } },
+});
+
 function bigWord(g, t, b) { const k = pop(t, b.at ?? 0, 0.22); if (k <= 0) return; g.save(); g.translate(960, b.y ?? 500); const s = lerp(1.6, 1, clamp(k)); g.scale(s, s); g.globalAlpha = clamp(k * 2); TX(g, b.s, 0, 0, b.size || 260, b.col || '#fff', { stroke: (b.size || 260) * 0.06, shadow: 60 }); g.restore(); }
 function stamp(g, s, x, y, t, at, rot = -0.12) { const k = pop(t, at, 0.2); if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(2 - k, 2 - k); g.globalAlpha = clamp(k); const w = tw(g, s, 84) + 70; g.strokeStyle = RED; g.lineWidth = 9; g.strokeRect(-w / 2, -62, w, 124); g.fillStyle = 'rgba(232,50,42,.12)'; g.fillRect(-w / 2, -62, w, 124); TX(g, s, 0, 4, 84, RED, { stroke: 0, shadow: 0 }); g.restore(); }
 function realStamp(g, t, at) { const k = pop(t, at, 0.25); if (k <= 0) return; g.save(); g.translate(1650, 150); g.rotate(0.08); g.scale(k, k); box(g, -180, -38, 360, 76, 'rgba(232,50,42,.92)', 6); TX(g, 'IMAGEN REAL', 0, 3, 44, '#fff', { font: 'Bebas', ls: 4, stroke: 0, shadow: 0 }); g.restore(); }
@@ -247,7 +315,7 @@ function desk(g, t) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColor
 // ---------- register: every shot gets captions on top ----------
 for (const shot of E.shots) {
   const p = shot.params || {}; const def = SC[p.scene]; if (!def) continue;
-  const cap = (g, info) => { if (shot.captions !== false && p.cap !== false) captions(g, info.globalT, { y: p.capY }); };
+  const DATA = ['overlay', 'people', 'gdp', 'rank', 'perCapita', 'table', 'counter', 'langMap', 'compare']; const cap = (g, info) => { if (shot.captions !== false && p.cap !== false) captions(g, info.globalT, DATA.includes(p.scene) ? { y: 1000, size: 60 } : { y: p.capY }); };
   if (def.kind === '3d') registerShot(shot.id, { kind: '3d', init: def.init, draw: (S0, t, info, T) => def.draw(S0, t, info, T), overlay: (g, t, info, S0) => { def.overlay?.(g, t, info, S0); cap(g, info); } });
   else registerShot(shot.id, { draw: (g, t, info) => { def.draw(g, t, info); cap(g, info); } });
 }

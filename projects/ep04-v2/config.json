@@ -2,6 +2,6 @@
  "title": "EP04 v2 piloto",
  "aspect": "16:9", "resolution": "1080p", "fps": 24, "style": "toon",
  "voiceover": "input/voiceover.mp3", "script": "input/script.txt",
- "duration": 64.0, "captions": false, "bars": null, "fadeIn": 0.2, "fadeOut": 0.8,
+ "duration": 91.6, "captions": false, "bars": null, "fadeIn": 0.2, "fadeOut": 0.8,
  "music": {"enabled": true, "gainDb": -15}, "sfx": {"enabled": true, "gainDb": -4}, "loudness": -14
 }

@@ -1,7 +1,7 @@
 """EP04 v2 pilot — shot list on the tightened voice (cuts land on key words). python3 story/build_shots.py"""
 import json, os
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DUR = 64.0
+DUR = 91.6
 SA_ = dict(lon=-60, lat=-18)
 # (start, scene, params, transition, sfx)
 L = [
@@ -33,10 +33,18 @@ L = [
  (47.10, 'globe', dict(keys=[dict(t=0, lon=-20, lat=0, d=6), dict(t=0.9, lon=-60, lat=-18, d=3.3)], lines=[0.6, None]), 'flash', [('whoosh', 0.0, -8)]),
  (48.55, 'route', dict(), None, [('swish', 0.0, -12)]),
  (50.95, 'counter', dict(), None, [('counter', 0.1, -10), ('ding', 2.2, -12)]),
- (53.90, 'compare', dict(who='rusia'), None, [('hit', 0.0, -8)]),
- (55.45, 'compare', dict(who='canada'), None, [('hit', 0.0, -8)]),
- (56.65, 'compare', dict(who='chus', crown=1.6), None, [('hit', 0.0, -8), ('hit', 0.3, -10), ('ding', 1.6, -12)]),
- (59.25, 'globe', dict(keys=[dict(t=0, lon=-75, lat=-20, d=3.0), dict(t=4.7, lon=-50, lat=-16, d=3.6)], gold=0.0, big=dict(s='ESPAÑOL + PORTUGUÉS', size=120, y=170, at=2.3)), 'flash', [('shimmer', 0.0, -12), ('impact', 2.3, -10)]),
+ (53.90, 'overlay', dict(who='rusia', note='CASI DEL MISMO TAMAÑO', noteAt=0.7), 'flash', [('whoosh', 0.0, -8), ('hit', 0.5, -8)]),
+ (55.45, 'overlay', dict(who='canada', note='CANADÁ: LA MITAD', noteAt=0.5), None, [('whoosh', 0.0, -8), ('hit', 0.4, -8)]),
+ (56.65, 'overlay', dict(who='chus', note='CADA UNO: LA MITAD DE SUDAMÉRICA', noteAt=1.4), None, [('whoosh', 0.0, -8), ('whoosh', 0.35, -10), ('ding', 1.4, -12)]),
+ (59.25, 'langMap', dict(), 'flash', [('pop', 0.2, -8), ('pop', 0.9, -8), ('shimmer', 2.3, -14)]),
+ (63.30, 'card', dict(img='saopaulo', kicker='PÁGINA 2', title='LA GENTE'), 'whip', [('swish', 0.0, -6)]),
+ (64.30, 'people', dict(solo=1), 'flash', [('counter', 0.3, -12)]),
+ (67.19, 'people', dict(us=0.2, eu=2.7, note='MÁS QUE EE. UU.', noteAt=1.4), None, [('pop', 0.2, -10), ('ding', 1.4, -12), ('pop', 2.7, -10)]),
+ (72.30, 'card', dict(img='bsas', kicker='CAPÍTULO 2', title='LA ECONOMÍA'), 'whip', [('swish', 0.0, -6), ('impact', 0.05, -12)]),
+ (73.60, 'gdp', dict(), None, [('hit', 1.5, -10), ('hit', 2.05, -10), ('hit', 2.7, -10), ('hit', 3.2, -10), ('hit', 3.7, -10), ('hit', 4.1, -10), ('impact', 5.6, -10)]),
+ (81.13, 'rank', dict(), 'flash', [('riser', 0.0, -14), ('ding', 1.2, -10)]),
+ (85.33, 'perCapita', dict(), 'flash', [('blip', 0.1, -10), ('blip', 0.25, -10), ('blip', 0.4, -10), ('blip', 0.55, -10), ('hit', 1.3, -10)]),
+ (87.98, 'table', dict(), None, [('footsteps', 0.9, -14), ('impact', 2.0, -12)]),
 ]
 shots = []
 for i, (st, sc, p, tr, fx) in enumerate(L):
