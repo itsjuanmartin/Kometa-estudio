@@ -1,0 +1,2895 @@
+{
+ "title": "¿Y si toda Sudamérica fuera un solo país?",
+ "duration": 586.24,
+ "shots": [
+  {
+   "id": "s001",
+   "start": 0.0,
+   "end": 5.38,
+   "line": "Te dijeron que Sudamérica es un puñado de países pequeños, divididos y siempre en crisis, ¿verdad?",
+   "scene": "hookMap",
+   "params": {
+    "scene": "hookMap",
+    "labels": 0.1,
+    "crisis": 0.6,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s002",
+   "start": 5.38,
+   "end": 6.9,
+   "line": "Pues la verdad es que no.",
+   "scene": "hookMap",
+   "params": {
+    "scene": "hookMap",
+    "labels": false,
+    "crisis": -9,
+    "no": 0.2,
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.0
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "start": 6.9,
+   "end": 12.48,
+   "line": "Si mañana todos esos países se unieran en uno solo… serían el país más grande del planeta.",
+   "scene": "hookMap",
+   "params": {
+    "scene": "hookMap",
+    "labels": false,
+    "merge": 1.12,
+    "union": 2.72,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.1
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.12,
+     "name": "riser",
+     "gain": -12
+    },
+    {
+     "at": 2.72,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s004",
+   "start": 12.48,
+   "end": 13.94,
+   "line": "Más grande que Rusia.",
+   "scene": "hookMap",
+   "params": {
+    "scene": "hookMap",
+    "merged": true,
+    "union": -9,
+    "big": 0.2,
+    "cam": {
+     "z0": 1.1,
+     "z1": 1.18
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "stinger",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "start": 13.94,
+   "end": 17.34,
+   "line": "Y adivina quién acaba de despertarse siendo su presidente.",
+   "scene": "wakeUp",
+   "params": {
+    "scene": "wakeUp",
+    "up": 1.72,
+    "phone": 0.4,
+    "ex": [
+     [
+      0,
+      "shocked"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "phonering",
+     "gain": -14
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "start": 17.34,
+   "end": 18.04,
+   "line": "Tú.",
+   "scene": "wakeUp",
+   "params": {
+    "scene": "wakeUp",
+    "up": -9,
+    "you": 0.05,
+    "ex": [
+     [
+      0,
+      "shocked"
+     ]
+    ],
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.25,
+     "fx": 760,
+     "fy": 560
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s007",
+   "start": 18.04,
+   "end": 26.74,
+   "line": "Es lunes, son las seis de la mañana, y en tu mesa hay una carpeta con un título que nadie se había atrevido a escribir: Estados Unidos de Sudamérica.",
+   "scene": "desk",
+   "params": {
+    "scene": "desk",
+    "clock": true,
+    "folder": 3.62,
+    "ex": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      3.62,
+      "surprised"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.1
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.62,
+     "name": "whoosh",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s008",
+   "start": 26.74,
+   "end": 32.86,
+   "line": "Doce países. Una sola bandera. Un solo pasaporte. Y un solo presidente… que eres tú.",
+   "scene": "desk",
+   "params": {
+    "scene": "desk",
+    "folder": -9,
+    "i1": 0.17,
+    "i2": 1.11,
+    "i3": 2.09,
+    "i4": 4.58,
+    "ex": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      4.58,
+      "smirk"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.17,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 1.11,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 2.09,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 4.58,
+     "name": "ding",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "start": 32.86,
+   "end": 41.84,
+   "line": "En los próximos minutos vas a tener que decidir dónde pones la capital, qué idioma se habla, qué pasa con tu dinero y quién juega en la selección de fútbol más temida de la historia.",
+   "scene": "agenda",
+   "params": {
+    "scene": "agenda",
+    "a": 2.32,
+    "b": 3.42,
+    "c": 4.62,
+    "d": 6.12,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.32,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 3.42,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 4.62,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 6.12,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "start": 41.84,
+   "end": 48.9,
+   "line": "Y al final te cuento por qué el hombre que soñó esto antes que nadie terminó diciendo una de las frases más tristes de la historia de América.",
+   "scene": "agenda",
+   "params": {
+    "scene": "agenda",
+    "a": -9,
+    "b": -9,
+    "c": -9,
+    "d": -9,
+    "lock": 2.12,
+    "cam": {
+     "z0": 1.06,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.12,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "start": 48.9,
+   "end": 52.32,
+   "line": "Quédate, porque la última decisión es la más difícil de todas.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "smirk",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -31
+   }
+  },
+  {
+   "id": "s012",
+   "start": 52.32,
+   "end": 56.16,
+   "line": "Empecemos por lo primero que hace cualquier presidente: mirar qué tiene.",
+   "scene": "desk",
+   "params": {
+    "scene": "desk",
+    "folder": 0.2,
+    "ex": [
+     [
+      0,
+      "smile"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": []
+  },
+  {
+   "id": "s013",
+   "start": 56.16,
+   "end": 56.8,
+   "line": "Abres el mapa.",
+   "scene": "hookMap",
+   "params": {
+    "scene": "hookMap",
+    "labels": 0.3,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "swish",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s014",
+   "start": 56.8,
+   "end": 62.68,
+   "line": "Desde Colombia hasta la Tierra del Fuego, tu país mide casi dieciocho millones de kilómetros cuadrados.",
+   "scene": "sizeCompare",
+   "params": {
+    "scene": "sizeCompare",
+    "a": 0.3,
+    "crown": 3.12,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "start": 62.68,
+   "end": 68.68,
+   "line": "Rusia mide diecisiete. Canadá, diez. China y Estados Unidos, menos de diez cada uno.",
+   "scene": "sizeCompare",
+   "params": {
+    "scene": "sizeCompare",
+    "a": -9,
+    "b": 0.05,
+    "c": 1.85,
+    "dd": 3.15,
+    "cam": {
+     "z0": 1.04,
+     "z1": 1.0
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 1.85,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 3.15,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "start": 68.68,
+   "end": 73.26,
+   "line": "Por primera vez en la historia, el país más grande del mundo habla español… y portugués.",
+   "scene": "sizeCompare",
+   "params": {
+    "scene": "sizeCompare",
+    "a": -9,
+    "b": -9,
+    "c": -9,
+    "dd": -9,
+    "crown": -9,
+    "lang": 2.12,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08,
+     "fx": 470,
+     "fy": 520
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.12,
+     "name": "blip",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "start": 73.26,
+   "end": 83.74,
+   "line": "Pasas la página. Población: unos cuatrocientos cuarenta millones de personas. Más que Estados Unidos, que ronda los trescientos cuarenta. Casi lo mismo que toda la Unión Europea junta.",
+   "scene": "popBars",
+   "params": {
+    "scene": "popBars",
+    "a": 1.98,
+    "b": 5.36,
+    "c": 8.34,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "swish",
+     "gain": -12
+    },
+    {
+     "at": 1.98,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 5.36,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 8.34,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "start": 83.74,
+   "end": 98.42,
+   "line": "Y ahora, la economía. Si sumas lo que producen Brasil, Argentina, Colombia, Chile, Perú y el resto, te sale una economía de más de cuatro billones de dólares al año. Eso te coloca entre las seis más grandes del planeta, a la altura de Alemania o Japón.",
+   "scene": "gdp",
+   "params": {
+    "scene": "gdp",
+    "sa": 5.54,
+    "rank": 10.98,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.54,
+     "name": "ding",
+     "gain": -8
+    },
+    {
+     "at": 10.98,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "start": 98.42,
+   "end": 101.32,
+   "line": "No serías el más rico por persona, ni de lejos.",
+   "scene": "perCapita",
+   "params": {
+    "scene": "perCapita",
+    "far": 1.92,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.92,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s020",
+   "start": 101.32,
+   "end": 106.64,
+   "line": "Pero en las reuniones donde se decide el mundo, ya no te sentarías al fondo. Te sentarías en la mesa.",
+   "scene": "summit",
+   "params": {
+    "scene": "summit",
+    "seat": 3.86,
+    "lbl": "DONDE SE DECIDE EL MUNDO",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.86,
+     "name": "whoosh",
+     "gain": -14
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s021",
+   "start": 106.64,
+   "end": 112.58,
+   "line": "Y luego está lo que hay bajo tus pies. En el norte, Venezuela tiene las mayores reservas de petróleo comprobadas del mundo.",
+   "scene": "resources",
+   "params": {
+    "scene": "resources",
+    "merge": 0.85,
+    "icons": [
+     {
+      "k": "oil",
+      "ll": [
+       -66,
+       7
+      ],
+      "at": 2.62,
+      "label": "PETRÓLEO"
+     }
+    ],
+    "side": [
+     "VENEZUELA",
+     "Nº 1 EN RESERVAS"
+    ],
+    "sideAt": 3.32,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.62,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s022",
+   "start": 112.58,
+   "end": 125.08,
+   "line": "En el sur, entre Argentina, Bolivia y Chile, está el llamado triángulo del litio, con más de la mitad de los recursos de litio conocidos del planeta. El litio de las baterías de tu móvil. El de los coches eléctricos.",
+   "scene": "resources",
+   "params": {
+    "scene": "resources",
+    "merge": 0.85,
+    "lith": 2.12,
+    "icons": [
+     {
+      "k": "lithium",
+      "ll": [
+       -66.5,
+       -23.5
+      ],
+      "at": 2.52,
+      "s": 0.8
+     }
+    ],
+    "side": [
+     "TRIÁNGULO DEL LITIO",
+     "+ DE LA MITAD DEL MUNDO"
+    ],
+    "sideAt": 3.12,
+    "side2": "MÓVILES · COCHES ELÉCTRICOS",
+    "side2At": 9.06,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.52,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 9.06,
+     "name": "blip",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "start": 125.08,
+   "end": 128.84,
+   "line": "Chile, por su parte, produce cerca de una cuarta parte del cobre del mundo.",
+   "scene": "resources",
+   "params": {
+    "scene": "resources",
+    "merge": 0.85,
+    "icons": [
+     {
+      "k": "copper",
+      "ll": [
+       -70,
+       -24
+      ],
+      "at": 0.4,
+      "label": "COBRE"
+     }
+    ],
+    "side": [
+     "CHILE",
+     "¼ DEL COBRE MUNDIAL"
+    ],
+    "sideAt": 0.9,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s024",
+   "start": 128.84,
+   "end": 133.12,
+   "line": "Y Brasil es el mayor exportador de soja, de café y de carne de vacuno.",
+   "scene": "resources",
+   "params": {
+    "scene": "resources",
+    "merge": 0.85,
+    "icons": [
+     {
+      "k": "soy",
+      "ll": [
+       -55,
+       -14
+      ],
+      "at": 1.62
+     },
+     {
+      "k": "coffee",
+      "ll": [
+       -46,
+       -20
+      ],
+      "at": 2.22
+     },
+     {
+      "k": "beef",
+      "ll": [
+       -52,
+       -5
+      ],
+      "at": 3.02
+     }
+    ],
+    "side": [
+     "BRASIL",
+     "Nº 1 EN SOJA, CAFÉ Y CARNE"
+    ],
+    "sideAt": 0.5,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.62,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 2.22,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 3.02,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s025",
+   "start": 133.12,
+   "end": 145.0,
+   "line": "Y el agua. El río Amazonas, él solo, vierte al océano cerca de una quinta parte de toda el agua dulce que llega a los mares del planeta. En un siglo en el que el agua va a valer más que el petróleo, tú tendrías el grifo.",
+   "scene": "resources",
+   "params": {
+    "scene": "resources",
+    "merge": 0.85,
+    "amazon": 1.34,
+    "icons": [
+     {
+      "k": "water",
+      "ll": [
+       -49,
+       1
+      ],
+      "at": 3.04
+     }
+    ],
+    "side": [
+     "RÍO AMAZONAS",
+     "≈ 1/5 DEL AGUA DULCE"
+    ],
+    "sideAt": 3.44,
+    "side2": "TÚ TENDRÍAS EL GRIFO",
+    "side2At": 10.4,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.34,
+     "name": "splash",
+     "gain": -14
+    },
+    {
+     "at": 10.4,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "rain",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s026",
+   "start": 145.0,
+   "end": 154.36,
+   "line": "Último dato antes de cerrar la carpeta: si juntas todos los ejércitos, tendrías más de un millón de soldados en activo. Una cifra en la liga de Estados Unidos o de la India.",
+   "scene": "army",
+   "params": {
+    "scene": "army",
+    "lbl": 3.12,
+    "vs": 6.52,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "footsteps",
+     "gain": -16
+    },
+    {
+     "at": 3.12,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s027",
+   "start": 154.36,
+   "end": 168.86,
+   "line": "Te quedas mirando el papel. Tienes el territorio más grande del mundo, comida para medio planeta, el litio del futuro y el agua del siglo veintiuno. Y entonces llama tu primer ministro, y te hace la pregunta que va a provocar la primera pelea de tu mandato.",
+   "scene": "recap",
+   "params": {
+    "scene": "recap",
+    "at": 1.96,
+    "step": 1.4,
+    "ring": 8.72,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 8.72,
+     "name": "phonering",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s028",
+   "start": 168.86,
+   "end": 171.06,
+   "line": "—Presidente… ¿dónde ponemos la capital?",
+   "scene": "call",
+   "params": {
+    "scene": "call",
+    "q": "¿DÓNDE PONEMOS LA CAPITAL?",
+    "qAt": 0.4,
+    "mt": true,
+    "ex": [
+     [
+      0,
+      "surprised"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s029",
+   "start": 171.06,
+   "end": 172.88,
+   "line": "Parece fácil. No lo es.",
+   "scene": "capital",
+   "params": {
+    "scene": "capital",
+    "easy": 0.1,
+    "notEasy": 1.03,
+    "q": -9,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.03,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s030",
+   "start": 172.88,
+   "end": 184.5,
+   "line": "Si eliges Buenos Aires, Brasil se ofende. Si eliges São Paulo, la ciudad más grande del continente, el resto siente que se lo come el gigante. Si eliges Bogotá o Lima, el sur se queja de que queda lejísimos.",
+   "scene": "capital",
+   "params": {
+    "scene": "capital",
+    "cities": [
+     {
+      "c": "buenosaires",
+      "label": "BUENOS AIRES",
+      "at": 0.1,
+      "angry": 1.52
+     },
+     {
+      "c": "saopaulo",
+      "label": "SÃO PAULO",
+      "at": 2.78,
+      "angry": 5.18,
+      "dx": 40
+     },
+     {
+      "c": "bogota",
+      "label": "BOGOTÁ",
+      "at": 8.12
+     },
+     {
+      "c": "lima",
+      "label": "LIMA",
+      "at": 8.62,
+      "angry": 10.02,
+      "dx": -60
+     }
+    ],
+    "q": 0.1,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.52,
+     "name": "buzz",
+     "gain": -14
+    },
+    {
+     "at": 5.18,
+     "name": "buzz",
+     "gain": -14
+    },
+    {
+     "at": 10.02,
+     "name": "buzz",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s031",
+   "start": 184.5,
+   "end": 186.6,
+   "line": "Pero la historia ya tiene una respuesta.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "thinking",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.1
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "waves",
+    "gain": -33
+   }
+  },
+  {
+   "id": "s032",
+   "start": 186.6,
+   "end": 194.5,
+   "line": "En los años cincuenta, Brasil tuvo el mismo problema: su capital, Río de Janeiro, estaba en la costa, y el interior del país estaba vacío.",
+   "scene": "brasilia",
+   "params": {
+    "scene": "brasilia",
+    "empty": true,
+    "build": 99,
+    "date": "AÑOS 50 · BRASIL",
+    "lbl": "RÍO EN LA COSTA… EL INTERIOR, VACÍO",
+    "lblAt": 2.0,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "whip",
+    "dur": 0.35,
+    "dir": 1
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.15,
+     "name": "typewriter",
+     "gain": -16
+    }
+   ],
+   "amb": {
+    "name": "wind",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s033",
+   "start": 194.5,
+   "end": 202.92,
+   "line": "¿Su solución? Construir una capital nueva, desde cero, en mitad de la nada. Se llamó Brasilia, y la levantaron en unos cuarenta y un meses.",
+   "scene": "brasilia",
+   "params": {
+    "scene": "brasilia",
+    "build": 1.22,
+    "bd": 7,
+    "months": 7.04,
+    "rphoto": {
+     "key": "brasilia",
+     "at": 5.34,
+     "dur": 3.6,
+     "cap": "Construcción de Brasilia · 1959",
+     "credit": "Foto: autor desconocido · dominio público"
+    },
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.22,
+     "name": "riser",
+     "gain": -14
+    },
+    {
+     "at": 7.04,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 5.34,
+     "name": "camflash",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s034",
+   "start": 202.92,
+   "end": 208.28,
+   "line": "Calles, ministerios, catedral, todo. En mil novecientos sesenta ya era la capital.",
+   "scene": "brasilia",
+   "params": {
+    "scene": "brasilia",
+    "build": -20,
+    "bd": 1,
+    "lbl": "CAPITAL DESDE 1960",
+    "lblAt": 3.62,
+    "sky": "golden",
+    "cam": {
+     "z0": 1.06,
+     "z1": 1.14
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.62,
+     "name": "ding",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s035",
+   "start": 208.28,
+   "end": 213.0,
+   "line": "Así que tu equipo te propone lo mismo: una capital nueva, en el corazón del continente.",
+   "scene": "capital",
+   "params": {
+    "scene": "capital",
+    "cities": [
+     {
+      "c": "iguazu",
+      "label": "CAPITAL NUEVA",
+      "at": 5.34,
+      "col": "#2a8a4a"
+     }
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.0,
+     "punch": [
+      {
+       "at": 5.34,
+       "z": 1.8,
+       "fx": 830,
+       "fy": 760,
+       "d": 1.2
+      }
+     ]
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.34,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s036",
+   "start": 213.0,
+   "end": 221.7,
+   "line": "Por ejemplo, en la triple frontera entre Argentina, Brasil y Paraguay, junto a las cataratas del Iguazú. Una ciudad que no sea de nadie… para que sea de todos.",
+   "scene": "iguazu",
+   "params": {
+    "scene": "iguazu",
+    "city": 3.12,
+    "flags": 0.6,
+    "rphoto": {
+     "key": "iguazu",
+     "at": 5.82,
+     "dur": 3.4,
+     "cap": "Cataratas del Iguazú",
+     "credit": "Foto: W. Bulach · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.82,
+     "name": "camflash",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -24
+   }
+  },
+  {
+   "id": "s037",
+   "start": 221.7,
+   "end": 226.14,
+   "line": "Firmas. Y antes de que se seque la tinta, llega el segundo problema.",
+   "scene": "sign",
+   "params": {
+    "scene": "sign",
+    "at": 0.1,
+    "next": 2.22,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "swish",
+     "gain": -14
+    },
+    {
+     "at": 2.22,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s038",
+   "start": 226.14,
+   "end": 228.14,
+   "line": "—Presidente… ¿y en qué idioma vamos a hablar?",
+   "scene": "call",
+   "params": {
+    "scene": "call",
+    "q": "¿EN QUÉ IDIOMA HABLAMOS?",
+    "qAt": 0.3,
+    "mt": true,
+    "ex": [
+     [
+      0,
+      "worried"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s039",
+   "start": 228.14,
+   "end": 229.36,
+   "line": "Aquí está la trampa.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "smirk",
+    "lbl": "AQUÍ ESTÁ LA TRAMPA",
+    "lblAt": 0.2,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -31
+   }
+  },
+  {
+   "id": "s040",
+   "start": 229.36,
+   "end": 238.84,
+   "line": "Mucha gente cree que Sudamérica habla español. Pero casi la mitad de tus ciudadanos habla portugués, porque Brasil, él solo, tiene más de doscientos millones de habitantes.",
+   "scene": "langMap",
+   "params": {
+    "scene": "langMap",
+    "es": 0.3,
+    "pt": 3.22,
+    "half": 5.22,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.22,
+     "name": "whoosh",
+     "gain": -12
+    },
+    {
+     "at": 5.22,
+     "name": "ding",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s041",
+   "start": 238.84,
+   "end": 245.78,
+   "line": "Y además tienes millones de personas que hablan quechua en los Andes, guaraní en Paraguay, inglés en Guyana y neerlandés en Surinam.",
+   "scene": "langMap",
+   "params": {
+    "scene": "langMap",
+    "es": -9,
+    "pt": -9,
+    "oth": 2.62,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.62,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 3.12,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 3.62,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 4.12,
+     "name": "pop",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s042",
+   "start": 245.78,
+   "end": 256.24,
+   "line": "Si impones el español, ofendes a doscientos millones de brasileños. Si impones el portugués, ofendes al resto. Así que haces lo que hizo Europa: varios idiomas oficiales.",
+   "scene": "dilemma",
+   "params": {
+    "scene": "dilemma",
+    "a": 0.1,
+    "b": 4.02,
+    "both": 8.62,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 4.02,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 8.62,
+     "name": "ding",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s043",
+   "start": 256.24,
+   "end": 270.36,
+   "line": "Y en las escuelas, todos aprenden los dos grandes. Dentro de una generación, un niño de Lima y otro de Recife podrían hablar entre ellos sin traductor. Y lo curioso es que ya se entienden bastante. Un argentino que lee portugués entiende mucho más de lo que cree.",
+   "scene": "kids",
+   "params": {
+    "scene": "kids",
+    "b1": 5.0,
+    "b2": 6.2,
+    "lbl": "YA SE ENTIENDEN BASTANTE",
+    "lblAt": 8.38,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.0,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 6.2,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s044",
+   "start": 270.36,
+   "end": 285.1,
+   "line": "Antes de seguir, quiero saber qué harías tú. Si de verdad te tocara decidir, ¿unirías Sudamérica o dejarías cada país como está? Escríbelo en los comentarios: UNIÓN o CADA UNO. Al final del vídeo te digo qué elegiría yo… y te vas a sorprender.",
+   "scene": "vote",
+   "params": {
+    "scene": "vote",
+    "a": 3.9,
+    "b": 5.6,
+    "later": 11.52,
+    "ex": [
+     [
+      0,
+      "smile"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.9,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 5.6,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 7.76,
+     "name": "ding",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s045",
+   "start": 285.1,
+   "end": 291.2,
+   "line": "Porque ahora llega la decisión que más miedo da. La que toca el bolsillo de cuatrocientos cuarenta millones de personas.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "worried",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.15
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "heartbeat",
+     "gain": -14
+    }
+   ],
+   "amb": {
+    "name": "city",
+    "gain": -33
+   }
+  },
+  {
+   "id": "s046",
+   "start": 291.2,
+   "end": 305.76,
+   "line": "El dinero. Ahora mismo, en tu continente conviven el real brasileño, el peso argentino, el peso chileno, el sol peruano, el guaraní paraguayo… y hasta el dólar estadounidense, porque Ecuador dejó su propia moneda en el año dos mil y se pasó al dólar.",
+   "scene": "coins",
+   "params": {
+    "scene": "coins",
+    "at": 0.2,
+    "step": 0.55,
+    "title": "EL DINERO",
+    "ecu": 7.96,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "counter",
+     "gain": -12
+    },
+    {
+     "at": 7.96,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s047",
+   "start": 305.76,
+   "end": 321.84,
+   "line": "Y tu ministro de Economía te enseña el problema con una sola cifra: en dos mil veintitrés, los precios en Argentina subieron más de un doscientos por ciento en un solo año. Lo que un día costaba cien, al año siguiente costaba más de trescientos. Mientras tanto, en Perú los precios apenas se movían.",
+   "scene": "inflation",
+   "params": {
+    "scene": "inflation",
+    "at": 2.62,
+    "pct": 6.12,
+    "tag": 9.72,
+    "tag2": 11.82,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 6.12,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 11.82,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s048",
+   "start": 321.84,
+   "end": 324.24,
+   "line": "Si les das a los dos la misma moneda, ¿qué pasa?",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "confused",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "city",
+    "gain": -36
+   }
+  },
+  {
+   "id": "s049",
+   "start": 324.24,
+   "end": 342.1,
+   "line": "Aquí Europa ya hizo el experimento por ti. Con el euro, un griego y un alemán compartían moneda… pero no compartían economía. Cuando llegó la crisis de dos mil diez, Grecia no podía devaluar su moneda para salir del agujero, porque ya no tenía moneda propia. El resultado fue una década de recortes, paro y gente en la calle.",
+   "scene": "euro",
+   "params": {
+    "scene": "euro",
+    "split": 4.66,
+    "crisis": 7.26,
+    "crowd": 14.2,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 4.66,
+     "name": "glass",
+     "gain": -12
+    },
+    {
+     "at": 7.26,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s050",
+   "start": 342.1,
+   "end": 355.76,
+   "line": "Y lo más curioso es que esto no es ciencia ficción. En dos mil veintitrés, los gobiernos de Brasil y Argentina hablaron en público de crear una moneda común para comerciar entre ellos. Incluso tenía nombre: el Sur. Se quedó en una idea.",
+   "scene": "surCoin",
+   "params": {
+    "scene": "surCoin",
+    "at": 3.46,
+    "idea": 12.32,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.46,
+     "name": "shimmer",
+     "gain": -10
+    },
+    {
+     "at": 12.32,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s051",
+   "start": 355.76,
+   "end": 367.62,
+   "line": "Así que tomas la decisión más prudente: primero, una moneda solo para el comercio entre regiones. Y la moneda única, para cuando las economías se parezcan. Puede que tú no la veas. Pero tus nietos, quizás, sí.",
+   "scene": "plan",
+   "params": {
+    "scene": "plan",
+    "a": 1.62,
+    "b": 5.58,
+    "old": 8.9,
+    "kids": 10.56,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.62,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 5.58,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s052",
+   "start": 367.62,
+   "end": 375.48,
+   "line": "Y ahora, por fin, la decisión que de verdad le importa a la gente. La que te va a hacer el presidente más amado… o el más odiado del continente.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "smirk",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "murmur",
+    "gain": -33
+   }
+  },
+  {
+   "id": "s053",
+   "start": 375.48,
+   "end": 388.62,
+   "line": "La selección de fútbol. Piénsalo bien. Brasil tiene cinco Copas del Mundo. Argentina, tres. Uruguay, dos. Si las juntas, tu selección nace con al menos diez estrellas en la camiseta. Ninguna selección del mundo se le acercaría.",
+   "scene": "jersey",
+   "params": {
+    "scene": "jersey",
+    "stars": 7.68,
+    "br": 2.86,
+    "ar": 4.9,
+    "uy": 6.2,
+    "none": 11.54,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whistle",
+     "gain": -12
+    },
+    {
+     "at": 2.86,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 4.9,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 6.2,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 7.68,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "cheer",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s054",
+   "start": 388.62,
+   "end": 391.84,
+   "line": "Pero hay un problema que nadie quiere decirte en voz alta.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "worried",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.14
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "cheer",
+    "gain": -29
+   }
+  },
+  {
+   "id": "s055",
+   "start": 391.84,
+   "end": 398.34,
+   "line": "Hoy, Sudamérica manda varias selecciones a cada Mundial. Si te unes… mandarías una sola. Una.",
+   "scene": "worldCup",
+   "params": {
+    "scene": "worldCup",
+    "merge": 3.46,
+    "one": 5.92,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.46,
+     "name": "whoosh",
+     "gain": -12
+    },
+    {
+     "at": 5.92,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s056",
+   "start": 398.34,
+   "end": 411.46,
+   "line": "Eso significa que Colombia, Ecuador, Uruguay, Paraguay, Chile o Perú dejarían de ir al Mundial como lo conocen. Se acabaron los clásicos. Se acabó Brasil contra Argentina. Se acabó la Copa América.",
+   "scene": "overStamps",
+   "params": {
+    "scene": "overStamps",
+    "a": 7.62,
+    "b": 9.34,
+    "c": 11.5,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 7.62,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 9.34,
+     "name": "stamp",
+     "gain": -8
+    },
+    {
+     "at": 11.5,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "cheer",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s057",
+   "start": 411.46,
+   "end": 433.18,
+   "line": "Y luego viene el once titular. En la portería tienes que elegir entre el mejor portero brasileño y el mejor argentino… y el que se quede en el banquillo va a tener un país entero enfadado contigo. En el centro del campo, el músculo de Ecuador y Uruguay. Arriba, la magia de Brasil, la garra de Argentina y la velocidad de Colombia. Sobre el papel es el equipo más fuerte jamás reunido.",
+   "scene": "lineup",
+   "params": {
+    "scene": "lineup",
+    "gk": 3.04,
+    "gkq": 3.54,
+    "df": 7.04,
+    "mf": 11.38,
+    "fw": 14.92,
+    "best": 19.2,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 3.04,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 11.38,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 14.92,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 19.2,
+     "name": "ding",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ],
+   "amb": {
+    "name": "cheer",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s058",
+   "start": 433.18,
+   "end": 441.5,
+   "line": "Pero el día que dejes fuera al ídolo de un país, ese país sale a la calle. Literalmente. Tu primera crisis de gobierno no sería por el dinero ni por la frontera.",
+   "scene": "protest",
+   "params": {
+    "scene": "protest",
+    "crisis": 6.94,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 6.94,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -22
+   }
+  },
+  {
+   "id": "s059",
+   "start": 441.5,
+   "end": 442.9,
+   "line": "Sería por una convocatoria.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": true,
+    "expr": "shocked",
+    "cam": {
+     "z0": 1.15,
+     "z1": 1.3
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "hit",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -25
+   }
+  },
+  {
+   "id": "s060",
+   "start": 442.9,
+   "end": 455.4,
+   "line": "Y aquí llega la última decisión. La más difícil. Porque antes de firmar nada, tu asesor te deja sobre la mesa un libro de historia, abierto por una página concreta. Y te dice: —Presidente, esto ya se intentó.",
+   "scene": "book",
+   "params": {
+    "scene": "book",
+    "open": 4.96,
+    "tried": 11.16,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.1
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 4.96,
+     "name": "swish",
+     "gain": -12
+    },
+    {
+     "at": 11.16,
+     "name": "stamp",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s061",
+   "start": 455.4,
+   "end": 468.06,
+   "line": "Mil ochocientos diecinueve. Simón Bolívar acaba de liberar media Sudamérica de España, y crea un país enorme que se llama la Gran Colombia. Lo que hoy es Venezuela, Colombia, Ecuador y Panamá… unidos en uno solo.",
+   "scene": "granColombia",
+   "params": {
+    "scene": "granColombia",
+    "date": "1819",
+    "gran": 5.08,
+    "lbl": "LA GRAN COLOMBIA",
+    "lblAt": 5.58,
+    "bol": 0,
+    "rphoto": {
+     "key": "bolivar",
+     "at": 2.38,
+     "dur": 3.2,
+     "cap": "Simón Bolívar · José Gil de Castro, c. 1823",
+     "credit": "Pintura: dominio público · Wikimedia Commons"
+    },
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "whip",
+    "dur": 0.35,
+    "dir": 1
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.08,
+     "name": "shimmer",
+     "gain": -10
+    },
+    {
+     "at": 0.15,
+     "name": "typewriter",
+     "gain": -16
+    },
+    {
+     "at": 2.38,
+     "name": "camflash",
+     "gain": -10
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s062",
+   "start": 468.06,
+   "end": 480.66,
+   "line": "Su sueño era todavía más grande. En mil ochocientos veintiséis convocó en Panamá a todas las nuevas repúblicas para formar una gran liga de naciones americanas. Iba a ser, en sus palabras, el congreso más importante de la historia.",
+   "scene": "congress",
+   "params": {
+    "scene": "congress",
+    "lbl": "PANAMÁ · 1826",
+    "lblAt": 2.56,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s063",
+   "start": 480.66,
+   "end": 490.44,
+   "line": "No salió bien. Llegaron muy pocos países, los acuerdos casi nadie los firmó, y los líderes locales empezaron a pelearse por el poder. Cada general quería mandar en su región.",
+   "scene": "congress",
+   "params": {
+    "scene": "congress",
+    "empty": 1.78,
+    "sad": 8.18,
+    "cam": {
+     "z0": 1.05,
+     "z1": 1.15
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 1.78,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s064",
+   "start": 490.44,
+   "end": 494.0,
+   "line": "Y en mil ochocientos treinta, la Gran Colombia se rompió en pedazos.",
+   "scene": "breakup",
+   "params": {
+    "scene": "breakup",
+    "date": "1830",
+    "shatter": 2.32,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "whip",
+    "dur": 0.35,
+    "dir": 1
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.32,
+     "name": "glass",
+     "gain": -10
+    },
+    {
+     "at": 0.15,
+     "name": "typewriter",
+     "gain": -16
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  },
+  {
+   "id": "s065",
+   "start": 494.0,
+   "end": 499.48,
+   "line": "Ese mismo año, enfermo, sin poder y casi solo, Bolívar escribió una frase que todavía duele leer:",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": false,
+    "who": "bolivar",
+    "bg": "sepia",
+    "expr": "sad",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.12
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "wind",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s066",
+   "start": 499.48,
+   "end": 504.22,
+   "line": "He arado en el mar. Todo su esfuerzo había sido como intentar sembrar en el agua.",
+   "scene": "quill",
+   "params": {
+    "scene": "quill",
+    "at": 0.1,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.08
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "typewriter",
+     "gain": -18
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s067",
+   "start": 504.22,
+   "end": 505.84,
+   "line": "Murió unas semanas después.",
+   "scene": "face",
+   "params": {
+    "scene": "face",
+    "talk": false,
+    "who": "bolivar",
+    "bg": "sepia",
+    "expr": "sleepy",
+    "cam": {
+     "z0": 1.12,
+     "z1": 1.2
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [],
+   "amb": {
+    "name": "waves",
+    "gain": -29
+   }
+  },
+  {
+   "id": "s068",
+   "start": 505.84,
+   "end": 520.98,
+   "line": "Casi dos siglos más tarde, se intentó otra vez. En dos mil ocho nació la Unasur, la Unión de Naciones Suramericanas. Tenía sede en Ecuador, en un edificio espectacular junto a la Mitad del Mundo, y la idea era clara: ir paso a paso hacia algo parecido a la Unión Europea.",
+   "scene": "unasur",
+   "params": {
+    "scene": "unasur",
+    "rphoto": {
+     "key": "unasur",
+     "at": 7.12,
+     "dur": 3.6,
+     "cap": "Sede de Unasur · Mitad del Mundo, Ecuador",
+     "credit": "Foto: Cancillería del Ecuador · CC BY-SA 2.0 · Wikimedia Commons"
+    },
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 7.12,
+     "name": "camflash",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "waves",
+    "gain": -30
+   }
+  },
+  {
+   "id": "s069",
+   "start": 520.98,
+   "end": 526.58,
+   "line": "Diez años después, la mitad de los países se había ido. Las peleas políticas pudieron más que el proyecto.",
+   "scene": "unasur",
+   "params": {
+    "scene": "unasur",
+    "leave": 0.2,
+    "half": 2.12,
+    "year": "UNASUR · 2018",
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "whoosh",
+     "gain": -14
+    },
+    {
+     "at": 2.12,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s070",
+   "start": 526.58,
+   "end": 538.98,
+   "line": "Algunas cosas sí se quedaron. Gracias al Mercosur, hoy puedes viajar entre varios países del sur con tu documento de identidad, sin pasaporte. Es una pequeña semilla de aquel sueño. Pero solo eso: una semilla.",
+   "scene": "mercosur",
+   "params": {
+    "scene": "mercosur",
+    "nopass": 5.62,
+    "seed": 8.52,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.62,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s071",
+   "start": 538.98,
+   "end": 557.18,
+   "line": "Así que ahí estás. Con la carpeta abierta, la pluma en la mano y dos siglos de intentos fallidos sobre la mesa. Lo que has aprendido hoy es que el problema nunca fue el tamaño, ni los recursos, ni el idioma. Sudamérica tiene de todo para ser una potencia. El problema siempre fue el mismo: ponerse de acuerdo sobre quién manda.",
+   "scene": "closing",
+   "params": {
+    "scene": "closing",
+    "list": 8.28,
+    "who": 16.24,
+    "ex": [
+     [
+      0,
+      "thinking"
+     ],
+     [
+      16.24,
+      "worried"
+     ]
+    ],
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.06
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 16.24,
+     "name": "stinger",
+     "gain": -10
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s072",
+   "start": 557.18,
+   "end": 575.36,
+   "line": "Te prometí decirte qué elegiría yo. Elegiría unir a Sudamérica, pero no de golpe: primero el comercio, luego los viajes, luego la universidad, y dejaría la selección de fútbol para el final… o para nunca. Porque hay cosas que un continente sí puede compartir. Pero Brasil contra Argentina… eso no se toca.",
+   "scene": "myChoice",
+   "params": {
+    "scene": "myChoice",
+    "a": 5.16,
+    "b": 6.16,
+    "c": 6.96,
+    "d": 8.86,
+    "untouch": 16.32,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.04
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 5.16,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 6.16,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 6.96,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 8.86,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 16.32,
+     "name": "stamp",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s073",
+   "start": 575.36,
+   "end": 586.24,
+   "line": "¿Y tú? ¿Escribiste UNIÓN o CADA UNO? Cuéntame en los comentarios qué país crees que sería el primero en salirse. Suscríbete y guarda este vídeo para que te salgan más historias como esta.",
+   "scene": "end",
+   "params": {
+    "scene": "end",
+    "q": 0.1,
+    "first": 3.86,
+    "sub": 7.42,
+    "press": 8.42,
+    "save": 9.22,
+    "cam": {
+     "z0": 1.0,
+     "z1": 1.03
+    }
+   },
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 8.42,
+     "name": "ding",
+     "gain": -8
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -22
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 52.44,
+   "mood": "tension",
+   "intensity": 0.7
+  },
+  {
+   "start": 52.44,
+   "end": 168.98,
+   "mood": "hopeful",
+   "intensity": 0.55
+  },
+  {
+   "start": 168.98,
+   "end": 270.48,
+   "mood": "mystery",
+   "intensity": 0.45
+  },
+  {
+   "start": 270.48,
+   "end": 367.74,
+   "mood": "tension",
+   "intensity": 0.5
+  },
+  {
+   "start": 367.74,
+   "end": 443.02,
+   "mood": "hopeful",
+   "intensity": 0.65
+  },
+  {
+   "start": 443.02,
+   "end": 539.1,
+   "mood": "sad",
+   "intensity": 0.4
+  },
+  {
+   "start": 539.1,
+   "end": 586.24,
+   "mood": "hopeful",
+   "intensity": 0.5
+  }
+ ],
+ "sfx": []
+}

@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper: 1833 words
+matched 1799/1854 script words (97.0%)
+timeline: 1854 words, 169 sentences -> projects/ep04-sudamerica/timeline
