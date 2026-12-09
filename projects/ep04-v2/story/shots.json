@@ -1,6 +1,6 @@
 {
  "title": "EP04 v2 piloto",
- "duration": 91.6,
+ "duration": 513.2,
  "shots": [
   {
    "id": "v001",
@@ -271,27 +271,37 @@
   {
    "id": "v009",
    "start": 14.5,
-   "end": 14.95,
-   "scene": "slam",
+   "end": 15.9,
+   "scene": "youCard",
    "params": {
-    "s": "TÚ.",
-    "size": 460,
-    "col": "#ffd21f",
-    "scene": "slam"
+    "type": 0.05,
+    "line": "SÍ, TÚ. EL QUE ESTÁ VIENDO ESTO",
+    "lineAt": 0.5,
+    "cap": false,
+    "scene": "youCard"
    },
    "bars": "none",
    "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
    "sfx": [
     {
      "at": 0.0,
      "name": "impact",
      "gain": -4
+    },
+    {
+     "at": 0.05,
+     "name": "typewriter",
+     "gain": -10
     }
    ]
   },
   {
    "id": "v010",
-   "start": 14.95,
+   "start": 15.9,
    "end": 17.0,
    "scene": "photo",
    "params": {
@@ -467,11 +477,11 @@
   {
    "id": "v017",
    "start": 25.4,
-   "end": 27.3,
+   "end": 26.55,
    "scene": "you",
    "params": {
     "img": "casarosada",
-    "at": 1.25,
+    "at": 0.9,
     "credit": "Foto: Diego Delso · CC BY-SA 3.0",
     "scene": "you"
    },
@@ -484,7 +494,7 @@
      "gain": -14
     },
     {
-     "at": 1.25,
+     "at": 0.9,
      "name": "impact",
      "gain": -8
     }
@@ -492,6 +502,32 @@
   },
   {
    "id": "v018",
+   "start": 26.55,
+   "end": 27.3,
+   "scene": "youCard",
+   "params": {
+    "type": 0.3,
+    "seal": 0.5,
+    "line": "TU FIRMA DECIDE EL FUTURO DE 440 MILLONES",
+    "lineAt": 0.6,
+    "scene": "youCard"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "stamp",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "v019",
    "start": 27.3,
    "end": 30.55,
    "scene": "capitals",
@@ -538,7 +574,7 @@
    ]
   },
   {
-   "id": "v019",
+   "id": "v020",
    "start": 30.55,
    "end": 31.55,
    "scene": "lang",
@@ -556,7 +592,7 @@
    ]
   },
   {
-   "id": "v020",
+   "id": "v021",
    "start": 31.55,
    "end": 32.75,
    "scene": "money",
@@ -574,7 +610,7 @@
    ]
   },
   {
-   "id": "v021",
+   "id": "v022",
    "start": 32.75,
    "end": 35.5,
    "scene": "photo",
@@ -619,7 +655,7 @@
    ]
   },
   {
-   "id": "v022",
+   "id": "v023",
    "start": 35.5,
    "end": 38.45,
    "scene": "bolivar",
@@ -644,7 +680,7 @@
    ]
   },
   {
-   "id": "v023",
+   "id": "v024",
    "start": 38.45,
    "end": 41.85,
    "scene": "bolivar",
@@ -667,7 +703,7 @@
    ]
   },
   {
-   "id": "v024",
+   "id": "v025",
    "start": 41.85,
    "end": 44.85,
    "scene": "photo",
@@ -685,6 +721,7 @@
      66,
      0.4
     ],
+    "subAt": 0.4,
     "credit": "Foto: Christopher Crouzet · CC BY-SA 4.0",
     "scene": "photo"
    },
@@ -708,7 +745,7 @@
    ]
   },
   {
-   "id": "v025",
+   "id": "v026",
    "start": 44.85,
    "end": 47.1,
    "scene": "photo",
@@ -741,7 +778,7 @@
    ]
   },
   {
-   "id": "v026",
+   "id": "v027",
    "start": 47.1,
    "end": 48.55,
    "scene": "globe",
@@ -781,7 +818,7 @@
    ]
   },
   {
-   "id": "v027",
+   "id": "v028",
    "start": 48.55,
    "end": 50.95,
    "scene": "route",
@@ -799,7 +836,7 @@
    ]
   },
   {
-   "id": "v028",
+   "id": "v029",
    "start": 50.95,
    "end": 53.9,
    "scene": "counter",
@@ -822,7 +859,7 @@
    ]
   },
   {
-   "id": "v029",
+   "id": "v030",
    "start": 53.9,
    "end": 55.45,
    "scene": "overlay",
@@ -852,7 +889,7 @@
    ]
   },
   {
-   "id": "v030",
+   "id": "v031",
    "start": 55.45,
    "end": 56.65,
    "scene": "overlay",
@@ -878,7 +915,7 @@
    ]
   },
   {
-   "id": "v031",
+   "id": "v032",
    "start": 56.65,
    "end": 59.25,
    "scene": "overlay",
@@ -909,7 +946,7 @@
    ]
   },
   {
-   "id": "v032",
+   "id": "v033",
    "start": 59.25,
    "end": 63.3,
    "scene": "langMap",
@@ -941,7 +978,7 @@
    ]
   },
   {
-   "id": "v033",
+   "id": "v034",
    "start": 63.3,
    "end": 64.3,
    "scene": "card",
@@ -966,7 +1003,7 @@
    ]
   },
   {
-   "id": "v034",
+   "id": "v035",
    "start": 64.3,
    "end": 67.19,
    "scene": "people",
@@ -989,7 +1026,7 @@
    ]
   },
   {
-   "id": "v035",
+   "id": "v036",
    "start": 67.19,
    "end": 72.3,
    "scene": "people",
@@ -1021,7 +1058,7 @@
    ]
   },
   {
-   "id": "v036",
+   "id": "v037",
    "start": 72.3,
    "end": 73.6,
    "scene": "card",
@@ -1051,7 +1088,7 @@
    ]
   },
   {
-   "id": "v037",
+   "id": "v038",
    "start": 73.6,
    "end": 81.13,
    "scene": "gdp",
@@ -1099,7 +1136,7 @@
    ]
   },
   {
-   "id": "v038",
+   "id": "v039",
    "start": 81.13,
    "end": 85.33,
    "scene": "rank",
@@ -1126,7 +1163,7 @@
    ]
   },
   {
-   "id": "v039",
+   "id": "v040",
    "start": 85.33,
    "end": 87.98,
    "scene": "perCapita",
@@ -1168,9 +1205,9 @@
    ]
   },
   {
-   "id": "v040",
+   "id": "v041",
    "start": 87.98,
-   "end": 91.6,
+   "end": 91.3,
    "scene": "table",
    "params": {
     "scene": "table"
@@ -1189,14 +1226,3897 @@
      "gain": -12
     }
    ]
+  },
+  {
+   "id": "v042",
+   "start": 91.3,
+   "end": 92.7,
+   "scene": "table",
+   "params": {
+    "scene": "table"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": []
+  },
+  {
+   "id": "v043",
+   "start": 92.7,
+   "end": 94.48,
+   "scene": "photo",
+   "params": {
+    "img": "andes",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "fy": [
+     0.4,
+     0.6
+    ],
+    "real": 0.3,
+    "tag": [
+     "LO QUE HAY BAJO TUS PIES",
+     960,
+     140,
+     62,
+     0.2
+    ],
+    "credit": "NASA · Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "zoom",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v044",
+   "start": 94.48,
+   "end": 95.77,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "venezuela"
+    ],
+    "s0": 1.2,
+    "s1": 1.4,
+    "fx": -150,
+    "fy": -380,
+    "labels": [
+     [
+      "VENEZUELA",
+      "venezuela",
+      0.3
+     ]
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v045",
+   "start": 95.77,
+   "end": 98.13,
+   "scene": "stat",
+   "params": {
+    "img": "chuqui",
+    "kicker": "VENEZUELA",
+    "value": "Nº 1",
+    "lines": [
+     "RESERVAS DE PETRÓLEO",
+     "MÁS QUE ARABIA SAUDÍ"
+    ],
+    "icon": "barrel",
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "OPEP, RESERVAS PROBADAS",
+    "credit": "Foto: Diego Delso · CC BY-SA 4.0",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v046",
+   "start": 98.13,
+   "end": 102.73,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "argentina",
+     "bolivia",
+     "chile"
+    ],
+    "tri": [
+     [
+      -67.5,
+      -20.2
+     ],
+     [
+      -68.2,
+      -23.5
+     ],
+     [
+      -66.5,
+      -24.3
+     ]
+    ],
+    "s0": 1.3,
+    "s1": 1.5,
+    "fx": -80,
+    "fy": 180,
+    "labels": [
+     [
+      "BOLIVIA",
+      "bolivia",
+      0.3,
+      30,
+      -20
+     ],
+     [
+      "CHILE",
+      "chile",
+      0.5,
+      -40,
+      -200
+     ],
+     [
+      "ARGENTINA",
+      "argentina",
+      0.7,
+      40,
+      -120
+     ]
+    ],
+    "tag": [
+     "EL TRIÁNGULO DEL LITIO",
+     1450,
+     160,
+     60,
+     0.9
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 0.7,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v047",
+   "start": 102.73,
+   "end": 105.69,
+   "scene": "stat",
+   "params": {
+    "img": "uyuni",
+    "kicker": "TRIÁNGULO DEL LITIO",
+    "value": "+50 %",
+    "lines": [
+     "DEL LITIO CONOCIDO",
+     "DEL PLANETA"
+    ],
+    "pie": 0.55,
+    "pieLabel": "RECURSOS MUNDIALES DE LITIO",
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "USGS 2024",
+    "credit": "Foto: Christopher Crouzet · CC BY-SA 4.0",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "counter",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v048",
+   "start": 105.69,
+   "end": 107.52,
+   "scene": "stat",
+   "params": {
+    "img": "salar_atacama",
+    "kicker": "¿PARA QUÉ SIRVE?",
+    "value": "TU MÓVIL",
+    "vs": 150,
+    "lines": [
+     "LA BATERÍA DE TU TELÉFONO…"
+    ],
+    "icon": "battery",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "phonebuzz",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v049",
+   "start": 107.52,
+   "end": 109.17,
+   "scene": "stat",
+   "params": {
+    "img": "salar_atacama",
+    "z": [
+     1.25,
+     1.35
+    ],
+    "kicker": "¿PARA QUÉ SIRVE?",
+    "value": "TU COCHE",
+    "vs": 150,
+    "lines": [
+     "…Y LOS COCHES ELÉCTRICOS"
+    ],
+    "icon": "battery",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "powerup",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v050",
+   "start": 109.17,
+   "end": 112.52,
+   "scene": "stat",
+   "params": {
+    "img": "chuqui",
+    "kicker": "CHILE",
+    "value": "1 DE 4",
+    "lines": [
+     "KILOS DE COBRE DEL MUNDO",
+     "SALEN DE CHILE"
+    ],
+    "pie": 0.24,
+    "pieLabel": "PRODUCCIÓN MUNDIAL DE COBRE",
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "USGS 2024",
+    "credit": "Foto: Diego Delso · CC BY-SA 4.0",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v051",
+   "start": 112.52,
+   "end": 114.65,
+   "scene": "stat",
+   "params": {
+    "img": "soja",
+    "kicker": "BRASIL · Nº 1 EXPORTADOR",
+    "value": "SOJA",
+    "lines": [
+     "LA MAYOR EXPORTADORA DEL MUNDO"
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "credit": "Imagen: INPE · CC BY-SA 2.0",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v052",
+   "start": 114.65,
+   "end": 115.28,
+   "scene": "stat",
+   "params": {
+    "img": "soja",
+    "kicker": "BRASIL · Nº 1 EXPORTADOR",
+    "value": "CAFÉ",
+    "lines": [
+     "1 DE CADA 3 CAFÉS DEL MUNDO"
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "credit": "Imagen: INPE · CC BY-SA 2.0",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v053",
+   "start": 115.28,
+   "end": 116.22,
+   "scene": "stat",
+   "params": {
+    "img": "amazon",
+    "kicker": "BRASIL · Nº 1 EXPORTADOR",
+    "value": "CARNE",
+    "lines": [
+     "DE VACUNO"
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "USDA / FAO",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v054",
+   "start": 116.22,
+   "end": 118.47,
+   "scene": "photo",
+   "params": {
+    "img": "amazon",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "fx": [
+     0.4,
+     0.6
+    ],
+    "real": 0.2,
+    "big": {
+     "s": "Y EL AGUA.",
+     "size": 200,
+     "y": 480,
+     "at": 0.05
+    },
+    "credit": "NASA · Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "impact",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v055",
+   "start": 118.47,
+   "end": 122.57,
+   "scene": "stat",
+   "params": {
+    "img": "amazon_mouth",
+    "kicker": "RÍO AMAZONAS",
+    "value": "1 / 5",
+    "lines": [
+     "DEL AGUA DULCE QUE",
+     "LLEGA A LOS OCÉANOS"
+    ],
+    "pie": 0.2,
+    "pieLabel": "AGUA DULCE QUE LLEGA AL MAR",
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "USGS / NASA",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "splash",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "v056",
+   "start": 122.57,
+   "end": 126.83,
+   "scene": "stat",
+   "params": {
+    "img": "amazon",
+    "z": [
+     1.3,
+     1.5
+    ],
+    "kicker": "SIGLO XXI",
+    "value": "TÚ TIENES EL GRIFO",
+    "vs": 110,
+    "lines": [
+     "EL AGUA VALDRÁ MÁS QUE EL PETRÓLEO"
+    ],
+    "icon": "drop",
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v057",
+   "start": 126.83,
+   "end": 130.63,
+   "scene": "photo",
+   "params": {
+    "img": "planalto",
+    "z": [
+     1.05,
+     1.25
+    ],
+    "tag": [
+     "TODOS LOS EJÉRCITOS JUNTOS",
+     960,
+     140,
+     60,
+     0.3
+    ],
+    "credit": "Foto: Senado Federal · CC BY 2.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "footsteps",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v058",
+   "start": 130.63,
+   "end": 135.11,
+   "scene": "bars",
+   "params": {
+    "title": "SOLDADOS EN ACTIVO (MILLONES, APROX.)",
+    "rows": [
+     [
+      "CHINA",
+      2.0,
+      "#5a6478",
+      "2,0"
+     ],
+     [
+      "INDIA",
+      1.45,
+      "#5a6478",
+      "1,45"
+     ],
+     [
+      "EE. UU.",
+      1.3,
+      "#5a6478",
+      "1,3"
+     ],
+     [
+      "SUDAMÉRICA",
+      1.05,
+      "#ffd21f",
+      "+1,0"
+     ]
+    ],
+    "tag": [
+     "EN LA LIGA DE LOS GRANDES",
+     1400,
+     860,
+     50,
+     2.0
+    ],
+    "chapter": "CAPÍTULO 1 · LO QUE TIENES",
+    "src": "IISS MILITARY BALANCE 2024 (APROX.)",
+    "scene": "bars"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 0.4,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 0.6,
+     "name": "hit",
+     "gain": -10
+    },
+    {
+     "at": 0.8,
+     "name": "impact",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v059",
+   "start": 135.11,
+   "end": 136.43,
+   "scene": "folder",
+   "params": {
+    "z0": 1.0,
+    "z1": 1.08,
+    "full": 1,
+    "scene": "folder"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v060",
+   "start": 136.43,
+   "end": 142.2,
+   "scene": "stat",
+   "params": {
+    "img": "sa_night",
+    "z": [
+     1.0,
+     1.15
+    ],
+    "kicker": "RESUMEN",
+    "value": "LO TIENES TODO",
+    "vs": 120,
+    "lines": [
+     "✓ EL TERRITORIO MÁS GRANDE",
+     "✓ COMIDA PARA MEDIO PLANETA",
+     "✓ EL LITIO DEL FUTURO",
+     "✓ EL AGUA DEL SIGLO XXI"
+    ],
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.5,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v061",
+   "start": 142.2,
+   "end": 147.13,
+   "scene": "photo",
+   "params": {
+    "img": "planalto",
+    "z": [
+     1.15,
+     1.35
+    ],
+    "dark": 0.25,
+    "tag": [
+     "PRIMERA PELEA DEL MANDATO",
+     960,
+     140,
+     62,
+     0.5
+    ],
+    "credit": "Foto: Senado Federal · CC BY 2.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "phonering",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v062",
+   "start": 147.13,
+   "end": 148.89,
+   "scene": "card",
+   "params": {
+    "img": "brasilia",
+    "kicker": "CAPÍTULO 3",
+    "title": "LA CAPITAL",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    },
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v063",
+   "start": 148.89,
+   "end": 150.48,
+   "scene": "slam",
+   "params": {
+    "s": "¿FÁCIL?",
+    "size": 300,
+    "under": "bsas",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v064",
+   "start": 150.48,
+   "end": 152.59,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "brasil"
+    ],
+    "col": "#e8322a",
+    "pins": [
+     [
+      "BUENOS AIRES",
+      -58.4,
+      -34.6,
+      0.1,
+      [
+       "BRASIL SE OFENDE",
+       0.8
+      ]
+     ]
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.8,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v065",
+   "start": 152.59,
+   "end": 155.41,
+   "scene": "photo",
+   "params": {
+    "img": "saopaulo",
+    "z": [
+     1.05,
+     1.25
+    ],
+    "tag": [
+     "SÃO PAULO · 22 MILLONES",
+     960,
+     140,
+     62,
+     0.2
+    ],
+    "credit": "NASA · Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "city",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "v066",
+   "start": 155.41,
+   "end": 157.33,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "argentina",
+     "chile",
+     "peru",
+     "colombia",
+     "venezuela",
+     "ecuador",
+     "bolivia",
+     "paraguay",
+     "uruguay"
+    ],
+    "col": "#e8322a",
+    "pins": [
+     [
+      "SÃO PAULO",
+      -46.6,
+      -23.5,
+      0.1,
+      [
+       "«NOS COME EL GIGANTE»",
+       0.5
+      ]
+     ]
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v067",
+   "start": 157.33,
+   "end": 160.76,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "argentina",
+     "chile",
+     "uruguay"
+    ],
+    "col": "#e8322a",
+    "pins": [
+     [
+      "BOGOTÁ",
+      -74.1,
+      4.7,
+      0.1
+     ],
+     [
+      "LIMA",
+      -77,
+      -12,
+      0.4,
+      [
+       "«LEJÍSIMOS»",
+       1.0,
+       0
+      ]
+     ]
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "tag": [
+     "EL SUR SE QUEJA",
+     1450,
+     160,
+     60,
+     1.2
+    ],
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.0,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v068",
+   "start": 160.76,
+   "end": 165.1,
+   "scene": "photo",
+   "params": {
+    "img": "rio",
+    "z": [
+     1.0,
+     1.15
+    ],
+    "filter": "sepia(.6) contrast(1.1)",
+    "tag": [
+     "LA HISTORIA YA LO RESOLVIÓ",
+     960,
+     140,
+     60,
+     0.2
+    ],
+    "credit": "Foto: Wilfredo Rodríguez · CC0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v069",
+   "start": 165.1,
+   "end": 169.37,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "brasil"
+    ],
+    "pins": [
+     [
+      "RÍO (CAPITAL)",
+      -43.2,
+      -22.9,
+      0.1
+     ],
+     [
+      "INTERIOR VACÍO",
+      -55,
+      -12,
+      1.0
+     ]
+    ],
+    "s0": 1.0,
+    "s1": 1.15,
+    "fx": 150,
+    "fy": 0,
+    "tag": [
+     "BRASIL, AÑOS 50",
+     1450,
+     160,
+     60,
+     0.2
+    ],
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.0,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v070",
+   "start": 169.37,
+   "end": 173.59,
+   "scene": "photo",
+   "params": {
+    "img": "brasilia",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "filter": "sepia(.3)",
+    "real": 0.3,
+    "tag": [
+     "BRASILIA EN OBRAS · 1959",
+     960,
+     140,
+     60,
+     0.2
+    ],
+    "credit": "Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "camflash",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v071",
+   "start": 173.59,
+   "end": 179.0,
+   "scene": "stat",
+   "params": {
+    "img": "brasilia",
+    "kicker": "BRASILIA",
+    "value": "41 MESES",
+    "lines": [
+     "DE LA NADA A CAPITAL",
+     "CAPITAL DESDE 1960"
+    ],
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "credit": "Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "counter",
+     "gain": -12
+    },
+    {
+     "at": 1.5,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v072",
+   "start": 179.0,
+   "end": 181.13,
+   "scene": "photo",
+   "params": {
+    "img": "brasilia",
+    "z": [
+     1.1,
+     1.3
+    ],
+    "tag": [
+     "CAPITAL DESDE 1960",
+     960,
+     140,
+     62,
+     0.2
+    ],
+    "credit": "Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v073",
+   "start": 181.13,
+   "end": 181.13,
+   "scene": "slam",
+   "params": {
+    "s": "UNA CAPITAL NUEVA",
+    "size": 200,
+    "sub": "EN EL CORAZÓN DEL CONTINENTE",
+    "under": "brasilia",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v074",
+   "start": 181.13,
+   "end": 188.6,
+   "scene": "mapHi",
+   "params": {
+    "pins": [
+     [
+      "TRIPLE FRONTERA",
+      -54.6,
+      -25.6,
+      0.5
+     ]
+    ],
+    "hi": [
+     "argentina",
+     "brasil",
+     "paraguay"
+    ],
+    "s0": 0.9,
+    "s1": 1.3,
+    "fx": 100,
+    "fy": 120,
+    "tag": [
+     "UNA CAPITAL NUEVA",
+     1450,
+     160,
+     60,
+     0.3
+    ],
+    "chapter": "CAPÍTULO 3 · LA CAPITAL",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v075",
+   "start": 188.6,
+   "end": 190.54,
+   "scene": "photo",
+   "params": {
+    "img": "iguazu",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "warm": 1,
+    "tag": [
+     "CATARATAS DEL IGUAZÚ",
+     960,
+     140,
+     62,
+     0.2
+    ],
+    "credit": "Foto: W. Bulach · CC BY-SA 4.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "waves",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "v076",
+   "start": 190.54,
+   "end": 193.19,
+   "scene": "slam",
+   "params": {
+    "s": "DE TODOS",
+    "size": 280,
+    "sub": "UNA CIUDAD QUE NO SEA DE NADIE",
+    "under": "iguazu",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v077",
+   "start": 193.19,
+   "end": 195.75,
+   "scene": "folder",
+   "params": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "full": 1,
+    "stampAt": 0.1,
+    "scene": "folder"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "stamp",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "v078",
+   "start": 195.75,
+   "end": 198.78,
+   "scene": "card",
+   "params": {
+    "img": "machupicchu",
+    "kicker": "CAPÍTULO 3",
+    "title": "EL IDIOMA",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    },
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v079",
+   "start": 198.78,
+   "end": 199.91,
+   "scene": "slam",
+   "params": {
+    "s": "LA TRAMPA",
+    "size": 280,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v080",
+   "start": 199.91,
+   "end": 204.51,
+   "scene": "langMap",
+   "params": {
+    "scene": "langMap"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v081",
+   "start": 204.51,
+   "end": 207.96,
+   "scene": "people",
+   "params": {
+    "solo": 1,
+    "scene": "people"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": []
+  },
+  {
+   "id": "v082",
+   "start": 207.96,
+   "end": 214.09,
+   "scene": "mapHi",
+   "params": {
+    "pins": [
+     [
+      "QUECHUA",
+      -72,
+      -13.5,
+      0.2
+     ],
+     [
+      "GUARANÍ",
+      -57.6,
+      -25.3,
+      1.1
+     ],
+     [
+      "INGLÉS",
+      -58.9,
+      6.8,
+      2.2
+     ],
+     [
+      "NEERLANDÉS",
+      -55.2,
+      5.8,
+      3.0
+     ]
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "tag": [
+     "Y ADEMÁS…",
+     1450,
+     160,
+     60,
+     0.1
+    ],
+    "chapter": "CAPÍTULO 3 · EL IDIOMA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 2.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 3.0,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v083",
+   "start": 214.09,
+   "end": 217.3,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "brasil"
+    ],
+    "col": "#e8322a",
+    "stamp": [
+     "200 M OFENDIDOS",
+     1400,
+     540,
+     0.6
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "chapter": "CAPÍTULO 3 · EL IDIOMA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v084",
+   "start": 217.3,
+   "end": 219.76,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "argentina",
+     "chile",
+     "peru",
+     "colombia",
+     "venezuela",
+     "ecuador",
+     "bolivia",
+     "paraguay",
+     "uruguay"
+    ],
+    "col": "#e8322a",
+    "stamp": [
+     "EL RESTO, OFENDIDO",
+     1400,
+     540,
+     0.5
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "chapter": "CAPÍTULO 3 · EL IDIOMA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v085",
+   "start": 219.76,
+   "end": 222.78,
+   "scene": "photo",
+   "params": {
+    "img": "unasur",
+    "z": [
+     1.05,
+     1.2
+    ],
+    "tag": [
+     "COMO EUROPA: 24 IDIOMAS OFICIALES",
+     960,
+     140,
+     56,
+     0.3
+    ],
+    "credit": "Foto: Cancillería del Ecuador · CC BY-SA 2.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v086",
+   "start": 222.78,
+   "end": 225.31,
+   "scene": "lang",
+   "params": {
+    "scene": "lang"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v087",
+   "start": 225.31,
+   "end": 229.93,
+   "scene": "mapHi",
+   "params": {
+    "pins": [
+     [
+      "LIMA",
+      -77,
+      -12,
+      0.2
+     ],
+     [
+      "RECIFE",
+      -34.9,
+      -8.05,
+      0.6
+     ]
+    ],
+    "s0": 0.85,
+    "s1": 0.9,
+    "tag": [
+     "SIN TRADUCTOR",
+     1450,
+     160,
+     60,
+     1.2
+    ],
+    "chapter": "CAPÍTULO 3 · EL IDIOMA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.2,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v088",
+   "start": 229.93,
+   "end": 235.37,
+   "scene": "slam",
+   "params": {
+    "s": "HOLA ≈ OLÁ",
+    "size": 230,
+    "sub": "GRACIAS · OBRIGADO  ·  AMIGO · AMIGO",
+    "col": "#ffd21f",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v089",
+   "start": 235.37,
+   "end": 241.87,
+   "scene": "vote",
+   "params": {
+    "scene": "vote"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "riser",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v090",
+   "start": 241.87,
+   "end": 244.72,
+   "scene": "vote",
+   "params": {
+    "ask": 0.2,
+    "scene": "vote"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v091",
+   "start": 244.72,
+   "end": 248.28,
+   "scene": "slam",
+   "params": {
+    "s": "¿Y YO?",
+    "size": 300,
+    "sub": "TE LO DIGO AL FINAL",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "stinger",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v092",
+   "start": 248.28,
+   "end": 250.52,
+   "scene": "card",
+   "params": {
+    "img": "saopaulo",
+    "kicker": "CAPÍTULO 4",
+    "title": "EL DINERO",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    },
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v093",
+   "start": 250.52,
+   "end": 253.8,
+   "scene": "people",
+   "params": {
+    "solo": 1,
+    "scene": "people"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": []
+  },
+  {
+   "id": "v094",
+   "start": 253.8,
+   "end": 254.5,
+   "scene": "slam",
+   "params": {
+    "s": "EL DINERO.",
+    "size": 280,
+    "under": "saopaulo",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v095",
+   "start": 254.5,
+   "end": 261.64,
+   "scene": "currencies",
+   "params": {
+    "ecu": 9.0,
+    "scene": "currencies"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.7,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.3,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.9,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 2.5,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 3.5,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v096",
+   "start": 261.64,
+   "end": 266.54,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "ecuador"
+    ],
+    "col": "#6a8a5a",
+    "s0": 1.2,
+    "s1": 1.35,
+    "fx": -200,
+    "fy": -250,
+    "tag": [
+     "ECUADOR: DÓLAR DESDE EL 2000",
+     1450,
+     160,
+     54,
+     0.3
+    ],
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v097",
+   "start": 266.54,
+   "end": 271.34,
+   "scene": "photo",
+   "params": {
+    "img": "bsas",
+    "z": [
+     1.05,
+     1.25
+    ],
+    "fy": [
+     0.3,
+     0.4
+    ],
+    "tag": [
+     "ARGENTINA, 2023",
+     960,
+     140,
+     62,
+     0.3
+    ],
+    "credit": "NASA · Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v098",
+   "start": 271.34,
+   "end": 278.76,
+   "scene": "inflation",
+   "params": {
+    "scene": "inflation"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "counter",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v099",
+   "start": 278.76,
+   "end": 281.22,
+   "scene": "inflation",
+   "params": {
+    "peru": 0.1,
+    "tag": "MISMA MONEDA, ECONOMÍAS OPUESTAS",
+    "tagAt": 1.6,
+    "scene": "inflation"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v100",
+   "start": 281.22,
+   "end": 283.39,
+   "scene": "slam",
+   "params": {
+    "s": "¿QUÉ PASA?",
+    "size": 280,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v101",
+   "start": 283.39,
+   "end": 285.54,
+   "scene": "photo",
+   "params": {
+    "img": "unasur",
+    "z": [
+     1.1,
+     1.3
+    ],
+    "tag": [
+     "EUROPA YA LO PROBÓ",
+     960,
+     140,
+     62,
+     0.2
+    ],
+    "credit": "Foto: Cancillería del Ecuador · CC BY-SA 2.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v102",
+   "start": 285.54,
+   "end": 289.33,
+   "scene": "bars",
+   "params": {
+    "title": "MISMA MONEDA (EURO), DISTINTA ECONOMÍA · PIB POR PERSONA 2010",
+    "rows": [
+     [
+      "ALEMANIA",
+      41,
+      "#5a6478",
+      "$41.000"
+     ],
+     [
+      "GRECIA",
+      26,
+      "#e8504a",
+      "$26.000"
+     ]
+    ],
+    "tag": [
+     "NO COMPARTÍAN ECONOMÍA",
+     1400,
+     820,
+     50,
+     1.2
+    ],
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "src": "FMI",
+    "scene": "bars"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v103",
+   "start": 289.33,
+   "end": 295.93,
+   "scene": "slam",
+   "params": {
+    "s": "GRECIA, 2010",
+    "size": 240,
+    "sub": "LA CRISIS DEL EURO",
+    "col": "#e8504a",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "murmur",
+     "gain": -14
+    },
+    {
+     "at": 0.6,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v104",
+   "start": 295.93,
+   "end": 299.48,
+   "scene": "stat",
+   "params": {
+    "img": "earth_limb",
+    "kicker": "GRECIA 2010–2020",
+    "value": "10 AÑOS",
+    "lines": [
+     "DE RECORTES",
+     "PARO DE MÁS DEL 27 %",
+     "GENTE EN LA CALLE"
+    ],
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "src": "EUROSTAT",
+    "credit": "NASA · Dominio público",
+    "scene": "stat"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "impact",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v105",
+   "start": 299.48,
+   "end": 301.96,
+   "scene": "slam",
+   "params": {
+    "s": "NO ES FICCIÓN",
+    "size": 240,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v106",
+   "start": 301.96,
+   "end": 308.13,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "brasil",
+     "argentina"
+    ],
+    "s0": 0.95,
+    "s1": 1.1,
+    "fy": 150,
+    "tag": [
+     "2023: BRASIL + ARGENTINA",
+     1450,
+     160,
+     56,
+     0.3
+    ],
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v107",
+   "start": 308.13,
+   "end": 310.02,
+   "scene": "coin",
+   "params": {
+    "sym": "SUR",
+    "title": "EL «SUR»",
+    "sub": "MONEDA COMÚN PROPUESTA EN 2023",
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "scene": "coin"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v108",
+   "start": 310.02,
+   "end": 311.26,
+   "scene": "coin",
+   "params": {
+    "sym": "SUR",
+    "title": "EL «SUR»",
+    "stamp": "SOLO UNA IDEA",
+    "stampAt": 0.2,
+    "chapter": "CAPÍTULO 4 · EL DINERO",
+    "scene": "coin"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v109",
+   "start": 311.26,
+   "end": 319.33,
+   "scene": "steps",
+   "params": {
+    "title": "TU DECISIÓN",
+    "items": [
+     [
+      "1 · MONEDA PARA EL COMERCIO",
+      0.3
+     ],
+     [
+      "LAS ECONOMÍAS SE PARECEN",
+      4.810000000000002
+     ],
+     [
+      "2 · MONEDA ÚNICA",
+      5.610000000000002
+     ]
+    ],
+    "scene": "steps"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 4.810000000000002,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v110",
+   "start": 319.33,
+   "end": 322.19,
+   "scene": "photo",
+   "params": {
+    "img": "machupicchu",
+    "z": [
+     1.05,
+     1.2
+    ],
+    "warm": 1,
+    "big": {
+     "s": "TUS NIETOS",
+     "size": 200,
+     "y": 480,
+     "at": 1.3
+    },
+    "credit": "Foto: Diego Delso · CC BY-SA 4.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 1.3,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v111",
+   "start": 322.19,
+   "end": 325.41,
+   "scene": "card",
+   "params": {
+    "img": "maracana",
+    "kicker": "CAPÍTULO 5",
+    "title": "EL FÚTBOL",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    },
+    {
+     "at": 0.05,
+     "name": "cheer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v112",
+   "start": 325.41,
+   "end": 329.06,
+   "scene": "photo",
+   "params": {
+    "img": "maracana",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "warm": 1,
+    "tag": [
+     "EL MÁS AMADO… O EL MÁS ODIADO",
+     960,
+     140,
+     58,
+     0.2
+    ],
+    "credit": "Foto: Gobierno de Brasil · CC BY 3.0 BR",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "cheer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v113",
+   "start": 329.06,
+   "end": 331.3,
+   "scene": "slam",
+   "params": {
+    "s": "LA SELECCIÓN",
+    "size": 230,
+    "under": "maracana",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whistle",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v114",
+   "start": 331.3,
+   "end": 335.09,
+   "scene": "jersey",
+   "params": {
+    "br": 0.2,
+    "ar": 1.8700000000000045,
+    "uy": 2.8899999999999864,
+    "scene": "jersey"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.8700000000000045,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 2.8899999999999864,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v115",
+   "start": 335.09,
+   "end": 340.7,
+   "scene": "jersey",
+   "params": {
+    "br": -1,
+    "ar": -1,
+    "uy": -1,
+    "tag": "NINGUNA SELECCIÓN SE ACERCA",
+    "tagAt": 1.8,
+    "scene": "jersey"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v116",
+   "start": 340.7,
+   "end": 343.57,
+   "scene": "slam",
+   "params": {
+    "s": "PERO…",
+    "size": 300,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "stinger",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v117",
+   "start": 343.57,
+   "end": 346.33,
+   "scene": "slots",
+   "params": {
+    "scene": "slots"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v118",
+   "start": 346.33,
+   "end": 348.98,
+   "scene": "slots",
+   "params": {
+    "one": 0.4,
+    "scene": "slots"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "glass",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v119",
+   "start": 348.98,
+   "end": 355.74,
+   "scene": "slots",
+   "params": {
+    "one": 0.0,
+    "oneText": "COLOMBIA, ECUADOR, URUGUAY…",
+    "title": "DEJARÍAN DE IR AL MUNDIAL",
+    "scene": "slots"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "hit",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v120",
+   "start": 355.74,
+   "end": 358.85,
+   "scene": "versus",
+   "params": {
+    "text": "SE ACABÓ",
+    "textAt": 0.6,
+    "scene": "versus"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.35,
+     "name": "impact",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v121",
+   "start": 358.85,
+   "end": 360.26,
+   "scene": "slam",
+   "params": {
+    "s": "COPA AMÉRICA",
+    "size": 220,
+    "sub": "SE ACABÓ",
+    "under": "maracana",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v122",
+   "start": 360.26,
+   "end": 364.75,
+   "scene": "lineup",
+   "params": {
+    "field": 9,
+    "scene": "lineup"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whistle",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v123",
+   "start": 364.75,
+   "end": 370.09,
+   "scene": "lineup",
+   "params": {
+    "field": 9,
+    "bench": 0.3,
+    "scene": "lineup"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "murmur",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v124",
+   "start": 370.09,
+   "end": 376.89,
+   "scene": "lineup",
+   "params": {
+    "field": 0.1,
+    "scene": "lineup"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v125",
+   "start": 376.89,
+   "end": 379.5,
+   "scene": "slam",
+   "params": {
+    "s": "EL MÁS FUERTE",
+    "size": 240,
+    "sub": "JAMÁS REUNIDO… SOBRE EL PAPEL",
+    "under": "maracana",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "cheer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v126",
+   "start": 379.5,
+   "end": 383.11,
+   "scene": "photo",
+   "params": {
+    "img": "maracana",
+    "z": [
+     1.2,
+     1.45
+    ],
+    "red": 1,
+    "shake": 0.0,
+    "stamps": [
+     [
+      "PROTESTA",
+      1350,
+      320,
+      0.4,
+      -0.1
+     ]
+    ],
+    "credit": "Foto: Gobierno de Brasil · CC BY 3.0 BR",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "murmur",
+     "gain": -10
+    },
+    {
+     "at": 0.4,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v127",
+   "start": 383.11,
+   "end": 383.72,
+   "scene": "slam",
+   "params": {
+    "s": "LITERALMENTE.",
+    "size": 220,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v128",
+   "start": 383.72,
+   "end": 388.24,
+   "scene": "steps",
+   "params": {
+    "title": "TU PRIMERA CRISIS DE GOBIERNO",
+    "items": [
+     [
+      "EL DINERO ✗",
+      0.2
+     ],
+     [
+      "LA FRONTERA ✗",
+      0.9
+     ],
+     [
+      "UNA CONVOCATORIA",
+      3.2199999999999704,
+      1
+     ]
+    ],
+    "scene": "steps"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 3.2199999999999704,
+     "name": "impact",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v129",
+   "start": 388.24,
+   "end": 390.85,
+   "scene": "card",
+   "params": {
+    "img": "bolivar",
+    "kicker": "CAPÍTULO 6",
+    "title": "LA HISTORIA",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v130",
+   "start": 390.85,
+   "end": 397.15,
+   "scene": "folder",
+   "params": {
+    "z0": 1.0,
+    "z1": 1.1,
+    "full": 1,
+    "scene": "folder"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v131",
+   "start": 397.15,
+   "end": 398.87,
+   "scene": "slam",
+   "params": {
+    "s": "YA SE INTENTÓ",
+    "size": 240,
+    "col": "#ffd21f",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "stinger",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v132",
+   "start": 398.87,
+   "end": 401.14,
+   "scene": "slam",
+   "params": {
+    "s": "1819",
+    "size": 360,
+    "under": "bolivar",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "typewriter",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "v133",
+   "start": 401.14,
+   "end": 403.34,
+   "scene": "bolivar",
+   "params": {
+    "name": 1,
+    "z0": 1.0,
+    "z1": 1.12,
+    "scene": "bolivar"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v134",
+   "start": 403.34,
+   "end": 409.89,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "colombia",
+     "venezuela",
+     "ecuador"
+    ],
+    "s0": 1.1,
+    "s1": 1.3,
+    "fx": -120,
+    "fy": -330,
+    "labels": [
+     [
+      "GRAN COLOMBIA",
+      "colombia",
+      0.3,
+      60,
+      40
+     ]
+    ],
+    "tag": [
+     "LA GRAN COLOMBIA · 1819",
+     1450,
+     160,
+     56,
+     0.3
+    ],
+    "chapter": "CAPÍTULO 6 · LA HISTORIA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v135",
+   "start": 409.89,
+   "end": 417.2,
+   "scene": "oldDoc",
+   "params": {
+    "title": "CONGRESO DE PANAMÁ",
+    "sub": "1826 · INVITACIÓN A TODAS LAS REPÚBLICAS",
+    "items": [
+     [
+      "GRAN COLOMBIA",
+      true,
+      1.6
+     ],
+     [
+      "PERÚ",
+      true,
+      2.0
+     ],
+     [
+      "MÉXICO",
+      true,
+      2.4
+     ],
+     [
+      "CENTROAMÉRICA",
+      true,
+      2.8
+     ]
+    ],
+    "scene": "oldDoc"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "typewriter",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v136",
+   "start": 417.2,
+   "end": 421.5,
+   "scene": "oldDoc",
+   "params": {
+    "title": "CONGRESO DE PANAMÁ",
+    "sub": "«EL MÁS IMPORTANTE DE LA HISTORIA»",
+    "items": [
+     [
+      "ARGENTINA",
+      false,
+      0.6
+     ],
+     [
+      "CHILE",
+      false,
+      0.8
+     ],
+     [
+      "BRASIL",
+      false,
+      1.0
+     ],
+     [
+      "ACUERDOS RATIFICADOS",
+      false,
+      1.6
+     ]
+    ],
+    "stamp": "FRACASO",
+    "stampAt": 3.4499999999999886,
+    "scene": "oldDoc"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 3.4499999999999886,
+     "name": "stamp",
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "v137",
+   "start": 421.5,
+   "end": 427.26,
+   "scene": "photo",
+   "params": {
+    "img": "bolivar",
+    "z": [
+     1.3,
+     1.5
+    ],
+    "fy": [
+     0.3,
+     0.3
+    ],
+    "filter": "sepia(.7) contrast(1.2) brightness(.7)",
+    "tag": [
+     "LLEGARON MUY POCOS",
+     960,
+     140,
+     58,
+     0.3
+    ],
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "murmur",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "v138",
+   "start": 427.26,
+   "end": 429.15,
+   "scene": "slam",
+   "params": {
+    "s": "CADA UNO QUERÍA MANDAR",
+    "size": 150,
+    "under": "bolivar",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v139",
+   "start": 429.15,
+   "end": 432.44,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "colombia",
+     "venezuela",
+     "ecuador"
+    ],
+    "s0": 1.25,
+    "s1": 1.3,
+    "fx": -120,
+    "fy": -330,
+    "crack": 0.4,
+    "stamp": [
+     "1830 · ROTA",
+     1400,
+     600,
+     0.9
+    ],
+    "chapter": "CAPÍTULO 6 · LA HISTORIA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "glass",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "stamp",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v140",
+   "start": 432.44,
+   "end": 437.22,
+   "scene": "bolivar",
+   "params": {
+    "quote": 1,
+    "z0": 1.5,
+    "z1": 1.7,
+    "fy": 0.32,
+    "x": 520,
+    "scene": "bolivar"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "heartbeat",
+     "gain": -12
+    },
+    {
+     "at": 1.5,
+     "name": "heartbeat",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v141",
+   "start": 437.22,
+   "end": 438.19,
+   "scene": "slam",
+   "params": {
+    "s": "«HE ARADO EN EL MAR»",
+    "size": 150,
+    "sub": "SIMÓN BOLÍVAR, 1830",
+    "under": "amazon_mouth",
+    "col": "#fff6e4",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "freeze",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v142",
+   "start": 438.19,
+   "end": 441.44,
+   "scene": "photo",
+   "params": {
+    "img": "brazil_coast",
+    "z": [
+     1.0,
+     1.2
+    ],
+    "filter": "saturate(.6)",
+    "tag": [
+     "SEMBRAR EN EL AGUA",
+     960,
+     140,
+     60,
+     0.3
+    ],
+    "credit": "NASA · Dominio público",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "waves",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "v143",
+   "start": 441.44,
+   "end": 442.91,
+   "scene": "bolivar",
+   "params": {
+    "z0": 1.8,
+    "z1": 2.0,
+    "fy": 0.32,
+    "x": 760,
+    "scene": "bolivar"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "v144",
+   "start": 442.91,
+   "end": 448.33,
+   "scene": "card",
+   "params": {
+    "img": "unasur",
+    "kicker": "2008",
+    "title": "OTRO INTENTO",
+    "scene": "card"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v145",
+   "start": 448.33,
+   "end": 452.21,
+   "scene": "photo",
+   "params": {
+    "img": "unasur",
+    "z": [
+     1.05,
+     1.3
+    ],
+    "tag": [
+     "SEDE DE UNASUR · ECUADOR",
+     960,
+     140,
+     58,
+     0.3
+    ],
+    "real": 0.6,
+    "credit": "Foto: Cancillería del Ecuador · CC BY-SA 2.0",
+    "scene": "photo"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "ding",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v146",
+   "start": 452.21,
+   "end": 456.09,
+   "scene": "steps",
+   "params": {
+    "title": "EL PLAN DE UNASUR",
+    "items": [
+     [
+      "2008 · NACE",
+      0.2
+     ],
+     [
+      "PASO A PASO",
+      0.9
+     ],
+     [
+      "ALGO COMO LA UE",
+      1.8
+     ]
+    ],
+    "scene": "steps"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 0.9,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.8,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v147",
+   "start": 456.09,
+   "end": 460.94,
+   "scene": "mapHi",
+   "params": {
+    "gone": [
+     "argentina",
+     "brasil",
+     "chile",
+     "colombia",
+     "paraguay",
+     "peru"
+    ],
+    "goneAt": 0.3,
+    "s0": 0.85,
+    "s1": 0.9,
+    "tag": [
+     "2018: LA MITAD SE VA",
+     1450,
+     160,
+     58,
+     0.3,
+     "#e8322a",
+     "#fff"
+    ],
+    "chapter": "CAPÍTULO 6 · LA HISTORIA",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 0.5,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 0.7,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v148",
+   "start": 460.94,
+   "end": 462.61,
+   "scene": "slam",
+   "params": {
+    "s": "ALGO SÍ QUEDÓ",
+    "size": 230,
+    "under": "unasur",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v149",
+   "start": 462.61,
+   "end": 468.22,
+   "scene": "mapHi",
+   "params": {
+    "hi": [
+     "argentina",
+     "brasil",
+     "paraguay",
+     "uruguay",
+     "bolivia",
+     "chile",
+     "peru",
+     "colombia",
+     "ecuador"
+    ],
+    "col": "#20b36a",
+    "s0": 0.88,
+    "s1": 0.95,
+    "tag": [
+     "CON TU DNI, SIN PASAPORTE",
+     1450,
+     160,
+     56,
+     0.6
+    ],
+    "chapter": "CAPÍTULO 6 · LA HISTORIA",
+    "src": "MERCOSUR · PAÍSES MIEMBROS Y ASOCIADOS",
+    "scene": "mapHi"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "ding",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v150",
+   "start": 468.22,
+   "end": 472.0,
+   "scene": "slam",
+   "params": {
+    "s": "UNA SEMILLA",
+    "size": 260,
+    "under": "amazon",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "v151",
+   "start": 472.0,
+   "end": 477.48,
+   "scene": "folder",
+   "params": {
+    "z0": 1.0,
+    "z1": 1.12,
+    "full": 1,
+    "scene": "folder"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "slowmo",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "v152",
+   "start": 477.48,
+   "end": 482.56,
+   "scene": "steps",
+   "params": {
+    "title": "EL PROBLEMA NUNCA FUE…",
+    "items": [
+     [
+      "EL TAMAÑO ✗",
+      0.5
+     ],
+     [
+      "LOS RECURSOS ✗",
+      1.4
+     ],
+     [
+      "EL IDIOMA ✗",
+      2.4
+     ]
+    ],
+    "scene": "steps"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.4,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 2.4,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v153",
+   "start": 482.56,
+   "end": 484.74,
+   "scene": "globe",
+   "params": {
+    "keys": [
+     {
+      "t": 0,
+      "lon": -60,
+      "lat": -18,
+      "d": 3.2
+     },
+     {
+      "t": 2,
+      "lon": -52,
+      "lat": -15,
+      "d": 3.6
+     }
+    ],
+    "gold": 0.0,
+    "scene": "globe"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v154",
+   "start": 484.74,
+   "end": 487.93,
+   "scene": "slam",
+   "params": {
+    "s": "¿QUIÉN MANDA?",
+    "size": 260,
+    "col": "#ffd21f",
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "impact",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v155",
+   "start": 487.93,
+   "end": 490.0,
+   "scene": "slam",
+   "params": {
+    "s": "MI ELECCIÓN",
+    "size": 240,
+    "scene": "slam"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "riser",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "v156",
+   "start": 490.0,
+   "end": 498.37,
+   "scene": "steps",
+   "params": {
+    "title": "YO ELEGIRÍA UNIR… PASO A PASO",
+    "items": [
+     [
+      "COMERCIO",
+      1.6
+     ],
+     [
+      "VIAJES",
+      2.4
+     ],
+     [
+      "UNIVERSIDAD",
+      3.0
+     ],
+     [
+      "¿FÚTBOL? AL FINAL… O NUNCA",
+      4.4,
+      1
+     ]
+    ],
+    "scene": "steps"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 1.6,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 2.4,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 3.0,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 4.4,
+     "name": "hit",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v157",
+   "start": 498.37,
+   "end": 500.81,
+   "scene": "vote",
+   "params": {
+    "scene": "vote"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": []
+  },
+  {
+   "id": "v158",
+   "start": 500.81,
+   "end": 503.15,
+   "scene": "versus",
+   "params": {
+    "text": "ESO NO SE TOCA",
+    "textAt": 0.8,
+    "scene": "versus"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.35,
+     "name": "impact",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "v159",
+   "start": 503.15,
+   "end": 505.56,
+   "scene": "outro",
+   "params": {
+    "q": "¿UNIÓN O CADA UNO?",
+    "ask": 0.6,
+    "scene": "outro"
+   },
+   "bars": "none",
+   "vignette": false,
+   "in": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v160",
+   "start": 505.56,
+   "end": 509.02,
+   "scene": "outro",
+   "params": {
+    "q": "¿QUÉ PAÍS SE SALDRÍA PRIMERO?",
+    "ask": 0.2,
+    "scene": "outro"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "pop",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "v161",
+   "start": 509.02,
+   "end": 513.2,
+   "scene": "outro",
+   "params": {
+    "q": "SUSCRÍBETE Y GUÁRDALO",
+    "subAt": 0.1,
+    "scene": "outro"
+   },
+   "bars": "none",
+   "vignette": false,
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "pop",
+     "gain": -8
+    },
+    {
+     "at": 1.2,
+     "name": "pop",
+     "gain": -6
+    }
+   ]
   }
  ],
  "music": [
   {
    "start": 0,
-   "end": 91.6,
+   "end": 44.87,
+   "mood": "tension",
+   "intensity": 0.7
+  },
+  {
+   "start": 44.87,
+   "end": 147.13,
    "mood": "epic",
-   "intensity": 0.75
+   "intensity": 0.65
+  },
+  {
+   "start": 147.13,
+   "end": 248.28,
+   "mood": "mystery",
+   "intensity": 0.55
+  },
+  {
+   "start": 248.28,
+   "end": 322.19,
+   "mood": "tension",
+   "intensity": 0.55
+  },
+  {
+   "start": 322.19,
+   "end": 388.24,
+   "mood": "triumph",
+   "intensity": 0.6
+  },
+  {
+   "start": 388.24,
+   "end": 472.0,
+   "mood": "sad",
+   "intensity": 0.5
+  },
+  {
+   "start": 472.0,
+   "end": 513.2,
+   "mood": "hopeful",
+   "intensity": 0.55
   }
  ],
  "sfx": []

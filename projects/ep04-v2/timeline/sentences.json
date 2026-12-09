@@ -178,5 +178,839 @@
 "start": 87.981,
 "end": 91.093,
 "text": "Pero en las reuniones donde se decide el mundo, ya no te sentarías al fondo."
+},
+{
+"i": 30,
+"start": 91.296,
+"end": 92.5,
+"text": "Te sentarías en la mesa."
+},
+{
+"i": 31,
+"start": 92.704,
+"end": 94.278,
+"text": "Y luego está lo que hay bajo tus pies."
+},
+{
+"i": 32,
+"start": 94.481,
+"end": 98.13,
+"text": "En el norte, Venezuela tiene las mayores reservas de petróleo comprobadas del mundo."
+},
+{
+"i": 33,
+"start": 98.13,
+"end": 105.481,
+"text": "En el sur, entre Argentina, Bolivia y Chile, está el llamado triángulo del litio, con más de la mitad de los recursos de litio conocidos del planeta."
+},
+{
+"i": 34,
+"start": 105.685,
+"end": 107.352,
+"text": "El litio de las baterías de tu móvil."
+},
+{
+"i": 35,
+"start": 107.518,
+"end": 108.963,
+"text": "El de los coches eléctricos."
+},
+{
+"i": 36,
+"start": 109.167,
+"end": 112.315,
+"text": "Chile, por su parte, produce cerca de una cuarta parte del cobre del mundo."
+},
+{
+"i": 37,
+"start": 112.518,
+"end": 116.018,
+"text": "Y Brasil es el mayor exportador de soja, de café y de carne de vacuno."
+},
+{
+"i": 38,
+"start": 116.222,
+"end": 116.667,
+"text": "Y el agua."
+},
+{
+"i": 39,
+"start": 116.87,
+"end": 122.574,
+"text": "El río Amazonas, él solo, vierte al océano cerca de una quinta parte de toda el agua dulce que llega a los mares del planeta."
+},
+{
+"i": 40,
+"start": 122.574,
+"end": 126.722,
+"text": "En un siglo en el que el agua va a valer más que el petróleo, tú tendrías el grifo."
+},
+{
+"i": 41,
+"start": 126.833,
+"end": 132.444,
+"text": "Último dato antes de cerrar la carpeta: si juntas todos los ejércitos, tendrías más de un millón de soldados en activo."
+},
+{
+"i": 42,
+"start": 132.574,
+"end": 134.907,
+"text": "Una cifra en la liga de Estados Unidos o de la India."
+},
+{
+"i": 43,
+"start": 135.111,
+"end": 136.222,
+"text": "Te quedas mirando el papel."
+},
+{
+"i": 44,
+"start": 136.426,
+"end": 142.185,
+"text": "Tienes el territorio más grande del mundo, comida para medio planeta, el litio del futuro y el agua del siglo veintiuno."
+},
+{
+"i": 45,
+"start": 142.204,
+"end": 146.926,
+"text": "Y entonces llama tu primer ministro, y te hace la pregunta que va a provocar la primera pelea de tu mandato."
+},
+{
+"i": 46,
+"start": 147.13,
+"end": 147.574,
+"text": "—Presidente…"
+},
+{
+"i": 47,
+"start": 147.704,
+"end": 148.685,
+"text": "¿dónde ponemos la capital?"
+},
+{
+"i": 48,
+"start": 148.889,
+"end": 149.537,
+"text": "Parece fácil."
+},
+{
+"i": 49,
+"start": 149.685,
+"end": 150.278,
+"text": "No lo es."
+},
+{
+"i": 50,
+"start": 150.482,
+"end": 152.389,
+"text": "Si eliges Buenos Aires, Brasil se ofende."
+},
+{
+"i": 51,
+"start": 152.593,
+"end": 157.13,
+"text": "Si eliges São Paulo, la ciudad más grande del continente, el resto siente que se lo come el gigante."
+},
+{
+"i": 52,
+"start": 157.333,
+"end": 160.556,
+"text": "Si eliges Bogotá o Lima, el sur se queja de que queda lejísimos."
+},
+{
+"i": 53,
+"start": 160.759,
+"end": 162.296,
+"text": "Pero la historia ya tiene una respuesta."
+},
+{
+"i": 54,
+"start": 162.5,
+"end": 169.167,
+"text": "En los años cincuenta, Brasil tuvo el mismo problema: su capital, Río de Janeiro, estaba en la costa, y el interior del país estaba vacío."
+},
+{
+"i": 55,
+"start": 169.37,
+"end": 169.926,
+"text": "¿Su solución?"
+},
+{
+"i": 56,
+"start": 169.926,
+"end": 173.389,
+"text": "Construir una capital nueva, desde cero, en mitad de la nada."
+},
+{
+"i": 57,
+"start": 173.593,
+"end": 176.482,
+"text": "Se llamó Brasilia, y la levantaron en unos cuarenta y un meses."
+},
+{
+"i": 58,
+"start": 176.685,
+"end": 178.796,
+"text": "Calles, ministerios, catedral, todo."
+},
+{
+"i": 59,
+"start": 179.0,
+"end": 180.926,
+"text": "En mil novecientos sesenta ya era la capital."
+},
+{
+"i": 60,
+"start": 181.13,
+"end": 185.111,
+"text": "Así que tu equipo te propone lo mismo: una capital nueva, en el corazón del continente."
+},
+{
+"i": 61,
+"start": 185.315,
+"end": 190.352,
+"text": "Por ejemplo, en la triple frontera entre Argentina, Brasil y Paraguay, junto a las cataratas del Iguazú."
+},
+{
+"i": 62,
+"start": 190.537,
+"end": 193.185,
+"text": "Una ciudad que no sea de nadie… para que sea de todos."
+},
+{
+"i": 63,
+"start": 193.185,
+"end": 193.722,
+"text": "Firmas."
+},
+{
+"i": 64,
+"start": 193.741,
+"end": 196.722,
+"text": "Y antes de que se seque la tinta, llega el segundo problema."
+},
+{
+"i": 65,
+"start": 196.926,
+"end": 197.167,
+"text": "—Presidente…"
+},
+{
+"i": 66,
+"start": 197.315,
+"end": 198.593,
+"text": "¿y en qué idioma vamos a hablar?"
+},
+{
+"i": 67,
+"start": 198.778,
+"end": 199.722,
+"text": "Aquí está la trampa."
+},
+{
+"i": 68,
+"start": 199.908,
+"end": 201.815,
+"text": "Mucha gente cree que Sudamérica habla español."
+},
+{
+"i": 69,
+"start": 202.019,
+"end": 207.759,
+"text": "Pero casi la mitad de tus ciudadanos habla portugués, porque Brasil, él solo, tiene más de doscientos millones de habitantes."
+},
+{
+"i": 70,
+"start": 207.963,
+"end": 213.889,
+"text": "Y además tienes millones de personas que hablan quechua en los Andes, guaraní en Paraguay, inglés en Guyana y neerlandés en Surinam."
+},
+{
+"i": 71,
+"start": 214.093,
+"end": 217.093,
+"text": "Si impones el español, ofendes a doscientos millones de brasileños."
+},
+{
+"i": 72,
+"start": 217.296,
+"end": 219.556,
+"text": "Si impones el portugués, ofendes al resto."
+},
+{
+"i": 73,
+"start": 219.759,
+"end": 222.574,
+"text": "Así que haces lo que hizo Europa: varios idiomas oficiales."
+},
+{
+"i": 74,
+"start": 222.778,
+"end": 225.111,
+"text": "Y en las escuelas, todos aprenden los dos grandes."
+},
+{
+"i": 75,
+"start": 225.315,
+"end": 229.722,
+"text": "Dentro de una generación, un niño de Lima y otro de Recife podrían hablar entre ellos sin traductor."
+},
+{
+"i": 76,
+"start": 229.926,
+"end": 232.019,
+"text": "Y lo curioso es que ya se entienden bastante."
+},
+{
+"i": 77,
+"start": 232.222,
+"end": 235.167,
+"text": "Un argentino que lee portugués entiende mucho más de lo que cree."
+},
+{
+"i": 78,
+"start": 235.371,
+"end": 237.222,
+"text": "Antes de seguir, quiero saber qué harías tú."
+},
+{
+"i": 79,
+"start": 237.426,
+"end": 241.667,
+"text": "Si de verdad te tocara decidir, ¿unirías Sudamérica o dejarías cada país como está?"
+},
+{
+"i": 80,
+"start": 241.871,
+"end": 244.519,
+"text": "Escríbelo en los comentarios: UNIÓN o CADA UNO."
+},
+{
+"i": 81,
+"start": 244.723,
+"end": 248.111,
+"text": "Al final del vídeo te digo qué elegiría yo… y te vas a sorprender."
+},
+{
+"i": 82,
+"start": 248.278,
+"end": 250.315,
+"text": "Porque ahora llega la decisión que más miedo da."
+},
+{
+"i": 83,
+"start": 250.519,
+"end": 253.593,
+"text": "La que toca el bolsillo de cuatrocientos cuarenta millones de personas."
+},
+{
+"i": 84,
+"start": 253.797,
+"end": 254.297,
+"text": "El dinero."
+},
+{
+"i": 85,
+"start": 254.5,
+"end": 266.537,
+"text": "Ahora mismo, en tu continente conviven el real brasileño, el peso argentino, el peso chileno, el sol peruano, el guaraní paraguayo… y hasta el dólar estadounidense, porque Ecuador dejó su propia moneda en el año dos mil y se pasó al dólar."
+},
+{
+"i": 86,
+"start": 266.537,
+"end": 274.871,
+"text": "Y tu ministro de Economía te enseña el problema con una sola cifra: en dos mil veintitrés, los precios en Argentina subieron más de un doscientos por ciento en un solo año."
+},
+{
+"i": 87,
+"start": 275.074,
+"end": 278.741,
+"text": "Lo que un día costaba cien, al año siguiente costaba más de trescientos."
+},
+{
+"i": 88,
+"start": 278.76,
+"end": 281.019,
+"text": "Mientras tanto, en Perú los precios apenas se movían."
+},
+{
+"i": 89,
+"start": 281.223,
+"end": 283.186,
+"text": "Si les das a los dos la misma moneda, ¿qué pasa?"
+},
+{
+"i": 90,
+"start": 283.389,
+"end": 285.334,
+"text": "Aquí Europa ya hizo el experimento por ti."
+},
+{
+"i": 91,
+"start": 285.537,
+"end": 289.13,
+"text": "Con el euro, un griego y un alemán compartían moneda… pero no compartían economía."
+},
+{
+"i": 92,
+"start": 289.334,
+"end": 295.723,
+"text": "Cuando llegó la crisis de dos mil diez, Grecia no podía devaluar su moneda para salir del agujero, porque ya no tenía moneda propia."
+},
+{
+"i": 93,
+"start": 295.926,
+"end": 299.278,
+"text": "El resultado fue una década de recortes, paro y gente en la calle."
+},
+{
+"i": 94,
+"start": 299.482,
+"end": 301.76,
+"text": "Y lo más curioso es que esto no es ciencia ficción."
+},
+{
+"i": 95,
+"start": 301.963,
+"end": 307.926,
+"text": "En dos mil veintitrés, los gobiernos de Brasil y Argentina hablaron en público de crear una moneda común para comerciar entre ellos."
+},
+{
+"i": 96,
+"start": 308.13,
+"end": 309.815,
+"text": "Incluso tenía nombre: el Sur."
+},
+{
+"i": 97,
+"start": 310.019,
+"end": 311.056,
+"text": "Se quedó en una idea."
+},
+{
+"i": 98,
+"start": 311.26,
+"end": 316.075,
+"text": "Así que tomas la decisión más prudente: primero, una moneda solo para el comercio entre regiones."
+},
+{
+"i": 99,
+"start": 316.075,
+"end": 319.167,
+"text": "Y la moneda única, para cuando las economías se parezcan."
+},
+{
+"i": 100,
+"start": 319.334,
+"end": 320.463,
+"text": "Puede que tú no la veas."
+},
+{
+"i": 101,
+"start": 320.593,
+"end": 321.982,
+"text": "Pero tus nietos, quizás, sí."
+},
+{
+"i": 102,
+"start": 322.186,
+"end": 325.204,
+"text": "Y ahora, por fin, la decisión que de verdad le importa a la gente."
+},
+{
+"i": 103,
+"start": 325.408,
+"end": 328.852,
+"text": "La que te va a hacer el presidente más amado… o el más odiado del continente."
+},
+{
+"i": 104,
+"start": 329.056,
+"end": 330.315,
+"text": "La selección de fútbol."
+},
+{
+"i": 105,
+"start": 330.5,
+"end": 331.093,
+"text": "Piénsalo bien."
+},
+{
+"i": 106,
+"start": 331.297,
+"end": 332.963,
+"text": "Brasil tiene cinco Copas del Mundo."
+},
+{
+"i": 107,
+"start": 333.167,
+"end": 333.982,
+"text": "Argentina, tres."
+},
+{
+"i": 108,
+"start": 334.186,
+"end": 334.889,
+"text": "Uruguay, dos."
+},
+{
+"i": 109,
+"start": 335.093,
+"end": 338.723,
+"text": "Si las juntas, tu selección nace con al menos diez estrellas en la camiseta."
+},
+{
+"i": 110,
+"start": 338.926,
+"end": 340.704,
+"text": "Ninguna selección del mundo se le acercaría."
+},
+{
+"i": 111,
+"start": 340.704,
+"end": 343.371,
+"text": "Pero hay un problema que nadie quiere decirte en voz alta."
+},
+{
+"i": 112,
+"start": 343.575,
+"end": 346.13,
+"text": "Hoy, Sudamérica manda varias selecciones a cada Mundial."
+},
+{
+"i": 113,
+"start": 346.334,
+"end": 348.278,
+"text": "Si te unes… mandarías una sola."
+},
+{
+"i": 114,
+"start": 348.482,
+"end": 348.778,
+"text": "Una."
+},
+{
+"i": 115,
+"start": 348.982,
+"end": 355.538,
+"text": "Eso significa que Colombia, Ecuador, Uruguay, Paraguay, Chile o Perú dejarían de ir al Mundial como lo conocen."
+},
+{
+"i": 116,
+"start": 355.741,
+"end": 356.963,
+"text": "Se acabaron los clásicos."
+},
+{
+"i": 117,
+"start": 357.167,
+"end": 358.649,
+"text": "Se acabó Brasil contra Argentina."
+},
+{
+"i": 118,
+"start": 358.852,
+"end": 360.056,
+"text": "Se acabó la Copa América."
+},
+{
+"i": 119,
+"start": 360.26,
+"end": 361.704,
+"text": "Y luego viene el once titular."
+},
+{
+"i": 120,
+"start": 361.908,
+"end": 369.871,
+"text": "En la portería tienes que elegir entre el mejor portero brasileño y el mejor argentino… y el que se quede en el banquillo va a tener un país entero enfadado contigo."
+},
+{
+"i": 121,
+"start": 370.093,
+"end": 372.852,
+"text": "En el centro del campo, el músculo de Ecuador y Uruguay."
+},
+{
+"i": 122,
+"start": 373.056,
+"end": 376.686,
+"text": "Arriba, la magia de Brasil, la garra de Argentina y la velocidad de Colombia."
+},
+{
+"i": 123,
+"start": 376.889,
+"end": 379.297,
+"text": "Sobre el papel es el equipo más fuerte jamás reunido."
+},
+{
+"i": 124,
+"start": 379.501,
+"end": 382.908,
+"text": "Pero el día que dejes fuera al ídolo de un país, ese país sale a la calle."
+},
+{
+"i": 125,
+"start": 383.112,
+"end": 383.519,
+"text": "Literalmente."
+},
+{
+"i": 126,
+"start": 383.723,
+"end": 386.741,
+"text": "Tu primera crisis de gobierno no sería por el dinero ni por la frontera."
+},
+{
+"i": 127,
+"start": 386.945,
+"end": 388.093,
+"text": "Sería por una convocatoria."
+},
+{
+"i": 128,
+"start": 388.241,
+"end": 389.797,
+"text": "Y aquí llega la última decisión."
+},
+{
+"i": 129,
+"start": 389.797,
+"end": 390.649,
+"text": "La más difícil."
+},
+{
+"i": 130,
+"start": 390.852,
+"end": 396.26,
+"text": "Porque antes de firmar nada, tu asesor te deja sobre la mesa un libro de historia, abierto por una página concreta."
+},
+{
+"i": 131,
+"start": 396.463,
+"end": 396.945,
+"text": "Y te dice:"
+},
+{
+"i": 132,
+"start": 397.149,
+"end": 398.871,
+"text": "—Presidente, esto ya se intentó."
+},
+{
+"i": 133,
+"start": 398.871,
+"end": 400.667,
+"text": "Mil ochocientos diecinueve."
+},
+{
+"i": 134,
+"start": 400.686,
+"end": 405.575,
+"text": "Simón Bolívar acaba de liberar media Sudamérica de España, y crea un país enorme que se llama la Gran Colombia."
+},
+{
+"i": 135,
+"start": 405.778,
+"end": 409.686,
+"text": "Lo que hoy es Venezuela, Colombia, Ecuador y Panamá… unidos en uno solo."
+},
+{
+"i": 136,
+"start": 409.889,
+"end": 411.445,
+"text": "Su sueño era todavía más grande."
+},
+{
+"i": 137,
+"start": 411.649,
+"end": 417.001,
+"text": "En mil ochocientos veintiséis convocó en Panamá a todas las nuevas repúblicas para formar una gran liga de naciones americanas."
+},
+{
+"i": 138,
+"start": 417.204,
+"end": 420.445,
+"text": "Iba a ser, en sus palabras, el congreso más importante de la historia."
+},
+{
+"i": 139,
+"start": 420.649,
+"end": 421.297,
+"text": "No salió bien."
+},
+{
+"i": 140,
+"start": 421.501,
+"end": 427.056,
+"text": "Llegaron muy pocos países, los acuerdos casi nadie los firmó, y los líderes locales empezaron a pelearse por el poder."
+},
+{
+"i": 141,
+"start": 427.26,
+"end": 428.945,
+"text": "Cada general quería mandar en su región."
+},
+{
+"i": 142,
+"start": 429.149,
+"end": 432.315,
+"text": "Y en mil ochocientos treinta, la Gran Colombia se rompió en pedazos."
+},
+{
+"i": 143,
+"start": 432.445,
+"end": 437.019,
+"text": "Ese mismo año, enfermo, sin poder y casi solo, Bolívar escribió una frase que todavía duele leer:"
+},
+{
+"i": 144,
+"start": 437.223,
+"end": 438.186,
+"text": "He arado en el mar."
+},
+{
+"i": 145,
+"start": 438.186,
+"end": 441.241,
+"text": "Todo su esfuerzo había sido como intentar sembrar en el agua."
+},
+{
+"i": 146,
+"start": 441.445,
+"end": 442.704,
+"text": "Murió unas semanas después."
+},
+{
+"i": 147,
+"start": 442.908,
+"end": 445.056,
+"text": "Casi dos siglos más tarde, se intentó otra vez."
+},
+{
+"i": 148,
+"start": 445.26,
+"end": 448.13,
+"text": "En dos mil ocho nació la Unasur, la Unión de Naciones Suramericanas."
+},
+{
+"i": 149,
+"start": 448.334,
+"end": 455.945,
+"text": "Tenía sede en Ecuador, en un edificio espectacular junto a la Mitad del Mundo, y la idea era clara: ir paso a paso hacia algo parecido a la Unión Europea."
+},
+{
+"i": 150,
+"start": 456.093,
+"end": 458.593,
+"text": "Diez años después, la mitad de los países se había ido."
+},
+{
+"i": 151,
+"start": 458.797,
+"end": 460.741,
+"text": "Las peleas políticas pudieron más que el proyecto."
+},
+{
+"i": 152,
+"start": 460.945,
+"end": 462.408,
+"text": "Algunas cosas sí se quedaron."
+},
+{
+"i": 153,
+"start": 462.612,
+"end": 468.019,
+"text": "Gracias al Mercosur, hoy puedes viajar entre varios países del sur con tu documento de identidad, sin pasaporte."
+},
+{
+"i": 154,
+"start": 468.223,
+"end": 470.167,
+"text": "Es una pequeña semilla de aquel sueño."
+},
+{
+"i": 155,
+"start": 470.315,
+"end": 471.815,
+"text": "Pero solo eso: una semilla."
+},
+{
+"i": 156,
+"start": 472.001,
+"end": 472.871,
+"text": "Así que ahí estás."
+},
+{
+"i": 157,
+"start": 473.075,
+"end": 477.278,
+"text": "Con la carpeta abierta, la pluma en la mano y dos siglos de intentos fallidos sobre la mesa."
+},
+{
+"i": 158,
+"start": 477.482,
+"end": 482.352,
+"text": "Lo que has aprendido hoy es que el problema nunca fue el tamaño, ni los recursos, ni el idioma."
+},
+{
+"i": 159,
+"start": 482.556,
+"end": 484.538,
+"text": "Sudamérica tiene de todo para ser una potencia."
+},
+{
+"i": 160,
+"start": 484.741,
+"end": 487.927,
+"text": "El problema siempre fue el mismo: ponerse de acuerdo sobre quién manda."
+},
+{
+"i": 161,
+"start": 487.927,
+"end": 489.815,
+"text": "Te prometí decirte qué elegiría yo."
+},
+{
+"i": 162,
+"start": 490.001,
+"end": 498.167,
+"text": "Elegiría unir a Sudamérica, pero no de golpe: primero el comercio, luego los viajes, luego la universidad, y dejaría la selección de fútbol para el final… o para nunca."
+},
+{
+"i": 163,
+"start": 498.371,
+"end": 500.612,
+"text": "Porque hay cosas que un continente sí puede compartir."
+},
+{
+"i": 164,
+"start": 500.815,
+"end": 502.945,
+"text": "Pero Brasil contra Argentina… eso no se toca."
+},
+{
+"i": 165,
+"start": 503.149,
+"end": 503.482,
+"text": "¿Y tú?"
+},
+{
+"i": 166,
+"start": 503.686,
+"end": 505.352,
+"text": "¿Escribiste UNIÓN o CADA UNO?"
+},
+{
+"i": 167,
+"start": 505.556,
+"end": 508.815,
+"text": "Cuéntame en los comentarios qué país crees que sería el primero en salirse."
+},
+{
+"i": 168,
+"start": 509.019,
+"end": 512.167,
+"text": "Suscríbete y guarda este vídeo para que te salgan más historias como esta."
 }
 ]
