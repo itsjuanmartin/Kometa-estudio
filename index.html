@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#120d05">
 <meta property="og:title" content="Y si te tocará · Historias completas">
 <meta property="og:description" content="Toca un video y míralo completo en YouTube.">
-<meta property="og:image" content="img/presidente.jpg">
-<link rel="icon" href="img/logo.jpg">
+<meta property="og:image" content="img/sudamerica.jpg">
+<link rel="icon" href="img/logo.jpg?v=2">
 <style>
 @font-face{font-family:"Fredoka";src:url("Fredoka-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 :root{
-  --bg:#120d05; --bg2:#1d1508; --card:#211809; --line:#3a2b10;
-  --text:#fff8e6; --muted:#c9b98f; --sun:#f6c531; --sun2:#ffdd55; --yt:#ff0033;
+  --bg:#060b22; --bg2:#0b1433; --card:#0e1838; --line:#2a3560;
+  --text:#fff8e6; --muted:#b9c2dd; --sun:#f6c531; --sun2:#ffdd55; --yt:#ff0033;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -22,7 +22,7 @@ body{
   min-height:100dvh;background:var(--bg);color:var(--text);
   font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,13,5,.55),rgba(18,13,5,0) 30%,rgba(18,13,5,.35)),url("img/fondo-mapa.svg?v=3") center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,9,28,.55),rgba(5,9,28,0) 30%,rgba(5,9,28,.35)),url("img/fondo.jpg?v=4") center/cover no-repeat}
 main{max-width:520px;margin:0 auto;padding:36px 16px 48px}
 
 header{text-align:center;margin-bottom:28px}
@@ -70,7 +70,7 @@ h1 span{color:var(--sun2)}
 .video.hot{border:2px solid var(--sun);animation:glow 2.2s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(246,197,49,.0),0 8px 24px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 5px rgba(246,197,49,.25),0 0 34px rgba(246,197,49,.45)}}
 /* sticker NUEVO: va solo en el vídeo más reciente */
-.sticker{position:absolute;top:-16px;right:-8px;z-index:3;width:84px;height:84px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));animation:wiggle 1.6s ease-in-out infinite;pointer-events:none}
+.sticker{position:absolute;top:-16px;left:-8px;z-index:3;width:84px;height:84px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));animation:wiggle 1.6s ease-in-out infinite;pointer-events:none}
 .sticker::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(50.0% 0.0%,58.4% 7.8%,69.1% 3.8%,73.9% 14.2%,85.4% 14.6%,85.8% 26.1%,96.2% 30.9%,92.2% 41.6%,100.0% 50.0%,92.2% 58.4%,96.2% 69.1%,85.8% 73.9%,85.4% 85.4%,73.9% 85.8%,69.1% 96.2%,58.4% 92.2%,50.0% 100.0%,41.6% 92.2%,30.9% 96.2%,26.1% 85.8%,14.6% 85.4%,14.2% 73.9%,3.8% 69.1%,7.8% 58.4%,0.0% 50.0%,7.8% 41.6%,3.8% 30.9%,14.2% 26.1%,14.6% 14.6%,26.1% 14.2%,30.9% 3.8%,41.6% 7.8%)}
 .sticker::after{content:"";position:absolute;inset:5px;background:radial-gradient(circle at 35% 30%,#ff5a3c,#e0141e 70%);clip-path:polygon(50.0% 0.0%,58.4% 7.8%,69.1% 3.8%,73.9% 14.2%,85.4% 14.6%,85.8% 26.1%,96.2% 30.9%,92.2% 41.6%,100.0% 50.0%,92.2% 58.4%,96.2% 69.1%,85.8% 73.9%,85.4% 85.4%,73.9% 85.8%,69.1% 96.2%,58.4% 92.2%,50.0% 100.0%,41.6% 92.2%,30.9% 96.2%,26.1% 85.8%,14.6% 85.4%,14.2% 73.9%,3.8% 69.1%,7.8% 58.4%,0.0% 50.0%,7.8% 41.6%,3.8% 30.9%,14.2% 26.1%,14.6% 14.6%,26.1% 14.2%,30.9% 3.8%,41.6% 7.8%)}
 .sticker span{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:"Fredoka",system-ui,sans-serif;color:var(--sun2);font-size:14px;line-height:1;letter-spacing:.5px;text-shadow:0 2px 0 #7a0008;transform:rotate(12deg)}
@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px;opaci
 <body>
 <main>
   <header>
-    <img class="avatar" src="img/logo.jpg" alt="Y si te tocará" width="104" height="104">
+    <img class="avatar" src="img/logo.jpg?v=2" alt="Y si te tocará" width="104" height="104">
     <h1>¿Y si te <span>tocará</span> a ti?</h1>
     <p class="tag">Las historias completas, aquí. Toca un video y se abre en YouTube.</p>
     <div class="pill"><i></i>Videos largos en YouTube</div>
@@ -113,11 +113,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px;opaci
     <a class="video hot" href="https://linktw.in/kziwqz">
       <span class="sticker" aria-label="Nuevo"><span>¡NUEVO!<small>MÍRALO YA</small></span></span>
       <div class="thumb">
+        <img src="img/sudamerica.jpg?v=2" alt="Portada: ¿Y si toda Sudamérica fuera un solo país?" width="960" height="540">
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <div class="meta">
+        <img src="img/logo.jpg?v=2" alt="" width="38" height="38">
+        <div>
+          <h2>Sudamérica, un solo país</h2>
+          <p>¿Y si fuera una superpotencia? 🌎</p>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver</span></span>
+      </div>
+    </a>
+
+    <a class="video" href="https://linktw.in/kziwqz">
+      <div class="thumb">
         <img src="img/bolivar.jpg?v=1" alt="Portada: El peor trabajo de la historia, cuidar a Simón Bolívar" width="960" height="540">
         <span class="play" aria-hidden="true"></span>
       </div>
       <div class="meta">
-        <img src="img/logo.jpg" alt="" width="38" height="38">
+        <img src="img/logo.jpg?v=2" alt="" width="38" height="38">
         <div>
           <h2>El peor trabajo de la historia</h2>
           <p>Cuidar a Simón Bolívar 😅</p>
@@ -132,7 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px;opaci
         <span class="play" aria-hidden="true"></span>
       </div>
       <div class="meta">
-        <img src="img/logo.jpg" alt="" width="38" height="38">
+        <img src="img/logo.jpg?v=2" alt="" width="38" height="38">
         <div>
           <h2>El día del engaño</h2>
           <p>Eran de goma… y engañaron a Hitler</p>
@@ -147,7 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px;opaci
         <span class="play" aria-hidden="true"></span>
       </div>
       <div class="meta">
-        <img src="img/logo.jpg" alt="" width="38" height="38">
+        <img src="img/logo.jpg?v=2" alt="" width="38" height="38">
         <div>
           <h2>Proteger al presidente</h2>
           <p>Nivel: imposible</p>
@@ -162,7 +177,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px;opaci
         <span class="play" aria-hidden="true"></span>
       </div>
       <div class="meta">
-        <img src="img/logo.jpg" alt="" width="38" height="38">
+        <img src="img/logo.jpg?v=2" alt="" width="38" height="38">
         <div>
           <h2>Bastardos sin gloria</h2>
           <p>Te mandan solo… para que te disparen</p>
