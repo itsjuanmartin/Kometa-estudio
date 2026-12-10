@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FB = os.path.join(ROOT, 'assets/fonts/Fredoka-Bold.ttf'); FN = os.path.join(ROOT, 'assets/fonts/Nunito-Black.ttf')
 OL, YEL, CREAM, RED = (43, 33, 28), (242, 233, 74), (255, 248, 232), (192, 57, 43)
 # channel looks: Y Si Te Tocará (default) and Archivo Oscuro
-BRANDS = {'ytt': dict(name='Y SI TE TOCARÁ', title_box=YEL, end_bg=(246, 231, 192), end_rays=(246, 214, 120), hi='&H1AE9F2&', logo='projects/branding/out/logo_800x800.png'),
+BRANDS = {'ytt': dict(name='Y SI TE TOCARÁ', title_box=YEL, end_bg=(246, 231, 192), end_rays=(246, 214, 120), hi='&H1AE9F2&', logo='assets/branding/logo_ytt_800.png'),
           'ao': dict(name='ARCHIVO OSCURO', title_box=(242, 236, 220), end_bg=(22, 18, 15), end_rays=(40, 32, 24), hi='&H6ACFFF&', logo='projects/canal2-misterio/kit_v2/logo_800x800.png')}
 BR = BRANDS['ytt']
 
