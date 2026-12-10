@@ -1,6 +1,6 @@
 """tools/short_follow.py — rehace un Short ya montado con make_short.py:
   1) gancho animado en los 2 primeros segundos (texto que entra de golpe + impacto + whoosh),
-  2) pegatina «PARTE N DE 5»,
+  2) «PARTE N» grande y fija bajo el vídeo,
   3) cierre nuevo animado: móvil con el perfil del canal, el dedo pulsa «Seguir» → «Siguiendo», chispas,
      «SÍGUENOS · Una historia real cada día» y la parte siguiente,
   4) voz del cierre y todo el audio igualados en volumen (-14 LUFS).
@@ -82,9 +82,10 @@ def end_clip(out, logo_path, grid_paths, part, of, nxt, audio, tmp):
     vd = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio]).decode())
     T = max(5.2, 1.2 + vd + 1.2); N = int(T * FPS); bg = background().convert('RGBA')
     last = part >= of
-    title = pill('¿TE GUSTÓ ESTA HISTORIA?', F(FB, 66), YEL, OL, pad=(40, 18), r=26)
-    if last: chip = pill('VÍDEO COMPLETO · LINK EN MI PERFIL', F(FB, 38), (232, 50, 42), WHITE, ow=5)
-    else: chip = pill(f'PARTE {part + 1}: ' + nxt.replace('|', ' '), F(FB, 36), (232, 50, 42), WHITE, ow=5)
+    title = pill('¿TE GUSTÓ ESTA HISTORIA?', F(FB, 56), YEL, OL, pad=(36, 14), r=24)
+    if last: chip = pill('MIRA EL VÍDEO COMPLETO', F(AN, 92), (232, 50, 42), WHITE, pad=(44, 4), r=28, ow=7); sub = 'LINK EN MI PERFIL'
+    else: chip = pill(f'MIRA LA PARTE {part + 1}', F(AN, 104), (232, 50, 42), WHITE, pad=(44, 4), r=28, ow=7); sub = '«' + nxt.replace('|', ' ') + '» · EN MI PERFIL'
+    subp = pill(sub, F(FB, 34), WHITE, OL, pad=(26, 8), ow=4)
     follow = pill('SÍGUENOS', F(AN, 120), YEL, OL, pad=(60, 10), r=34, ow=8); tag = F(FB, 46)
     bez = Image.new('RGBA', (600, 1100), (0, 0, 0, 0)); ImageDraw.Draw(bez).rounded_rectangle((0, 0, 599, 1099), 70, fill=(12, 12, 14), outline=(70, 70, 80), width=4)
     mask = Image.new('L', (560, 1060)); ImageDraw.Draw(mask).rounded_rectangle((0, 0, 559, 1059), 52, fill=255)
@@ -92,13 +93,14 @@ def end_clip(out, logo_path, grid_paths, part, of, nxt, audio, tmp):
     for i in range(N):
         t = i / FPS; fr = bg.copy()
         # halo que respira
-        paste_scaled(fr, title, 540, 200, back((t - 0.08) / 0.35), rot=-2)
-        paste_scaled(fr, chip, 540, 318, back((t - 0.45) / 0.3))
-        py = 1920 + 600 - (1920 + 600 - 960) * back((t - 0.25) / 0.55)
+        paste_scaled(fr, title, 540, 120, back((t - 0.08) / 0.35), rot=-2)
+        paste_scaled(fr, chip, 540, 250, back((t - 0.4) / 0.3) * (1 + 0.035 * math.sin(max(0, t - 0.8) * 6)), rot=2)
+        paste_scaled(fr, subp, 540, 368, back((t - 0.6) / 0.3))
+        py = 1920 + 600 - (1920 + 600 - 940) * back((t - 0.25) / 0.55)
         following = t >= tap_t + 0.08; press = max(0, 1 - abs(t - tap_t) / 0.12)
         sc, (bcx, bcy) = phone_screen(logo, grid, max(0, t - 0.6) * 60, following, press)
         ph = Image.new('RGBA', (600, 1100), (0, 0, 0, 0)); ph.alpha_composite(bez); ph.paste(sc, (20, 20), mask)
-        phs = 1.0; px0 = 540 - 300 * phs; py0 = py - 550 * phs
+        phs = 0.9; px0 = 540 - 300 * phs; py0 = py - 550 * phs
         fr.alpha_composite(ph.resize((int(600 * phs), int(1100 * phs)), Image.LANCZOS), (int(px0), int(py0)))
         bx, by = px0 + (20 + bcx) * phs, py0 + (20 + bcy) * phs
         # dedo: llega, pulsa y se va
@@ -148,6 +150,16 @@ def hook_frames(tmp, hook, dur=1.9):
     return dur
 
 
+def parte_label(path, part, of):
+    """«PARTE N» grande y fijo bajo el vídeo (como los reels por partes que la gente busca)."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    big = pill(f'PARTE {part}', F(AN, 150), (232, 50, 42), WHITE, pad=(56, 2), r=34, ow=9)
+    paste_scaled(im, big, 540, 1440, 1.0, rot=-3)
+    s = f'DE {of}' if part < of else 'FINAL'
+    paste_scaled(im, pill(s, F(FB, 44), YEL, OL, pad=(26, 6), ow=5), 540, 1572, 1.0, rot=2)
+    im.save(path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--in', dest='inp', required=True); ap.add_argument('--out', required=True); ap.add_argument('--part', type=int, required=True)
@@ -155,7 +167,7 @@ def main():
     ap.add_argument('--grid', nargs='+', required=True); ap.add_argument('--logo', default=os.path.join(ROOT, MS.BRANDS['ytt']['logo']))
     a = ap.parse_args()
     tmp = os.path.splitext(a.out)[0] + '_tmp'; os.makedirs(tmp, exist_ok=True)
-    cut = RE.card_start(a.inp); RE.sticker(f'{tmp}/sticker.png', a.part, a.of, False)
+    cut = RE.card_start(a.inp); parte_label(f'{tmp}/sticker.png', a.part, a.of)
     hd = hook_frames(tmp, a.hook)
     sr = 48000; fx = np.zeros((int(3 * sr), 2), np.float32)
     for name, at, db, kw in [('impact', 0.0, -4, {}), ('whoosh', 0.02, -9, {'dur': 0.6}), ('hit', 0.17, -8, {})]:
