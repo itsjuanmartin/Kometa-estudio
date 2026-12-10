@@ -416,7 +416,7 @@ function desk(g, t) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColor
 // ---------- register: every shot gets captions on top ----------
 for (const shot of E.shots) {
   const p = shot.params || {}; const def = SC[p.scene]; if (!def) continue;
-  const DATA = ['overlay', 'people', 'gdp', 'rank', 'perCapita', 'table', 'counter', 'langMap', 'compare', 'bars', 'steps', 'inflation', 'jersey', 'slots', 'coin', 'oldDoc', 'vote', 'outro', 'lineup']; const cap = (g, info) => { const lt = info.globalT - shot.start; if (p.subAt != null) subscribeOverlay(g, lt, p.subAt); if (p.askT) askOverlay(g, lt, p.askAt ?? 0.3, p.askT); if (shot.captions !== false && p.cap !== false) captions(g, info.globalT, DATA.includes(p.scene) ? { y: 1000, size: 60 } : { y: p.capY }); };
+  const DATA = ['overlay', 'people', 'gdp', 'rank', 'perCapita', 'table', 'counter', 'langMap', 'compare', 'bars', 'steps', 'inflation', 'jersey', 'slots', 'coin', 'oldDoc', 'vote', 'outro', 'lineup']; const cap = (g, info) => { const lt = info.globalT - shot.start; if (p.subAt != null && p.scene !== 'outro') subscribeOverlay(g, lt, p.subAt); if (p.askT) askOverlay(g, lt, p.askAt ?? 0.3, p.askT); if (shot.captions !== false && p.cap !== false) captions(g, info.globalT, DATA.includes(p.scene) ? { y: 1000, size: 60 } : { y: p.capY }); };
   if (def.kind === '3d') registerShot(shot.id, { kind: '3d', init: def.init, draw: (S0, t, info, T) => def.draw(S0, t, info, T), overlay: (g, t, info, S0) => { def.overlay?.(g, t, info, S0); cap(g, info); } });
   else registerShot(shot.id, { draw: (g, t, info) => { def.draw(g, t, info); cap(g, info); } });
 }

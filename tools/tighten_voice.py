@@ -18,6 +18,7 @@ def main():
     ap.add_argument('--src', required=True); ap.add_argument('--dst', required=True)
     ap.add_argument('--gap', type=float, default=0.12); ap.add_argument('--sgap', type=float, default=0.22)
     ap.add_argument('--speed', type=float, default=1.08); ap.add_argument('--to', type=float, default=None)
+    ap.add_argument('--by-words', action='store_true', help='old mode: cut gaps between word timestamps (can clip speech if alignment is off)')
     a = ap.parse_args()
     words = json.load(open(f'{a.src}/timeline/words.json')); words = words.get('words', words) if isinstance(words, dict) else words
     sents = json.load(open(f'{a.src}/timeline/sentences.json'))
@@ -26,7 +27,23 @@ def main():
     send = {round(s['end'], 2) for s in sents}
     # keep-segments: [start,end) of the source; every gap longer than target is cut in its middle
     segs, cur = [], 0.0
-    for i in range(len(words) - 1):
+    if not a.by_words:   # cut only where the audio itself is silent (20 ms frames)
+        fr = int(0.02 * SR); n = len(y) // fr; r = np.sqrt((y[:n * fr].reshape(n, fr) ** 2).mean(1))
+        thr = 0.10 * np.percentile(r, 95); quiet = r < thr; lim = (a.to or len(y) / SR)
+        i = 0
+        while i < n:
+            if not quiet[i]: i += 1; continue
+            j = i
+            while j < n and quiet[j]: j += 1
+            t0, t1 = i * fr / SR, j * fr / SR; L = t1 - t0
+            if 0 < t0 and t1 < lim:
+                tgt = a.sgap if L >= 0.30 else a.gap
+                if L > tgt + 0.04: segs.append((cur, t0 + tgt / 2)); cur = t1 - tgt / 2
+            i = j
+        words_iter = []
+    else:
+        words_iter = range(len(words) - 1)
+    for i in words_iter:
         e, s2 = words[i]['end'], words[i + 1]['start']; g = s2 - e
         tgt = a.sgap if round(e, 2) in send or words[i]['word' if 'word' in words[i] else 'text'][-1:] in '.?!…,:' else a.gap
         if g > tgt + 0.02:
@@ -52,6 +69,7 @@ def main():
     ns = [dict(s, start=round(remap(s['start']), 3), end=round(remap(s['end']), 3)) for s in sents]
     json.dump(nw, open(f'{a.dst}/timeline/words.json', 'w'), ensure_ascii=False)
     json.dump(ns, open(f'{a.dst}/timeline/sentences.json', 'w'), ensure_ascii=False, indent=0)
+    json.dump({'speed': a.speed, 'tmap': tmap}, open(f'{a.dst}/timeline/tmap.json', 'w'))
     dur = len(z) / SR / a.speed
     print(f'{len(words)} words, {len(segs)} segments: {end:.1f}s -> {dur:.2f}s ({len(words) / dur * 60:.0f} wpm)')
 

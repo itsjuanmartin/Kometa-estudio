@@ -1,6 +1,6 @@
 {
  "title": "EP04 v2 piloto",
- "duration": 513.2,
+ "duration": 506.1,
  "shots": [
   {
    "id": "v001",
@@ -42,7 +42,7 @@
   {
    "id": "v002",
    "start": 1.9,
-   "end": 3.0,
+   "end": 3.01,
    "scene": "satMap",
    "params": {
     "split": "out",
@@ -67,8 +67,8 @@
   },
   {
    "id": "v003",
-   "start": 3.0,
-   "end": 4.8,
+   "start": 3.01,
+   "end": 4.87,
    "scene": "photo",
    "params": {
     "img": "protesta2",
@@ -111,8 +111,8 @@
   },
   {
    "id": "v004",
-   "start": 4.8,
-   "end": 6.2,
+   "start": 4.87,
+   "end": 6.15,
    "scene": "slam",
    "params": {
     "s": "NO.",
@@ -132,8 +132,8 @@
   },
   {
    "id": "v005",
-   "start": 6.2,
-   "end": 8.9,
+   "start": 6.15,
+   "end": 8.96,
    "scene": "satMap",
    "params": {
     "split": "in",
@@ -165,8 +165,8 @@
   },
   {
    "id": "v006",
-   "start": 8.9,
-   "end": 10.75,
+   "start": 8.96,
+   "end": 10.83,
    "scene": "globe",
    "params": {
     "keys": [
@@ -205,8 +205,8 @@
   },
   {
    "id": "v007",
-   "start": 10.75,
-   "end": 11.85,
+   "start": 10.83,
+   "end": 11.94,
    "scene": "compare",
    "params": {
     "who": "rusia",
@@ -234,8 +234,8 @@
   },
   {
    "id": "v008",
-   "start": 11.85,
-   "end": 14.5,
+   "start": 11.94,
+   "end": 14.6,
    "scene": "photo",
    "params": {
     "img": "planalto",
@@ -270,8 +270,8 @@
   },
   {
    "id": "v009",
-   "start": 14.5,
-   "end": 15.9,
+   "start": 14.6,
+   "end": 15.87,
    "scene": "youCard",
    "params": {
     "type": 0.05,
@@ -301,8 +301,8 @@
   },
   {
    "id": "v010",
-   "start": 15.9,
-   "end": 17.0,
+   "start": 15.87,
+   "end": 16.93,
    "scene": "photo",
    "params": {
     "img": "sa_coast_night",
@@ -341,8 +341,8 @@
   },
   {
    "id": "v011",
-   "start": 17.0,
-   "end": 19.2,
+   "start": 16.93,
+   "end": 19.13,
    "scene": "folder",
    "params": {
     "z0": 0.85,
@@ -361,8 +361,8 @@
   },
   {
    "id": "v012",
-   "start": 19.2,
-   "end": 21.5,
+   "start": 19.13,
+   "end": 21.49,
    "scene": "folder",
    "params": {
     "z0": 1.0,
@@ -383,8 +383,8 @@
   },
   {
    "id": "v013",
-   "start": 21.5,
-   "end": 22.25,
+   "start": 21.49,
+   "end": 22.34,
    "scene": "folder",
    "params": {
     "z0": 1.1,
@@ -405,8 +405,8 @@
   },
   {
    "id": "v014",
-   "start": 22.25,
-   "end": 23.05,
+   "start": 22.34,
+   "end": 23.19,
    "scene": "flags",
    "params": {
     "step": 0.055,
@@ -429,8 +429,8 @@
   },
   {
    "id": "v015",
-   "start": 23.05,
-   "end": 23.95,
+   "start": 23.19,
+   "end": 24.09,
    "scene": "flags",
    "params": {
     "step": 0.0,
@@ -454,8 +454,8 @@
   },
   {
    "id": "v016",
-   "start": 23.95,
-   "end": 25.4,
+   "start": 24.09,
+   "end": 25.37,
    "scene": "passport",
    "params": {
     "scene": "passport"
@@ -476,7 +476,7 @@
   },
   {
    "id": "v017",
-   "start": 25.4,
+   "start": 25.37,
    "end": 26.55,
    "scene": "you",
    "params": {
@@ -503,7 +503,7 @@
   {
    "id": "v018",
    "start": 26.55,
-   "end": 27.3,
+   "end": 27.25,
    "scene": "youCard",
    "params": {
     "type": 0.3,
@@ -528,8 +528,8 @@
   },
   {
    "id": "v019",
-   "start": 27.3,
-   "end": 30.55,
+   "start": 27.25,
+   "end": 30.48,
    "scene": "capitals",
    "params": {
     "scene": "capitals"
@@ -575,8 +575,8 @@
   },
   {
    "id": "v020",
-   "start": 30.55,
-   "end": 31.55,
+   "start": 30.48,
+   "end": 31.41,
    "scene": "lang",
    "params": {
     "scene": "lang"
@@ -593,8 +593,8 @@
   },
   {
    "id": "v021",
-   "start": 31.55,
-   "end": 32.75,
+   "start": 31.41,
+   "end": 32.61,
    "scene": "money",
    "params": {
     "scene": "money"
@@ -611,8 +611,8 @@
   },
   {
    "id": "v022",
-   "start": 32.75,
-   "end": 35.5,
+   "start": 32.61,
+   "end": 35.26,
    "scene": "photo",
    "params": {
     "img": "maracana",
@@ -656,8 +656,8 @@
   },
   {
    "id": "v023",
-   "start": 35.5,
-   "end": 38.45,
+   "start": 35.26,
+   "end": 38.19,
    "scene": "bolivar",
    "params": {
     "name": 1,
@@ -681,8 +681,8 @@
   },
   {
    "id": "v024",
-   "start": 38.45,
-   "end": 41.85,
+   "start": 38.19,
+   "end": 41.64,
    "scene": "bolivar",
    "params": {
     "quote": 1,
@@ -704,8 +704,8 @@
   },
   {
    "id": "v025",
-   "start": 41.85,
-   "end": 44.85,
+   "start": 41.64,
+   "end": 44.72,
    "scene": "photo",
    "params": {
     "img": "uyuni",
@@ -746,8 +746,8 @@
   },
   {
    "id": "v026",
-   "start": 44.85,
-   "end": 47.1,
+   "start": 44.72,
+   "end": 47.05,
    "scene": "photo",
    "params": {
     "img": "earth_limb",
@@ -779,7 +779,7 @@
   },
   {
    "id": "v027",
-   "start": 47.1,
+   "start": 47.05,
    "end": 48.55,
    "scene": "globe",
    "params": {
@@ -820,7 +820,7 @@
   {
    "id": "v028",
    "start": 48.55,
-   "end": 50.95,
+   "end": 50.78,
    "scene": "route",
    "params": {
     "scene": "route"
@@ -837,8 +837,8 @@
   },
   {
    "id": "v029",
-   "start": 50.95,
-   "end": 53.9,
+   "start": 50.78,
+   "end": 53.74,
    "scene": "counter",
    "params": {
     "scene": "counter"
@@ -860,8 +860,8 @@
   },
   {
    "id": "v030",
-   "start": 53.9,
-   "end": 55.45,
+   "start": 53.74,
+   "end": 55.19,
    "scene": "overlay",
    "params": {
     "who": "rusia",
@@ -890,8 +890,8 @@
   },
   {
    "id": "v031",
-   "start": 55.45,
-   "end": 56.65,
+   "start": 55.19,
+   "end": 56.27,
    "scene": "overlay",
    "params": {
     "who": "canada",
@@ -916,8 +916,8 @@
   },
   {
    "id": "v032",
-   "start": 56.65,
-   "end": 59.25,
+   "start": 56.27,
+   "end": 58.86,
    "scene": "overlay",
    "params": {
     "who": "chus",
@@ -947,8 +947,8 @@
   },
   {
    "id": "v033",
-   "start": 59.25,
-   "end": 63.3,
+   "start": 58.86,
+   "end": 62.89,
    "scene": "langMap",
    "params": {
     "scene": "langMap"
@@ -979,8 +979,8 @@
   },
   {
    "id": "v034",
-   "start": 63.3,
-   "end": 64.3,
+   "start": 62.89,
+   "end": 63.85,
    "scene": "card",
    "params": {
     "img": "saopaulo",
@@ -1004,8 +1004,8 @@
   },
   {
    "id": "v035",
-   "start": 64.3,
-   "end": 67.19,
+   "start": 63.85,
+   "end": 66.77,
    "scene": "people",
    "params": {
     "solo": 1,
@@ -1027,8 +1027,8 @@
   },
   {
    "id": "v036",
-   "start": 67.19,
-   "end": 72.3,
+   "start": 66.77,
+   "end": 71.54,
    "scene": "people",
    "params": {
     "us": 0.2,
@@ -1059,8 +1059,8 @@
   },
   {
    "id": "v037",
-   "start": 72.3,
-   "end": 73.6,
+   "start": 71.54,
+   "end": 72.78,
    "scene": "card",
    "params": {
     "img": "bsas",
@@ -1089,8 +1089,8 @@
   },
   {
    "id": "v038",
-   "start": 73.6,
-   "end": 81.13,
+   "start": 72.78,
+   "end": 80.19,
    "scene": "gdp",
    "params": {
     "scene": "gdp"
@@ -1137,8 +1137,8 @@
   },
   {
    "id": "v039",
-   "start": 81.13,
-   "end": 85.33,
+   "start": 80.19,
+   "end": 84.31,
    "scene": "rank",
    "params": {
     "scene": "rank"
@@ -1164,8 +1164,8 @@
   },
   {
    "id": "v040",
-   "start": 85.33,
-   "end": 87.98,
+   "start": 84.31,
+   "end": 86.83,
    "scene": "perCapita",
    "params": {
     "scene": "perCapita"
@@ -1206,8 +1206,8 @@
   },
   {
    "id": "v041",
-   "start": 87.98,
-   "end": 91.3,
+   "start": 86.83,
+   "end": 90.06,
    "scene": "table",
    "params": {
     "scene": "table"
@@ -1229,8 +1229,8 @@
   },
   {
    "id": "v042",
-   "start": 91.3,
-   "end": 92.7,
+   "start": 90.06,
+   "end": 91.48,
    "scene": "table",
    "params": {
     "scene": "table"
@@ -1241,8 +1241,8 @@
   },
   {
    "id": "v043",
-   "start": 92.7,
-   "end": 94.48,
+   "start": 91.48,
+   "end": 93.21,
    "scene": "photo",
    "params": {
     "img": "andes",
@@ -1281,8 +1281,8 @@
   },
   {
    "id": "v044",
-   "start": 94.48,
-   "end": 95.77,
+   "start": 93.21,
+   "end": 94.5,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -1318,8 +1318,8 @@
   },
   {
    "id": "v045",
-   "start": 95.77,
-   "end": 98.13,
+   "start": 94.5,
+   "end": 96.86,
    "scene": "stat",
    "params": {
     "img": "chuqui",
@@ -1347,8 +1347,8 @@
   },
   {
    "id": "v046",
-   "start": 98.13,
-   "end": 102.73,
+   "start": 96.86,
+   "end": 101.39,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -1438,8 +1438,8 @@
   },
   {
    "id": "v047",
-   "start": 102.73,
-   "end": 105.69,
+   "start": 101.39,
+   "end": 104.44,
    "scene": "stat",
    "params": {
     "img": "uyuni",
@@ -1468,8 +1468,8 @@
   },
   {
    "id": "v048",
-   "start": 105.69,
-   "end": 107.52,
+   "start": 104.44,
+   "end": 106.13,
    "scene": "stat",
    "params": {
     "img": "salar_atacama",
@@ -1499,8 +1499,8 @@
   },
   {
    "id": "v049",
-   "start": 107.52,
-   "end": 109.17,
+   "start": 106.13,
+   "end": 107.58,
    "scene": "stat",
    "params": {
     "img": "salar_atacama",
@@ -1530,8 +1530,8 @@
   },
   {
    "id": "v050",
-   "start": 109.17,
-   "end": 112.52,
+   "start": 107.58,
+   "end": 111.0,
    "scene": "stat",
    "params": {
     "img": "chuqui",
@@ -1564,8 +1564,8 @@
   },
   {
    "id": "v051",
-   "start": 112.52,
-   "end": 114.65,
+   "start": 111.0,
+   "end": 113.14,
    "scene": "stat",
    "params": {
     "img": "soja",
@@ -1594,8 +1594,8 @@
   },
   {
    "id": "v052",
-   "start": 114.65,
-   "end": 115.28,
+   "start": 113.14,
+   "end": 113.77,
    "scene": "stat",
    "params": {
     "img": "soja",
@@ -1620,8 +1620,8 @@
   },
   {
    "id": "v053",
-   "start": 115.28,
-   "end": 116.22,
+   "start": 113.77,
+   "end": 114.71,
    "scene": "stat",
    "params": {
     "img": "amazon",
@@ -1647,8 +1647,8 @@
   },
   {
    "id": "v054",
-   "start": 116.22,
-   "end": 118.47,
+   "start": 114.71,
+   "end": 117.04,
    "scene": "photo",
    "params": {
     "img": "amazon",
@@ -1686,8 +1686,8 @@
   },
   {
    "id": "v055",
-   "start": 118.47,
-   "end": 122.57,
+   "start": 117.04,
+   "end": 121.15,
    "scene": "stat",
    "params": {
     "img": "amazon_mouth",
@@ -1716,8 +1716,8 @@
   },
   {
    "id": "v056",
-   "start": 122.57,
-   "end": 126.83,
+   "start": 121.15,
+   "end": 125.14,
    "scene": "stat",
    "params": {
     "img": "amazon",
@@ -1752,8 +1752,8 @@
   },
   {
    "id": "v057",
-   "start": 126.83,
-   "end": 130.63,
+   "start": 125.14,
+   "end": 128.89,
    "scene": "photo",
    "params": {
     "img": "planalto",
@@ -1787,8 +1787,8 @@
   },
   {
    "id": "v058",
-   "start": 130.63,
-   "end": 135.11,
+   "start": 128.89,
+   "end": 133.3,
    "scene": "bars",
    "params": {
     "title": "SOLDADOS EN ACTIVO (MILLONES, APROX.)",
@@ -1856,8 +1856,8 @@
   },
   {
    "id": "v059",
-   "start": 135.11,
-   "end": 136.43,
+   "start": 133.3,
+   "end": 134.56,
    "scene": "folder",
    "params": {
     "z0": 1.0,
@@ -1881,8 +1881,8 @@
   },
   {
    "id": "v060",
-   "start": 136.43,
-   "end": 142.2,
+   "start": 134.56,
+   "end": 140.28,
    "scene": "stat",
    "params": {
     "img": "sa_night",
@@ -1933,8 +1933,8 @@
   },
   {
    "id": "v061",
-   "start": 142.2,
-   "end": 147.13,
+   "start": 140.28,
+   "end": 145.5,
    "scene": "photo",
    "params": {
     "img": "planalto",
@@ -1969,8 +1969,8 @@
   },
   {
    "id": "v062",
-   "start": 147.13,
-   "end": 148.89,
+   "start": 145.5,
+   "end": 147.13,
    "scene": "card",
    "params": {
     "img": "brasilia",
@@ -1999,8 +1999,8 @@
   },
   {
    "id": "v063",
-   "start": 148.89,
-   "end": 150.48,
+   "start": 147.13,
+   "end": 148.68,
    "scene": "slam",
    "params": {
     "s": "¿FÁCIL?",
@@ -2020,8 +2020,8 @@
   },
   {
    "id": "v064",
-   "start": 150.48,
-   "end": 152.59,
+   "start": 148.68,
+   "end": 150.81,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2066,8 +2066,8 @@
   },
   {
    "id": "v065",
-   "start": 152.59,
-   "end": 155.41,
+   "start": 150.81,
+   "end": 153.66,
    "scene": "photo",
    "params": {
     "img": "saopaulo",
@@ -2097,8 +2097,8 @@
   },
   {
    "id": "v066",
-   "start": 155.41,
-   "end": 157.33,
+   "start": 153.66,
+   "end": 155.54,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2142,8 +2142,8 @@
   },
   {
    "id": "v067",
-   "start": 157.33,
-   "end": 160.76,
+   "start": 155.54,
+   "end": 158.86,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2205,8 +2205,8 @@
   },
   {
    "id": "v068",
-   "start": 160.76,
-   "end": 165.1,
+   "start": 158.86,
+   "end": 163.29,
    "scene": "photo",
    "params": {
     "img": "rio",
@@ -2241,8 +2241,8 @@
   },
   {
    "id": "v069",
-   "start": 165.1,
-   "end": 169.37,
+   "start": 163.29,
+   "end": 167.69,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2293,8 +2293,8 @@
   },
   {
    "id": "v070",
-   "start": 169.37,
-   "end": 173.59,
+   "start": 167.69,
+   "end": 171.84,
    "scene": "photo",
    "params": {
     "img": "brasilia",
@@ -2330,8 +2330,8 @@
   },
   {
    "id": "v071",
-   "start": 173.59,
-   "end": 179.0,
+   "start": 171.84,
+   "end": 177.4,
    "scene": "stat",
    "params": {
     "img": "brasilia",
@@ -2366,8 +2366,8 @@
   },
   {
    "id": "v072",
-   "start": 179.0,
-   "end": 181.13,
+   "start": 177.4,
+   "end": 179.46,
    "scene": "photo",
    "params": {
     "img": "brasilia",
@@ -2401,8 +2401,8 @@
   },
   {
    "id": "v073",
-   "start": 181.13,
-   "end": 181.13,
+   "start": 179.46,
+   "end": 182.43,
    "scene": "slam",
    "params": {
     "s": "UNA CAPITAL NUEVA",
@@ -2423,8 +2423,8 @@
   },
   {
    "id": "v074",
-   "start": 181.13,
-   "end": 188.6,
+   "start": 182.43,
+   "end": 186.83,
    "scene": "mapHi",
    "params": {
     "pins": [
@@ -2475,8 +2475,8 @@
   },
   {
    "id": "v075",
-   "start": 188.6,
-   "end": 190.54,
+   "start": 186.83,
+   "end": 188.67,
    "scene": "photo",
    "params": {
     "img": "iguazu",
@@ -2507,8 +2507,8 @@
   },
   {
    "id": "v076",
-   "start": 190.54,
-   "end": 193.19,
+   "start": 188.67,
+   "end": 191.32,
    "scene": "slam",
    "params": {
     "s": "DE TODOS",
@@ -2529,8 +2529,8 @@
   },
   {
    "id": "v077",
-   "start": 193.19,
-   "end": 195.75,
+   "start": 191.32,
+   "end": 193.77,
    "scene": "folder",
    "params": {
     "z0": 1.0,
@@ -2555,8 +2555,8 @@
   },
   {
    "id": "v078",
-   "start": 195.75,
-   "end": 198.78,
+   "start": 193.77,
+   "end": 196.83,
    "scene": "card",
    "params": {
     "img": "machupicchu",
@@ -2585,8 +2585,8 @@
   },
   {
    "id": "v079",
-   "start": 198.78,
-   "end": 199.91,
+   "start": 196.83,
+   "end": 197.86,
    "scene": "slam",
    "params": {
     "s": "LA TRAMPA",
@@ -2605,8 +2605,8 @@
   },
   {
    "id": "v080",
-   "start": 199.91,
-   "end": 204.51,
+   "start": 197.86,
+   "end": 202.46,
    "scene": "langMap",
    "params": {
     "scene": "langMap"
@@ -2632,8 +2632,8 @@
   },
   {
    "id": "v081",
-   "start": 204.51,
-   "end": 207.96,
+   "start": 202.46,
+   "end": 205.86,
    "scene": "people",
    "params": {
     "solo": 1,
@@ -2645,8 +2645,8 @@
   },
   {
    "id": "v082",
-   "start": 207.96,
-   "end": 214.09,
+   "start": 205.86,
+   "end": 212.0,
    "scene": "mapHi",
    "params": {
     "pins": [
@@ -2718,8 +2718,8 @@
   },
   {
    "id": "v083",
-   "start": 214.09,
-   "end": 217.3,
+   "start": 212.0,
+   "end": 215.13,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2753,8 +2753,8 @@
   },
   {
    "id": "v084",
-   "start": 217.3,
-   "end": 219.76,
+   "start": 215.13,
+   "end": 217.65,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -2792,8 +2792,8 @@
   },
   {
    "id": "v085",
-   "start": 219.76,
-   "end": 222.78,
+   "start": 217.65,
+   "end": 220.67,
    "scene": "photo",
    "params": {
     "img": "unasur",
@@ -2827,8 +2827,8 @@
   },
   {
    "id": "v086",
-   "start": 222.78,
-   "end": 225.31,
+   "start": 220.67,
+   "end": 223.2,
    "scene": "lang",
    "params": {
     "scene": "lang"
@@ -2845,8 +2845,8 @@
   },
   {
    "id": "v087",
-   "start": 225.31,
-   "end": 229.93,
+   "start": 223.2,
+   "end": 227.79,
    "scene": "mapHi",
    "params": {
     "pins": [
@@ -2901,8 +2901,8 @@
   },
   {
    "id": "v088",
-   "start": 229.93,
-   "end": 235.37,
+   "start": 227.79,
+   "end": 233.27,
    "scene": "slam",
    "params": {
     "s": "HOLA ≈ OLÁ",
@@ -2923,8 +2923,8 @@
   },
   {
    "id": "v089",
-   "start": 235.37,
-   "end": 241.87,
+   "start": 233.27,
+   "end": 239.8,
    "scene": "vote",
    "params": {
     "scene": "vote"
@@ -2945,8 +2945,8 @@
   },
   {
    "id": "v090",
-   "start": 241.87,
-   "end": 244.72,
+   "start": 239.8,
+   "end": 242.59,
    "scene": "vote",
    "params": {
     "ask": 0.2,
@@ -2964,8 +2964,8 @@
   },
   {
    "id": "v091",
-   "start": 244.72,
-   "end": 248.28,
+   "start": 242.59,
+   "end": 245.85,
    "scene": "slam",
    "params": {
     "s": "¿Y YO?",
@@ -2985,8 +2985,8 @@
   },
   {
    "id": "v092",
-   "start": 248.28,
-   "end": 250.52,
+   "start": 245.85,
+   "end": 248.06,
    "scene": "card",
    "params": {
     "img": "saopaulo",
@@ -3015,8 +3015,8 @@
   },
   {
    "id": "v093",
-   "start": 250.52,
-   "end": 253.8,
+   "start": 248.06,
+   "end": 251.35,
    "scene": "people",
    "params": {
     "solo": 1,
@@ -3028,8 +3028,8 @@
   },
   {
    "id": "v094",
-   "start": 253.8,
-   "end": 254.5,
+   "start": 251.35,
+   "end": 252.08,
    "scene": "slam",
    "params": {
     "s": "EL DINERO.",
@@ -3049,8 +3049,8 @@
   },
   {
    "id": "v095",
-   "start": 254.5,
-   "end": 261.64,
+   "start": 252.08,
+   "end": 258.67,
    "scene": "currencies",
    "params": {
     "ecu": 9.0,
@@ -3097,8 +3097,8 @@
   },
   {
    "id": "v096",
-   "start": 261.64,
-   "end": 266.54,
+   "start": 258.67,
+   "end": 263.33,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -3135,8 +3135,8 @@
   },
   {
    "id": "v097",
-   "start": 266.54,
-   "end": 271.34,
+   "start": 263.33,
+   "end": 267.92,
    "scene": "photo",
    "params": {
     "img": "bsas",
@@ -3174,8 +3174,8 @@
   },
   {
    "id": "v098",
-   "start": 271.34,
-   "end": 278.76,
+   "start": 267.92,
+   "end": 275.22,
    "scene": "inflation",
    "params": {
     "scene": "inflation"
@@ -3192,8 +3192,8 @@
   },
   {
    "id": "v099",
-   "start": 278.76,
-   "end": 281.22,
+   "start": 275.22,
+   "end": 277.62,
    "scene": "inflation",
    "params": {
     "peru": 0.1,
@@ -3213,8 +3213,8 @@
   },
   {
    "id": "v100",
-   "start": 281.22,
-   "end": 283.39,
+   "start": 277.62,
+   "end": 279.8,
    "scene": "slam",
    "params": {
     "s": "¿QUÉ PASA?",
@@ -3233,8 +3233,8 @@
   },
   {
    "id": "v101",
-   "start": 283.39,
-   "end": 285.54,
+   "start": 279.8,
+   "end": 281.84,
    "scene": "photo",
    "params": {
     "img": "unasur",
@@ -3268,8 +3268,8 @@
   },
   {
    "id": "v102",
-   "start": 285.54,
-   "end": 289.33,
+   "start": 281.84,
+   "end": 285.61,
    "scene": "bars",
    "params": {
     "title": "MISMA MONEDA (EURO), DISTINTA ECONOMÍA · PIB POR PERSONA 2010",
@@ -3314,8 +3314,8 @@
   },
   {
    "id": "v103",
-   "start": 289.33,
-   "end": 295.93,
+   "start": 285.61,
+   "end": 292.16,
    "scene": "slam",
    "params": {
     "s": "GRECIA, 2010",
@@ -3345,8 +3345,8 @@
   },
   {
    "id": "v104",
-   "start": 295.93,
-   "end": 299.48,
+   "start": 292.16,
+   "end": 295.73,
    "scene": "stat",
    "params": {
     "img": "earth_limb",
@@ -3374,8 +3374,8 @@
   },
   {
    "id": "v105",
-   "start": 299.48,
-   "end": 301.96,
+   "start": 295.73,
+   "end": 298.2,
    "scene": "slam",
    "params": {
     "s": "NO ES FICCIÓN",
@@ -3398,8 +3398,8 @@
   },
   {
    "id": "v106",
-   "start": 301.96,
-   "end": 308.13,
+   "start": 298.2,
+   "end": 304.31,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -3435,8 +3435,8 @@
   },
   {
    "id": "v107",
-   "start": 308.13,
-   "end": 310.02,
+   "start": 304.31,
+   "end": 306.17,
    "scene": "coin",
    "params": {
     "sym": "SUR",
@@ -3461,8 +3461,8 @@
   },
   {
    "id": "v108",
-   "start": 310.02,
-   "end": 311.26,
+   "start": 306.17,
+   "end": 307.47,
    "scene": "coin",
    "params": {
     "sym": "SUR",
@@ -3484,8 +3484,8 @@
   },
   {
    "id": "v109",
-   "start": 311.26,
-   "end": 319.33,
+   "start": 307.47,
+   "end": 315.17,
    "scene": "steps",
    "params": {
     "title": "TU DECISIÓN",
@@ -3496,11 +3496,11 @@
      ],
      [
       "LAS ECONOMÍAS SE PARECEN",
-      4.810000000000002
+      4.7099999999999795
      ],
      [
       "2 · MONEDA ÚNICA",
-      5.610000000000002
+      5.509999999999979
      ]
     ],
     "scene": "steps"
@@ -3518,7 +3518,7 @@
      "gain": -8
     },
     {
-     "at": 4.810000000000002,
+     "at": 4.7099999999999795,
      "name": "pop",
      "gain": -8
     }
@@ -3526,8 +3526,8 @@
   },
   {
    "id": "v110",
-   "start": 319.33,
-   "end": 322.19,
+   "start": 315.17,
+   "end": 317.88,
    "scene": "photo",
    "params": {
     "img": "machupicchu",
@@ -3561,8 +3561,8 @@
   },
   {
    "id": "v111",
-   "start": 322.19,
-   "end": 325.41,
+   "start": 317.88,
+   "end": 321.13,
    "scene": "card",
    "params": {
     "img": "maracana",
@@ -3591,8 +3591,8 @@
   },
   {
    "id": "v112",
-   "start": 325.41,
-   "end": 329.06,
+   "start": 321.13,
+   "end": 324.78,
    "scene": "photo",
    "params": {
     "img": "maracana",
@@ -3623,8 +3623,8 @@
   },
   {
    "id": "v113",
-   "start": 329.06,
-   "end": 331.3,
+   "start": 324.78,
+   "end": 326.85,
    "scene": "slam",
    "params": {
     "s": "LA SELECCIÓN",
@@ -3644,13 +3644,13 @@
   },
   {
    "id": "v114",
-   "start": 331.3,
-   "end": 335.09,
+   "start": 326.85,
+   "end": 330.82,
    "scene": "jersey",
    "params": {
     "br": 0.2,
-    "ar": 1.8700000000000045,
-    "uy": 2.8899999999999864,
+    "ar": 1.919999999999959,
+    "uy": 3.0399999999999636,
     "scene": "jersey"
    },
    "bars": "none",
@@ -3666,12 +3666,12 @@
      "gain": -8
     },
     {
-     "at": 1.8700000000000045,
+     "at": 1.919999999999959,
      "name": "pop",
      "gain": -8
     },
     {
-     "at": 2.8899999999999864,
+     "at": 3.0399999999999636,
      "name": "pop",
      "gain": -8
     }
@@ -3679,8 +3679,8 @@
   },
   {
    "id": "v115",
-   "start": 335.09,
-   "end": 340.7,
+   "start": 330.82,
+   "end": 336.3,
    "scene": "jersey",
    "params": {
     "br": -1,
@@ -3702,8 +3702,8 @@
   },
   {
    "id": "v116",
-   "start": 340.7,
-   "end": 343.57,
+   "start": 336.3,
+   "end": 339.0,
    "scene": "slam",
    "params": {
     "s": "PERO…",
@@ -3726,8 +3726,8 @@
   },
   {
    "id": "v117",
-   "start": 343.57,
-   "end": 346.33,
+   "start": 339.0,
+   "end": 341.8,
    "scene": "slots",
    "params": {
     "scene": "slots"
@@ -3744,8 +3744,8 @@
   },
   {
    "id": "v118",
-   "start": 346.33,
-   "end": 348.98,
+   "start": 341.8,
+   "end": 344.21,
    "scene": "slots",
    "params": {
     "one": 0.4,
@@ -3763,8 +3763,8 @@
   },
   {
    "id": "v119",
-   "start": 348.98,
-   "end": 355.74,
+   "start": 344.21,
+   "end": 350.25,
    "scene": "slots",
    "params": {
     "one": 0.0,
@@ -3784,8 +3784,8 @@
   },
   {
    "id": "v120",
-   "start": 355.74,
-   "end": 358.85,
+   "start": 350.25,
+   "end": 353.42,
    "scene": "versus",
    "params": {
     "text": "SE ACABÓ",
@@ -3808,8 +3808,8 @@
   },
   {
    "id": "v121",
-   "start": 358.85,
-   "end": 360.26,
+   "start": 353.42,
+   "end": 354.83,
    "scene": "slam",
    "params": {
     "s": "COPA AMÉRICA",
@@ -3830,8 +3830,8 @@
   },
   {
    "id": "v122",
-   "start": 360.26,
-   "end": 364.75,
+   "start": 354.83,
+   "end": 359.2,
    "scene": "lineup",
    "params": {
     "field": 9,
@@ -3853,8 +3853,8 @@
   },
   {
    "id": "v123",
-   "start": 364.75,
-   "end": 370.09,
+   "start": 359.2,
+   "end": 364.05,
    "scene": "lineup",
    "params": {
     "field": 9,
@@ -3873,8 +3873,8 @@
   },
   {
    "id": "v124",
-   "start": 370.09,
-   "end": 376.89,
+   "start": 364.05,
+   "end": 370.88,
    "scene": "lineup",
    "params": {
     "field": 0.1,
@@ -3902,8 +3902,8 @@
   },
   {
    "id": "v125",
-   "start": 376.89,
-   "end": 379.5,
+   "start": 370.88,
+   "end": 373.46,
    "scene": "slam",
    "params": {
     "s": "EL MÁS FUERTE",
@@ -3928,8 +3928,8 @@
   },
   {
    "id": "v126",
-   "start": 379.5,
-   "end": 383.11,
+   "start": 373.46,
+   "end": 377.16,
    "scene": "photo",
    "params": {
     "img": "maracana",
@@ -3972,8 +3972,8 @@
   },
   {
    "id": "v127",
-   "start": 383.11,
-   "end": 383.72,
+   "start": 377.16,
+   "end": 377.76,
    "scene": "slam",
    "params": {
     "s": "LITERALMENTE.",
@@ -3992,8 +3992,8 @@
   },
   {
    "id": "v128",
-   "start": 383.72,
-   "end": 388.24,
+   "start": 377.76,
+   "end": 382.17,
    "scene": "steps",
    "params": {
     "title": "TU PRIMERA CRISIS DE GOBIERNO",
@@ -4008,7 +4008,7 @@
      ],
      [
       "UNA CONVOCATORIA",
-      3.2199999999999704,
+      3.1899999999999977,
       1
      ]
     ],
@@ -4032,7 +4032,7 @@
      "gain": -8
     },
     {
-     "at": 3.2199999999999704,
+     "at": 3.1899999999999977,
      "name": "impact",
      "gain": -8
     }
@@ -4040,8 +4040,8 @@
   },
   {
    "id": "v129",
-   "start": 388.24,
-   "end": 390.85,
+   "start": 382.17,
+   "end": 384.68,
    "scene": "card",
    "params": {
     "img": "bolivar",
@@ -4065,8 +4065,8 @@
   },
   {
    "id": "v130",
-   "start": 390.85,
-   "end": 397.15,
+   "start": 384.68,
+   "end": 391.14,
    "scene": "folder",
    "params": {
     "z0": 1.0,
@@ -4086,8 +4086,8 @@
   },
   {
    "id": "v131",
-   "start": 397.15,
-   "end": 398.87,
+   "start": 391.14,
+   "end": 392.55,
    "scene": "slam",
    "params": {
     "s": "YA SE INTENTÓ",
@@ -4107,8 +4107,8 @@
   },
   {
    "id": "v132",
-   "start": 398.87,
-   "end": 401.14,
+   "start": 392.55,
+   "end": 394.63,
    "scene": "slam",
    "params": {
     "s": "1819",
@@ -4132,8 +4132,8 @@
   },
   {
    "id": "v133",
-   "start": 401.14,
-   "end": 403.34,
+   "start": 394.63,
+   "end": 396.87,
    "scene": "bolivar",
    "params": {
     "name": 1,
@@ -4153,8 +4153,8 @@
   },
   {
    "id": "v134",
-   "start": 403.34,
-   "end": 409.89,
+   "start": 396.87,
+   "end": 403.31,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -4201,8 +4201,8 @@
   },
   {
    "id": "v135",
-   "start": 409.89,
-   "end": 417.2,
+   "start": 403.31,
+   "end": 410.99,
    "scene": "oldDoc",
    "params": {
     "title": "CONGRESO DE PANAMÁ",
@@ -4247,8 +4247,8 @@
   },
   {
    "id": "v136",
-   "start": 417.2,
-   "end": 421.5,
+   "start": 410.99,
+   "end": 415.33,
    "scene": "oldDoc",
    "params": {
     "title": "CONGRESO DE PANAMÁ",
@@ -4291,8 +4291,8 @@
   },
   {
    "id": "v137",
-   "start": 421.5,
-   "end": 427.26,
+   "start": 415.33,
+   "end": 421.03,
    "scene": "photo",
    "params": {
     "img": "bolivar",
@@ -4326,8 +4326,8 @@
   },
   {
    "id": "v138",
-   "start": 427.26,
-   "end": 429.15,
+   "start": 421.03,
+   "end": 422.96,
    "scene": "slam",
    "params": {
     "s": "CADA UNO QUERÍA MANDAR",
@@ -4347,8 +4347,8 @@
   },
   {
    "id": "v139",
-   "start": 429.15,
-   "end": 432.44,
+   "start": 422.96,
+   "end": 426.18,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -4391,8 +4391,8 @@
   },
   {
    "id": "v140",
-   "start": 432.44,
-   "end": 437.22,
+   "start": 426.18,
+   "end": 431.03,
    "scene": "bolivar",
    "params": {
     "quote": 1,
@@ -4423,8 +4423,8 @@
   },
   {
    "id": "v141",
-   "start": 437.22,
-   "end": 438.19,
+   "start": 431.03,
+   "end": 431.99,
    "scene": "slam",
    "params": {
     "s": "«HE ARADO EN EL MAR»",
@@ -4450,8 +4450,8 @@
   },
   {
    "id": "v142",
-   "start": 438.19,
-   "end": 441.44,
+   "start": 431.99,
+   "end": 435.05,
    "scene": "photo",
    "params": {
     "img": "brazil_coast",
@@ -4486,8 +4486,8 @@
   },
   {
    "id": "v143",
-   "start": 441.44,
-   "end": 442.91,
+   "start": 435.05,
+   "end": 436.46,
    "scene": "bolivar",
    "params": {
     "z0": 1.8,
@@ -4512,8 +4512,8 @@
   },
   {
    "id": "v144",
-   "start": 442.91,
-   "end": 448.33,
+   "start": 436.46,
+   "end": 442.38,
    "scene": "card",
    "params": {
     "img": "unasur",
@@ -4537,8 +4537,8 @@
   },
   {
    "id": "v145",
-   "start": 448.33,
-   "end": 452.21,
+   "start": 442.38,
+   "end": 446.19,
    "scene": "photo",
    "params": {
     "img": "unasur",
@@ -4569,8 +4569,8 @@
   },
   {
    "id": "v146",
-   "start": 452.21,
-   "end": 456.09,
+   "start": 446.19,
+   "end": 449.81,
    "scene": "steps",
    "params": {
     "title": "EL PLAN DE UNASUR",
@@ -4616,8 +4616,8 @@
   },
   {
    "id": "v147",
-   "start": 456.09,
-   "end": 460.94,
+   "start": 449.81,
+   "end": 454.8,
    "scene": "mapHi",
    "params": {
     "gone": [
@@ -4669,8 +4669,8 @@
   },
   {
    "id": "v148",
-   "start": 460.94,
-   "end": 462.61,
+   "start": 454.8,
+   "end": 456.49,
    "scene": "slam",
    "params": {
     "s": "ALGO SÍ QUEDÓ",
@@ -4694,8 +4694,8 @@
   },
   {
    "id": "v149",
-   "start": 462.61,
-   "end": 468.22,
+   "start": 456.49,
+   "end": 461.98,
    "scene": "mapHi",
    "params": {
     "hi": [
@@ -4735,8 +4735,8 @@
   },
   {
    "id": "v150",
-   "start": 468.22,
-   "end": 472.0,
+   "start": 461.98,
+   "end": 465.47,
    "scene": "slam",
    "params": {
     "s": "UNA SEMILLA",
@@ -4760,8 +4760,8 @@
   },
   {
    "id": "v151",
-   "start": 472.0,
-   "end": 477.48,
+   "start": 465.47,
+   "end": 470.94,
    "scene": "folder",
    "params": {
     "z0": 1.0,
@@ -4785,8 +4785,8 @@
   },
   {
    "id": "v152",
-   "start": 477.48,
-   "end": 482.56,
+   "start": 470.94,
+   "end": 475.71,
    "scene": "steps",
    "params": {
     "title": "EL PROBLEMA NUNCA FUE…",
@@ -4832,8 +4832,8 @@
   },
   {
    "id": "v153",
-   "start": 482.56,
-   "end": 484.74,
+   "start": 475.71,
+   "end": 477.87,
    "scene": "globe",
    "params": {
     "keys": [
@@ -4869,8 +4869,8 @@
   },
   {
    "id": "v154",
-   "start": 484.74,
-   "end": 487.93,
+   "start": 477.87,
+   "end": 481.06,
    "scene": "slam",
    "params": {
     "s": "¿QUIÉN MANDA?",
@@ -4890,8 +4890,8 @@
   },
   {
    "id": "v155",
-   "start": 487.93,
-   "end": 490.0,
+   "start": 481.06,
+   "end": 483.06,
    "scene": "slam",
    "params": {
     "s": "MI ELECCIÓN",
@@ -4914,8 +4914,8 @@
   },
   {
    "id": "v156",
-   "start": 490.0,
-   "end": 498.37,
+   "start": 483.06,
+   "end": 491.47,
    "scene": "steps",
    "params": {
     "title": "YO ELEGIRÍA UNIR… PASO A PASO",
@@ -4967,8 +4967,8 @@
   },
   {
    "id": "v157",
-   "start": 498.37,
-   "end": 500.81,
+   "start": 491.47,
+   "end": 493.93,
    "scene": "vote",
    "params": {
     "scene": "vote"
@@ -4983,8 +4983,8 @@
   },
   {
    "id": "v158",
-   "start": 500.81,
-   "end": 503.15,
+   "start": 493.93,
+   "end": 496.35,
    "scene": "versus",
    "params": {
     "text": "ESO NO SE TOCA",
@@ -5007,8 +5007,8 @@
   },
   {
    "id": "v159",
-   "start": 503.15,
-   "end": 505.56,
+   "start": 496.35,
+   "end": 498.8,
    "scene": "outro",
    "params": {
     "q": "¿UNIÓN O CADA UNO?",
@@ -5031,8 +5031,8 @@
   },
   {
    "id": "v160",
-   "start": 505.56,
-   "end": 509.02,
+   "start": 498.8,
+   "end": 502.19,
    "scene": "outro",
    "params": {
     "q": "¿QUÉ PAÍS SE SALDRÍA PRIMERO?",
@@ -5051,8 +5051,8 @@
   },
   {
    "id": "v161",
-   "start": 509.02,
-   "end": 513.2,
+   "start": 502.19,
+   "end": 506.1,
    "scene": "outro",
    "params": {
     "q": "SUSCRÍBETE Y GUÁRDALO",
@@ -5078,43 +5078,43 @@
  "music": [
   {
    "start": 0,
-   "end": 44.87,
+   "end": 44.74,
    "mood": "tension",
    "intensity": 0.7
   },
   {
-   "start": 44.87,
-   "end": 147.13,
+   "start": 44.74,
+   "end": 145.5,
    "mood": "epic",
    "intensity": 0.65
   },
   {
-   "start": 147.13,
-   "end": 248.28,
+   "start": 145.5,
+   "end": 245.85,
    "mood": "mystery",
    "intensity": 0.55
   },
   {
-   "start": 248.28,
-   "end": 322.19,
+   "start": 245.85,
+   "end": 317.88,
    "mood": "tension",
    "intensity": 0.55
   },
   {
-   "start": 322.19,
-   "end": 388.24,
+   "start": 317.88,
+   "end": 382.17,
    "mood": "triumph",
    "intensity": 0.6
   },
   {
-   "start": 388.24,
-   "end": 472.0,
+   "start": 382.17,
+   "end": 465.47,
    "mood": "sad",
    "intensity": 0.5
   },
   {
-   "start": 472.0,
-   "end": 513.2,
+   "start": 465.47,
+   "end": 506.1,
    "mood": "hopeful",
    "intensity": 0.55
   }
