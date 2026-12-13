@@ -4,8 +4,8 @@ import * as L from '/series/la-circular/metro.js';
 import * as Z from '/series/safe.js';
 const { W, H } = L;
 registerShot('s01', { kind: '3d',
-  init(K) { L.use(K); const S = L.world({ exposure: 0.95 }); S.cars[1].set(1); S.cars[2].set(0); S.rev.visible = true; S.rev.position.set(0.05, 0, -14.5); S.rev.neck.rotation.x = 0.3; S.rev.head.rotation.z = 0.25; S.rev.faceLight.intensity = 1.1; return S; },
-  draw(S, t) { S.cars[0].set(1, 1); S.tun.update(2, 42); S.dust.update(1); const c = S.stage.camera; c.fov = 34; c.updateProjectionMatrix(); c.position.set(0.55, 1.25, -8.6); c.lookAt(0.05, 1.75, -14.5); },
+  init(K) { L.use(K); const S = L.world({ exposure: 0.95 }); S.cars[1].set(1); S.cars[2].set(0); S.rev.visible = true; S.rev.position.set(0.05, 0, -13.4); S.rev.neck.rotation.x = 0.3; S.rev.head.rotation.z = 0.25; S.rev.faceLight.intensity = 1.1; return S; },
+  draw(S, t) { S.cars[0].set(1, 1); S.tun.update(2, 42); S.dust.update(1); const c = S.stage.camera; c.fov = 27; c.updateProjectionMatrix(); c.position.set(0.85, 1.3, -9.9); c.lookAt(0.0, 2.3, -13.4); },
   overlay(g) { const top = g.createLinearGradient(0, 0, 0, 900); top.addColorStop(0, 'rgba(0,0,0,.85)'); top.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = top; g.fillRect(0, 0, W, 900);
     const bot = g.createLinearGradient(0, 1150, 0, H); bot.addColorStop(0, 'rgba(0,0,0,0)'); bot.addColorStop(1, 'rgba(0,0,0,.9)'); g.fillStyle = bot; g.fillRect(0, 1150, W, H - 1150);
     L.look(g, 0, { vig: 0.6, grain: 0.05 });
