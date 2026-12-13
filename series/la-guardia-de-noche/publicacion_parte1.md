@@ -51,4 +51,4 @@ Licencia: Creative Commons: By Attribution 4.0 — http://creativecommons.org/li
 **Comentario fijado:** 🅰️ Te das la vuelta  ·  🅱️ Te quedas quieto. Responde con A o B 👇 (la Parte 2 sigue la opción ganadora)
 
 **Portada:** en la app elige el fotograma del 1:12–1:14 (maniquí con uniforme y círculo rojo).
-**Ajustes:** Contenido alterado o sintético = Sí (escenas animadas generadas). Público: «No es para niños». Categoría: Entretenimiento.
+**Ajustes:** Contenido alterado o sintético = No hace falta marcarlo (es animación claramente ficticia). Público: «No es para niños». Categoría: Entretenimiento.
