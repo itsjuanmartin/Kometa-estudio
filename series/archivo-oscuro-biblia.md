@@ -38,7 +38,7 @@ Conclusiones:
 7. **Cierre (112–116 s):** "Te leo en los comentarios. Sígueme para ver cómo sigue."
 
 Reglas de escritura:
-- Frases cortas, presente, "tú". Español de España ("móvil", "chaval", "andén").
+- Frases cortas, presente, "tú". **Español neutro latino** desde la Serie 2 (decisión del usuario): «celular», «muchacho», «estacionamiento», tú/ustedes, nunca «vosotros».
 - Un dato concreto por frase (01:34, "once vueltas", "tres asientos").
 - Nada de gore. El miedo viene de lo que no se ve.
 - Cada parte empieza resumiendo en una frase la opción ganadora: "Saltaste al andén…".

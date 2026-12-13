@@ -1,0 +1,177 @@
+LA GUARDIA DE NOCHE — GUION PARA ELEVENLABS (español neutro)
+
+LO ÚNICO QUE TIENES QUE HACER:
+1. Elige UNA voz de hombre, latina neutra, grave (la misma para toda la serie).
+2. Copia el bloque de UNA parte (desde «PARTE N» hasta la línea de guiones), pégalo y dale Generate.
+3. Descarga el MP3 y mándamelo. Un audio por parte. Nada más.
+   Yo separo las frases, le pongo el efecto de radio a Central, cambio un poco la voz de Ramírez
+   y en las partes 2, 3 y 4 corto la frase A o B según lo que gane en la votación.
+   (Las líneas que empiezan con «PARTE» no las pegues.)
+
+Ajustes: Multilingual v2 · Stability 40 · Similarity 75 · Style 20 · Speed 1.05
+
+==================================================================
+PARTE 1
+==================================================================
+Imagina que es tu primera noche como guardia de seguridad en un centro comercial… y alguien está cambiando de lugar los maniquíes.
+
+Diez de la noche. Bajan las cortinas metálicas. Adentro solo quedan tú… y Ramírez, un guardia de sesenta años que lleva treinta haciendo este turno.
+
+Y el radio se enciende solo.
+
+«Central a Galerías Aurora. Esta noche se aplica el protocolo nocturno. Tres reglas.»
+
+«Uno: cada hora, cuenta los maniquíes de la cámara siete. Son doce. Siempre doce.»
+
+«Dos: si suena la música ambiental, no te muevas hasta que termine la canción.»
+
+«Tres: nadie entra después del cierre. Nadie. Aunque traiga uniforme.»
+
+Ramírez ni se inmuta. Te pasa un café:
+
+«Tú cumple las reglas y vas a llegar a jubilarte… como yo.»
+
+Once de la noche: doce maniquíes. Doce y media: doce. A la una cuentas otra vez… y hay trece.
+
+El que sobra está mirando hacia la pared. Ramírez agarra la linterna:
+
+«Tú no te muevas de aquí.»
+
+En la cámara siete lo ves llegar. Le toca el hombro… y la imagen se congela.
+
+Cuando vuelve la imagen, no hay trece maniquíes. Hay catorce. Y uno trae uniforme de guardia.
+
+Te vibra el celular. Es tu hermana: «¿Quién es el que está detrás de ti en la foto que me acabas de mandar?»
+
+Tú no mandaste ninguna foto. Pero ahí está, enviada desde tu celular: tú, de espaldas, mirando las cámaras. Y detrás, algo muy alto… con una etiqueta de precio en lugar de cara.
+
+Y justo en ese momento… empieza a sonar la música ambiental.
+
+La canción dura tres minutos. ¿Qué haces?
+
+A: rompes la regla dos y te das la vuelta. B: te quedas quieto hasta que termine… con eso a tu espalda.
+
+Elige en los comentarios. En la parte dos vas a ver qué le pasó de verdad a Ramírez.
+------------------------------------------------------------------
+
+==================================================================
+PARTE 2
+==================================================================
+A. Te diste la vuelta… y no había nadie. Solo el café de Ramírez, todavía caliente.
+
+B. Te quedaste quieto. Tres minutos sintiendo una respiración fría en la nuca.
+
+Cuando termina la canción, sientes algo en el hombro. Una etiqueta de precio, cosida a tu uniforme. Dice «Reservado». Y abajo, una hora: las cinco.
+
+Son las dos y cuarto. Te quedan dos horas con cuarenta y cinco minutos.
+
+Tomas la linterna y subes al segundo piso. A la cámara siete.
+
+Los catorce maniquíes están ahí, en círculo, mirando hacia adentro. En el centro, el del uniforme.
+
+En la placa dice «Ramírez». Y en la muñeca trae su reloj… todavía funcionando.
+
+Tiene una etiqueta como la tuya. «Reservado. Una en punto.»
+
+Entonces, el radio:
+
+«Central a Galerías Aurora. ¿Cuántos guardias tienen esta noche?»
+
+«Dos. Ramírez y yo.»
+
+«Muchacho… Ramírez desapareció en este edificio en mil novecientos noventa y cuatro.»
+
+Y desde la escalera, alguien te llama:
+
+«¡Muchacho! ¿Qué haces aquí arriba? Te dije que no te movieras.»
+
+Es Ramírez. Con su café. Sin etiqueta.
+
+Detrás de él, la escalera eléctrica se enciende sola. Y algo muy alto empieza a bajar.
+
+«Sé cómo salir antes de las cinco. Pero tienes que venir conmigo. Ya.»
+
+Te vibra el celular. Tu hermana: «Estoy en el estacionamiento. No contestabas. Voy por ti.»
+
+¿Qué haces? A: te vas con Ramírez, aunque Central dice que lleva treinta años desaparecido. B: te sueltas y corres a la entrada, a avisarle a tu hermana.
+
+Elige en los comentarios. En la parte tres descubres qué hay en la bodega… y por qué tu hermana no debió venir.
+------------------------------------------------------------------
+
+==================================================================
+PARTE 3
+==================================================================
+A. Te fuiste con Ramírez. Y te llevó a un lugar que no aparece en ningún plano: la bodega del sótano.
+
+B. Corriste hacia la entrada. Pero todos los pasillos terminaban en la misma puerta: la de la bodega.
+
+Adentro hay cajas hasta el techo. Cada una con un nombre y una fecha. Julián, noventa y siete. Sonia, dos mil ocho. Andrés, dos mil diecinueve.
+
+Abres una. Adentro hay un uniforme de guardia, doblado. Y una etiqueta: «Vendido».
+
+Al fondo hay una caja nueva, todavía abierta. Tiene tu nombre. Y la fecha de hoy.
+
+Y todos esos nombres tienen algo en común: su primera noche… la hicieron con Ramírez.
+
+Ramírez enciende un cigarro y por fin te lo cuenta:
+
+«Cada noche alguien arma la vitrina. Necesita trece maniquíes. Y los maniquíes… somos nosotros.»
+
+«Le decimos el Encargado. Si te pone etiqueta, a esa hora te quedas quieto. Para siempre. Yo llevo treinta años esquivando la mía.»
+
+Son las tres y cuarenta. Te queda una hora con veinte.
+
+Te vibra el celular. Tu hermana: «Estoy en la puerta de la zona de carga. Hay un señor muy alto en el estacionamiento. Me está mirando. ¿Es tu compañero?»
+
+En la cámara dos la ves. Está sola junto a la cortina metálica. Y entre los autos, algo alto avanza cada vez que ella mira el celular.
+
+Veinte metros. Ella mira el celular. Doce.
+
+«Regla tres. Si abres, entra ella… y entra lo que la sigue.»
+
+Tu hermana golpea la cortina con la palma. Cinco metros.
+
+¿Qué haces? A: abres la cortina y rompes la regla tres. B: la dejas afuera y le dices que corra al auto… con eso a cinco metros.
+
+Elige en los comentarios. La parte cuatro es el final… y no todos salen a las cinco.
+------------------------------------------------------------------
+
+==================================================================
+PARTE 4 (FINAL)
+==================================================================
+A. Abriste. Tu hermana entró corriendo… pero la cortina tardó un segundo de más en bajar.
+
+B. La dejaste afuera. Y en la cámara dos, el auto de tu hermana se quedó con las luces encendidas… y vacío.
+
+Cuatro y media. La encuentras en el segundo piso, dentro del círculo de maniquíes. En el abrigo trae una etiqueta como la tuya. «Reservado. Las cinco.»
+
+Ramírez se acerca y te dice en voz baja:
+
+«Las etiquetas se pueden cambiar de lugar. A quien se la pongas… se queda por ti.»
+
+Diez para las cinco. Y vuelve a sonar la música ambiental.
+
+Regla dos: no te muevas. Pero él no se queda quieto. Va de maniquí en maniquí… acercándose.
+
+Miras a tu hermana. Miras su etiqueta. Miras a Ramírez.
+
+Ramírez se quita la gorra:
+
+«Denme las suyas. Llevo treinta años esquivando la mía… y ya me cansé.»
+
+Te arranca tu etiqueta. Le arranca la suya a tu hermana. Y se las pega en el pecho.
+
+Un minuto para las cinco. El Encargado se detiene frente a él. Le acomoda los brazos. Le gira la cabeza hacia la vitrina…
+
+Y a las cinco en punto, Ramírez se queda quieto.
+
+Suben las cortinas. Entra el personal de limpieza. Tu hermana y tú salen sin mirar atrás.
+
+Un año después, el guardia veterano eres tú. Esta noche empieza un muchacho nuevo.
+
+Le pasas un café y sonríes: «Tú cumple las reglas y vas a llegar a jubilarte… como yo.»
+
+Y en la vitrina de la entrada, un maniquí con uniforme de guardia… te saluda.
+
+¿Te lo esperabas? Cuéntame qué habrías hecho tú. Y sígueme: la próxima historia empieza mañana.
+------------------------------------------------------------------
