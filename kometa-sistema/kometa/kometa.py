@@ -359,8 +359,13 @@ def render(spec_path):
             if tw > SAFE['maxw']: f = font('sub', int(88 * SAFE['maxw'] / tw)); widths = [f.getlength(ws[j]) for j in ch]; sp = f.getlength(' '); tw = sum(widths) + sp * (len(ch) - 1)
             x = SAFE['cx'] - tw / 2; ysub = 520 if heads[k] is None else 1440 - 40
             for j, wd in zip(ch, widths):
-                col = hexrgb(S['hi']) if j == cur else ((255, 255, 255) if j < cur else (200, 204, 212))
-                d.text((x, ysub), ws[j], font=f, fill=col, anchor='lm', stroke_width=7, stroke_fill=(0, 0, 0)); x += wd + sp
+                clean = ''.join(ch_ for ch_ in ws[j] if ch_.isalnum())
+                if j == cur and len(clean) >= 5:   # palabra clave: caja blanca con letras negras (formato en tendencia)
+                    d.rounded_rectangle([x - 12, ysub - f.size * .62, x + wd + 12, ysub + f.size * .62], 14, fill=(255, 255, 255)); d.text((x, ysub), ws[j], font=f, fill=(12, 12, 16), anchor='lm')
+                else:
+                    col = hexrgb(S['hi']) if j == cur else ((255, 255, 255) if j < cur else (200, 204, 212))
+                    d.text((x, ysub), ws[j], font=f, fill=col, anchor='lm', stroke_width=7, stroke_fill=(0, 0, 0))
+                x += wd + sp
         else:
             ct = t - ends[-1]; d = ImageDraw.Draw(frame); kk = ease_back(ct / .4)
             if kk > 0:
