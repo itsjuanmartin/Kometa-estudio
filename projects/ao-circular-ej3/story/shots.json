@@ -1,0 +1,86 @@
+{
+ "title": "LA CIRCULAR ej3",
+ "duration": 34.5,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 2.8,
+   "params": {
+    "scene": "despierta"
+   }
+  },
+  {
+   "id": "s02",
+   "start": 2.8,
+   "end": 5.8,
+   "params": {
+    "scene": "ventana"
+   }
+  },
+  {
+   "id": "s03",
+   "start": 5.8,
+   "end": 9.2,
+   "params": {
+    "scene": "megafonia"
+   }
+  },
+  {
+   "id": "s04",
+   "start": 9.2,
+   "end": 12.6,
+   "params": {
+    "scene": "movil"
+   }
+  },
+  {
+   "id": "s05",
+   "start": 12.6,
+   "end": 16.2,
+   "params": {
+    "scene": "pasajeros"
+   }
+  },
+  {
+   "id": "s06",
+   "start": 16.2,
+   "end": 19.6,
+   "params": {
+    "scene": "estaciones"
+   }
+  },
+  {
+   "id": "s07",
+   "start": 19.6,
+   "end": 23.6,
+   "params": {
+    "scene": "revisor"
+   }
+  },
+  {
+   "id": "s08",
+   "start": 23.6,
+   "end": 27.4,
+   "params": {
+    "scene": "clac"
+   }
+  },
+  {
+   "id": "s09",
+   "start": 27.4,
+   "end": 30.6,
+   "params": {
+    "scene": "amparo"
+   }
+  },
+  {
+   "id": "s10",
+   "start": 30.6,
+   "end": 34.5,
+   "params": {
+    "scene": "replay"
+   }
+  }
+ ]
+}

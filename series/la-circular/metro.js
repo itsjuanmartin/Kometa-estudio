@@ -191,7 +191,13 @@ export function tunnel() {
   const g = new THREE.Group(); const mm = new THREE.MeshBasicMaterial({ color: '#ffb35a' }); const items = [];
   for (const s of [-1, 1]) { g.add(bx(0.3, 4.5, 400, '#15161a', s * 3.0, 1.0, -100));
     for (let k = 0; k < 14; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.9), mm); b.position.set(s * 2.75, 1.55 + s * 0.1, 0); g.add(b); items.push({ b, off: k * 5 + (s > 0 ? 2.3 : 0) }); } }
-  g.update = (t, speed = 38) => { for (const it of items) it.b.position.z = 15 - (((t * speed + it.off) % 70) + 70) % 70; };
+  // andén iluminado y vacío que pasa a toda velocidad por las ventanillas de la izquierda
+  const plat = new THREE.Group(); g.add(plat); const pm = new THREE.MeshStandardMaterial({ map: tilesTex(), emissive: new THREE.Color('#fff4e0'), emissiveMap: tilesTex(), emissiveIntensity: 0.9 });
+  plat.add(bx(0.1, 3.2, 34, pm, -2.85, 1.2, 0)); plat.add(bx(1.3, 0.1, 34, '#8a8780', -2.2, -0.02, 0));
+  for (let k = -3; k <= 3; k++) plat.add(bx(0.3, 3, 0.3, '#d8d2c4', -2.5, 1.4, k * 5));
+  const pl = new THREE.PointLight('#fff0d8', 0, 10, 1.4); pl.position.set(-2.3, 2, 0); plat.add(pl); plat.visible = false;
+  g.update = (t, speed = 38, plats = []) => { for (const it of items) it.b.position.z = 15 - (((t * speed + it.off) % 70) + 70) % 70;
+    plat.visible = false; pl.intensity = 0; for (const at of plats) { const z = 45 - (t - at) * 55; if (z > -60 && z < 45) { plat.visible = true; plat.position.z = z; pl.intensity = 12; } } };
   return g;
 }
 
@@ -315,3 +321,86 @@ export function abCards(g, t, A, B, o = {}) {
   card(1400 + bob(1.5), k2, '#ff2e3e', 'rgba(255,46,62,.7)', 'B', B[0], B[1], B[2]);
   if (o.timer) { const p = clamp(1 - (t - 0.6) / o.timer); g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(140, 1720, 800, 14); g.fillStyle = p < 0.3 ? '#ff2e3e' : '#fff'; g.fillRect(140, 1720, 800 * p, 14); }
 }
+
+
+// ---------- iPhone con WhatsApp (modo oscuro) ----------
+export const WA = { bg: '#0b141a', bar: '#1f2c34', inBub: '#1f2c34', outBub: '#005c4b', green: '#00a884', grey: '#8696a0', text: '#e9edef', tick: '#53bdeb' };
+// iphone({ onDraw(g,w,h) }) -> grupo 3D (pantalla con CanvasTexture que se repinta en .paint())
+export function iphone(o = {}) {
+  const g = new THREE.Group(); const cv = document.createElement('canvas'); cv.width = 430; cv.height = 900; const st = new THREE.CanvasTexture(cv); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
+  const frame = T.mat(o.color || '#3a3a3e', { metalness: 0.85, roughness: 0.25 });
+  g.add(new THREE.Mesh(new RoundedBoxGeometry(0.0716, 0.1476, 0.0083, 4, 0.009), frame));
+  const glass = new THREE.Mesh(new RoundedBoxGeometry(0.0696, 0.1456, 0.0006, 4, 0.0003), T.mat('#050505', { roughness: 0.1 })); glass.position.z = 0.0041; g.add(glass);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.0672, 0.1432), new THREE.MeshBasicMaterial({ map: st, toneMapped: false })); scr.position.z = 0.00445; g.add(scr);
+  for (const [y, h] of [[0.035, 0.008], [0.022, 0.014], [0.005, 0.014]]) g.add(rb(0.002, h, 0.004, frame, -0.0365, y, 0, 0.0008));
+  g.add(rb(0.002, 0.022, 0.004, frame, 0.0365, 0.02, 0, 0.0008));
+  g.paint = (fn) => { const c = cv.getContext('2d'); c.save(); c.beginPath(); c.roundRect(0, 0, 430, 900, 58); c.clip(); fn(c, 430, 900); c.restore(); c.fillStyle = '#000'; c.beginPath(); c.roundRect(150, 22, 130, 38, 19); c.fill(); st.needsUpdate = true; };
+  return g;
+}
+function iosBar(c, w, time = '01:34', batt = 12, dark = true) { c.fillStyle = dark ? '#fff' : '#000'; c.font = '700 26px -apple-system, Helvetica, sans-serif'; c.textAlign = 'left'; c.fillText(time, 48, 52);
+  c.textAlign = 'right'; c.font = '700 20px sans-serif'; c.fillText(`${batt}`, w - 46, 50); c.strokeStyle = c.fillStyle; c.lineWidth = 2; c.strokeRect(w - 106, 33, 38, 20); c.fillStyle = batt < 20 ? '#ff453a' : c.fillStyle; c.fillRect(w - 103, 36, 32 * batt / 100, 14);
+  c.fillStyle = dark ? '#fff' : '#000'; for (let i = 0; i < 4; i++) c.fillRect(w - 170 + i * 9, 50 - (i + 1) * 4.5, 6, (i + 1) * 4.5); }
+const waIcon = (c, x, y, s) => { c.fillStyle = WA.green; c.beginPath(); c.roundRect(x, y, s, s, s * 0.24); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x + s / 2, y + s / 2 - 1, s * 0.3, 0, 7); c.fill(); c.beginPath(); c.moveTo(x + s * 0.28, y + s * 0.78); c.lineTo(x + s * 0.34, y + s * 0.6); c.lineTo(x + s * 0.45, y + s * 0.7); c.fill(); c.fillStyle = WA.green; c.beginPath(); c.arc(x + s / 2, y + s / 2 - 1, s * 0.2, 0, 7); c.fill(); };
+// pantalla bloqueada iOS con notificación de WhatsApp
+export function drawLock(c, w, h, t, o = {}) {
+  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1b2440'); gr.addColorStop(1, '#05070d'); c.fillStyle = gr; c.fillRect(0, 0, w, h); iosBar(c, w, o.time, o.batt);
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.textAlign = 'center'; c.font = '600 24px sans-serif'; c.fillText(o.date || 'sábado, 14 de diciembre', w / 2, 150); c.font = '700 120px -apple-system, Helvetica, sans-serif'; c.fillStyle = '#fff'; c.fillText(o.time || '01:34', w / 2, 270);
+  (o.notes || []).forEach((n, i) => { if (t < n.at) return; const k = ease.outBack(clamp((t - n.at) / 0.35)); const y = 330 + i * 128; c.save(); c.translate(w / 2, y + 55); c.scale(k, k); c.translate(-w / 2, -(y + 55));
+    c.fillStyle = 'rgba(60,64,72,.82)'; c.beginPath(); c.roundRect(22, y, w - 44, 112, 26); c.fill(); waIcon(c, 40, y + 20, 48);
+    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '700 23px sans-serif'; c.fillText(n.from, 104, y + 42); c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '500 18px sans-serif'; c.textAlign = 'right'; c.fillText('ahora', w - 42, y + 42);
+    c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '500 22px sans-serif'; c.fillText(n.text, 104, y + 80); c.restore(); });
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.roundRect(w / 2 - 70, h - 26, 140, 8, 4); c.fill(); }
+// chat de WhatsApp (oscuro). msgs: [{at, text, me, time}], typing: [t0,t1]
+export function drawWA(c, w, h, t, o = {}) {
+  c.fillStyle = WA.bg; c.fillRect(0, 0, w, h); c.globalAlpha = 0.05; c.strokeStyle = '#fff'; c.lineWidth = 2; const r = rng(3); for (let i = 0; i < 60; i++) { c.beginPath(); c.arc(r() * w, 130 + r() * h, 6 + r() * 12, 0, 4 + r() * 3); c.stroke(); } c.globalAlpha = 1;
+  c.fillStyle = WA.bar; c.fillRect(0, 0, w, 150); iosBar(c, w, o.time, o.batt);
+  c.strokeStyle = WA.green; c.lineWidth = 4; c.beginPath(); c.moveTo(34, 98); c.lineTo(22, 110); c.lineTo(34, 122); c.stroke();
+  c.fillStyle = o.avatar || '#6b7c93'; c.beginPath(); c.arc(78, 110, 26, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '800 24px sans-serif'; c.textAlign = 'center'; c.fillText((o.name || 'Mamá')[0], 78, 119);
+  const typing = o.typing && t > o.typing[0] && t < o.typing[1];
+  c.textAlign = 'left'; c.fillStyle = WA.text; c.font = '700 27px sans-serif'; c.fillText(o.name || 'Mamá', 116, 106); c.font = '500 19px sans-serif'; c.fillStyle = typing ? WA.green : WA.grey; c.fillText(typing ? 'escribiendo…' : (o.status || 'en línea'), 116, 132);
+  c.fillStyle = WA.green; c.beginPath(); c.roundRect(w - 120, 96, 30, 22, 5); c.fill(); c.beginPath(); c.roundRect(w - 62, 98, 26, 22, 12); c.fill();
+  let y = 190; c.fillStyle = 'rgba(31,44,52,.9)'; c.beginPath(); c.roundRect(w / 2 - 50, y - 26, 100, 34, 10); c.fill(); c.fillStyle = WA.grey; c.font = '600 17px sans-serif'; c.textAlign = 'center'; c.fillText('HOY', w / 2, y - 3); y += 34;
+  for (const mm of o.msgs || []) { if (t < mm.at) continue; c.font = '500 25px sans-serif'; const lines = wrapTxt(c, mm.text, 270); const bw = Math.max(...lines.map(l => c.measureText(l).width)) + 110, bh = 22 + lines.length * 32;
+    const k = ease.outBack(clamp((t - mm.at) / 0.28)); const x = mm.me ? w - 20 - bw : 20; c.save(); c.translate(x + (mm.me ? bw : 0), y); c.scale(k, k); c.translate(-(x + (mm.me ? bw : 0)), -y);
+    c.fillStyle = mm.me ? WA.outBub : WA.inBub; c.beginPath(); c.roundRect(x, y, bw, bh, 16); c.fill(); c.fillStyle = WA.text; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, x + 18, y + 38 + i * 32));
+    c.fillStyle = 'rgba(233,237,239,.6)'; c.font = '500 15px sans-serif'; c.textAlign = 'right'; c.fillText(mm.time || '01:34', x + bw - (mm.me ? 40 : 14), y + bh - 10); if (mm.me) { c.fillStyle = WA.tick; c.fillText('✓✓', x + bw - 12, y + bh - 10); } c.restore(); y += bh + 12; }
+  if (typing) { c.fillStyle = WA.inBub; c.beginPath(); c.roundRect(20, y, 96, 50, 16); c.fill(); for (let i = 0; i < 3; i++) { c.fillStyle = `rgba(233,237,239,${0.35 + 0.65 * (Math.sin(t * 9 - i * 1.2) > 0)})`; c.beginPath(); c.arc(46 + i * 22, y + 25, 6, 0, 7); c.fill(); } }
+  c.fillStyle = WA.bar; c.fillRect(0, h - 104, w, 104); c.fillStyle = '#2a3942'; c.beginPath(); c.roundRect(16, h - 90, w - 110, 56, 28); c.fill(); c.fillStyle = WA.grey; c.font = '500 22px sans-serif'; c.textAlign = 'left'; c.fillText('Mensaje', 70, h - 54);
+  c.fillStyle = WA.green; c.beginPath(); c.arc(w - 50, h - 62, 28, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(w - 56, h - 78, 12, 22, 6); c.fill(); }
+// llamada entrante de WhatsApp
+export function drawCall(c, w, h, t, o = {}) {
+  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e2a24'); gr.addColorStop(1, '#0b141a'); c.fillStyle = gr; c.fillRect(0, 0, w, h); iosBar(c, w, o.time, o.batt);
+  c.fillStyle = '#6b7c93'; c.beginPath(); c.arc(w / 2, 300, 90 * (1 + 0.04 * Math.sin(t * 6)), 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = '800 80px sans-serif'; c.textAlign = 'center'; c.fillText((o.name || 'Mamá')[0], w / 2, 328);
+  c.font = '700 40px sans-serif'; c.fillText(o.name || 'Mamá', w / 2, 460); c.fillStyle = WA.grey; c.font = '500 22px sans-serif'; c.fillText('Llamada de voz de WhatsApp', w / 2, 500);
+  for (const [x, col] of [[w / 2 - 110, '#ff3b30'], [w / 2 + 110, WA.green]]) { c.fillStyle = col; c.beginPath(); c.arc(x, h - 170, 46, 0, 7); c.fill(); }
+  c.fillStyle = '#fff'; c.font = '700 20px sans-serif'; c.fillText('Rechazar', w / 2 - 110, h - 95); c.fillText('Aceptar', w / 2 + 110, h - 95); }
+function wrapTxt(c, s, maxW) { const out = []; let cur = ''; for (const w of s.split(' ')) { const tr = cur ? cur + ' ' + w : w; if (c.measureText(tr).width > maxW && cur) { out.push(cur); cur = w; } else cur = tr; } if (cur) out.push(cur); return out; }
+
+// ---------- ganchos de retención (2D) ----------
+// pegatina fija con la regla (se queda arriba durante todo el vídeo una vez anunciada)
+export function ruleSticker(g, t, txt = 'NO BAJES EN ESTACIONES A OSCURAS', o = {}) { if (t < 0) return; const k = ease.outBack(clamp(t / 0.4)); const y = o.y ?? 150;
+  g.save(); g.translate(W / 2, y); g.scale(k, k); g.font = `900 34px "${FONTS.ui}"`; const tw = g.measureText(txt).width + 120;
+  g.fillStyle = 'rgba(200,16,46,.92)'; g.beginPath(); g.roundRect(-tw / 2, -34, tw, 68, 14); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+  text(g, '⚠', -tw / 2 + 42, 2, { size: 36, font: FONTS.ui, weight: 900, color: '#fff' }); text(g, txt, 24, 2, { size: 34, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); }
+// banner de notificación tipo iOS que cae desde arriba (aunque el móvil no esté en plano)
+export function notifBanner(g, t, from, msg, o = {}) { if (t < 0 || t > (o.dur || 2.6)) return; const k = ease.out(clamp(t / 0.35)) * (1 - ease.inOut(clamp((t - (o.dur || 2.6) + 0.35) / 0.35)));
+  const y = -140 + k * (o.y ?? 260); g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 30; g.fillStyle = 'rgba(40,44,52,.94)'; g.beginPath(); g.roundRect(50, y, W - 100, 150, 36); g.fill(); g.shadowBlur = 0;
+  waIcon(g, 84, y + 35, 80); text(g, from, 190, y + 55, { size: 36, font: FONTS.ui, weight: 900, color: '#fff', align: 'left' }); text(g, 'ahora', W - 90, y + 55, { size: 28, font: FONTS.ui, weight: 700, color: 'rgba(255,255,255,.55)', align: 'right' });
+  text(g, msg, 190, y + 105, { size: 32, font: FONTS.ui, weight: 700, color: 'rgba(255,255,255,.9)', align: 'left' }); g.restore(); }
+// contador que salta (estaciones, asientos…)
+export function counter(g, t, label, n, o = {}) { const k = ease.outBack(clamp(t / 0.3)); const pop = 1 + 0.25 * Math.exp(-Math.max(0, t - (o.bumpAt || 0)) * 8) * (t >= (o.bumpAt || 0) ? 1 : 0);
+  g.save(); g.translate(W / 2, o.y ?? 1560); g.scale(k, k); g.fillStyle = 'rgba(10,10,14,.75)'; g.beginPath(); g.roundRect(-330, -70, 660, 140, 24); g.fill(); g.strokeStyle = '#ff9a1f'; g.lineWidth = 4; g.stroke();
+  text(g, label, -300, 0, { size: 34, font: FONTS.ui, weight: 900, color: '#ffcf8a', align: 'left' }); g.save(); g.translate(250, 2); g.scale(pop, pop); text(g, String(n), 0, 0, { size: 90, font: FONTS.ui, weight: 900, color: '#ff9a1f', glow: 20, glowColor: '#ff9a1f' }); g.restore(); g.restore(); }
+// círculo rojo dibujado a mano + flecha (para señalar el detalle escondido)
+export function redCircle(g, t, x, y, r = 120, o = {}) { const k = clamp(t / 0.45); if (k <= 0) return; g.save(); g.strokeStyle = '#ff2e3e'; g.lineWidth = 10; g.lineCap = 'round'; g.shadowColor = '#ff2e3e'; g.shadowBlur = 16;
+  g.beginPath(); for (let i = 0; i <= 60 * k; i++) { const a = -1.2 + (i / 60) * Math.PI * 2.15, rr = r * (1 + 0.06 * Math.sin(i * 0.5)); i ? g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.9) : g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.9); } g.stroke(); g.restore(); }
+// párpados que se abren (despertar en primera persona)
+export function eyelids(g, t, dur = 1.6) { if (t > dur) return; const k = ease.inOut(clamp(t / dur)); const blink = t > dur * 0.35 && t < dur * 0.5 ? 0.6 : 0; const open = Math.max(0, k - blink);
+  const h = (H / 2) * (1 - open); g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, h); g.quadraticCurveTo(W / 2, h + 160 * (1 - open), 0, h); g.fill();
+  g.beginPath(); g.moveTo(0, H); g.lineTo(W, H); g.lineTo(W, H - h); g.quadraticCurveTo(W / 2, H - h - 160 * (1 - open), 0, H - h); g.fill(); g.fillStyle = `rgba(0,0,0,${0.6 * (1 - k)})`; g.fillRect(0, 0, W, H); }
+// interferencia: franjas desplazadas + separación de color
+export function glitch(g, t, amt = 1, seed = 1) { if (amt <= 0) return; const r = rng(Math.floor(t * 30) + seed); for (let i = 0; i < 9 * amt; i++) { const y = r() * H, h = 6 + r() * 50; g.fillStyle = `rgba(${r() < 0.5 ? '255,40,60' : '40,200,255'},${0.18 * amt})`; g.fillRect((r() - 0.5) * 80 * amt, y, W, h); }
+  g.fillStyle = `rgba(255,255,255,${0.05 * amt})`; for (let y = 0; y < H; y += 6) g.fillRect(0, y, W, 2); }
+// chip "PARTE N" arriba a la izquierda
+export function partChip(g, n, o = {}) { g.save(); g.globalAlpha = o.alpha ?? 0.85; g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.roundRect(40, 60, 210, 54, 27); g.fill(); g.fillStyle = '#ff3b47'; g.beginPath(); g.arc(70, 87, 9, 0, 7); g.fill();
+  text(g, `PARTE ${n}`, 92, 88, { size: 28, font: FONTS.ui, weight: 900, color: '#fff', align: 'left', spacing: 2 }); g.restore(); }
