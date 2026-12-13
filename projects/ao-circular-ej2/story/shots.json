@@ -1,0 +1,70 @@
+{
+ "title": "LA CIRCULAR ej2",
+ "duration": 25,
+ "shots": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 4.0,
+   "params": {
+    "scene": "frenada"
+   }
+  },
+  {
+   "id": "s2",
+   "start": 4.0,
+   "end": 6.4,
+   "params": {
+    "scene": "puertas"
+   },
+   "in": {
+    "type": "fade",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s3",
+   "start": 6.4,
+   "end": 10.4,
+   "params": {
+    "scene": "saluda"
+   }
+  },
+  {
+   "id": "s4",
+   "start": 10.4,
+   "end": 13.2,
+   "params": {
+    "scene": "cara"
+   }
+  },
+  {
+   "id": "s5",
+   "start": 13.2,
+   "end": 17.4,
+   "params": {
+    "scene": "movil"
+   },
+   "in": {
+    "type": "fade",
+    "dur": 0.3
+   }
+  },
+  {
+   "id": "s6",
+   "start": 17.4,
+   "end": 21.2,
+   "params": {
+    "scene": "revisor"
+   }
+  },
+  {
+   "id": "s7",
+   "start": 21.2,
+   "end": 25.0,
+   "params": {
+    "scene": "dilema"
+   }
+  }
+ ]
+}

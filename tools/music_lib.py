@@ -28,6 +28,9 @@ MOODS = {
     'dark': (['Dark'], ['Unnerving', 'Eerie'], ['Humorous', 'Bouncy', 'Bright']),
     'epic': (['Epic'], ['Intense', 'Action'], ['Humorous', 'Relaxed']),
 }
+# Archivo Oscuro: colección fija de suspense/terror (se rota un tema distinto por parte; ver series/musica_terror.md)
+TERROR = ['Long Note Two.mp3', 'Static Motion.mp3', 'Spider Eyes.mp3', 'Crypto.mp3', 'Night Break.mp3', 'The House of Leaves.mp3',
+          'Gloom Horizon.mp3', 'Land of Phantoms.mp3', 'Unease Piano.mp3', 'Symmetry.mp3', 'Redletter.mp3', 'Anxiety.mp3']
 
 
 def get(url, t=60):
@@ -45,12 +48,24 @@ def secs(s):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['fetch', 'list']); ap.add_argument('--per', type=int, default=4); ap.add_argument('--seed', type=int, default=7)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['fetch', 'list', 'terror']); ap.add_argument('--per', type=int, default=4); ap.add_argument('--seed', type=int, default=7)
     a = ap.parse_args()
     if a.cmd == 'list':
         for m in sorted(os.listdir(LIB)) if os.path.isdir(LIB) else []:
             p = os.path.join(LIB, m)
             if os.path.isdir(p): print(m, '->', ', '.join(sorted(os.listdir(p))))
+        return
+    if a.cmd == 'terror':
+        cat = {x['filename']: x for x in json.loads(get(CAT))}; d = os.path.join(LIB, 'terror'); os.makedirs(d, exist_ok=True); credits = os.path.join(LIB, 'CREDITOS_MUSICA.txt')
+        done = set(open(credits, encoding='utf-8').read().splitlines()) if os.path.exists(credits) else set()
+        for fn in TERROR:
+            x = cat[fn]; dst = os.path.join(d, re.sub(r'[^\w.-]+', '_', fn))
+            if not os.path.exists(dst): open(dst, 'wb').write(get(MP3 + urllib.parse.quote(fn))); time.sleep(1)
+            line = f'"{x["title"]}" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 · terror'
+            if line not in done:
+                with open(credits, 'a', encoding='utf-8') as f: f.write(line + '\n')
+                done.add(line)
+            print('terror <-', x['title'], x['length'], x.get('feel'))
         return
     cat = json.loads(get(CAT)); rnd = random.Random(a.seed); credits = os.path.join(LIB, 'CREDITOS_MUSICA.txt'); os.makedirs(LIB, exist_ok=True)
     done = set(open(credits, encoding='utf-8').read().splitlines()) if os.path.exists(credits) else set()

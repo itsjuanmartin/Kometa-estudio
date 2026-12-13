@@ -118,7 +118,8 @@ Las dos opciones llevan siempre al mismo punto de la historia, cambiando solo el
 - **Imagen 3D low-poly y movimiento:** motor propio del estudio (`engine/three-kit.js`, render con `render.mjs`), 0 créditos. Prueba de estilo en `projects/ao-circular-test`. Google Flow / Higgsfield solo si algún plano no sale con el motor, y preguntando antes.
 - **Voz:** ElevenLabs. Voz masculina grave, ritmo pausado, ~2,5 palabras/segundo.
 - **Subtítulos:** palabra a palabra, blancos, con la palabra activa resaltada (amarillo). Centrados en el tercio superior.
-- **Sonido:** zumbido grave continuo + efectos exactos ("clac", pitido de puertas, vibración del móvil, frenazo). Generados con `audio/sfx.py` (0 créditos).
+- **Sonido:** zumbido grave continuo + efectos exactos ("clac", pitido de puertas, vibración del móvil, frenazo), generados con `audio/sfx.py` (0 créditos).
+- **Música de suspense:** rotación de 12 temas con licencia en `series/musica_terror.md` (nunca el mismo tema en dos partes seguidas).
 - **Ritmo:** cambio de plano cada 2–3 s.
 - **vidIQ:** no usar sin preguntar antes cuántos créditos cuesta.
 
