@@ -1,0 +1,28 @@
+{
+ "titulo": "Tu celular sabe más de ti",
+ "estilo": "curiosidades",
+ "usuario": "@kometa",
+ "voz": "curiosidades.wav",
+ "musica": true,
+ "archivo": "curiosidades",
+ "salida": "out",
+ "escenas": [
+  {
+   "texto": "Tu celular sabe dónde estuviste ayer a las tres.",
+   "icono": "celular",
+   "titular": "¿Te espía?"
+  },
+  {
+   "texto": "Guarda un mapa de los lugares que más visitas.",
+   "icono": "mundo"
+  },
+  {
+   "texto": "Puedes borrarlo en los ajustes de ubicación.",
+   "icono": "candado"
+  },
+  {
+   "texto": "Compártelo con quien todavía no lo sabe.",
+   "icono": "ojo"
+  }
+ ]
+}

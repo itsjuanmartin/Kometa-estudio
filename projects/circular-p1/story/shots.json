@@ -1,0 +1,190 @@
+{
+ "title": "LA CIRCULAR · Parte 1",
+ "duration": 117.27,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "despierta"
+   },
+   "end": 3.615
+  },
+  {
+   "id": "s02",
+   "start": 3.615,
+   "params": {
+    "scene": "ventana"
+   },
+   "end": 7.544
+  },
+  {
+   "id": "s03",
+   "start": 7.544,
+   "params": {
+    "scene": "megafonia"
+   },
+   "end": 16.043
+  },
+  {
+   "id": "s04",
+   "start": 16.043,
+   "params": {
+    "scene": "movil"
+   },
+   "end": 19.22
+  },
+  {
+   "id": "s05",
+   "start": 19.22,
+   "params": {
+    "scene": "pasajeros"
+   },
+   "end": 23.729
+  },
+  {
+   "id": "s06",
+   "start": 23.729,
+   "params": {
+    "scene": "chaval"
+   },
+   "end": 28.996
+  },
+  {
+   "id": "s07",
+   "start": 28.996,
+   "params": {
+    "scene": "estaciones"
+   },
+   "end": 36.246
+  },
+  {
+   "id": "s08",
+   "start": 36.246,
+   "params": {
+    "scene": "andenes"
+   },
+   "end": 39.494
+  },
+  {
+   "id": "s09",
+   "start": 39.494,
+   "params": {
+    "scene": "silueta"
+   },
+   "end": 41.148
+  },
+  {
+   "id": "s10",
+   "start": 41.148,
+   "params": {
+    "scene": "revisor"
+   },
+   "end": 49.777
+  },
+  {
+   "id": "s11",
+   "start": 49.777,
+   "params": {
+    "scene": "domino"
+   },
+   "end": 55.895
+  },
+  {
+   "id": "s12",
+   "start": 55.895,
+   "params": {
+    "scene": "clac"
+   },
+   "end": 63.408
+  },
+  {
+   "id": "s13",
+   "start": 63.408,
+   "params": {
+    "scene": "amparo"
+   },
+   "end": 70.514
+  },
+  {
+   "id": "s14",
+   "start": 70.514,
+   "params": {
+    "scene": "frenada"
+   },
+   "end": 76.564
+  },
+  {
+   "id": "s15",
+   "start": 76.564,
+   "params": {
+    "scene": "puertas"
+   },
+   "end": 78.143
+  },
+  {
+   "id": "s16",
+   "start": 78.143,
+   "params": {
+    "scene": "saluda"
+   },
+   "end": 81.322
+  },
+  {
+   "id": "s17",
+   "start": 81.322,
+   "params": {
+    "scene": "cara"
+   },
+   "end": 84.389
+  },
+  {
+   "id": "s18",
+   "start": 84.389,
+   "params": {
+    "scene": "chat"
+   },
+   "end": 91.288
+  },
+  {
+   "id": "s19",
+   "start": 91.288,
+   "params": {
+    "scene": "revisor2"
+   },
+   "end": 96.093
+  },
+  {
+   "id": "s20",
+   "start": 96.093,
+   "params": {
+    "scene": "pitan"
+   },
+   "end": 99.405
+  },
+  {
+   "id": "s21",
+   "start": 99.405,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 108.977
+  },
+  {
+   "id": "s22",
+   "start": 108.977,
+   "params": {
+    "scene": "cierre"
+   },
+   "end": 113.119
+  },
+  {
+   "id": "s23",
+   "start": 113.119,
+   "params": {
+    "scene": "replay"
+   },
+   "end": 117.27
+  }
+ ]
+}

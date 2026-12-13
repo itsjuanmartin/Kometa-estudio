@@ -1,0 +1,28 @@
+{
+ "titulo": "¿Pagar deudas o ahorrar?",
+ "estilo": "finanzas",
+ "usuario": "@kometa",
+ "voz": "finanzas.wav",
+ "musica": true,
+ "archivo": "finanzas",
+ "salida": "out",
+ "escenas": [
+  {
+   "texto": "¿Pagar deudas o ahorrar? La respuesta te va a sorprender.",
+   "icono": "pregunta",
+   "titular": "¿Deudas o ahorro?"
+  },
+  {
+   "texto": "Primero, un colchón pequeño para emergencias.",
+   "icono": "dinero"
+  },
+  {
+   "texto": "Después, ataca la deuda con el interés más alto.",
+   "icono": "grafica"
+  },
+  {
+   "texto": "Guárdalo para cuando cobres.",
+   "icono": "si"
+  }
+ ]
+}

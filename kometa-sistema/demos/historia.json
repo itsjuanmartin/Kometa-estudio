@@ -1,0 +1,28 @@
+{
+ "titulo": "El chocolate era dinero",
+ "estilo": "historia",
+ "usuario": "@kometa",
+ "voz": "historia.wav",
+ "musica": true,
+ "archivo": "historia",
+ "salida": "out",
+ "escenas": [
+  {
+   "texto": "Hace quinientos años, el chocolate valía más que el oro.",
+   "icono": "dinero",
+   "titular": "Chocolate = dinero"
+  },
+  {
+   "texto": "Los aztecas pagaban con semillas de cacao.",
+   "icono": "libro"
+  },
+  {
+   "texto": "Con cien semillas podías comprar un pavo.",
+   "icono": "pregunta"
+  },
+  {
+   "texto": "Sígueme para más historias que no te contaron.",
+   "icono": "corazon"
+  }
+ ]
+}

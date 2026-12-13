@@ -1,0 +1,28 @@
+{
+ "titulo": "3 errores que hunden tu negocio",
+ "estilo": "negocios",
+ "usuario": "@kometa",
+ "voz": "negocios.wav",
+ "musica": true,
+ "archivo": "negocios",
+ "salida": "out",
+ "escenas": [
+  {
+   "texto": "Tres errores que hunden cualquier negocio pequeño.",
+   "icono": "alerta",
+   "titular": "3 errores"
+  },
+  {
+   "texto": "Uno: cobrar barato para competir.",
+   "icono": "baja"
+  },
+  {
+   "texto": "Dos: no anotar ni un solo gasto.",
+   "icono": "calendario"
+  },
+  {
+   "texto": "Tres: venderle a todo el mundo.",
+   "icono": "personas"
+  }
+ ]
+}

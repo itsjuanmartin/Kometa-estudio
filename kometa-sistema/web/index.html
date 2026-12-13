@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kometa · Tú pones la idea. Kometa hace el reel.</title>
+<meta name="claude:search" content="Página de venta de Kometa, un sistema para Claude que convierte una idea en un reel vertical terminado: guion, animación, subtítulos, música, portada y texto para publicar. Muestra una galería de reels de ejemplo por estilo (terror, historia, negocios, finanzas, administración, curiosidades), lo que incluye la compra, los pasos y el precio con botón de compra en Hotmart.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f11);--soft:light-dark(#f4f2ef,#18181b);--ink:light-dark(#141416,#f3f3f4);--mute:light-dark(#5c5c66,#a6a6b0);--line:light-dark(#e4e1dc,#2a2a30);--acc:#ff4b2b;--acc2:light-dark(#d93a1d,#ff6a4d);--dark:#121215}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:900}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:900}
+h3{font-size:20px;font-weight:800;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--acc);color:#fff;font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(255,75,43,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+.kicker{font:700 15px Inter,sans-serif;color:var(--acc2);margin-bottom:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font:900 22px Archivo,sans-serif;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2c4,var(--acc) 55%);box-shadow:-10px 6px 0 -6px rgba(255,75,43,.5),-18px 11px 0 -10px rgba(255,75,43,.3)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px;box-shadow:none}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--dark);color:#f3f3f4;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(255,75,43,.28),transparent 60%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px);position:relative}
+.hero .lead{color:#c3c3cb;margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.hero .ghost{color:#f3f3f4;box-shadow:inset 0 0 0 2px #3a3a42}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:#b6b6c0;font-size:14px;font-weight:600}
+.proof span{display:flex;align-items:center;gap:8px}.proof span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.phones{position:relative;display:flex;justify-content:center;gap:0;min-height:520px}
+.phone{width:min(260px,62vw);aspect-ratio:9/19.5;border-radius:38px;background:#050507;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #2c2c33;position:relative}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:29px;background:#000}
+.phone.back{position:absolute;transform:translate(-62%,26px) rotate(-8deg) scale(.86);opacity:.75}
+.phone.back2{position:absolute;transform:translate(62%,26px) rotate(8deg) scale(.86);opacity:.75}
+.sound{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111;font:700 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phones{min-height:460px}.phone.back,.phone.back2{display:none}}
+
+/* lo que recibes */
+.get{background:var(--soft)}
+.get .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end;margin-bottom:36px}
+.pack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.item{background:var(--bg);border-radius:22px;padding:14px 14px 20px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:14px}
+.shot{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#1a1a1f;position:relative;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.zip{background:linear-gradient(150deg,#1d1d22,#2b1c19)}
+.zipfile{width:56%;aspect-ratio:3/4;background:#fff;border-radius:10px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;place-items:end center;padding-bottom:14%;color:#111;font:900 clamp(14px,1.6vw,19px) Archivo,sans-serif}
+.zipfile::before{content:"";position:absolute;top:0;right:0;width:28%;aspect-ratio:1;background:linear-gradient(225deg,var(--bg-soft,#f4f2ef) 50%,#dcd8d2 50%);border-radius:0 10px 0 6px}
+.zipfile::after{content:"";position:absolute;left:44%;top:8%;width:12%;height:46%;background:repeating-linear-gradient(#111 0 8px,#fff 8px 16px)}
+.zipfile b{position:absolute;top:58%;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:12px;padding:3px 10px;border-radius:6px}
+.post{width:84%;background:#fff;color:#111;border-radius:14px;padding:14px;font:500 13px/1.45 Inter,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.post b{display:block;font-weight:800;margin-bottom:4px}.post em{color:#1d5fd6;font-style:normal}
+.item h3{padding-inline:6px}.item p{padding-inline:6px;color:var(--mute);font-size:15px}
+@media(max-width:900px){.pack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.pack{grid-template-columns:minmax(0,1fr)}}
+.after{margin-top:44px;background:var(--bg);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--line)}
+.after h3{font-size:22px;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.steps::before{content:"";position:absolute;left:12px;right:12px;top:21px;height:3px;background:linear-gradient(90deg,var(--acc),#ffb199)}
+.st{position:relative}
+.st i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font:900 15px Archivo,sans-serif;font-style:normal;margin-bottom:12px;box-shadow:0 0 0 6px var(--bg)}
+.st b{display:block;font:800 17px Archivo,sans-serif}.st span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:20px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(var(--acc),#ffb199)}.st{padding-left:62px}.st i{position:absolute;left:0;top:0}}
+
+/* galería */
+.gal{background:var(--dark);color:#f3f3f4}
+.gal .lead{color:#b9b9c2;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #34343c;background:transparent;color:#d8d8de;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.card{flex:0 0 clamp(200px,24vw,250px);scroll-snap-align:start;margin:0}
+.card .v{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 0 1px #2a2a30}
+.card video{width:100%;height:100%;object-fit:cover}
+.card .tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.65);color:#fff;font:700 12px Inter,sans-serif;padding:5px 10px;border-radius:999px}
+.card .play{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));font:700 14px Inter,sans-serif;color:#fff}
+.card.on .play{opacity:0}
+.card figcaption{margin-top:10px;font:700 15px Inter,sans-serif;color:#e8e8ec}
+.railnav{display:flex;gap:10px;margin-top:8px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid #34343c;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.note{color:#8d8d97;font-size:14px;margin-top:14px}
+
+/* cómo funciona */
+.how .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.chat{background:var(--soft);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:15px}
+.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.cl{background:var(--bg);border-bottom-left-radius:6px;box-shadow:0 1px 0 var(--line)}
+.cl b{display:block;font:800 13px Inter,sans-serif;color:var(--acc2);margin-bottom:4px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.files span{background:var(--soft);border-radius:10px;padding:8px 12px;font:600 13px Inter,sans-serif}
+.list{display:grid;gap:22px;margin-top:28px}
+.list div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start}
+.list i{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--acc2)}
+.list svg{width:24px;height:24px}
+.list p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.how .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* seguro */
+.safe{background:var(--soft)}
+.safe .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.safe img{border-radius:24px;max-height:620px;margin-inline:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.facts b{display:block;font:900 34px Archivo,sans-serif;color:var(--acc2)}.facts span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.safe .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* precio */
+.price{background:var(--dark);color:#f3f3f4}
+.box{max-width:760px;margin:0 auto;text-align:center}
+.amount{font:900 clamp(64px,10vw,104px)/1 Archivo,sans-serif;margin:22px 0 6px}
+.amount small{display:block;font:600 16px Inter,sans-serif;color:#b6b6c0;margin-top:10px}
+.incl{list-style:none;padding:0;margin:28px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;text-align:left;max-width:560px}
+.incl li{display:flex;gap:10px;align-items:flex-start;color:#dedee4}
+.incl li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:520px){.incl{grid-template-columns:minmax(0,1fr)}}
+.guar{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:26px;color:#c3c3cb;font-size:15px}
+.seal{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);display:grid;place-items:center;font:900 13px/1.1 Archivo,sans-serif;text-align:center;color:#fff}
+
+/* faq */
+.faq .box{text-align:left}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:800 18px Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--acc2);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:#151518;color:#fff;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.buybar span{display:block;font-size:13px;color:#b6b6c0}.buybar .btn{min-height:46px;padding:0 22px;box-shadow:none}
+.buybar.show{display:flex}
+@media(min-width:900px){.buybar{left:auto;width:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><i></i>Kometa</a>
+  <div class="links"><a href="#recibes">Qué recibes</a><a href="#ejemplos">Ejemplos</a><a href="#como">Cómo funciona</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn" href="https://pay.hotmart.com/T102137613C" target="_blank" rel="noopener">Comprar · 14,90 €</a>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>Tú pones la idea. Kometa hace el reel.</h1>
+    <p class="lead">Un sistema para Claude que escribe el guion, anima la historia, pone subtítulos, música y efectos, y te entrega el video vertical listo para Instagram, TikTok y Shorts. Desde el celular y con la cuenta gratuita de Claude.</p>
+    <div class="cta">
+      <a class="btn" href="https://pay.hotmart.com/T102137613C" target="_blank" rel="noopener">Quiero Kometa · 14,90 €</a>
+      <a class="btn ghost" href="#ejemplos">Ver reels de ejemplo</a>
+    </div>
+    <div class="proof"><span>Pago único, sin suscripción</span><span>7 días de garantía</span><span>Sin marca de agua</span></div>
+  </div>
+  <div class="phones">
+    <div class="phone back"><img src="media/p_historia.jpg" alt="Reel de historia hecho con Kometa"></div>
+    <div class="phone back2"><img src="media/p_finanzas.jpg" alt="Reel de finanzas hecho con Kometa"></div>
+    <div class="phone"><video id="heroV" src="media/hero.mp4" poster="media/p_hero.jpg" autoplay muted loop playsinline></video><button class="sound" id="heroS" type="button">Activar sonido</button></div>
+  </div>
+</div></header>
+
+<section class="get band" id="recibes"><div class="wrap">
+  <div class="top">
+    <div><p class="kicker">Lo que te llevas hoy</p><h2>Todo tu estudio de reels, en un solo paquete.</h2></div>
+    <p class="lead">Al pagar, Hotmart te envía el acceso por correo al momento. Descargas dos archivos, los instalas en 10 minutos y haces tu primer reel en la misma tarde.</p>
+  </div>
+  <div class="pack">
+    <div class="item"><div class="shot zip"><div class="zipfile">kometa.zip<b>SKILL</b></div></div><h3>El sistema Kometa</h3><p>Se instala en Claude con un toque. Escribe, anima, subtitula y monta. Reels ilimitados.</p></div>
+    <div class="item"><div class="shot"><img src="media/guia.jpg" alt="Portada de la guía de instalación en PDF"></div><h3>Guía de instalación en PDF</h3><p>Paso a paso con capturas, para el celular o la computadora. También la guía de voces con ElevenLabs.</p></div>
+    <div class="item"><div class="shot"><img src="media/p_negocios.jpg" alt="Fotograma de un reel de negocios"></div><h3>7 estilos listos</h3><p>Terror, historia, negocios, finanzas, administración, motivación y curiosidades.</p></div>
+    <div class="item"><div class="shot zip"><div class="post"><b>Texto para publicar</b>¿Pagar deudas o ahorrar? La respuesta te va a sorprender. Guárdalo para cuando cobres 👇<br><em>#finanzas #ahorro #dinero</em></div></div><h3>Portada y texto del post</h3><p>Cada reel sale con su portada para la cuadrícula, descripción y hashtags.</p></div>
+  </div>
+  <div class="after">
+    <h3>Qué pasa después de la compra</h3>
+    <div class="steps">
+      <div class="st"><i>1</i><b>Minuto 0</b><span>Recibes el correo de Hotmart con la descarga.</span></div>
+      <div class="st"><i>2</i><b>Minuto 10</b><span>Kometa queda instalado en tu Claude siguiendo la guía.</span></div>
+      <div class="st"><i>3</i><b>Minuto 15</b><span>Escribes un tema y descargas tu primer reel con portada.</span></div>
+      <div class="st"><i>4</i><b>Cada día</b><span>Un reel nuevo en minutos, en el estilo de tu cuenta.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="gal band" id="ejemplos"><div class="wrap">
+  <h2>Reels hechos con nuestro sistema</h2>
+  <p class="lead">Toca un video para escucharlo con sonido. Elige el estilo que se parece a tu cuenta.</p>
+  <div class="chips" id="chips"></div>
+  <div class="rail" id="rail"></div>
+  <div class="railnav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
+  <p class="note">Los reels de terror son de nuestra serie Archivo Oscuro, hecha con el motor completo del estudio. Los demás salen tal cual del motor de Kometa, con una voz de prueba y la música que genera el propio sistema.</p>
+</div></section>
+
+<section class="how band" id="como"><div class="wrap grid">
+  <div>
+    <p class="kicker">Cómo funciona</p>
+    <h2>Le escribes como a tu editor. Te devuelve el video.</h2>
+    <div class="list">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg></i><div><h3>Un guion que engancha</h3><p>Gancho en los primeros 2 segundos, una idea por escena y un final que invita a comentar o a seguirte.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg></i><div><h3>Animación por capas</h3><p>Fondo, ilustración y textos se mueven por separado. Nada de clips genéricos de bancos de video.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></i><div><h3>Subtítulos palabra por palabra</h3><p>La palabra que se está diciendo se ilumina, para que nadie pase de largo aunque vea sin sonido.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><div><h3>Tu voz, la de ElevenLabs o ninguna</h3><p>Subes el audio y Kometa corta las escenas en las pausas. Sin voz, el reel sale con subtítulos grandes y música.</p></div></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></i><div><h3>Música y efectos ya mezclados</h3><p>Generados por Kometa, sin problemas de derechos y con el volumen ajustado para redes.</p></div></div>
+    </div>
+  </div>
+  <div class="chat" aria-label="Ejemplo de conversación con Kometa">
+    <div class="msg me">Kometa, reel de finanzas de 30 segundos: ¿pagar deudas o ahorrar? Mi cuenta es @micuenta</div>
+    <div class="msg cl"><b>Kometa</b>Aquí tienes el guion. Gancho: «¿Pagar deudas o ahorrar? La respuesta te va a sorprender.» 6 escenas, 31 segundos. Lo animo ahora.</div>
+    <div class="msg cl"><b>Kometa</b>Listo. Te dejo el video, la portada y el texto para publicar con hashtags.<div class="files"><span>reel.mp4</span><span>portada.png</span><span>texto del post</span></div></div>
+    <div class="msg me">Ahora hazme la parte 2 en estilo terror</div>
+  </div>
+</div></section>
+
+<section class="safe band"><div class="wrap grid">
+  <img src="media/zona_segura.jpg" alt="Fotograma de un reel con la zona segura de Instagram marcada: ningún texto queda debajo de los botones">
+  <div>
+    <p class="kicker">Hecho para el celular</p>
+    <h2>Nada se corta. Nada queda debajo de los botones.</h2>
+    <p class="lead" style="margin-top:16px">Medimos la pantalla real de Instagram y TikTok: la cabecera, los iconos de la derecha y la descripción de abajo. Kometa coloca cada texto dentro de la zona segura, así tu reel se ve completo en cualquier teléfono.</p>
+    <div class="facts">
+      <div><b>1080×1920</b><span>Vertical 9:16 a 30 fps, el formato que piden Reels, TikTok y Shorts.</span></div>
+      <div><b>−14 LUFS</b><span>Volumen normalizado al estándar de las plataformas: ni muy bajo ni saturado.</span></div>
+      <div><b>Minutos</b><span>Lo que tarda Claude en fabricar un reel de 30–45 segundos, no horas de edición.</span></div>
+      <div><b>0 €</b><span>Lo que pagas al mes: funciona con la cuenta gratuita de Claude.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="price band" id="precio"><div class="wrap box">
+  <h2>Kometa es tuyo. Para siempre.</h2>
+  <div class="amount">14,90 €<small>Pago único · sin mensualidades</small></div>
+  <ul class="incl">
+    <li>Sistema Kometa completo (skill para Claude)</li><li>Reels ilimitados en 7 estilos</li>
+    <li>Guía de instalación paso a paso (PDF)</li><li>Guía de voces con ElevenLabs</li>
+    <li>Portada y texto para publicar en cada reel</li><li>Videos sin marca de agua, tuyos para publicar</li>
+  </ul>
+  <a class="btn" href="https://pay.hotmart.com/T102137613C" target="_blank" rel="noopener">Comprar Kometa ahora</a>
+  <div class="guar"><div class="seal">7 DÍAS</div><p>Pruébalo una semana. Si no te sirve, pides el reembolso desde Hotmart y te devuelven el 100 %. Pago seguro procesado por Hotmart.</p></div>
+</div></section>
+
+<section class="faq band" id="preguntas"><div class="wrap box">
+  <h2>Preguntas frecuentes</h2>
+  <div style="margin-top:24px">
+    <details><summary>¿Qué necesito para usar Kometa?</summary><p>Una cuenta de Claude (sirve la gratuita) con la opción «Ejecución de código y creación de archivos» activada. La guía te muestra dónde está. Si haces muchos videos al día, un plan de pago te da más margen de uso.</p></details>
+    <details><summary>¿Funciona desde el celular?</summary><p>Sí. Lo instalas una vez (es más cómodo desde el navegador) y después pides los reels desde la app de Claude y descargas el video al teléfono.</p></details>
+    <details><summary>¿Tengo que saber programar o editar video?</summary><p>No. Escribes el tema como se lo dirías a una persona y Kometa hace el resto.</p></details>
+    <details><summary>¿Cuánto tarda cada video?</summary><p>El guion aparece al momento. El dibujo y el montaje tardan unos minutos según la duración; los reels de 30–45 segundos son los más rápidos.</p></details>
+    <details><summary>¿Y la voz?</summary><p>Puedes subir una voz de ElevenLabs (tiene plan gratuito y te enseñamos a usarlo), grabarte con el celular o hacer el reel sin voz, con subtítulos grandes y música.</p></details>
+    <details><summary>¿Funciona con ChatGPT?</summary><p>Kometa está hecho y probado para Claude. Es donde garantizamos que funciona.</p></details>
+    <details><summary>¿Los videos son míos?</summary><p>Sí. No llevan marca de agua y puedes publicarlos en tus canales. Las condiciones para monetizar las pone cada plataforma.</p></details>
+    <details><summary>¿Y si no me convence?</summary><p>Tienes 7 días de garantía. Pides el reembolso desde Hotmart y te devuelven el dinero.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© Kometa · Sistema de creación de reels</span><span>Pagos procesados por Hotmart</span></div></footer>
+<div class="buybar" id="buybar"><div><b>Kometa · 14,90 €</b><span>Pago único · 7 días de garantía</span></div><a class="btn" href="https://pay.hotmart.com/T102137613C" target="_blank" rel="noopener">Comprar</a></div>
+
+<script>
+{
+const V=[
+ {s:'terror',t:'Terror',n:'La guardia de noche · Parte 1',f:'guardia'},
+ {s:'terror',t:'Terror',n:'La circular · Parte 1',f:'circular'},
+ {s:'historia',t:'Historia',n:'El chocolate era dinero',f:'historia'},
+ {s:'negocios',t:'Negocios',n:'3 errores que hunden tu negocio',f:'negocios'},
+ {s:'finanzas',t:'Finanzas',n:'¿Pagar deudas o ahorrar?',f:'finanzas'},
+ {s:'administracion',t:'Administración',n:'Organiza tu semana en 10 minutos',f:'administracion'},
+ {s:'curiosidades',t:'Curiosidades',n:'Tu celular sabe más de ti',f:'curiosidades'}];
+const C=[['todos','Todos'],['terror','Terror'],['historia','Historia'],['negocios','Negocios'],['finanzas','Finanzas'],['administracion','Administración'],['curiosidades','Curiosidades']];
+const rail=document.getElementById('rail'),chips=document.getElementById('chips');
+rail.innerHTML=V.map(v=>`<figure class="card" data-s="${v.s}"><div class="v" role="button" tabindex="0" aria-label="Reproducir ${v.n}"><video src="media/${v.f}.mp4" poster="media/p_${v.f}.jpg" preload="none" loop playsinline></video><span class="tag">${v.t}</span><span class="play">▶ Toca para ver</span></div><figcaption>${v.n}</figcaption></figure>`).join('');
+chips.innerHTML=C.map((c,i)=>`<button type="button" data-c="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join('');
+const cards=[...rail.querySelectorAll('.card')];
+const stopAll=(except)=>{cards.forEach(c=>{const v=c.querySelector('video');if(v!==except){v.pause();c.classList.remove('on')}});if(except!==heroV){heroV.muted=true;heroS.textContent='Activar sonido'}};
+cards.forEach(c=>{const box=c.querySelector('.v'),v=c.querySelector('video');const go=()=>{if(v.paused){stopAll(v);v.muted=false;v.currentTime=0;v.play().catch(()=>{});c.classList.add('on')}else{v.pause();c.classList.remove('on')}};box.addEventListener('click',go);box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.c;cards.forEach(c=>c.style.display=(k==='todos'||c.dataset.s===k)?'':'none');rail.scrollTo({left:0,behavior:'smooth'})});
+const step=()=>rail.querySelector('.card').offsetWidth+16;
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')rail.scrollBy({left:-step(),behavior:'smooth'})});
+const heroV=document.getElementById('heroV'),heroS=document.getElementById('heroS');
+heroS.onclick=()=>{if(heroV.muted){stopAll(heroV);heroV.muted=false;heroV.currentTime=0;heroV.play().catch(()=>{});heroS.textContent='Silenciar'}else{heroV.muted=true;heroS.textContent='Activar sonido'}};
+const bar=document.getElementById('buybar'),hero=document.querySelector('.hero'),price=document.getElementById('precio');
+const onS=()=>{const h=hero.getBoundingClientRect().bottom<0,p=price.getBoundingClientRect();bar.classList.toggle('show',h&&!(p.top<innerHeight&&p.bottom>0))};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>

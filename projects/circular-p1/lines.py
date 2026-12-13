@@ -1,0 +1,31 @@
+# LA CIRCULAR · Parte 1 — guion en español neutro latino, frase a frase.
+# (voz, texto hablado, texto en pantalla, plano, hueco antes)
+# N = narrador · M = megafonía (filtro de radio) · A = Doña Amparo
+LINES = [
+ ('N', 'Te quedas dormido en el último metro de la línea circular…', None, 'despierta', 0.2),
+ ('N', 'y al despertar, el tren no para en ninguna estación.', None, 'ventana', 0.15),
+ ('N', 'Por el altavoz, una voz cansada:', None, 'megafonia', 0.3),
+ ('M', 'Señores pasajeros. No bajen en ninguna estación que esté a oscuras.', '«Señores pasajeros: no bajen en ninguna estación que esté a oscuras.»', 'megafonia', 0.25),
+ ('N', 'Es la una y treinta y cuatro de la mañana.', 'Es la 1:34 de la mañana.', 'movil', 0.45),
+ ('N', 'En el vagón solo quedan tú, una señora con un carrito de mandado…', None, 'pasajeros', 0.3),
+ ('N', 'y un muchacho con la capucha puesta que no levanta la vista del celular.', None, 'chaval', 0.1),
+ ('N', 'El panel anuncia: próxima estación. Pero pasan sin frenar.', None, 'estaciones', 0.35),
+ ('N', 'Y la siguiente. Y la siguiente.', None, 'estaciones', 0.1),
+ ('N', 'Todas con luz… y nadie esperando en el andén.', None, 'andenes', 0.2),
+ ('N', 'Entonces lo ves.', None, 'silueta', 0.45),
+ ('N', 'En el último vagón, alguien avanza puerta por puerta. Muy alto. Demasiado delgado. Con gorra de revisor.', None, 'revisor', 0.15),
+ ('N', 'Va pidiendo los boletos… y cada vez que marca uno, la luz de ese vagón se apaga.', None, 'domino', 0.2),
+ ('N', 'Llega al muchacho.', None, 'clac', 0.35),
+ ('N', 'Cuando vuelve la luz, solo queda su celular en el piso… todavía vibrando.', None, 'clac', 1.0),
+ ('N', 'La señora aprieta su carrito y te susurra:', None, 'amparo', 0.35),
+ ('A', 'Si te marca, te quedas. Yo ya llevo once vueltas.', '«Si te marca, te quedas. Yo ya llevo once vueltas.»', 'amparo', 0.2),
+ ('N', 'El tren frena por fin. Una estación sin nombre, completamente a oscuras.', None, 'frenada', 0.5),
+ ('N', 'Se abren las puertas.', None, 'puertas', 0.3),
+ ('N', 'Y en el andén, alguien te saluda con la mano.', None, 'saluda', 0.25),
+ ('N', 'Trae tu chaqueta. Tiene tu cara.', None, 'cara', 0.3),
+ ('N', 'Te vibra el celular. Es tu mamá: ¿Ya llegaste? Te acabo de ver entrar a la casa.', 'Te vibra el celular. Es tu mamá: «¿Ya llegaste? Te acabo de ver entrar a la casa.»', 'chat', 0.4),
+ ('N', 'El revisor entra a tu vagón. Le quedan tres asientos para llegar a ti.', None, 'revisor2', 0.35),
+ ('N', 'Las puertas empiezan a pitar. ¿Qué haces?', None, 'pitan', 0.3),
+ ('N', 'A: saltas al andén oscuro, donde te espera el otro tú. B: le quitas el boleto a la señora… y se lo das al revisor.', None, 'dilema', 0.25),
+ ('N', 'Te leo en los comentarios. Sígueme para ver cómo sigue.', None, 'cierre', 0.3),
+]

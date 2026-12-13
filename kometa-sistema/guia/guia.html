@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Kometa · Guía de instalación</title>
+<style>
+@font-face{font-family:Anton;src:url(../kometa/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Nunito;src:url(../kometa/fonts/Nunito-Black.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,'DejaVu Sans',sans-serif;color:#1b1d24;font-size:10.5pt;line-height:1.42}
+.page{width:210mm;padding:15mm 16mm;page-break-after:always;height:297mm;overflow:hidden;position:relative}
+.cover{background:linear-gradient(160deg,#0b0d1a,#241046 60%,#5b1a5e);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-family:Anton;font-size:84pt;letter-spacing:3px;margin:0;line-height:1}
+.cover .tag{font-family:Nunito;font-size:20pt;color:#ffd84a;margin:8mm 0 4mm}
+.cover p{font-size:13pt;max-width:140mm;color:#d9d6ee}
+.cover .foot{position:absolute;bottom:18mm;left:18mm;font-size:10pt;color:#a9a3c9}
+h2{font-family:Anton;font-size:22pt;letter-spacing:1px;margin:0 0 5mm;color:#241046}
+h3{font-family:Nunito;font-size:14pt;margin:7mm 0 2mm;color:#5b1a5e}
+.step{display:flex;gap:4mm;margin:2.5mm 0;align-items:center}
+.n{flex:0 0 11mm;height:11mm;border-radius:50%;background:#ffd84a;font-family:Anton;font-size:16pt;display:flex;align-items:center;justify-content:center;color:#241046}
+.box{background:#f4f2fb;border-left:5px solid #7b3fe4;padding:4mm 5mm;border-radius:3mm;margin:4mm 0}
+.warn{background:#fff6e0;border-left-color:#ffb23a}
+code,.prompt{font-family:'DejaVu Sans Mono',monospace;font-size:10pt;background:#1b1d24;color:#e9edef;padding:1mm 2mm;border-radius:2mm}
+.prompt{display:block;padding:3mm 4mm;margin:2mm 0;white-space:pre-wrap;line-height:1.45}
+ul{margin:2mm 0;padding-left:6mm}li{margin:1.2mm 0}
+.imgs{display:flex;gap:6mm;margin-top:5mm}.imgs img{width:45mm;border-radius:3mm;box-shadow:0 2mm 6mm rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;font-size:10.5pt}td,th{border-bottom:1px solid #ddd;padding:1.2mm 2mm;text-align:left;vertical-align:top}th{color:#5b1a5e}
+.pn{position:absolute;bottom:10mm;right:18mm;font-size:9pt;color:#999}
+</style></head><body>
+
+<div class="page cover">
+  <h1>KOMETA</h1>
+  <div class="tag">Tú pones la idea. Kometa hace el reel.</div>
+  <p>Guía de instalación y uso. En 10 minutos vas a tener tu propio estudio de reels dentro de Claude, en el celular o en la computadora.</p>
+  <div class="imgs"><img src="ej1.png"><img src="ej2.png"></div>
+  <div class="foot">Incluye: kometa.zip (el sistema) · esta guía · guía de voces con ElevenLabs</div>
+</div>
+
+<div class="page">
+  <h2>1 · Qué vas a necesitar</h2>
+  <ul>
+    <li><b>Una cuenta de Claude</b> (claude.ai). Funciona con el plan gratuito.</li>
+    <li><b>El archivo <code>kometa.zip</code></b> que descargaste de Hotmart. <b>No lo descomprimas</b>: se sube tal cual.</li>
+    <li>Opcional: una cuenta gratuita de <b>ElevenLabs</b> para voces profesionales (página 5). También puedes grabarte con el celular o hacer reels sin voz.</li>
+  </ul>
+  <h3>Paso previo (una sola vez): activa la creación de archivos</h3>
+  <div class="step"><div class="n">1</div><div>Abre Claude y entra en <b>Configuración</b> (toca tu nombre o tu foto → Configuración).</div></div>
+  <div class="step"><div class="n">2</div><div>Busca la sección <b>Funciones</b> (en inglés, <i>Capabilities</i>).</div></div>
+  <div class="step"><div class="n">3</div><div>Activa <b>«Ejecución de código y creación de archivos»</b> (<i>Code execution and file creation</i>). Sin esto, Claude no puede fabricar el video.</div></div>
+  <div class="box warn">Los nombres de los menús pueden cambiar un poco con las actualizaciones de Claude. Si no los encuentras, busca en Configuración la opción que hable de «código» o «archivos».</div>
+  <h2 style="margin-top:6mm">2 · Instala Kometa (elige una opción)</h2>
+  <h3>Opción A · Como Skill (la más cómoda)</h3>
+  <p>Si en <b>Configuración → Funciones</b> ves el apartado <b>Skills</b>:</p>
+  <div class="step"><div class="n">1</div><div>Toca <b>Subir skill</b> (<i>Upload skill</i>) y elige <code>kometa.zip</code>.</div></div>
+  <div class="step"><div class="n">2</div><div>Comprueba que <b>kometa</b> aparece en la lista y está <b>activada</b>.</div></div>
+  <div class="step"><div class="n">3</div><div>Listo. A partir de ahora, en cualquier chat basta con escribir <b>«Kometa, hazme un reel sobre…»</b>.</div></div>
+  <div class="box">Consejo: la subida es más fácil desde el navegador (claude.ai), en el celular o en la computadora. Después lo usas desde la app sin hacer nada más.</div>
+  <div class="pn">2</div>
+</div>
+
+<div class="page">
+  <h3>Opción B · Sin Skills (funciona en cualquier plan)</h3>
+  <p>Si tu cuenta no muestra «Skills», Kometa funciona igual adjuntando el archivo al chat:</p>
+  <div class="step"><div class="n">1</div><div>Abre un <b>chat nuevo</b> y adjunta <code>kometa.zip</code> con el clip 📎.</div></div>
+  <div class="step"><div class="n">2</div><div>Copia y pega este mensaje (cambia el tema por el tuyo):</div></div>
+  <span class="prompt">Descomprime kometa.zip y sigue al pie de la letra las instrucciones de kometa/SKILL.md.
+Hazme un reel de 30 segundos sobre: cómo ahorrar aunque ganes poco.
+Estilo: finanzas. Sin voz. Mi usuario: @micuenta</span>
+  <div class="step"><div class="n">3</div><div>Claude escribe el guion, fabrica el video y te da el <b>MP4</b>, la <b>portada</b> y el <b>texto para publicar</b>. Toca el archivo para descargarlo.</div></div>
+  <div class="box">En la opción B, adjunta el zip <b>en cada chat nuevo</b>. Dentro del mismo chat puedes pedir todos los reels que quieras.</div>
+
+  <h2 style="margin-top:6mm">3 · Tu primer reel</h2>
+  <p>Escríbele como le hablarías a tu editor. Ejemplos que funcionan:</p>
+  <span class="prompt">Kometa, reel de terror de 40 segundos: una regla rara en un hotel. Termina con opción A o B.</span>
+  <span class="prompt">Kometa, 3 reels de negocios para mi panadería: precios, clientes fieles y redes sociales.</span>
+  <span class="prompt">Kometa, un reel de historia: el día que se inventó el chocolate. Te subo mi voz en MP3.</span>
+  <table><tr><th>Estilo</th><th>Ideal para</th></tr>
+  <tr><td>terror</td><td>historias por partes, misterio, leyendas</td></tr>
+  <tr><td>historia</td><td>datos históricos, biografías, «el origen de…»</td></tr>
+  <tr><td>negocios</td><td>emprendimiento, ventas, marketing</td></tr>
+  <tr><td>finanzas</td><td>ahorro, deudas, inversión, presupuesto</td></tr>
+  <tr><td>administracion</td><td>organización, productividad, procesos, equipos</td></tr>
+  <tr><td>motivacion</td><td>hábitos, disciplina, frases</td></tr>
+  <tr><td>curiosidades</td><td>ciencia, datos raros, «¿sabías que…?»</td></tr></table>
+  <div class="pn">3</div>
+</div>
+
+<div class="page">
+  <h2>4 · Cómo trabaja Kometa</h2>
+  <ul>
+    <li><b>Guion con gancho:</b> la primera frase engancha en menos de 2 segundos; cada escena lleva una sola idea y el final invita a comentar o a seguirte.</li>
+    <li><b>Animación por capas:</b> fondo, ilustración y textos se mueven por separado (efecto de profundidad).</li>
+    <li><b>Subtítulos palabra por palabra</b>, con la palabra que se está diciendo resaltada.</li>
+    <li><b>Zona segura:</b> ningún texto queda debajo de los botones de Instagram o TikTok ni se corta por los lados.</li>
+    <li><b>Música y efectos</b> generados por Kometa: sin derechos de autor y sin marcas de agua.</li>
+    <li><b>Portada</b> lista para el recorte de la cuadrícula de Instagram, y <b>texto para publicar</b> con hashtags.</li>
+  </ul>
+  <h3>Pídele cambios sin miedo</h3>
+  <span class="prompt">Hazlo más corto · Cambia el gancho por algo más polémico · Ponle estilo terror · Hazme la parte 2</span>
+  <h3>Cuánto tarda</h3>
+  <p>Unos minutos por reel. Los reels de 30–45 segundos son los más rápidos y los que mejor retienen. Si Claude avisa que tarda demasiado, pídele menos escenas.</p>
+  <div class="pn">4</div>
+</div>
+
+<div class="page">
+  <h2>5 · Voces profesionales con ElevenLabs (gratis)</h2>
+  <div class="step"><div class="n">1</div><div>Crea una cuenta gratuita en <b>elevenlabs.io</b>. El plan gratuito trae caracteres cada mes, suficientes para varios reels.</div></div>
+  <div class="step"><div class="n">2</div><div>Ve a <b>Voices → Voice Library</b> y filtra <b>Language: Spanish</b> y, si quieres acento latino, <b>Accent: Latin American</b>. Guarda 1–2 voces que te gusten (narrador grave para terror; voz cálida y enérgica para negocios).</div></div>
+  <div class="step"><div class="n">3</div><div>En <b>Text to Speech</b> elige el modelo <b>Multilingual v2</b>. Ajustes que funcionan: Stability 40 · Similarity 75 · Style 20 · Speed 1.05.</div></div>
+  <div class="step"><div class="n">4</div><div>Pega <b>el guion que te dio Kometa, tal cual</b> (sin títulos ni números de escena) y genera.</div></div>
+  <div class="step"><div class="n">5</div><div>Descarga el MP3, súbelo al chat de Claude y escribe: <b>«Aquí está la voz, arma el reel»</b>.</div></div>
+  <div class="box">Kometa corta las escenas usando las pausas de la voz. Deja una pausa natural entre frase y frase (un punto o puntos suspensivos en el texto ya la provocan).</div>
+  <h3>Otras opciones de voz</h3>
+  <ul><li><b>Tu propia voz:</b> grábate con la app de notas de voz del celular en un lugar silencioso y sube el audio.</li>
+  <li><b>Sin voz:</b> pide «sin voz» y el reel sale con subtítulos grandes y música (ideal para reels de texto).</li>
+  <li><b>Voz automática:</b> pide <code>"voz": "auto"</code>. Solo funciona si tu entorno de Claude tiene acceso a internet; si no, Kometa te avisa y hace el reel sin voz.</li></ul>
+  <div class="pn">5</div>
+</div>
+
+<div class="page">
+  <h2>6 · Publicar para crecer</h2>
+  <ul>
+    <li><b>Sube la portada</b> como portada del reel: se ve bien en el recorte de la cuadrícula.</li>
+    <li><b>Fija un comentario</b> con la pregunta del final (por ejemplo «OPCIÓN A» y «OPCIÓN B»). Los comentarios empujan el alcance.</li>
+    <li><b>Misma hora todos los días.</b> Prueba 14:00 y 21:00 durante una semana y quédate con la que funcione.</li>
+    <li><b>Series por partes:</b> la parte 1 se fija en el perfil; publica la siguiente cuando la anterior lleve un día.</li>
+    <li>El mismo MP4 sirve para <b>Instagram, TikTok y YouTube Shorts</b>.</li>
+  </ul>
+  <h2 style="margin-top:6mm">7 · Problemas frecuentes</h2>
+  <table>
+  <tr><th>Qué pasa</th><th>Solución</th></tr>
+  <tr><td>Claude dice que no puede crear archivos</td><td>Activa «Ejecución de código y creación de archivos» (página 2) y abre un chat nuevo.</td></tr>
+  <tr><td>No aparece «Skills»</td><td>Usa la opción B (adjuntar el zip). Funciona igual.</td></tr>
+  <tr><td>Falta ffmpeg o Pillow</td><td>Escríbele: «instala pillow, numpy e imageio-ffmpeg y vuelve a intentarlo».</td></tr>
+  <tr><td>Tarda mucho o se corta</td><td>Pide un reel más corto (6 escenas) y vuelve a intentarlo.</td></tr>
+  <tr><td>La voz no coincide con las escenas</td><td>Graba el guion exactamente como está escrito, con pausas entre frases.</td></tr>
+  <tr><td>Llegaste al límite de mensajes del plan gratuito</td><td>Espera a que se renueve o haz reels más cortos. Cada reel usa pocos mensajes.</td></tr>
+  </table>
+  <div class="box" style="margin-top:8mm"><b>Garantía de 7 días.</b> Si Kometa no te sirve, pide el reembolso desde Hotmart dentro de los 7 días posteriores a la compra.<br>¿Dudas? Responde al correo de tu compra de Hotmart.</div>
+  <div class="pn">6</div>
+</div>
+</body></html>

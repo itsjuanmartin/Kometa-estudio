@@ -7,3 +7,7 @@ node_modules/
 **/frames/
 .cache/
 assets/music/*/
+assets/piper/
+projects/*/voz/*.wav
+kometa-sistema/demos/*.wav
+kometa-sistema/demos/out/

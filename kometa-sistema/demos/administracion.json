@@ -1,0 +1,28 @@
+{
+ "titulo": "Organiza tu semana en 10 minutos",
+ "estilo": "administracion",
+ "usuario": "@kometa",
+ "voz": "administracion.wav",
+ "musica": true,
+ "archivo": "administracion",
+ "salida": "out",
+ "escenas": [
+  {
+   "texto": "Organiza tu semana en diez minutos.",
+   "icono": "reloj",
+   "titular": "10 minutos"
+  },
+  {
+   "texto": "El domingo, escribe tus tres tareas importantes.",
+   "icono": "calendario"
+  },
+  {
+   "texto": "Ponle hora a cada una, como una cita.",
+   "icono": "meta"
+  },
+  {
+   "texto": "Lo demás, solo si sobra tiempo.",
+   "icono": "idea"
+  }
+ ]
+}
