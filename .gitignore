@@ -11,3 +11,5 @@ assets/piper/
 projects/*/voz/*.wav
 kometa-sistema/demos/*.wav
 kometa-sistema/demos/out/
+assets/chatterbox/
+projects/*/voz_piper/

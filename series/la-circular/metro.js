@@ -35,10 +35,10 @@ function adTex(k) { k = Math.abs(k); return TX['ad' + k] ||= tex(512, 160, (g, w
   const [bg, fg, t1, t2] = ads[((k % ads.length) + ads.length) % ads.length]; g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = '900 52px sans-serif'; g.fillText(t1, 24, 72); g.font = '700 30px sans-serif'; g.globalAlpha = 0.8; g.fillText(t2, 24, 120);
   g.globalAlpha = 0.12; g.fillStyle = '#000'; for (let i = 0; i < 6; i++) g.fillRect(rng(k + i)() * w, 0, 3, h); }); }
 const STATIONS = ['Las Acacias', 'Puerta Norte', 'San Lázaro', 'Cuatro Vientos', 'El Pinar', 'Arroyo Seco', 'La Fundición', 'Santa Inés', 'Los Molinos', 'Mirasierra Sur', 'Paseo del Río', '· · ·'];
-function mapTex() { return TX.map ||= tex(512, 300, (g, w, h) => { g.fillStyle = '#f1ede4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c2a44'; g.fillRect(0, 0, w, 44); g.fillStyle = '#fff'; g.font = '900 26px sans-serif'; g.fillText('LÍNEA CIRCULAR · NOCTURNO', 16, 31);
-  const cx = w / 2, cy = 172, R = 96; g.strokeStyle = '#c8102e'; g.lineWidth = 10; g.beginPath(); g.ellipse(cx, cy, R * 1.9, R, 0, 0, 7); g.stroke();
+function mapTex() { return TX.map ||= tex(512, 300, (g, w, h) => { g.fillStyle = '#f1ede4'; g.fillRect(0, 0, w, h); g.fillStyle = '#23308f'; g.fillRect(0, 0, w, 44); g.fillStyle = '#8a9096'; g.fillRect(8, 6, 32, 32); g.fillStyle = '#fff'; g.font = '900 28px sans-serif'; g.textAlign = 'center'; g.fillText('6', 24, 32); g.textAlign = 'left'; g.font = '900 26px sans-serif'; g.fillText('CIRCULAR · NOCTURNO', 52, 31);
+  const cx = w / 2, cy = 172, R = 96; g.strokeStyle = '#8a9096'; g.lineWidth = 10; g.beginPath(); g.ellipse(cx, cy, R * 1.9, R, 0, 0, 7); g.stroke();
   STATIONS.forEach((s, i) => { const a = (i / STATIONS.length) * Math.PI * 2 - Math.PI / 2, x = cx + Math.cos(a) * R * 1.9, y = cy + Math.sin(a) * R; const last = i === STATIONS.length - 1;
-    g.fillStyle = last ? '#333' : '#fff'; g.strokeStyle = last ? '#000' : '#c8102e'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = last ? '#333' : '#fff'; g.strokeStyle = last ? '#000' : '#5d636a'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.stroke();
     g.fillStyle = last ? '#7a1010' : '#222'; g.font = `${last ? 900 : 700} 15px sans-serif`; g.textAlign = Math.cos(a) > 0.2 ? 'left' : Math.cos(a) < -0.2 ? 'right' : 'center'; g.fillText(s, x + Math.cos(a) * 16, y + Math.sin(a) * 16 + 5); }); }); }
 function noiseTex() { return TX.noise ||= tex(256, 256, (g, w, h) => { const id = g.createImageData(w, h), r = rng(5); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }); }
 let _soft; export const softTex = () => (_soft ||= tex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); }));
@@ -209,8 +209,8 @@ export function darkStation(o = {}) {
   g.add(bx(0.4, 6, L, new THREE.MeshStandardMaterial({ map: tilesTex(), roughness: 0.9 }), -6.9, 2.5, z0));
   g.add(bx(14, 0.4, L, '#1a1b1e', -1, 4.6, z0));
   for (let k = -3; k <= 3; k++) { g.add(rb(0.5, 4.4, 0.5, '#4a4c50', -4.4, 2.2, z0 + k * 8, 0.05)); }
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.6), new THREE.MeshStandardMaterial({ roughness: 0.9, map: tex(512, 96, (c, w, h) => { c.fillStyle = '#1c2a44'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8e2d2'; c.fillRect(6, 6, w - 12, h - 12); c.fillStyle = '#1c2a44'; c.fillRect(12, 12, w - 24, h - 24);
-    const r = rng(9); c.fillStyle = '#6a5a4a'; for (let i = 0; i < 28; i++) c.fillRect(60 + r() * 380, 24 + r() * 50, 10 + r() * 30, 4 + r() * 12); }) })); sign.rotation.y = Math.PI / 2; sign.position.set(-6.68, 2.6, z0 + 4); g.add(sign);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.6), new THREE.MeshStandardMaterial({ roughness: 0.9, map: tex(512, 96, (c, w, h) => { c.fillStyle = '#d9d6cc'; c.fillRect(0, 0, w, h); c.fillStyle = '#6e7378'; c.fillRect(8, 8, 80, h - 16); c.fillStyle = '#e8e6e0'; c.font = '900 70px sans-serif'; c.textAlign = 'center'; c.fillText('6', 48, 74); c.fillStyle = '#1e2770'; c.fillRect(96, 8, w - 104, h - 16);
+    const r = rng(9); c.fillStyle = '#6a5a4a'; for (let i = 0; i < 28; i++) c.fillRect(110 + r() * 360, 24 + r() * 50, 10 + r() * 30, 4 + r() * 12); }) })); sign.rotation.y = Math.PI / 2; sign.position.set(-6.68, 2.6, z0 + 4); g.add(sign);
   for (const zz of [z0 - 10, z0 + 14]) { g.add(rb(1.6, 0.08, 0.4, '#3a2a20', -5.9, 0.45, zz, 0.02)); }
   // vías
   g.add(bx(3.2, 0.1, L, '#1a1714', 0, -1.15, z0)); for (const x of [-0.72, 0.72]) g.add(bx(0.07, 0.12, L, T.mat('#7a7c80', { metalness: 0.8, roughness: 0.35 }), x, -1.04, z0));
@@ -289,12 +289,14 @@ export function led(g, str, cx, cy, o = {}) {
   for (const [x, y, on] of pts) { g.beginPath(); g.arc(ox + x * px + px / 2, oy + y * px + px / 2, px * 0.38, 0, 7); if (on) { g.shadowColor = col; g.shadowBlur = px * 1.4; g.fillStyle = col; } else { g.shadowBlur = 0; g.fillStyle = '#24160b'; } g.fill(); }
   g.restore();
 }
-export function sign(g, cx, cy, a = 1) {
-  g.save(); g.globalAlpha = a; const w = 900, h = 190;
-  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(cx - w / 2 - 10, cy - h / 2 - 10, w + 20, h + 20, 22); g.fill();
-  g.fillStyle = '#c8102e'; g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, 16); g.fill();
-  g.strokeStyle = '#fff'; g.lineWidth = 12; g.beginPath(); g.arc(cx - w / 2 + 100, cy, 52, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.fillRect(cx - w / 2 + 34, cy - 7, 132, 14);
-  text(g, 'LA CIRCULAR', cx + 75, cy + 6, { size: 96, font: FONTS.ui, weight: 900, color: '#fff', spacing: 2 }); g.restore();
+export function sign(g, cx, cy, a = 1) { // guiño sutil a la Circular 6: placa gris con el número + banda azul
+  g.save(); g.globalAlpha = a; const w = 900, h = 190, bw = 170;
+  g.fillStyle = '#f4f4f2'; g.beginPath(); g.roundRect(cx - w / 2 - 10, cy - h / 2 - 10, w + 20, h + 20, 22); g.fill();
+  g.fillStyle = '#8a9096'; g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, bw, h, 14); g.fill();
+  text(g, '6', cx - w / 2 + bw / 2, cy + 8, { size: 160, font: FONTS.ui, weight: 900, color: '#fff' });
+  const gr = g.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); gr.addColorStop(0, '#2a37a8'); gr.addColorStop(1, '#1a2378');
+  g.fillStyle = gr; g.beginPath(); g.roundRect(cx - w / 2 + bw + 14, cy - h / 2, w - bw - 14, h, 14); g.fill();
+  text(g, 'LA CIRCULAR', cx + (bw + 14) / 2, cy + 6, { size: 92, font: FONTS.ui, weight: 900, color: '#fff', spacing: 2 }); g.restore();
 }
 export const vignette = (g, a = 0.7) => { const v = g.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H); };
 let _grain = null;
