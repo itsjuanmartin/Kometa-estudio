@@ -1,0 +1,15 @@
+CÓMO GENERAR LAS VOCES EN ELEVENLABS — LA GUARDIA DE NOCHE
+
+Por cada parte hay 3 bloques. Pega cada bloque tal cual y descarga un MP3 por bloque:
+  parteN_narrador.mp3   -> voz masculina grave (la misma de toda la serie)
+  parteN_central.mp3    -> otra voz, seca y neutra (le pongo yo el filtro de walkie)
+  parteN_ramirez.mp3    -> voz de hombre mayor, ronca y tranquila
+
+Modelo: Multilingual v2 (o v3). Ajustes del narrador:
+  Stability 40 · Similarity 75 · Style 20 · Speed 1,05–1,10
+Velocidad objetivo: unas 2,7 palabras por segundo, sin pausas largas.
+Los «…» ya marcan las pausas de suspense; no añadas más.
+Las líneas sueltas las corto y las coloco yo, así que no hace falta generar frase a frase.
+
+PARTES 2, 3 y 4: la primera frase tiene versión A y versión B.
+Genera solo la de la opción que gane la votación (o las dos y uso la ganadora).

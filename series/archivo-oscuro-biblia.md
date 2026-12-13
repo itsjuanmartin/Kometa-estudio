@@ -100,7 +100,7 @@ Las dos opciones llevan siempre al mismo punto de la historia, cambiando solo el
 
 - **PLANTA −4**: el ascensor de tu oficina baja a una planta que no existe. Regla: "Si las puertas se abren solas, no salgas."
 - **EL PISO COMPARTIDO**: tu compañero te escribe desde el trabajo… pero lo estás oyendo fregar en la cocina.
-- **LA GUARDIA DE NOCHE**: vigilante de un centro comercial cerrado. En la cámara 7, los maniquíes cambian de sitio entre fotograma y fotograma.
+- **LA GUARDIA DE NOCHE**: vigilante de un centro comercial cerrado. En la cámara 7, los maniquíes cambian de sitio entre fotograma y fotograma.  → **EN MARCHA como Serie 2 (4 partes): `series/la-guardia-de-noche/guion.md`.**
 
 ---
 
