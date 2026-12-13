@@ -1,0 +1,174 @@
+{
+ "title": "LA GUARDIA DE NOCHE · Parte 1",
+ "duration": 114.84,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "pasillo"
+   },
+   "end": 6.31
+  },
+  {
+   "id": "s02",
+   "start": 6.31,
+   "params": {
+    "scene": "cortinas"
+   },
+   "end": 10.66
+  },
+  {
+   "id": "s03",
+   "start": 10.66,
+   "params": {
+    "scene": "ramirez"
+   },
+   "end": 14.87
+  },
+  {
+   "id": "s04",
+   "start": 14.87,
+   "params": {
+    "scene": "radio"
+   },
+   "end": 24.44
+  },
+  {
+   "id": "s05",
+   "start": 24.44,
+   "params": {
+    "scene": "regla1"
+   },
+   "end": 31.54
+  },
+  {
+   "id": "s06",
+   "start": 31.54,
+   "params": {
+    "scene": "regla2"
+   },
+   "end": 36.9
+  },
+  {
+   "id": "s07",
+   "start": 36.9,
+   "params": {
+    "scene": "regla3"
+   },
+   "end": 43.78
+  },
+  {
+   "id": "s08",
+   "start": 43.78,
+   "params": {
+    "scene": "cafe"
+   },
+   "end": 46.66
+  },
+  {
+   "id": "s09",
+   "start": 46.66,
+   "params": {
+    "scene": "cafe2"
+   },
+   "end": 51.38
+  },
+  {
+   "id": "s10",
+   "start": 51.38,
+   "params": {
+    "scene": "conteo"
+   },
+   "end": 57.73
+  },
+  {
+   "id": "s11",
+   "start": 57.73,
+   "params": {
+    "scene": "sobra"
+   },
+   "end": 59.83
+  },
+  {
+   "id": "s12",
+   "start": 59.83,
+   "params": {
+    "scene": "linterna"
+   },
+   "end": 64.14
+  },
+  {
+   "id": "s13",
+   "start": 64.14,
+   "params": {
+    "scene": "cam7"
+   },
+   "end": 69.56
+  },
+  {
+   "id": "s14",
+   "start": 69.56,
+   "params": {
+    "scene": "catorce"
+   },
+   "end": 75.47
+  },
+  {
+   "id": "s15",
+   "start": 75.47,
+   "params": {
+    "scene": "celular"
+   },
+   "end": 81.47
+  },
+  {
+   "id": "s16",
+   "start": 81.47,
+   "params": {
+    "scene": "foto"
+   },
+   "end": 93.85
+  },
+  {
+   "id": "s17",
+   "start": 93.85,
+   "params": {
+    "scene": "musica"
+   },
+   "end": 97.83
+  },
+  {
+   "id": "s18",
+   "start": 97.83,
+   "params": {
+    "scene": "cancion"
+   },
+   "end": 100.28
+  },
+  {
+   "id": "s19",
+   "start": 100.28,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 106.64
+  },
+  {
+   "id": "s20",
+   "start": 106.64,
+   "params": {
+    "scene": "cierre"
+   },
+   "end": 110.84
+  },
+  {
+   "id": "s21",
+   "start": 110.84,
+   "params": {
+    "scene": "replay"
+   },
+   "end": 114.84
+  }
+ ]
+}
