@@ -3,148 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Archivo Oscuro · Casos</title>
-<meta name="description" content="Los casos completos de Archivo Oscuro en YouTube.">
-<meta name="theme-color" content="#0b0a09">
-<meta property="og:title" content="Archivo Oscuro · Casos completos">
-<meta property="og:description" content="Abre un expediente y míralo completo en YouTube.">
-<meta property="og:image" content="img/nvidia.jpg">
+<title>Archivo Oscuro · Historias que te harán decidir</title>
+<meta name="description" content="Historias de terror interactivas: tú votas qué pasa. Series en Instagram y casos completos en YouTube.">
+<meta name="theme-color" content="#070606">
+<meta property="og:title" content="Archivo Oscuro · Historias que te harán decidir">
+<meta property="og:description" content="Historias interactivas de terror. Vota entre alternativas y decide qué pasa.">
+<meta property="og:image" content="img/banner.jpg">
 <link rel="icon" href="img/logo.jpg">
 <style>
 @font-face{font-family:"Elite";src:url("SpecialElite-Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"Anton";src:url("Anton-Regular.ttf") format("truetype");font-display:swap}
-:root{
-  --bg:#0b0a09; --card:#15120e; --line:#2b241b; --text:#f2ead9; --muted:#a99c84;
-  --red:#e0322a; --kraft:#c9a46a; --kraft2:#e2c48e; --yt:#ff0033;
-}
+:root{--bg:#070606;--card:#120d0d;--line:#2e1a1a;--text:#f4eeee;--muted:#b4a3a3;--red:#e3121b;--red2:#ff3b3b;--yt:#ff0033}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,9,.6),rgba(11,10,9,.1) 32%,rgba(11,10,9,.4)),url("fondo-detective.svg?v=3") center/cover no-repeat}
-body{
-  min-height:100dvh;background:var(--bg);color:var(--text);
-  font:500 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-main{max-width:520px;margin:0 auto;padding:36px 16px 48px}
-
-header{text-align:center;margin-bottom:28px}
-.avatar{
-  width:108px;height:108px;border-radius:50%;display:block;margin:0 auto 16px;
-  border:3px solid var(--red);box-shadow:0 0 0 6px rgba(224,50,42,.15),0 0 40px rgba(255,240,200,.12);
-  animation:flicker 6s infinite;
-}
-@keyframes flicker{0%,92%,100%{filter:none}93%{filter:brightness(.6)}95%{filter:brightness(1.1)}97%{filter:brightness(.75)}}
-h1{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:1.5px;text-transform:uppercase}
-.stamp{
-  display:inline-block;margin-top:12px;font-family:"Elite",ui-monospace,monospace;color:var(--red);
-  border:2px solid var(--red);padding:4px 12px;border-radius:4px;transform:rotate(-3deg);
-  font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.92
-}
-.tag{font-family:"Elite",ui-monospace,monospace;color:var(--muted);margin-top:14px;font-size:15px}
-
-.section{font-family:"Elite",ui-monospace,monospace;font-size:14px;letter-spacing:2px;color:var(--kraft2);
-  text-transform:uppercase;margin:0 2px 12px;display:flex;align-items:center;gap:10px}
+body{min-height:100dvh;background:var(--bg);color:var(--text);font:500 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 0%,rgba(227,18,27,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),var(--bg)}
+.banner{position:relative;max-width:620px;margin:0 auto;aspect-ratio:1983/793;background:#000 url("img/banner.jpg?v=4") center/cover no-repeat;mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+main{max-width:520px;margin:-14px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom));position:relative}
+header{text-align:center;margin-bottom:26px}
+.avatar{width:116px;height:116px;border-radius:50%;display:block;margin:0 auto 14px;border:3px solid var(--red);box-shadow:0 0 0 6px rgba(227,18,27,.18),0 0 46px rgba(227,18,27,.45);animation:flicker 6s infinite;background:#000}
+@keyframes flicker{0%,92%,100%{filter:none}93%{filter:brightness(.55)}95%{filter:brightness(1.15)}97%{filter:brightness(.7)}}
+h1{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:42px;line-height:1;letter-spacing:1.5px;text-transform:uppercase}
+h1 span{color:var(--red2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tag{font-family:"Elite",ui-monospace,monospace;color:var(--text);margin-top:0;font-size:18px}
+.tag b{color:var(--red2);font-weight:400}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pills span{font-family:"Elite",ui-monospace,monospace;font-size:13px;letter-spacing:1px;border:1px solid var(--line);background:rgba(18,13,13,.8);padding:6px 12px;border-radius:999px}
+.pills span::before{content:"● ";color:var(--red)}
+.btns{display:grid;gap:10px;margin:22px 0 6px}
+.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:800;font-size:17px;background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--red)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.btn .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.btn svg{width:24px;height:24px}
+.btn.yt{background:linear-gradient(90deg,#2a0507,#140909);border-color:#5a1014}
+.yt .ic{background:var(--yt)}.ig .ic{background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)}
+.section{font-family:"Elite",ui-monospace,monospace;font-size:14px;letter-spacing:2px;color:var(--red2);text-transform:uppercase;margin:30px 2px 14px;display:flex;align-items:center;gap:10px}
 .section::after{content:"";flex:1;border-top:1px dashed var(--line)}
-
 .list{display:grid;gap:22px}
-.case{
-  position:relative;display:block;text-decoration:none;color:inherit;
-  background:var(--card);border:1px solid var(--line);border-radius:6px 14px 14px 14px;
-  box-shadow:0 10px 28px rgba(0,0,0,.55);margin-top:14px;
-  transition:transform .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent;
-}
-/* pestaña de carpeta */
-.case::before{
-  content:attr(data-file);position:absolute;top:-22px;left:-1px;height:22px;padding:3px 14px 0;
-  background:var(--kraft);color:#2a1d0c;border-radius:6px 6px 0 0;
-  font-family:"Elite",ui-monospace,monospace;font-size:12px;letter-spacing:1px;
-}
-.case:hover,.case:focus-visible{transform:translateY(-3px);border-color:var(--kraft)}
-.case:active{transform:scale(.98)}
-.case:focus-visible{outline:3px solid var(--kraft);outline-offset:3px}
+.case{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px 14px 14px 14px;box-shadow:0 10px 28px rgba(0,0,0,.6);margin-top:14px;transition:transform .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.case::before{content:attr(data-file);position:absolute;top:-22px;left:-1px;height:22px;padding:3px 14px 0;background:#2a1212;color:#ffb3b3;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;font-family:"Elite",ui-monospace,monospace;font-size:12px;letter-spacing:1px}
+.case:hover,.case:focus-visible{transform:translateY(-3px);border-color:var(--red)}
+.case:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:0 13px 0 0;background:#000}
+.thumb.v{aspect-ratio:4/3}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(0,0,0,.55);pointer-events:none}
-.play{
-  position:absolute;right:12px;bottom:12px;width:56px;height:40px;border-radius:12px;z-index:1;
-  background:var(--yt);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .15s ease
-}
+.thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(0,0,0,.6);pointer-events:none}
+.rec{position:absolute;top:10px;left:12px;z-index:1;font:700 12px ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:6px}
+.rec::before{content:"● ";color:var(--red2);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.play{position:absolute;right:12px;bottom:12px;width:56px;height:40px;border-radius:12px;z-index:1;background:var(--yt);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .play::before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:3px}
-.case:hover .play{transform:scale(1.1)}
 .case.hot{border:2px solid var(--red);animation:alarm 2s ease-in-out infinite}
-@keyframes alarm{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 4px rgba(224,50,42,.25),0 0 36px rgba(224,50,42,.5)}}
-/* sello NUEVO: va solo en el caso más reciente */
-.stampnew{position:absolute;top:-30px;right:-10px;z-index:3;width:98px;height:98px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ff4a3d,#b3120c 75%);color:#fff;display:grid;place-items:center;text-align:center;
-  box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red),0 8px 18px rgba(0,0,0,.6);transform:rotate(12deg);animation:thump 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes alarm{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 4px rgba(227,18,27,.25),0 0 36px rgba(227,18,27,.5)}}
+.stampnew{position:absolute;top:-30px;right:-10px;z-index:3;width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4a3d,#b3120c 75%);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red),0 8px 18px rgba(0,0,0,.6);transform:rotate(12deg);animation:thump 1.4s ease-in-out infinite;pointer-events:none}
 .stampnew::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,255,255,.75)}
-.stampnew::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--red);animation:ping 1.4s ease-out infinite}
-.stampnew span{display:flex;flex-direction:column;align-items:center;font-family:"Anton",Impact,sans-serif;font-size:24px;line-height:.9;letter-spacing:1px;text-shadow:0 2px 0 #5a0703}
+.stampnew span{display:flex;flex-direction:column;align-items:center;font-family:"Anton",Impact,sans-serif;font-size:23px;line-height:.9;letter-spacing:1px}
 .stampnew small{display:block;font-family:"Elite",ui-monospace,monospace;font-size:10px;letter-spacing:2px;margin-top:7px;line-height:1}
-@keyframes thump{0%,100%{transform:rotate(12deg) scale(1)}15%{transform:rotate(8deg) scale(1.12)}30%{transform:rotate(12deg) scale(1)}}
-@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@keyframes thump{0%,100%{transform:rotate(12deg) scale(1)}15%{transform:rotate(8deg) scale(1.1)}30%{transform:rotate(12deg) scale(1)}}
 .meta{padding:14px 16px 16px;display:flex;gap:12px;align-items:center}
 .meta div{flex:1;min-width:0}
 .meta h2{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:22px;line-height:1.1;letter-spacing:.5px;text-transform:uppercase}
 .meta p{font-family:"Elite",ui-monospace,monospace;color:var(--muted);font-size:14px;margin-top:4px}
-.go{
-  flex:none;display:flex;align-items:center;gap:6px;background:var(--yt);color:#fff;
-  font-weight:700;font-size:13px;padding:9px 12px;border-radius:999px;white-space:nowrap
-}
+.go{flex:none;display:flex;align-items:center;gap:6px;background:var(--yt);color:#fff;font-weight:700;font-size:13px;padding:9px 12px;border-radius:999px;white-space:nowrap}
+.go.vote{background:#fff;color:#111}
 .go svg{width:14px;height:14px}
-
-footer{text-align:center;font-family:"Elite",ui-monospace,monospace;color:var(--muted);font-size:13px;margin-top:34px}
-
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px}
+.how b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:26px;color:var(--red2)}
+.how span{font-size:13px;color:var(--muted)}
+.maker{display:flex;gap:12px;align-items:center;margin-top:34px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);text-decoration:none;color:var(--muted);font-size:14px}
+.maker b{color:var(--text)}
+footer{text-align:center;font-family:"Elite",ui-monospace,monospace;color:var(--muted);font-size:13px;margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:360px){.go span{display:none}}
+@media (max-width:360px){.go span{display:none}h1{font-size:36px}}
 </style>
 </head>
 <body>
+<div class="banner" role="img" aria-label="Archivo Oscuro · Historias que te harán decidir"></div>
 <main>
   <header>
-    <img class="avatar" src="img/logo.jpg" alt="Archivo Oscuro" width="108" height="108">
-    <h1>Archivo Oscuro</h1>
-    <span class="stamp">Clasificado</span>
-    <p class="tag">Los casos completos están en YouTube. Abre un expediente.</p>
+    <h1 class="sr">Archivo Oscuro</h1>
+    <p class="tag">Historias que te harán <b>decidir</b>.</p>
   </header>
 
-  <p class="section">Expedientes abiertos</p>
-
-  <!-- Para agregar un caso: copia un bloque <a class="case">, cambia href, imagen, número y textos.
-       Los más nuevos van arriba. El sello NUEVO y la clase "hot" van SOLO en el más reciente:
-       quítalos del anterior al añadir uno nuevo. -->
-  <div class="list">
-
-    <a class="case hot" data-file="EXP. 002" href="https://youtu.be/SreO8OdPjXA">
-      <span class="stampnew" aria-label="Nuevo caso"><span>NUEVO<small>CASO</small></span></span>
-      <div class="thumb">
-        <img src="img/nvidia.jpg" alt="Portada: ¿Un topo en NVIDIA?" width="960" height="540">
-        <span class="play" aria-hidden="true"></span>
-      </div>
-      <div class="meta">
-        <div>
-          <h2>¿Un topo en NVIDIA?</h2>
-          <p>Caso N · Sin confirmar</p>
-        </div>
-        <span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver</span></span>
-      </div>
-    </a>
-
-    <a class="case" data-file="EXP. 001" href="https://linktw.in/maxlxb">
-      <div class="thumb">
-        <img src="img/entrevista.jpg" alt="Portada: 20 minutos, 6.300 millones" width="960" height="540" loading="lazy">
-        <span class="play" aria-hidden="true"></span>
-      </div>
-      <div class="meta">
-        <div>
-          <h2>Le hicieron una entrevista</h2>
-          <p>20 minutos. 6.300 millones.</p>
-        </div>
-        <span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver</span></span>
-      </div>
-    </a>
-
+  <!-- Botones principales. Si cambia el canal, cambia el href de YouTube aquí. -->
+  <div class="btns">
+    <a class="btn yt" id="ytChannel" href="https://youtu.be/SreO8OdPjXA"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>Canal de YouTube<small>Casos completos y historias largas</small></span></a>
+    <a class="btn ig" href="https://www.instagram.com/archivo.oscuro.lat/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span><span>Series en Instagram<small>Una parte nueva cada pocos días: tú votas</small></span></a>
   </div>
 
+  <p class="section">Cómo funciona</p>
+  <div class="how"><div><b>1</b><span>Mira la parte</span></div><div><b>2</b><span>Comenta A o B</span></div><div><b>3</b><span>Gana la más votada</span></div></div>
+
+  <p class="section">Series en curso</p>
+  <div class="list">
+    <a class="case hot" data-file="SERIE 01 · PARTE 1" href="https://www.instagram.com/archivo.oscuro.lat/">
+      <span class="stampnew" aria-label="Nueva serie"><span>NUEVA<small>SERIE</small></span></span>
+      <div class="thumb v"><img src="img/circular.jpg" alt="La circular: el último metro que no para" width="960" height="720"><span class="rec">REC 01:34</span></div>
+      <div class="meta"><div><h2>La circular</h2><p>El último metro no para. Vota tu salida.</p></div><span class="go vote"><span>Votar</span></span></div>
+    </a>
+    <a class="case" data-file="SERIE 02 · PARTE 1" href="https://www.instagram.com/archivo.oscuro.lat/">
+      <div class="thumb v"><img src="img/guardia.jpg" alt="La guardia de noche: doce maniquíes" width="960" height="720" loading="lazy"><span class="rec">CAM 07</span></div>
+      <div class="meta"><div><h2>La guardia de noche</h2><p>Doce maniquíes. Siempre doce.</p></div><span class="go vote"><span>Votar</span></span></div>
+    </a>
+  </div>
+
+  <p class="section">Expedientes en YouTube</p>
+  <!-- Para agregar un caso: copia un bloque <a class="case">. Los más nuevos van arriba. -->
+  <div class="list">
+    <a class="case" data-file="EXP. 002" href="https://youtu.be/SreO8OdPjXA">
+      <div class="thumb"><img src="img/nvidia.jpg" alt="Portada: ¿Un topo en NVIDIA?" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+      <div class="meta"><div><h2>¿Un topo en NVIDIA?</h2><p>Caso N · Sin confirmar</p></div><span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver</span></span></div>
+    </a>
+    <a class="case" data-file="EXP. 001" href="https://linktw.in/maxlxb">
+      <div class="thumb"><img src="img/entrevista.jpg" alt="Portada: 20 minutos, 6.300 millones" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+      <div class="meta"><div><h2>Le hicieron una entrevista</h2><p>20 minutos. 6.300 millones.</p></div><span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver</span></span></div>
+    </a>
+  </div>
+
+  <a class="maker" href="https://claude.ai/artifact/89Y1qSAJi4wJQ5i3sWhctG"><span>☄</span><span><b>¿Quieres crear historias así?</b> Estas animaciones se hacen con Kometa.</span></a>
   <footer>Hay casos que nunca se cerraron.</footer>
 </main>
 </body>
