@@ -50,3 +50,7 @@ Todo se hace con el motor propio: **0 créditos**. Cualquier herramienta de pago
 ## 6. Publicación
 - Comentarios fijados «OPCIÓN A» y «OPCIÓN B» nada más subir.
 - Descripción: gancho + «¿Qué harías tú, la A o la B?» + crédito de la música (`assets/music/CREDITOS_MUSICA.txt`).
+
+## 7. Marca de agua (petición del usuario)
+- En todos los vídeos, pequeña y discreta: nombre del canal (por defecto «ARCHIVO OSCURO», o el @ que confirme el usuario) en blanco al 35 % de opacidad, unos 26 px, en la esquina inferior derecha, por encima de la zona de botones de Reels/TikTok (y ≈ 1640). En YouTube horizontal, esquina inferior derecha.
+- Es la marca del canal de historias, no de Kometa (Kometa solo en la bio o en un reel aparte).

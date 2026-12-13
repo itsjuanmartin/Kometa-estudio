@@ -1,41 +1,37 @@
-LA GUARDIA DE NOCHE — GUION PARA ELEVENLABS (español neutro)
+LA GUARDIA DE NOCHE — GUION DE VOCES (español neutro)
+Con estas 4 grabaciones armo TODO: las 4 partes para Reels/TikTok y el video largo de YouTube.
 
-LO ÚNICO QUE TIENES QUE HACER:
-1. Elige UNA voz de hombre, latina neutra, grave (la misma para toda la serie).
-2. Copia el bloque de UNA parte (desde «PARTE N» hasta la línea de guiones), pégalo y dale Generate.
-3. Descarga el MP3 y mándamelo. Un audio por parte. Nada más.
-   Yo separo las frases, le pongo el efecto de radio a Central, cambio un poco la voz de Ramírez
-   y en las partes 2, 3 y 4 corto la frase A o B según lo que gane en la votación.
-   (Las líneas que empiezan con «PARTE» no las pegues.)
+QUÉ HACER EN ELEVENLABS
+- Usa 3 voces (siempre las mismas): NARRADOR, CENTRAL y RAMÍREZ.
+- Copia cada bloque (desde la primera frase hasta la línea de guiones), pégalo y dale Generate.
+  NO copies los títulos con ##### ni las líneas de guiones.
+- Descarga y nómbralos así (o mándamelos en este orden y ya):
+    1_narrador_a.mp3   2_narrador_b.mp3   3_central.mp3   4_ramirez.mp3
+- Al narrador lo partí en 2 bloques porque ElevenLabs no deja generar textos tan largos de una vez.
+- Las frases ya llevan sus pausas. Yo corto cada frase y la pongo en su lugar.
+  En las partes 2, 3 y 4 la primera frase está en dos versiones (opción A y opción B); se graban las dos.
 
 Ajustes: Multilingual v2 · Stability 40 · Similarity 75 · Style 20 · Speed 1.05
 
-==================================================================
-PARTE 1
-==================================================================
+QUÉ VOZ BUSCAR (Voice Library, Language: Spanish, Accent: Latin American)
+- NARRADOR: hombre de 35 a 45 años, grave, cálido, tono de contar una historia de miedo de noche (Use case: Narrative & Story).
+- CENTRAL: mujer de unos 35 años, plana y profesional, como operadora de radio o presentadora de noticias. Le pongo efecto de radio yo.
+- RAMÍREZ: hombre de unos 65 años, ronco, tranquilo, amable pero inquietante (Use case: Characters).
+
+##################################################################
+1) NARRADOR — audio A (partes 1 y 2)
+##################################################################
 Imagina que es tu primera noche como guardia de seguridad en un centro comercial… y alguien está cambiando de lugar los maniquíes.
 
 Diez de la noche. Bajan las cortinas metálicas. Adentro solo quedan tú… y Ramírez, un guardia de sesenta años que lleva treinta haciendo este turno.
 
 Y el radio se enciende solo.
 
-«Central a Galerías Aurora. Esta noche se aplica el protocolo nocturno. Tres reglas.»
-
-«Uno: cada hora, cuenta los maniquíes de la cámara siete. Son doce. Siempre doce.»
-
-«Dos: si suena la música ambiental, no te muevas hasta que termine la canción.»
-
-«Tres: nadie entra después del cierre. Nadie. Aunque traiga uniforme.»
-
 Ramírez ni se inmuta. Te pasa un café:
-
-«Tú cumple las reglas y vas a llegar a jubilarte… como yo.»
 
 Once de la noche: doce maniquíes. Doce y media: doce. A la una cuentas otra vez… y hay trece.
 
 El que sobra está mirando hacia la pared. Ramírez agarra la linterna:
-
-«Tú no te muevas de aquí.»
 
 En la cámara siete lo ves llegar. Le toca el hombro… y la imagen se congela.
 
@@ -52,14 +48,10 @@ La canción dura tres minutos. ¿Qué haces?
 A: rompes la regla dos y te das la vuelta. B: te quedas quieto hasta que termine… con eso a tu espalda.
 
 Elige en los comentarios. En la parte dos vas a ver qué le pasó de verdad a Ramírez.
-------------------------------------------------------------------
 
-==================================================================
-PARTE 2
-==================================================================
-A. Te diste la vuelta… y no había nadie. Solo el café de Ramírez, todavía caliente.
+Te diste la vuelta… y no había nadie. Solo el café de Ramírez, todavía caliente.
 
-B. Te quedaste quieto. Tres minutos sintiendo una respiración fría en la nuca.
+Te quedaste quieto. Tres minutos sintiendo una respiración fría en la nuca.
 
 Cuando termina la canción, sientes algo en el hombro. Una etiqueta de precio, cosida a tu uniforme. Dice «Reservado». Y abajo, una hora: las cinco.
 
@@ -75,21 +67,13 @@ Tiene una etiqueta como la tuya. «Reservado. Una en punto.»
 
 Entonces, el radio:
 
-«Central a Galerías Aurora. ¿Cuántos guardias tienen esta noche?»
-
 «Dos. Ramírez y yo.»
 
-«Muchacho… Ramírez desapareció en este edificio en mil novecientos noventa y cuatro.»
-
 Y desde la escalera, alguien te llama:
-
-«¡Muchacho! ¿Qué haces aquí arriba? Te dije que no te movieras.»
 
 Es Ramírez. Con su café. Sin etiqueta.
 
 Detrás de él, la escalera eléctrica se enciende sola. Y algo muy alto empieza a bajar.
-
-«Sé cómo salir antes de las cinco. Pero tienes que venir conmigo. Ya.»
 
 Te vibra el celular. Tu hermana: «Estoy en el estacionamiento. No contestabas. Voy por ti.»
 
@@ -98,12 +82,12 @@ Te vibra el celular. Tu hermana: «Estoy en el estacionamiento. No contestabas. 
 Elige en los comentarios. En la parte tres descubres qué hay en la bodega… y por qué tu hermana no debió venir.
 ------------------------------------------------------------------
 
-==================================================================
-PARTE 3
-==================================================================
-A. Te fuiste con Ramírez. Y te llevó a un lugar que no aparece en ningún plano: la bodega del sótano.
+##################################################################
+2) NARRADOR — audio B (partes 3, 4 y video de YouTube)
+##################################################################
+Te fuiste con Ramírez. Y te llevó a un lugar que no aparece en ningún plano: la bodega del sótano.
 
-B. Corriste hacia la entrada. Pero todos los pasillos terminaban en la misma puerta: la de la bodega.
+Corriste hacia la entrada. Pero todos los pasillos terminaban en la misma puerta: la de la bodega.
 
 Adentro hay cajas hasta el techo. Cada una con un nombre y una fecha. Julián, noventa y siete. Sonia, dos mil ocho. Andrés, dos mil diecinueve.
 
@@ -115,10 +99,6 @@ Y todos esos nombres tienen algo en común: su primera noche… la hicieron con 
 
 Ramírez enciende un cigarro y por fin te lo cuenta:
 
-«Cada noche alguien arma la vitrina. Necesita trece maniquíes. Y los maniquíes… somos nosotros.»
-
-«Le decimos el Encargado. Si te pone etiqueta, a esa hora te quedas quieto. Para siempre. Yo llevo treinta años esquivando la mía.»
-
 Son las tres y cuarenta. Te queda una hora con veinte.
 
 Te vibra el celular. Tu hermana: «Estoy en la puerta de la zona de carga. Hay un señor muy alto en el estacionamiento. Me está mirando. ¿Es tu compañero?»
@@ -127,27 +107,19 @@ En la cámara dos la ves. Está sola junto a la cortina metálica. Y entre los a
 
 Veinte metros. Ella mira el celular. Doce.
 
-«Regla tres. Si abres, entra ella… y entra lo que la sigue.»
-
 Tu hermana golpea la cortina con la palma. Cinco metros.
 
 ¿Qué haces? A: abres la cortina y rompes la regla tres. B: la dejas afuera y le dices que corra al auto… con eso a cinco metros.
 
 Elige en los comentarios. La parte cuatro es el final… y no todos salen a las cinco.
-------------------------------------------------------------------
 
-==================================================================
-PARTE 4 (FINAL)
-==================================================================
-A. Abriste. Tu hermana entró corriendo… pero la cortina tardó un segundo de más en bajar.
+Abriste. Tu hermana entró corriendo… pero la cortina tardó un segundo de más en bajar.
 
-B. La dejaste afuera. Y en la cámara dos, el auto de tu hermana se quedó con las luces encendidas… y vacío.
+La dejaste afuera. Y en la cámara dos, el auto de tu hermana se quedó con las luces encendidas… y vacío.
 
 Cuatro y media. La encuentras en el segundo piso, dentro del círculo de maniquíes. En el abrigo trae una etiqueta como la tuya. «Reservado. Las cinco.»
 
 Ramírez se acerca y te dice en voz baja:
-
-«Las etiquetas se pueden cambiar de lugar. A quien se la pongas… se queda por ti.»
 
 Diez para las cinco. Y vuelve a sonar la música ambiental.
 
@@ -156,8 +128,6 @@ Regla dos: no te muevas. Pero él no se queda quieto. Va de maniquí en maniquí
 Miras a tu hermana. Miras su etiqueta. Miras a Ramírez.
 
 Ramírez se quita la gorra:
-
-«Denme las suyas. Llevo treinta años esquivando la mía… y ya me cansé.»
 
 Te arranca tu etiqueta. Le arranca la suya a tu hermana. Y se las pega en el pecho.
 
@@ -174,4 +144,50 @@ Le pasas un café y sonríes: «Tú cumple las reglas y vas a llegar a jubilarte
 Y en la vitrina de la entrada, un maniquí con uniforme de guardia… te saluda.
 
 ¿Te lo esperabas? Cuéntame qué habrías hecho tú. Y sígueme: la próxima historia empieza mañana.
+
+Esta es la historia completa de La guardia de noche. Cuatro partes, sin cortes. Y al final… lo que pasaba si elegías lo contrario. Ponte audífonos.
+
+¿Y si hubieras elegido distinto? Esto es lo que habría pasado.
+
+Si llegaste hasta aquí, suscríbete y activa la campanita. Cada semana abrimos un archivo nuevo.
+------------------------------------------------------------------
+
+##################################################################
+3) CENTRAL (radio y noticiero)
+##################################################################
+Noticias de las once. Sigue la búsqueda de Ernesto Ramírez, guardia de seguridad de Galerías Aurora, desaparecido durante su turno de noche. La última grabación lo muestra en el segundo piso, a las cuatro cincuenta y nueve de la mañana. A las cinco en punto… la grabación se corta.
+
+Central a Galerías Aurora. Esta noche se aplica el protocolo nocturno. Tres reglas.
+
+Uno: cada hora, cuenta los maniquíes de la cámara siete. Son doce. Siempre doce.
+
+Dos: si suena la música ambiental, no te muevas hasta que termine la canción.
+
+Tres: nadie entra después del cierre. Nadie. Aunque traiga uniforme.
+
+Central a Galerías Aurora. ¿Cuántos guardias tienen esta noche?
+
+Muchacho… Ramírez desapareció en este edificio en mil novecientos noventa y cuatro.
+------------------------------------------------------------------
+
+##################################################################
+4) RAMÍREZ
+##################################################################
+Tú cumple las reglas y vas a llegar a jubilarte… como yo.
+
+Tú no te muevas de aquí.
+
+¡Muchacho! ¿Qué haces aquí arriba? Te dije que no te movieras.
+
+Sé cómo salir antes de las cinco. Pero tienes que venir conmigo. Ya.
+
+Cada noche alguien arma la vitrina. Necesita trece maniquíes. Y los maniquíes… somos nosotros.
+
+Le decimos el Encargado. Si te pone etiqueta, a esa hora te quedas quieto. Para siempre. Yo llevo treinta años esquivando la mía.
+
+Regla tres. Si abres, entra ella… y entra lo que la sigue.
+
+Las etiquetas se pueden cambiar de lugar. A quien se la pongas… se queda por ti.
+
+Denme las suyas. Llevo treinta años esquivando la mía… y ya me cansé.
 ------------------------------------------------------------------

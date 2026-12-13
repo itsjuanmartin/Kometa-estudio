@@ -158,3 +158,12 @@ Se monta al terminar la serie, con las opciones ganadoras:
   2. Ramírez en su primera noche en 1994, contada en 40 s.
   3. Final alternativo con la opción perdedora: «¿Este era mejor? Votad en la pestaña Comunidad».
 El guion de las escenas extra se escribe cuando estén los resultados de las votaciones.
+
+## Grabaciones de voz
+`GUION_VOZ.txt` está ordenado por voz: narrador A, narrador B, Central y Ramírez. Con esos 4 MP3 se montan las 4 partes y el vídeo largo.
+Vídeo largo de YouTube:
+1. Noticiero (Central).
+2. Intro del narrador.
+3. Partes 1–4 con las opciones ganadoras, sin tarjetas A/B.
+4. «¿Y si hubieras elegido distinto?» con las frases de la otra opción.
+5. Cierre de suscripción.
