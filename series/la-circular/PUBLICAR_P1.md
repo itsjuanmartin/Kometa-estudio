@@ -1,7 +1,7 @@
 # LA CIRCULAR · Parte 1 — textos para publicar
 
-Video: `LA_CIRCULAR_P1.mp4` (1080×1920, 30 fps, ~1:57). Portada: `LA_CIRCULAR_P1_portada.png`.
-Voces: Piper, gratis y local. Narrador es_MX «claude», megafonía es_MX «ald» con filtro de altavoz, Doña Amparo es_AR «daniela» con tono más grave.
+Video: `LA_CIRCULAR_P1.mp4` (1080×1920, 30 fps, ~1:46). Portada: `LA_CIRCULAR_P1_portada.png`.
+Voces: Chatterbox Multilingual (licencia MIT, gratis y local, `tools/voz_natural.py`), con timbre latino. Megafonía con filtro de altavoz; Doña Amparo más grave. Diseño: placa de línea «6 · Circular» (guiño sutil, sin logos reales).
 Todos los textos quedan dentro de la zona segura de Reels/TikTok/Shorts: x 130–950, y 300–1520.
 
 ---

@@ -26,6 +26,6 @@ LINES = [
  ('N', 'Te vibra el celular. Es tu mamá: ¿Ya llegaste? Te acabo de ver entrar a la casa.', 'Te vibra el celular. Es tu mamá: «¿Ya llegaste? Te acabo de ver entrar a la casa.»', 'chat', 0.4),
  ('N', 'El revisor entra a tu vagón. Le quedan tres asientos para llegar a ti.', None, 'revisor2', 0.35),
  ('N', 'Las puertas empiezan a pitar. ¿Qué haces?', None, 'pitan', 0.3),
- ('N', 'A: saltas al andén oscuro, donde te espera el otro tú. B: le quitas el boleto a la señora… y se lo das al revisor.', None, 'dilema', 0.25),
+ ('N', 'Opción A: saltas al andén oscuro, donde te espera el otro tú. Opción B: le quitas el boleto a la señora… y se lo das al revisor.', None, 'dilema', 0.25),
  ('N', 'Te leo en los comentarios. Sígueme para ver cómo sigue.', None, 'cierre', 0.3),
 ]
