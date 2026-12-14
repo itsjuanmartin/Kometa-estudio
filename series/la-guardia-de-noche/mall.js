@@ -168,7 +168,7 @@ export function corridor(o = {}) {
   // altavoces del techo (bajo la pasarela)
   const speakers = []; for (const s of [-1, 1]) for (let z = Z0 - 6; z > Z1; z -= 10) { const sp = T.cyl(0.16, 0.16, 0.05, m('#eeeae2'), s * (WID / 2 - 1.2), UP - 0.37, z, 24); g.add(sp);
     const gr = new THREE.Mesh(new THREE.CircleGeometry(0.135, 24), new THREE.MeshStandardMaterial({ map: TX.grille ||= tex(128, 128, (c, w) => { c.fillStyle = '#d8d4cc'; c.fillRect(0, 0, w, w); c.fillStyle = '#4a4a4a'; for (let y = 8; y < w; y += 11) for (let x = 8; x < w; x += 11) { c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); } }) })); gr.rotation.x = Math.PI / 2; gr.position.set(s * (WID / 2 - 1.2), UP - 0.396, z); g.add(gr); speakers.push(sp); }
-  g.userData = { shops, shutters, lamps, speakers, UP, ROOF, Z0, Z1, entShutter: g.userData_ent }; return g;
+  g.userData = { shops, shutters, lamps, speakers, UP, ROOF, Z0, Z1, entShutter: g.userData_ent, esc, ramp, stepsTex }; return g;
 }
 
 // ---------- sala de cámaras ----------

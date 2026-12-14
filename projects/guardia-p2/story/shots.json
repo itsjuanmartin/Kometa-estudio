@@ -1,0 +1,134 @@
+{
+ "title": "LA GUARDIA DE NOCHE · Parte 2",
+ "duration": 95.38,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "quieto"
+   },
+   "end": 4.57
+  },
+  {
+   "id": "s02",
+   "start": 4.57,
+   "params": {
+    "scene": "hombro"
+   },
+   "end": 13.92
+  },
+  {
+   "id": "s03",
+   "start": 13.92,
+   "params": {
+    "scene": "reloj"
+   },
+   "end": 17.7
+  },
+  {
+   "id": "s04",
+   "start": 17.7,
+   "params": {
+    "scene": "escalera"
+   },
+   "end": 21.55
+  },
+  {
+   "id": "s05",
+   "start": 21.55,
+   "params": {
+    "scene": "circulo"
+   },
+   "end": 26.99
+  },
+  {
+   "id": "s06",
+   "start": 26.99,
+   "params": {
+    "scene": "placa"
+   },
+   "end": 32.32
+  },
+  {
+   "id": "s07",
+   "start": 32.32,
+   "params": {
+    "scene": "etiqueta"
+   },
+   "end": 36.22
+  },
+  {
+   "id": "s08",
+   "start": 36.22,
+   "params": {
+    "scene": "radio"
+   },
+   "end": 44.394
+  },
+  {
+   "id": "s09",
+   "start": 44.394,
+   "params": {
+    "scene": "periodico"
+   },
+   "end": 51.547
+  },
+  {
+   "id": "s10",
+   "start": 51.547,
+   "params": {
+    "scene": "llama"
+   },
+   "end": 60.504
+  },
+  {
+   "id": "s11",
+   "start": 60.504,
+   "params": {
+    "scene": "baja"
+   },
+   "end": 65.254
+  },
+  {
+   "id": "s12",
+   "start": 65.254,
+   "params": {
+    "scene": "brazo"
+   },
+   "end": 69.179
+  },
+  {
+   "id": "s13",
+   "start": 69.179,
+   "params": {
+    "scene": "celular"
+   },
+   "end": 75.209
+  },
+  {
+   "id": "s14",
+   "start": 75.209,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 84.389
+  },
+  {
+   "id": "s15",
+   "start": 84.389,
+   "params": {
+    "scene": "cierre"
+   },
+   "end": 90.179
+  },
+  {
+   "id": "s16",
+   "start": 90.179,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 95.38
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ {"id": "c1", "text": "Central a Galerías Aurora. ¿Cuántos guardias tienen esta noche?", "ref": "projects/guardia-p2/voz_ref/central.wav", "exag": 0.35},
+ {"id": "c2", "text": "Muchacho... Ramírez desapareció en este edificio en mil novecientos noventa y cuatro.", "ref": "projects/guardia-p2/voz_ref/central.wav", "exag": 0.45},
+ {"id": "r1", "text": "¡Muchacho! ¿Qué haces aquí arriba? Te dije que no te movieras.", "ref": "projects/guardia-p2/voz_ref/ramirez.wav", "exag": 0.6},
+ {"id": "r2", "text": "Sé cómo salir antes de las cinco. Pero tienes que venir conmigo. Ya.", "ref": "projects/guardia-p2/voz_ref/ramirez.wav", "exag": 0.55}
+]
