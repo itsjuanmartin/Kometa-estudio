@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de GTL</title>
+<meta name="claude:search" content="Guía visual para entender una asesoría energética a partir de su manual de organización interna. Un organigrama interactivo muestra qué hace cada departamento, el recorrido de un cliente paso a paso, el calendario de entregables, un glosario de siglas y un pequeño test de repaso. Estilo de caja de medicamento: bloques planos verdes y rosa sobre blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--mute:light-dark(#4a5550,#a9bdb3);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69a);--pk:light-dark(#ffd6e0,#4a2531);--pkink:light-dark(#5a1326,#ffd6e0);--line:light-dark(#0b0f0d,#eef5f1);--card:light-dark(#f3f7f5,#0b241a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,20px)}
+.muted{color:var(--mute)}
+small,.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:3px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pk);color:var(--pkink);outline:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;border-bottom:3px solid var(--line)}
+.hero .txt{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.hero .org{background:var(--em);color:#04140d;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.pill{display:inline-block;background:var(--pk);color:var(--pkink);font-weight:600;padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:14px}
+.one{font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.2;border-left:6px solid var(--em);padding-left:14px;margin:18px 0}
+
+/* org chart */
+.tree{display:grid;gap:14px}
+.top{justify-self:center;background:#04140d;color:#fff;font-weight:800;padding:14px 22px;border-radius:6px;text-align:center}
+.top span{display:block;font-weight:400;font-size:14px;opacity:.8}
+.conn{height:22px;border-left:3px solid #04140d;justify-self:center;margin:-14px 0}
+.bar{height:3px;background:#04140d;margin:0 16.6%}
+.deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-14px}
+.deps button{position:relative;font:inherit;text-align:left;background:#fff;color:#04140d;border:3px solid #04140d;border-radius:6px;padding:26px 12px 12px;cursor:pointer;min-height:120px}
+.deps button::before{content:"";position:absolute;left:50%;top:-17px;height:14px;border-left:3px solid #04140d}
+.deps button b{display:block;font-size:clamp(15px,1.5vw,18px);line-height:1.15}
+.deps button i{font-style:normal;font-size:14px;display:block;margin-top:6px;color:#2c3a33}
+.deps button .tag{position:absolute;top:6px;left:10px;font-weight:800;font-size:13px;color:var(--em)}
+.deps button[aria-pressed=true]{background:#ffd6e0;box-shadow:6px 6px 0 #04140d;transform:translate(-3px,-3px)}
+.deps button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.detail{background:#fff;color:#04140d;border:3px solid #04140d;border-radius:6px;padding:18px 18px 8px;margin-top:6px}
+.detail h3{margin-bottom:.3em}
+.detail ul{margin:.4em 0 1em;padding-left:1.1em}
+.detail li{margin:.25em 0}
+.hint{font-size:14px;margin:10px 0 0;color:#04140d}
+@media(max-width:560px){.deps{grid-template-columns:1fr}.bar,.deps button::before{display:none}.deps{margin-top:0}}
+
+/* PAE features */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:3px solid var(--line);border-radius:6px;overflow:hidden}
+.feat div{padding:20px;border-right:3px solid var(--line)}
+.feat div:last-child{border-right:0}
+.feat div:nth-child(odd){background:var(--pk);color:var(--pkink)}
+.feat h3{font-size:22px}
+.feat p{font-size:15.5px;margin:0}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat div:nth-child(2){border-right:0}.feat div:nth-child(-n+2){border-bottom:3px solid var(--line)}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}.feat div{border-right:0;border-bottom:3px solid var(--line)}.feat div:last-child{border-bottom:0}}
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:760px){.money{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:6px;padding:20px}
+.box ul{margin:.3em 0 0;padding-left:1.1em}
+
+/* journey */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--line)}
+.steps li:last-child{border-bottom:2px solid var(--line)}
+.who{font-weight:800;font-size:14px;border-radius:999px;padding:4px 0;text-align:center;align-self:start;color:#04140d}
+.D{background:#ffd6e0}.C{background:#00a86b}.T{background:#bfe8d6}
+.steps h3{margin:.1em 0 .25em}
+.steps p{margin:0;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.legend span{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+
+/* calendar */
+.cal{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+.track{position:relative;height:34px;background:var(--card);border-radius:4px;overflow:hidden}
+.tick{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--em);border-radius:2px}
+.tick.p{background:#e24a73}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-left:calc(min(15em,40%) + 14px)}
+.row b{display:block;line-height:1.2}
+.row span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}.months{margin-left:0}}
+.note{background:var(--pk);color:var(--pkink);border-radius:6px;padding:14px 16px;margin-top:20px;max-width:72ch}
+
+/* glossary */
+.gl-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input#q{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:3px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
+input#q:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.gl div{background:var(--card);border-radius:6px;padding:14px 16px}
+.gl b{display:block;font-size:17px}
+.gl span{font-size:13px;color:var(--emd);font-weight:600}
+.gl p{margin:.3em 0 0;font-size:15px}
+
+/* quiz */
+.quiz{display:grid;gap:14px;max-width:860px}
+.qq{border:3px solid var(--line);border-radius:6px;padding:16px}
+.qq p{font-weight:600;margin-bottom:.6em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.opts button.ok{background:#00a86b;color:#04140d;border-color:#00a86b}
+.opts button.ko{background:#ffd6e0;color:#5a1326;border-color:#ffd6e0}
+.fb{font-size:15px;margin-top:8px;color:var(--mute);min-height:1.4em}
+#score{font-weight:800;font-size:22px}
+
+.ask{columns:2 320px;gap:28px;padding-left:1.2em}
+.ask li{margin-bottom:.7em;break-inside:avoid}
+footer{border-top:3px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.deps button{transition:transform .15s,box-shadow .15s}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <span class="pill">Resumen del Manual de Organización Interna</span>
+    <h1>Cómo funciona GTL, en una página</h1>
+    <p class="one">GTL vende una cuota anual fija por cada suministro de energía, y a cambio se encarga de todo: factura, contrato, reclamaciones, instalaciones y ahorro.</p>
+    <p class="lead">Ese servicio se llama <b>PAE</b> (Programa de Asesoría Energética). Toda la empresa está organizada para venderlo y prestarlo: un comité de dirección y tres departamentos autónomos.</p>
+    <p class="muted small">Toca un departamento en el organigrama para ver qué hace.</p>
+  </div>
+  <div class="org" aria-label="Organigrama interactivo">
+    <div class="tree">
+      <div class="top">Comité de Dirección<span>Máximo órgano ejecutivo · lo nombra el Consejo de Administración</span></div>
+      <div class="conn"></div>
+      <div class="bar"></div>
+      <div class="deps" id="deps"></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#pae">El PAE</a><a href="#recorrido">Recorrido de un cliente</a><a href="#calendario">Calendario</a><a href="#glosario">Glosario</a><a href="#test">Test</a><a href="#preguntas">Preguntas</a>
+</nav>
+
+<section class="band" id="pae">
+  <div class="in">
+    <h2>El producto es uno solo: el PAE, y se apoya en cuatro ideas</h2>
+    <p class="lead">Controlar la energía de una empresa mezcla tres cosas: lo económico (proveedores, precios, datos), lo jurídico (reclamaciones, normativa) y lo técnico (instalaciones, mantenimiento). El PAE las cubre todas a la vez.</p>
+    <div class="feat">
+      <div><h3>Integralidad</h3><p>No se deja ningún aspecto: Control Económico-Jurídico lleva el día a día del suministro; Control Técnico, las instalaciones. Su coordinación es la clave.</p></div>
+      <div><h3>Continuidad</h3><p>El consumo es constante, así que el control también. El servicio se contrata por <b>periodos anuales</b> y se renueva.</p></div>
+      <div><h3>Claridad</h3><p>Una <b>cuota fija anual por suministro</b>. Sin cargos por gestiones, desplazamientos, mano de obra ni honorarios.</p></div>
+      <div><h3>Rentabilidad</h3><p>La idea es dar <b>toda</b> la rentabilidad posible, no “más o menos”: obras al coste, proyectos gratis, reclamaciones, ahorro.</p></div>
+    </div>
+    <div class="money">
+      <div class="box">
+        <h3>Qué paga el cliente</h3>
+        <ul>
+          <li>La cuota fija anual, por cada suministro contratado.</li>
+          <li>Solo los materiales de una obra, al precio de venta (P.V.P.) que marca el fabricante o distribuidor.</li>
+          <li>Nada más.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Qué recibe a cambio</h3>
+        <ul>
+          <li>Obras al coste único de los materiales.</li>
+          <li>Proyectos y legalizaciones sin coste.</li>
+          <li>Reclamación y gestión de cortes y errores.</li>
+          <li>Optimización de la contratación y la facturación.</li>
+          <li>Planificación y control de la eficiencia energética.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:18px">Consecuencia práctica: como el cliente ya paga la cuota, los técnicos trabajan “integrados” en su estructura, como si fueran su propio departamento de energía.</p>
+  </div>
+</section>
+
+<section class="band" id="recorrido" style="background:var(--card)">
+  <div class="in">
+    <h2>Un cliente pasa por los tres departamentos, siempre en este orden</h2>
+    <div class="legend">
+      <span><i class="who D" style="width:52px">DES</i> Desarrollo</span>
+      <span><i class="who C" style="width:52px">CEJ</i> Control Económico-Jurídico</span>
+      <span><i class="who T" style="width:52px">CT</i> Control Técnico</span>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="calendario">
+  <div class="in">
+    <h2>Lo que recibe un cliente a lo largo de un año</h2>
+    <p class="muted">Cada marca es una entrega aproximada. Las verdes son de Control Económico-Jurídico; las rosas, de Desarrollo.</p>
+    <div class="months" aria-hidden="true"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+    <div class="cal" id="cal"></div>
+    <div class="note"><b>Ojo con las notas a mano de tu copia.</b> El manual impreso dice que el Informe Periódico de Gestión es <i>mensual</i>, pero está corregido a mano: “dos meses o mes y medio”. Y los Resúmenes Energéticos están anotados como <i>anuales</i>. El calendario usa las correcciones; confirma con tu responsable cuál es la práctica actual.</div>
+  </div>
+</section>
+
+<section class="band" id="glosario" style="background:var(--card)">
+  <div class="in">
+    <h2>Las siglas y documentos que vas a oír cada día</h2>
+    <div class="gl-top">
+      <label for="q" class="small">Buscar</label>
+      <input id="q" type="search" placeholder="Ej.: ficha, MAES…" autocomplete="off">
+      <span class="small muted" id="cnt"></span>
+    </div>
+    <div class="gl" id="gl"></div>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="in">
+    <h2>Comprueba si lo tienes claro</h2>
+    <p class="muted">Seis preguntas sacadas del manual. <span id="score"></span></p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band" id="preguntas" style="background:var(--pk);color:var(--pkink)">
+  <div class="in">
+    <h2>Lo que el manual no explica, y conviene preguntar</h2>
+    <ul class="ask">
+      <li><b>¿Quién es quién?</b> El manual describe funciones, no personas. Pide los nombres del Comité de Dirección y el responsable de cada departamento.</li>
+      <li><b>¿Cuánto es la cuota?</b> Desarrollo define tipos, descuentos y renovaciones, pero no aparecen importes.</li>
+      <li><b>¿Dónde viven las fichas?</b> Lista Comercial, Lista de Clientes, Ficha de Cliente, Hoja de Asunto: ¿papel, Excel, un programa?</li>
+      <li><b>¿Cada cuánto sale el Informe de Gestión hoy?</b> Mensual, cada mes y medio o cada dos meses (ver la nota del calendario).</li>
+      <li><b>¿Qué MAES se están ofreciendo ahora?</b> Placas solares, monitorización, iluminación… y cuáles ejecuta GTL y cuáles no.</li>
+      <li><b>¿Cómo se coordinan CEJ y CT</b> cuando un problema es a la vez de factura y de instalación?</li>
+      <li><b>¿Sigue activa la colaboración con la AEECEE</b> y los boletines periódicos?</li>
+      <li><b>¿Falta alguna página?</b> La sección de Control Técnico termina pronto (página 11): puede que haya más funciones sin documentar.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in small muted">Resumen hecho a partir de las 11 páginas fotografiadas del Manual de Organización Interna de G.T.L., S.A. No sustituye al manual; las interpretaciones del recorrido y el calendario son aproximadas.</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const deps=[
+ {id:'des',tag:'DES',name:'Desarrollo',sub:'Vende el PAE y hace funcionar la empresa',
+  intro:'Se ocupa de todo lo que no es prestar el servicio. Es la puerta de entrada del cliente y la administración interna.',
+  fns:[
+   ['Comercial','Marketing: dar a conocer el PAE (medios, organismos del sector, ferias, redes sociales) y analizar la competencia. Ventas: conseguir el máximo de cuotas PAE, definir tipos de cuota, descuentos y renovaciones, y elegir clientes. Todo se apunta en la Lista Comercial y en Fichas Comerciales.'],
+   ['Servicios generales PAE','Enlace inicial entre el cliente y el resto de la empresa. Mantiene la Lista de Clientes, Centros y Suministros para que todos sepan quién es cliente. Factura, cobra y renueva cuotas; relaciones públicas (felicitaciones, notificaciones). Se registra en la Ficha de Cliente.'],
+   ['Contabilidad y administración','Temas legales, fiscales, laborales y contables de GTL: ingresos y gastos, proveedores, bancos, nóminas. Aun así, cada departamento decide y responde de sus propios gastos y cobros.']
+  ]},
+ {id:'cej',tag:'CEJ',name:'Control Económico-Jurídico',sub:'Vigila el suministro: precio, contrato, factura y ley',
+  intro:'Aborda el “mundo” energético del cliente desde lo jurídico y lo económico: control del gasto, defensa jurídica, control de proveedores, información y soluciones de ahorro.',
+  fns:[
+   ['Estudio y planificación','Crea un Centro de Estudios Energéticos ordenado en “estantes” (normativa, calidad, contratación, eficiencia…) y prepara guías y plantillas para que todas las actuaciones sean homogéneas.'],
+   ['Atención a clientes PAE','Visitas y aplicación de las líneas de trabajo a cada suministro, todo anotado en fichas. Tres líneas: Informe Periódico de Gestión (5 sistemas de control), Datos y Resúmenes Energéticos, y Eficiencia Energética (MAES y Diario de Eficiencia Energética = “auditoría permanente”).'],
+   ['Información general','Boletines periódicos que explican y critican la política energética y lo que supone para el consumidor. Colabora con la AEECEE.']
+  ]},
+ {id:'ct',tag:'CT',name:'Control Técnico',sub:'La ingeniería e instaladora “propia” del cliente',
+  intro:'Se ocupa de lo estrictamente técnico: apoyo técnico, ingeniería, instalación y un sistema de compras para el cliente.',
+  fns:[
+   ['Atención a clientes PAE','Presentación continua del departamento (visitas, resúmenes de actuaciones) y aplicación de los servicios técnicos del PAE en los centros del cliente.'],
+   ['Gestión técnica continua','Consultas, revisiones y proyectos gratuitos.'],
+   ['Mantenimiento reglamentario','De las instalaciones que lo exigen: alta tensión, baja tensión, pública concurrencia, locales con riesgo…'],
+   ['Obras al coste','Cualquier obra o instalación cobrando solo los materiales. Cada actuación se lleva en una Hoja de Asunto, cuyo extracto pasa a la Ficha de Cliente.']
+  ]}
+];
+const common='Los tres planifican su funcionamiento, eligen sus medios (papelería, fichas, contratos, expedientes…) y mantienen su parte de la web corporativa.';
+
+const depsEl=document.getElementById('deps'),det=document.getElementById('detail');
+depsEl.innerHTML=deps.map(d=>`<button type="button" id="b-${d.id}" data-id="${d.id}" aria-pressed="false"><span class="tag">${d.tag}</span><b>${esc(d.name)}</b><i>${esc(d.sub)}</i></button>`).join('');
+function show(id){
+  const d=deps.find(x=>x.id===id);
+  depsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  det.innerHTML=`<h3>${esc(d.name)}</h3><p>${esc(d.intro)}</p><ul>${d.fns.map(f=>`<li><b>${esc(f[0])}.</b> ${esc(f[1])}</li>`).join('')}</ul><p class="hint">${esc(common)}</p>`;
+}
+depsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+show('des');
+
+const steps=[
+ ['D','Marketing da a conocer el PAE','Ferias, organismos del sector, redes sociales. Se estudia a la competencia.'],
+ ['D','Ventas consigue la cuota','Se elige al cliente, el tipo de cuota y los descuentos. Queda en la Lista Comercial y las Fichas Comerciales.'],
+ ['D','Alta del cliente','Entra en la Lista de Clientes, Centros y Suministros y se abre su Ficha de Cliente. Se factura y cobra la cuota.'],
+ ['C','Presentación y visita del CEJ','Se explica al cliente lo que el departamento puede hacer y se le aplican todas las líneas de trabajo.'],
+ ['T','Presentación y visita de Control Técnico','Igual, desde lo técnico: revisiones, mantenimiento reglamentario, consultas.'],
+ ['C','Control continuo del suministro','Informes periódicos, ficha de datos, resúmenes energéticos, reclamaciones de errores y cortes, ajuste del contrato.'],
+ ['T','Actuaciones técnicas a demanda','Proyectos gratis y obras al coste de materiales, cada una en su Hoja de Asunto.'],
+ ['C','Propuestas de ahorro (MAES)','Se ofrecen soluciones útiles aunque GTL no las ejecute, y se registran en el Diario de Eficiencia Energética.'],
+ ['D','Renovación anual','Desarrollo renueva la cuota y vuelve a empezar el ciclo.']
+];
+const lab={D:'DES',C:'CEJ',T:'CT'};
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><span class="who ${s[0]}">${lab[s[0]]}</span><div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div></li>`).join('');
+
+/* calendar: months as positions 0..12 */
+const cal=[
+ ['Informe Periódico de Gestión','Cada 1,5–2 meses (CEJ)',[1.75,3.5,5.25,7,8.75,10.5],''],
+ ['Ficha de Datos','Semestral o cuando la pida (CEJ)',[6,12],''],
+ ['Resumen Energético','Anual, con gráficos (CEJ)',[12],''],
+ ['Boletines periódicos','Política energética (CEJ)',[2,4.5,7,9.5,12],''],
+ ['Facturación y renovación de cuota','Anual (Desarrollo)',[0.25,12],'p']
+];
+document.getElementById('cal').innerHTML=cal.map(c=>`<div class="row"><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div><div class="track">${c[2].map(m=>`<i class="tick ${c[3]}" style="left:${Math.min(m/12*100,99)}%"></i>`).join('')}</div></div>`).join('');
+
+/* glossary */
+const gl=[
+ ['GTL','Empresa','Gabinete Técnico Legal, S.A. Asesoría energética con sede en Madrid.'],
+ ['PAE','Producto','Programa de Asesoría Energética. El único producto: servicio integral por cuota fija anual.'],
+ ['Cuota PAE','Producto','Lo que paga el cliente cada año por cada suministro energético contratado.'],
+ ['Suministro','Concepto','Cada punto de energía contratado (p. ej. un contador de luz). La cuota va por suministro, no por empresa.'],
+ ['CEJ','Departamento','Control Económico-Jurídico: precio, contrato, factura, reclamaciones, ahorro e información.'],
+ ['CT','Departamento','Control Técnico: ingeniería, instalación, mantenimiento y obras.'],
+ ['Desarrollo','Departamento','Marketing, ventas, alta y cobro de clientes, contabilidad y administración.'],
+ ['Comité de Dirección','Órgano','Máximo órgano ejecutivo; sus miembros los designa el Consejo de Administración.'],
+ ['MAES','Eficiencia','Medidas de Ahorro Energético (anotado a mano en tu copia). Soluciones como iluminación eficiente, autoconsumo, monitorización, termosolar o automatizaciones.'],
+ ['Diario de Eficiencia Energética','Documento','Registro cronológico de las medidas de ahorro de cada cliente y sus resultados. Equivale a una auditoría permanente.'],
+ ['Informe Periódico de Gestión','Documento','Informe al cliente sobre 5 sistemas de control: calidad, errores e incidencias, mejoras, contratación y otros asuntos.'],
+ ['Ficha de Datos','Documento','Datos de facturación y contratación del cliente. Se envía cada seis meses o a petición.'],
+ ['Resumen Energético','Documento','Resumen anual con gráficos y comparativas de los principales parámetros energéticos.'],
+ ['Boletines periódicos','Documento','Explicación y crítica de la política energética y cómo afecta al consumidor.'],
+ ['Centro de Estudios Energéticos','Herramienta','Conocimiento interno del CEJ organizado por “estantes”: normativa, calidad, contratación, eficiencia…'],
+ ['Lista Comercial','Documento','Donde se organiza toda la actividad de ventas. Se complementa con Fichas Comerciales.'],
+ ['Lista de Clientes, Centros y Suministros','Documento','Fuente única de quién es cliente, con qué centros y suministros. La mantiene Desarrollo.'],
+ ['Ficha de Cliente','Documento','Registro de cada cliente: facturación, cobros, gestiones, comunicaciones. Cada departamento lleva la suya.'],
+ ['Hoja de Asunto','Documento','Expediente de cada actuación de Control Técnico; su extracto pasa a la Ficha de Cliente.'],
+ ['Obras al coste','Servicio','Obras e instalaciones cobrando solo los materiales al P.V.P.'],
+ ['Mantenimiento reglamentario','Servicio','Revisiones obligatorias por ley: alta y baja tensión, pública concurrencia, locales con riesgo.'],
+ ['P.V.P.','Concepto','Precio de venta al público marcado por el fabricante o distribuidor.'],
+ ['AEECEE','Asociación','Asociación Española de Empresas Consumidoras de Energía Eléctrica. GTL es socio consultor y colabora con ella.'],
+ ['Web corporativa','Herramienta','Cada departamento mantiene la parte que le corresponde.']
+];
+const glEl=document.getElementById('gl'),q=document.getElementById('q'),cnt=document.getElementById('cnt');
+function renderGl(){
+  const t=q.value.trim().toLowerCase();
+  const r=gl.filter(g=>!t||g.join(' ').toLowerCase().includes(t));
+  glEl.innerHTML=r.map(g=>`<div><span>${esc(g[1])}</span><b>${esc(g[0])}</b><p>${esc(g[2])}</p></div>`).join('')||'<p>Nada coincide.</p>';
+  cnt.textContent=`${r.length} de ${gl.length}`;
+}
+q.addEventListener('input',renderGl);renderGl();
+
+/* quiz */
+const qs=[
+ ['¿Cómo cobra GTL por el PAE?',['Por horas trabajadas','Cuota fija anual por suministro','Comisión sobre el ahorro'],1,'Cuota fija anual por cada suministro. Solo se añaden los materiales de obra al P.V.P.'],
+ ['Un cliente tiene un error en su factura de luz. ¿Qué departamento lo reclama?',['Desarrollo','Control Económico-Jurídico','Control Técnico'],1,'El CEJ sigue el día a día del suministro y reclama irregularidades.'],
+ ['Hay que hacer la revisión obligatoria de un centro de transformación de alta tensión. ¿Quién?',['Control Técnico','Control Económico-Jurídico','Desarrollo'],0,'Mantenimiento reglamentario: Control Técnico.'],
+ ['¿Quién factura y cobra las cuotas a los clientes?',['Control Técnico','Control Económico-Jurídico','Desarrollo'],2,'Servicios generales PAE, dentro de Desarrollo.'],
+ ['¿Qué es una MAES?',['Un tipo de contrato eléctrico','Una medida de ahorro energético','Un informe mensual'],1,'Medidas de Ahorro Energético: se ofrecen aunque GTL no las pueda ejecutar.'],
+ ['Control Técnico hace una obra. ¿Dónde se documenta?',['Hoja de Asunto, y extracto en la Ficha de Cliente','Lista Comercial','Diario de Eficiencia Energética'],0,'Cada actuación va en una Hoja de Asunto y su resumen a la Ficha de Cliente.']
+];
+const qz=document.getElementById('quiz'),sc=document.getElementById('score');
+qz.innerHTML=qs.map((x,i)=>`<div class="qq" data-i="${i}"><p>${i+1}. ${esc(x[0])}</p><div class="opts">${x[1].map((o,j)=>`<button type="button" id="q${i}o${j}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+const done={};
+qz.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const box=b.closest('.qq'),i=+box.dataset.i,j=+b.dataset.j;
+  if(i in done)return;
+  done[i]=j===qs[i][2];
+  box.querySelectorAll('button').forEach((x,k)=>{if(k===qs[i][2])x.classList.add('ok');else if(k===j)x.classList.add('ko')});
+  box.querySelector('.fb').textContent=(done[i]?'Correcto. ':'No. ')+qs[i][3];
+  const n=Object.keys(done).length,ok=Object.values(done).filter(Boolean).length;
+  sc.textContent=` Llevas ${ok} de ${n}.`;
+});
+}
+</script>
+</body>
+</html>
