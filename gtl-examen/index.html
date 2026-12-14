@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen de GTL</title>
+<meta name="claude:search" content="Examen tipo test de opción única sobre la organización interna de una asesoría energética: el producto PAE, el organigrama, los departamentos y casos prácticos. Se responde pregunta a pregunta con corrección y explicación inmediatas, barra de progreso y nota final con repaso de fallos. Bloques planos verdes y rosa sobre blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--mute:light-dark(#4a5550,#a9bdb3);--em:#00a86b;--pk:light-dark(#ffd6e0,#4a2531);--pkink:light-dark(#5a1326,#ffd6e0);--card:light-dark(#f3f7f5,#0b241a);--line:light-dark(#0b0f0d,#eef5f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#04140d;padding:20px max(5vw,16px) 0;border-bottom:3px solid var(--line)}
+.in{max-width:820px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 14px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:15px;padding-bottom:10px}
+.prog{display:flex;gap:4px;padding-bottom:16px}
+.prog i{flex:1;height:10px;background:rgba(4,20,13,.18);border-radius:2px}
+.prog i.ok{background:#04140d}.prog i.ko{background:#ffd6e0;outline:2px solid #04140d;outline-offset:-2px}.prog i.cur{background:#fff}
+main{padding:clamp(20px,4vw,40px) max(5vw,16px) 48px}
+.sec{display:inline-block;background:var(--pk);color:var(--pkink);font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+h2{font-size:clamp(22px,2.8vw,30px);line-height:1.15;margin:0 0 20px;font-weight:800}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:16.5px;min-height:56px;padding:10px 14px;border:3px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);font-size:15px}
+.opt:hover:not(:disabled){background:var(--card)}
+.opt:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.opt:disabled{cursor:default}
+.opt.ok{background:#00a86b;color:#04140d;border-color:#00a86b}.opt.ok b{border-color:#04140d}
+.opt.ko{background:#ffd6e0;color:#5a1326;border-color:#e24a73}.opt.ko b{border-color:#5a1326}
+.opt.dim{opacity:.55}
+.fb{margin-top:18px;padding:16px;border-radius:6px;background:var(--card)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:10px 22px;border-radius:6px;border:3px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.hint{font-size:14px;color:var(--mute);margin-top:14px}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1}
+.res{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:24px}
+@media(max-width:520px){.res{grid-template-columns:1fr}}
+.bars{display:grid;gap:8px;margin:10px 0 26px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar div{height:14px;background:var(--card);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--em)}
+.rev{display:grid;gap:10px}
+.rev div{border-left:6px solid #e24a73;background:var(--card);padding:12px 14px;border-radius:0 6px 6px 0}
+.rev p{margin:.2em 0 0;font-size:15px}
+@media (prefers-reduced-motion:no-preference){.opt{transition:background .12s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1>Examen: ¿entiendes GTL?</h1>
+    <p>15 preguntas de opción única sobre el Manual de Organización Interna. Corrección al momento.</p>
+    <div class="top"><span id="cnt">Pregunta 1 de 15</span><span id="pts">Aciertos: 0</span></div>
+    <div class="prog" id="prog"></div>
+  </div>
+</header>
+<main><div class="in" id="app"><p>Cargando preguntas…</p></div></main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// [sección, pregunta, opciones, índice correcto, explicación]
+const BANK=[
+ ['Lo básico','¿A qué se dedica GTL?',['A vender electricidad y gas a empresas','A asesorar y gestionar todo lo relacionado con la energía de empresas','A fabricar e instalar placas solares','A auditar las cuentas de compañías eléctricas'],1,'Es una asesoría energética: controla la parte económica, jurídica y técnica del consumo de energía de sus clientes.'],
+ ['Lo básico','¿Cómo paga el cliente el PAE?',['Una cuota fija anual por cada suministro contratado','Una cuota mensual por empresa','Un porcentaje del ahorro conseguido','Por horas de trabajo de los técnicos'],0,'Cuota fija anual por suministro. Es el único coste, salvo los materiales de obra.'],
+ ['Lo básico','¿Cuáles son las cuatro características del PAE?',['Calidad, precio, rapidez y confianza','Integralidad, continuidad, claridad y rentabilidad','Ahorro, eficiencia, seguridad y legalidad','Integralidad, transparencia, ahorro y calidad'],1,'Integralidad, Continuidad, Claridad y Rentabilidad.'],
+ ['Lo básico','¿Por qué periodo se presta el PAE?',['Mensual','Trimestral','Anual','Indefinido, sin renovación'],2,'Se presta por periodos anuales: la continuidad es una de las claves de su eficacia.'],
+ ['Organigrama','¿Cuál es el máximo órgano ejecutivo de GTL?',['El Consejo de Administración','El Departamento de Desarrollo','El Comité de Dirección','La AEECEE'],2,'El Comité de Dirección. El Consejo de Administración solo designa a sus miembros.'],
+ ['Organigrama','¿Cuántos departamentos dependen del Comité de Dirección y cómo funcionan?',['Dos, coordinados por Desarrollo','Tres, de funcionamiento autónomo','Tres, todos dirigidos por Control Técnico','Cuatro, con un jefe común'],1,'Desarrollo, Control Económico-Jurídico y Control Técnico, autónomos y dependientes del Comité.'],
+ ['Quién hace qué','Un cliente nuevo acaba de firmar. ¿Dónde se registra para que todos los departamentos lo sepan?',['En la Hoja de Asunto','En el Diario de Eficiencia Energética','En la Lista de Clientes, Centros y Suministros','En el Centro de Estudios Energéticos'],2,'Desarrollo la mantiene para que toda la empresa sepa en cada momento quién es cliente.'],
+ ['Quién hace qué','¿Quién paga las nóminas y lleva los temas fiscales y laborales de GTL?',['Control Económico-Jurídico','Desarrollo','Control Técnico','Una gestoría externa'],1,'Es la función de Contabilidad y Administración de Desarrollo.'],
+ ['Quién hace qué','¿Cuál de estos NO es uno de los 5 sistemas de control del Informe Periódico de Gestión?',['Calidad','Errores e incidencias','Mantenimiento reglamentario','Contratación'],2,'Los cinco son: calidad, errores e incidencias, mejoras, contratación y otros asuntos. El mantenimiento es de Control Técnico.'],
+ ['Quién hace qué','Según la corrección a mano de tu copia, ¿cada cuánto se envía el Informe Periódico de Gestión?',['Cada semana','Cada mes y medio o dos meses','Cada seis meses','Una vez al año'],1,'El impreso dice “mensual”, pero está corregido a mano a “dos meses o mes y medio”.'],
+ ['Quién hace qué','¿Qué departamento se ocupa del Centro de Estudios Energéticos y de los boletines periódicos?',['Control Económico-Jurídico','Control Técnico','Desarrollo','El Comité de Dirección'],0,'Son las funciones de Estudio y Planificación e Información General del CEJ.'],
+ ['Casos prácticos','A un cliente le cobran de más en la factura de luz. ¿Quién lo reclama?',['Control Técnico','Desarrollo','Control Económico-Jurídico','El propio cliente'],2,'El CEJ sigue el día a día de cada suministro y reclama las irregularidades.'],
+ ['Casos prácticos','Al cliente se le estropea un cuadro eléctrico y hay que cambiarlo. ¿Qué paga?',['La mano de obra y los materiales','Solo los materiales, al P.V.P. del fabricante','Nada, lo cubre la cuota entera','Un presupuesto con un descuento del 20 %'],1,'Obras al coste: solo los materiales, al precio que marca el fabricante o distribuidor.'],
+ ['Casos prácticos','El CEJ cree que al cliente le vendría bien un sistema de monitorización, pero GTL no lo instala. ¿Qué hace?',['No dice nada, porque GTL no lo puede ejecutar','Se lo ofrece igualmente como MAES y lo registra','Lo pasa a Desarrollo para que lo venda','Espera a la renovación de la cuota'],1,'Las MAES se ofrecen “independientemente de que nosotros las podamos ejecutar o no”, y quedan en el Diario de Eficiencia Energética.'],
+ ['Casos prácticos','Control Técnico termina una obra. ¿Cómo queda documentada?',['En la Lista Comercial','En una Hoja de Asunto, con su extracto en la Ficha de Cliente','En el Resumen Energético anual','No se documenta: va incluida en la cuota'],1,'Cada actuación de CT se lleva en una Hoja de Asunto y su extracto pasa a la Ficha de Cliente del departamento.']
+];
+const L='ABCD',app=document.getElementById('app'),prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pts=document.getElementById('pts');
+let qs,i,res;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+function start(){
+  // keep sections in order, shuffle answer options
+  qs=BANK.map(q=>{const o=shuffle(q[2].map((t,k)=>[t,k===q[3]]));return{sec:q[0],q:q[1],o:o.map(x=>x[0]),c:o.findIndex(x=>x[1]),ex:q[4]}});
+  i=0;res=[];ask();
+}
+function bar(){
+  prog.innerHTML=qs.map((_,k)=>`<i class="${k<res.length?(res[k]?'ok':'ko'):k===i?'cur':''}"></i>`).join('');
+  cnt.textContent=i<qs.length?`Pregunta ${i+1} de ${qs.length}`:'Terminado';
+  pts.textContent=`Aciertos: ${res.filter(Boolean).length}`;
+}
+function ask(){
+  const q=qs[i];bar();
+  app.innerHTML=`<span class="sec">${esc(q.sec)}</span><h2>${esc(q.q)}</h2><div class="opts">${q.o.map((t,k)=>`<button class="opt" type="button" id="o${k}" data-k="${k}"><b>${L[k]}</b><span>${esc(t)}</span></button>`).join('')}</div><div id="fbx"></div><p class="hint">Puedes responder con las teclas A, B, C o D.</p>`;
+  app.querySelector('.opt').focus({preventScroll:true});
+}
+function answer(k){
+  const q=qs[i];if(res.length>i)return;
+  const ok=k===q.c;res.push(ok);q.pick=k;
+  app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(j===q.c?'ok':j===k?'ko':'dim')});
+  const last=i===qs.length-1;
+  app.querySelector('#fbx').innerHTML=`<div class="fb" aria-live="polite"><strong>${ok?'¡Correcto!':'No es esa.'}</strong>${esc(q.ex)}</div><div class="row"><button class="btn" type="button" id="next">${last?'Ver mi nota':'Siguiente'}</button></div>`;
+  bar();document.getElementById('next').focus({preventScroll:true});
+}
+function end(){
+  i=qs.length;bar();
+  const n=res.filter(Boolean).length,t=qs.length,p=Math.round(n/t*100);
+  const msg=p>=90?'Lo tienes dominado.':p>=70?'Bien: entiendes la empresa, repasa los fallos.':p>=50?'Vas encaminado. Repasa la guía y repite.':'Toca repasar la guía con calma y volver a intentarlo.';
+  const secs=[...new Set(qs.map(q=>q.sec))].map(s=>{const a=qs.map((q,k)=>[q,res[k]]).filter(x=>x[0].sec===s);return[s,a.filter(x=>x[1]).length,a.length]});
+  const bad=qs.filter((q,k)=>!res[k]);
+  app.innerHTML=`<div class="res"><div class="big">${n}/${t}</div><div><h2 style="margin:0 0 6px">${esc(msg)}</h2><p style="margin:0" class="hint">${p} % de aciertos.</p></div></div>
+  <h2 style="font-size:22px">Por bloques</h2>
+  <div class="bars">${secs.map(s=>`<div class="bar"><b>${esc(s[0])}</b><div><span style="width:${s[1]/s[2]*100}%"></span></div><span>${s[1]}/${s[2]}</span></div>`).join('')}</div>
+  ${bad.length?`<h2 style="font-size:22px">Repasa estas</h2><div class="rev">${bad.map(q=>`<div><b>${esc(q.q)}</b><p>Tu respuesta: ${esc(q.o[q.pick])}</p><p>Correcta: <b>${esc(q.o[q.c])}</b>. ${esc(q.ex)}</p></div>`).join('')}</div>`:'<p>Sin fallos: ¡perfecto!</p>'}
+  <div class="row"><button class="btn" type="button" id="again">Repetir examen</button>${bad.length?'<button class="btn alt" type="button" id="fails">Repetir solo los fallos</button>':''}</div>`;
+}
+app.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o){answer(+o.dataset.k);return}
+  const id=e.target.closest('button')?.id;
+  if(id==='next'){i++;i<qs.length?ask():end()}
+  else if(id==='again')start();
+  else if(id==='fails'){qs=qs.filter((q,k)=>!res[k]).map(q=>({...q,pick:undefined}));i=0;res=[];ask()}
+});
+document.addEventListener('keydown',e=>{
+  if(!qs||i>=qs.length||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=L.indexOf(e.key.toUpperCase());
+  if(k>=0&&k<qs[i].o.length&&res.length===i)answer(k);
+});
+start();
+}
+</script>
+</body>
+</html>
