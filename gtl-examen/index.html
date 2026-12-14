@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Examen de GTL</title>
-<meta name="claude:search" content="Examen tipo test de opción única sobre la organización interna de una asesoría energética: el producto PAE, el organigrama, los departamentos y casos prácticos. Se responde pregunta a pregunta con corrección y explicación inmediatas, barra de progreso y nota final con repaso de fallos. Bloques planos verdes y rosa sobre blanco.">
+<meta name="claude:search" content="Examen tipo test de opción única, con nivel básico y difícil, sobre la organización interna de una asesoría energética: el producto PAE, el organigrama, los departamentos y casos prácticos. Se responde pregunta a pregunta con corrección y explicación inmediatas, barra de progreso y nota final con repaso de fallos. Bloques planos verdes y rosa sobre blanco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,10 @@ header{background:var(--em);color:#04140d;padding:20px max(5vw,16px) 0;border-bo
 h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
 header p{margin:0 0 14px}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;font-size:15px;padding-bottom:10px}
+.lvl{display:inline-flex;border:3px solid #04140d;border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.lvl button{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:6px 18px;border:0;background:transparent;color:#04140d;cursor:pointer}
+.lvl button[aria-pressed=true]{background:#04140d;color:#fff}
+.lvl button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .prog{display:flex;gap:4px;padding-bottom:16px}
 .prog i{flex:1;height:10px;background:rgba(4,20,13,.18);border-radius:2px}
 .prog i.ok{background:#04140d}.prog i.ko{background:#ffd6e0;outline:2px solid #04140d;outline-offset:-2px}.prog i.cur{background:#fff}
@@ -57,7 +61,8 @@ h2{font-size:clamp(22px,2.8vw,30px);line-height:1.15;margin:0 0 20px;font-weight
 <header>
   <div class="in">
     <h1>Examen: ¿entiendes GTL?</h1>
-    <p>15 preguntas de opción única sobre el Manual de Organización Interna. Corrección al momento.</p>
+    <div class="lvl" role="group" aria-label="Nivel"><button type="button" id="lv-basico" data-lv="basico">Básico</button><button type="button" id="lv-dificil" data-lv="dificil">Difícil</button></div>
+    <p id="sub">Preguntas de opción única sobre el Manual de Organización Interna. Corrección al momento.</p>
     <div class="top"><span id="cnt">Pregunta 1 de 15</span><span id="pts">Aciertos: 0</span></div>
     <div class="prog" id="prog"></div>
   </div>
@@ -85,12 +90,39 @@ const BANK=[
  ['Casos prácticos','El CEJ cree que al cliente le vendría bien un sistema de monitorización, pero GTL no lo instala. ¿Qué hace?',['No dice nada, porque GTL no lo puede ejecutar','Se lo ofrece igualmente como MAES y lo registra','Lo pasa a Desarrollo para que lo venda','Espera a la renovación de la cuota'],1,'Las MAES se ofrecen “independientemente de que nosotros las podamos ejecutar o no”, y quedan en el Diario de Eficiencia Energética.'],
  ['Casos prácticos','Control Técnico termina una obra. ¿Cómo queda documentada?',['En la Lista Comercial','En una Hoja de Asunto, con su extracto en la Ficha de Cliente','En el Resumen Energético anual','No se documenta: va incluida en la cuota'],1,'Cada actuación de CT se lleva en una Hoja de Asunto y su extracto pasa a la Ficha de Cliente del departamento.']
 ];
+// Nivel difícil: detalles finos del manual, distractores parecidos y casos de frontera entre departamentos.
+const HARD=[
+ ['Matices del PAE','Un cliente tiene 3 centros de trabajo con 5 suministros en total. ¿Cuántas cuotas PAE corresponden?',['1, porque es una sola empresa','3, una por centro','5, una por suministro','Depende de cuánta energía consuma'],2,'La cuota fija anual es “por suministro energético contratado”, no por empresa ni por centro.'],
+ ['Matices del PAE','Además de la cuota, ¿qué puede cobrar GTL a un cliente PAE?',['Los desplazamientos a centros lejanos','Los honorarios del proyecto de legalización','La mano de obra de obras grandes','Los materiales instalados en una obra, al P.V.P.'],3,'La cuota es el único coste: sin gestiones, desplazamientos, mano de obra ni honorarios. Solo se cobran los materiales, al P.V.P. del fabricante o distribuidor.'],
+ ['Matices del PAE','Según el manual, ¿qué permite la “claridad” de la cuota fija?',['Que el cliente pueda comparar con la competencia','La plena disposición de los técnicos, integrados en la estructura del cliente','Que GTL conozca sus ingresos con antelación','Que no haga falta firmar contrato'],1,'“Fruto de esto es una absoluta claridad que permite la plena disposición de nuestros técnicos… integrados en la estructura operativa de nuestros clientes.”'],
+ ['Organización','¿Quién designa a los miembros del Comité de Dirección?',['La junta de accionistas','El propio Comité, por cooptación','El Consejo de Administración de GTL','El Departamento de Desarrollo'],2,'“Los Miembros del Comité de Dirección se designan por el consejo de administración de G.T.L.”'],
+ ['Organización','¿Cómo define el manual el ámbito del Departamento de Desarrollo?',['Todo lo comercial y nada más','Todas las funciones de las que no se ocupan los otros dos, centrados en prestar el programa','La dirección de los otros dos departamentos','La atención técnica y jurídica a nuevos clientes'],1,'Desarrollo “aglutina todas aquellas funciones de las que no se ocupan los otros dos departamentos, que están concentrados en las prestaciones del programa”.'],
+ ['Organización','En la función comercial, ¿qué es la “comercial abstracta”?',['Ventas','Marketing','La Lista Comercial','La negociación con proveedores'],1,'Doble vertiente: comercial abstracta o Marketing, y comercial particular o Ventas.'],
+ ['Organización','¿Quién define la política de cuotas: tipos, descuentos y renovaciones?',['El Comité de Dirección','Contabilidad y Administración','Ventas, dentro de Desarrollo','Control Económico-Jurídico'],2,'Desde Ventas “define la política de cuotas, sus tipos, descuentos, renovaciones, etc.” y selecciona a los clientes.'],
+ ['Organización','Contabilidad controla todos los ingresos y gastos. Entonces, ¿quién decide y responde del gasto en material de Control Técnico?',['Contabilidad, porque controla todos los gastos','El Comité de Dirección','Control Técnico','Ventas'],2,'“Todo ello sin perjuicio de que cada departamento decida y se responsabilice de sus gastos, gestione el cobro de su facturación, cuide los bienes a su cargo.”'],
+ ['Organización','¿Quién mantiene la web corporativa?',['Solo Desarrollo, por ser marketing','Cada departamento, la parte que le es propia','Una agencia externa','El Comité de Dirección'],1,'Los tres departamentos “mantienen la parte de la web corporativa que les es propia”.'],
+ ['Fronteras','“Control de proveedores” aparece dos veces en el manual. ¿Cómo se reparte?',['Todo es de Contabilidad','Todo es del CEJ','Los proveedores de GTL los controla Desarrollo; los proveedores energéticos del cliente, el CEJ','Los proveedores de GTL los controla CT; los del cliente, Desarrollo'],2,'Contabilidad y Administración (Desarrollo) controla los proveedores y servicios de GTL; el CEJ supone para el cliente “un control de proveedores” de su energía.'],
+ ['Fronteras','Una empresa está negociando contratar el PAE pero aún no ha firmado. ¿Dónde se sigue?',['En la Lista de Clientes, Centros y Suministros','En la Ficha de Cliente','En la Lista Comercial y, si hace falta, en Fichas Comerciales','En una Hoja de Asunto'],2,'Toda la actividad de ventas se organiza en la Lista Comercial y, eventualmente, en Fichas Comerciales. La Lista de Clientes es para los que ya lo son.'],
+ ['Fronteras','Hay que enviar una felicitación de Navidad a todos los clientes. ¿Qué función se encarga?',['Marketing','Servicios generales PAE (Desarrollo)','Información general (CEJ)','El Comité de Dirección'],1,'Las relaciones públicas “felicitaciones, notificaciones, etc.” son de Servicios generales PAE y se recogen en la Ficha de Cliente.'],
+ ['Fronteras','La colaboración con la AEECEE, ¿desde qué función se lleva?',['Marketing (Desarrollo)','Estudio y planificación (CEJ)','Información general (CEJ)','Atención a clientes (CT)'],2,'“También el departamento a través de esta función [información general] colabora con la AEECEE.”'],
+ ['Fronteras','En su introducción, ¿cuál de estas cosas incluye el manual para Control Técnico?',['Un sistema de compras','Una defensa jurídica esencial','Un gestor eficaz de facturas','La papelería comercial'],0,'CT supone “un apoyo técnico esencial, una ingeniería e instaladora ‘propias’ de nuestros clientes, un sistema de compras”. La defensa jurídica es del CEJ.'],
+ ['Detalle','¿Cuál de estas instalaciones NO aparece como ejemplo de mantenimiento reglamentario?',['Alta tensión','Pública concurrencia','Locales con riesgo','Ascensores'],3,'El manual cita alta tensión, baja tensión, pública concurrencia y locales con riesgo.'],
+ ['Detalle','¿Para qué crea el CEJ guías y plantillas?',['Para venderlas a otras asesorías','Para que las acciones del departamento sean homogéneas','Para formar a los clientes','Para cumplir con la AEECEE'],1,'Las guías y plantillas “dirigirán en todo momento las actuaciones del mismo, consiguiendo que las acciones sean homogéneas”.'],
+ ['Detalle','El planteamiento de eficiencia del CEJ parte de dos necesidades no cubiertas en las empresas. ¿Cuál es una de ellas?',['Tener placas solares a bajo coste','Que las actuaciones de eficiencia queden registradas cronológicamente con sus resultados','Reducir la potencia contratada','Cambiar de comercializadora cada año'],1,'Las dos: estar informadas de todas las posibilidades de eficiencia, y que las actuaciones queden registradas cronológicamente con sus resultados e incidencias.'],
+ ['Detalle','Según el manual, ¿a qué equivale para el cliente el conjunto de actuaciones de eficiencia, la visión continua y el Diario de Eficiencia Energética?',['A una certificación energética oficial','A una auditoría permanente','A un seguro de suministro','A un contrato de mantenimiento'],1,'“Equivalen para nuestros clientes a una auditoría permanente sobre las importantes cuestiones de eficiencia energética.”'],
+ ['Detalle','Un cliente pide su Ficha de Datos en marzo, fuera del envío semestral. ¿Qué dice el manual?',['Debe esperar al envío semestral','Se le envía: es semestral “o cuando lo deseen”','Solo si paga un suplemento','Se le manda el Resumen Energético en su lugar'],1,'La Ficha de Datos se envía con periodicidad semestral “o cuando lo deseen”.'],
+ ['Detalle','¿Cómo describe el manual la labor de los boletines periódicos?',['De publicidad y captación','De explicación y crítica','De denuncia ante la administración','De formación técnica'],1,'Enlazan la política energética con sus repercusiones para los consumidores: “Es una labor de explicación y crítica.”']
+];
+const LEVELS={basico:{name:'Básico',bank:BANK,sub:'Lo esencial: producto, organigrama, quién hace qué y casos sencillos.'},dificil:{name:'Difícil',bank:HARD,sub:'Detalles finos del manual, fronteras entre departamentos y distractores muy parecidos.'}};
+let lv=LEVELS[location.hash.slice(1)]?location.hash.slice(1):'basico';
 const L='ABCD',app=document.getElementById('app'),prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),pts=document.getElementById('pts');
 let qs,i,res;
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
 function start(){
   // keep sections in order, shuffle answer options
-  qs=BANK.map(q=>{const o=shuffle(q[2].map((t,k)=>[t,k===q[3]]));return{sec:q[0],q:q[1],o:o.map(x=>x[0]),c:o.findIndex(x=>x[1]),ex:q[4]}});
+  document.querySelectorAll('.lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+  document.getElementById('sub').textContent=`Nivel ${LEVELS[lv].name}: ${LEVELS[lv].bank.length} preguntas. ${LEVELS[lv].sub}`;
+  qs=LEVELS[lv].bank.map(q=>{const o=shuffle(q[2].map((t,k)=>[t,k===q[3]]));return{sec:q[0],q:q[1],o:o.map(x=>x[0]),c:o.findIndex(x=>x[1]),ex:q[4]}});
   i=0;res=[];ask();
 }
 function bar(){
@@ -121,13 +153,14 @@ function end(){
   <h2 style="font-size:22px">Por bloques</h2>
   <div class="bars">${secs.map(s=>`<div class="bar"><b>${esc(s[0])}</b><div><span style="width:${s[1]/s[2]*100}%"></span></div><span>${s[1]}/${s[2]}</span></div>`).join('')}</div>
   ${bad.length?`<h2 style="font-size:22px">Repasa estas</h2><div class="rev">${bad.map(q=>`<div><b>${esc(q.q)}</b><p>Tu respuesta: ${esc(q.o[q.pick])}</p><p>Correcta: <b>${esc(q.o[q.c])}</b>. ${esc(q.ex)}</p></div>`).join('')}</div>`:'<p>Sin fallos: ¡perfecto!</p>'}
-  <div class="row"><button class="btn" type="button" id="again">Repetir examen</button>${bad.length?'<button class="btn alt" type="button" id="fails">Repetir solo los fallos</button>':''}</div>`;
+  <div class="row"><button class="btn" type="button" id="again">Repetir examen</button>${lv==='basico'?'<button class="btn alt" type="button" id="go-hard">Probar el nivel difícil</button>':''}${bad.length?'<button class="btn alt" type="button" id="fails">Repetir solo los fallos</button>':''}</div>`;
 }
 app.addEventListener('click',e=>{
   const o=e.target.closest('.opt');if(o){answer(+o.dataset.k);return}
   const id=e.target.closest('button')?.id;
   if(id==='next'){i++;i<qs.length?ask():end()}
   else if(id==='again')start();
+  else if(id==='go-hard')setLv('dificil');
   else if(id==='fails'){qs=qs.filter((q,k)=>!res[k]).map(q=>({...q,pick:undefined}));i=0;res=[];ask()}
 });
 document.addEventListener('keydown',e=>{
@@ -135,6 +168,9 @@ document.addEventListener('keydown',e=>{
   const k=L.indexOf(e.key.toUpperCase());
   if(k>=0&&k<qs[i].o.length&&res.length===i)answer(k);
 });
+function setLv(v){lv=v;try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}start();window.scrollTo(0,0)}
+document.querySelector('.lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.lv!==lv)setLv(b.dataset.lv)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LEVELS[h]&&h!==lv){lv=h;start()}});
 start();
 }
 </script>
