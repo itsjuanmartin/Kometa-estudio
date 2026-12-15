@@ -1,0 +1,134 @@
+{
+ "title": "LA GUARDIA DE NOCHE · Parte 3",
+ "duration": 99.66,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "corres"
+   },
+   "end": 5.73
+  },
+  {
+   "id": "s02",
+   "start": 5.73,
+   "params": {
+    "scene": "cajas"
+   },
+   "end": 14.32
+  },
+  {
+   "id": "s03",
+   "start": 14.32,
+   "params": {
+    "scene": "abres"
+   },
+   "end": 20.62
+  },
+  {
+   "id": "s04",
+   "start": 20.62,
+   "params": {
+    "scene": "tucaja"
+   },
+   "end": 26.23
+  },
+  {
+   "id": "s05",
+   "start": 26.23,
+   "params": {
+    "scene": "silueta"
+   },
+   "end": 34.1
+  },
+  {
+   "id": "s06",
+   "start": 34.1,
+   "params": {
+    "scene": "vitrina"
+   },
+   "end": 41.308
+  },
+  {
+   "id": "s07",
+   "start": 41.308,
+   "params": {
+    "scene": "encargado"
+   },
+   "end": 46.801
+  },
+  {
+   "id": "s08",
+   "start": 46.801,
+   "params": {
+    "scene": "cigarro"
+   },
+   "end": 49.229
+  },
+  {
+   "id": "s09",
+   "start": 49.229,
+   "params": {
+    "scene": "hora"
+   },
+   "end": 52.429
+  },
+  {
+   "id": "s10",
+   "start": 52.429,
+   "params": {
+    "scene": "celular"
+   },
+   "end": 61.579
+  },
+  {
+   "id": "s11",
+   "start": 61.579,
+   "params": {
+    "scene": "cam02"
+   },
+   "end": 72.659
+  },
+  {
+   "id": "s12",
+   "start": 72.659,
+   "params": {
+    "scene": "boton"
+   },
+   "end": 76.929
+  },
+  {
+   "id": "s13",
+   "start": 76.929,
+   "params": {
+    "scene": "golpe"
+   },
+   "end": 80.579
+  },
+  {
+   "id": "s14",
+   "start": 80.579,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 88.789
+  },
+  {
+   "id": "s15",
+   "start": 88.789,
+   "params": {
+    "scene": "cierre"
+   },
+   "end": 94.459
+  },
+  {
+   "id": "s16",
+   "start": 94.459,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 99.66
+  }
+ ]
+}

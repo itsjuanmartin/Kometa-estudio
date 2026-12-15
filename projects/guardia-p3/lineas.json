@@ -1,0 +1,6 @@
+[
+ {"id": "r3", "text": "Cada noche alguien arma la vitrina. Necesita trece maniquíes. Y los maniquíes... somos nosotros.", "ref": "projects/guardia-p3/voz_ref/ramirez.wav", "exag": 0.55, "check": "Cada noche alguien arma la vitrina. Necesita 13 maniquíes. Y los maniquíes somos nosotros."},
+ {"id": "r4a", "text": "Le decimos el Encargado. Si te pone etiqueta, a esa hora te quedas quieto. Para siempre.", "ref": "projects/guardia-p3/voz_ref/ramirez.wav", "exag": 0.55},
+ {"id": "r4b", "text": "Yo llevo treinta años esquivando la mía.", "ref": "projects/guardia-p3/voz_ref/ramirez.wav", "exag": 0.6, "check": "Yo llevo 30 años esquivando la mía."},
+ {"id": "r5", "text": "Regla tres. Si abres, entra ella... y entra lo que la sigue.", "ref": "projects/guardia-p3/voz_ref/ramirez.wav", "exag": 0.6, "check": "Regla 3. Si abres, entra ella y entra lo que la sigue."}
+]
