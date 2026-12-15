@@ -191,3 +191,15 @@ Las etiquetas se pueden cambiar de lugar. A quien se la pongas… se queda por t
 
 Denme las suyas. Llevo treinta años esquivando la mía… y ya me cansé.
 ------------------------------------------------------------------
+
+##################################################################
+5) NARRADOR — frases de votación (mismo narrador, mismos ajustes)
+##################################################################
+Ganó la A.
+
+Ganó la B.
+
+Vota en los comentarios para la siguiente parte.
+
+Vota en los comentarios: ¿cómo termina?
+------------------------------------------------------------------

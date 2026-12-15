@@ -78,6 +78,22 @@ function encDist(gt) { const steps = [[CL[11].t, 20], [wt(11, 'mira') + 0.2, 17]
 function encLast(gt) { let l = 0; for (const tt of [wt(12, '20'), wt(12, 'mira') + 0.1, wt(12, '12'), CL[14].t + 0.3, wt(14, '5'), CL[17].t + 1.5]) if (gt >= tt) l = tt; return l; }
 const distCounter = (g, gt, t0, y = 1400) => Z.counter(g, gt - t0, 'DISTANCIA', encDist(gt) + ' m', { y, bumpAt: encLast(gt) - t0 });
 
+// apertura: resultado de la votación de la parte anterior («GANÓ LA B»), encima del primer plano
+const WIN = { letter: 'B', A: 'TE VAS CON RAMÍREZ', B: 'CORRES A LA ENTRADA' }, WIN_END = 1.9;
+function winnerIntro(g, t) { if (t > WIN_END) return; const out = ease.in(clamp((t - (WIN_END - 0.35)) / 0.35)); const cx = Z.SAFE.cx;
+  g.save(); g.fillStyle = `rgba(4,5,9,${0.72 * (1 - out)})`; g.fillRect(0, 0, W, H); g.translate(0, -out * 900); g.globalAlpha = 1 - out * 0.6;
+  text(g, 'LA VOTACIÓN', cx, 590, { size: 34, font: FONTS.ui, weight: 900, color: 'rgba(255,255,255,.7)', spacing: 8, alpha: clamp(t / 0.2) });
+  const card = (y, L, txt, col, win, t0) => { const k = ease.outBack(clamp((t - t0) / 0.3)); if (k <= 0) return; const dim = win ? 0 : clamp((t - 0.55) / 0.25); const pop = win ? 1 + 0.08 * Math.exp(-Math.max(0, t - 0.6) * 7) * (t > 0.6 ? 1 : 0) : 1;
+    g.save(); g.translate(cx, y); g.scale(k * pop, k * pop); g.globalAlpha *= 1 - dim * 0.65; g.fillStyle = 'rgba(14,16,24,.95)'; g.beginPath(); g.roundRect(-330, -58, 660, 116, 22); g.fill();
+    g.strokeStyle = win && t > 0.6 ? col : 'rgba(255,255,255,.35)'; g.lineWidth = win && t > 0.6 ? 7 : 4; if (win && t > 0.6) { g.shadowColor = col; g.shadowBlur = 30; } g.stroke(); g.shadowBlur = 0;
+    g.fillStyle = col; g.beginPath(); g.roundRect(-312, -40, 80, 80, 16); g.fill(); text(g, L, -272, 3, { size: 54, font: FONTS.ui, weight: 900, color: '#fff' });
+    text(g, txt, 50, 3, { size: 36, font: FONTS.ui, weight: 900, color: '#fff' });
+    if (!win && dim > 0) { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-200, 0); g.lineTo(-200 + 500 * dim, 0); g.stroke(); } g.restore(); };
+  card(700, 'A', WIN.A, '#2f7bff', WIN.letter === 'A', 0.05); card(840, 'B', WIN.B, '#ff2e3e', WIN.letter === 'B', 0.15);
+  if (t > 0.75) { const k = ease.outBack(clamp((t - 0.75) / 0.25)); g.save(); g.translate(cx, 1040); g.rotate(-0.08); g.scale(2.2 - 1.2 * k, 2.2 - 1.2 * k); g.globalAlpha *= clamp((t - 0.75) / 0.12);
+    g.strokeStyle = '#ff2e3e'; g.lineWidth = 10; g.beginPath(); g.roundRect(-250, -62, 500, 124, 14); g.stroke(); text(g, `GANÓ LA ${WIN.letter}`, 0, 4, { size: 84, font: FONTS.ui, weight: 900, color: '#ff2e3e', spacing: 4 }); g.restore(); }
+  g.restore(); }
+
 const SC = {
   // 0:00 · corres por el pasillo… y todos terminan en la misma puerta. s. 4: la caja «RAMÍREZ · 1994 · DEVUELTO» junto a la puerta.
   corres: { kind: '3d', init: (K) => { const S = base(K, { sets: ['mall'], bodega: true, back: 3 }); S.torch = povTorch(S, 1); return S; },
@@ -85,7 +101,7 @@ const SC = {
       if (gt < DOOR_T) { const z = -50 + t * 6.5; cam(S, 62, [0.4 + Math.sin(t * 9) * 0.05, 1.6 + Math.abs(Math.sin(t * 9)) * 0.06, z], [Math.sin(t * 1.3) * 0.8, 1.4, z - 6]); }
       else { const k = ease.inOut(clamp((gt - DOOR_T) / 1.6)); S.bod.userData.doorPivot.rotation.y = lerp(0, 1.65, ease.out(clamp((gt - DOOR_T - 0.25) / 0.9)));
         const z = lerp(10.2, 6.2, k); const pk = Math.sin(Math.PI * clamp((gt - DOOR_T - 0.6) / 2.0)) ** 1.5; const c0 = b2('bodega', 0, 1.4, z - 6), c1 = b2('bodega', 1.9, 1.42, 4.2); cam(S, 58, b2('bodega', 0.15, 1.62, z), c0.map((v, i) => lerp(v, c1[i], pk * 0.85))); L.handheld(S.stage.camera, t, 0.8); } },
-    overlay(g, t, info) { const gt = info.globalT; common(g, t, info, { capY: 1250 }); if (gt > DOOR_T - 0.08 && gt < DOOR_T + 0.12) L.glitch(g, gt, 1.0, 3); if (t < 0.3) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.3})`; g.fillRect(0, 0, W, H); } } },
+    overlay(g, t, info) { const gt = info.globalT; winnerIntro(g, gt); common(g, t, info, { capY: 1250 }); if (gt > DOOR_T - 0.08 && gt < DOOR_T + 0.12) L.glitch(g, gt, 1.0, 3); if (t < 0.3) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.3})`; g.fillRect(0, 0, W, H); } } },
 
   // 0:06 · cajas hasta el techo: Julián 97 · Sonia 2008 · Andrés 2019 (cada etiqueta marcada al decirla)
   cajas: { kind: '3d', init: (K) => { const S = base(K, { bodega: true }); S.torch = povTorch(S, 1); return S; },

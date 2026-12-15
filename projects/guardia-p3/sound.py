@@ -57,7 +57,7 @@ ext = lp(noise(secs(D - CL[11]['t'] + 0.2), 31, 'pink'), 900)                   
 add(stereo(ext.astype(np.float32)) * 0.6, CL[11]['t'] - 0.2, -30)
 
 # ---------- efectos ----------
-add(TR.boom(1.8, 0.85), 0.02, -5); add(TR.heartbeat(DOOR, 90, 130), 0.1, -13)
+add(TR.boom(1.8, 0.85), 0.02, -5); add(TR.whoosh_up(0.4), 0.35, -14); add(S.hit(0.5, seed=21, pitch=0.8), 0.75, -7); add(TR.sub808(0.8, 1.0), 0.75, -10); add(TR.whoosh_up(0.35), 1.55, -15);   # «GANÓ LA B» add(TR.heartbeat(DOOR, 90, 130), 0.1, -13)
 for i in range(int(DOOR / 0.3)): add(S.footstep(0.2, seed=i), 0.15 + i * 0.3, -13)                          # corres
 add(TR.glitch_stutter(0.25, 3), DOOR - 0.05, -12); add(S.hit(0.6, seed=7, pitch=0.35), DOOR + 0.25, -9)     # la puerta de la bodega
 add(lp(noise(secs(1.0), 61, 'white'), 1800) * np.exp(-t_axis(secs(1.0)) * 3) * 0.4, DOOR + 0.3, -16)        # bisagra
