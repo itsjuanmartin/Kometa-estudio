@@ -1,0 +1,251 @@
+LA CIRCULAR — GUION DE VOZ DEL NARRADOR (español neutro latino)
+Con esta grabación armo TODO: las 5 partes para Reels/TikTok/Shorts y el video largo de YouTube.
+Las voces secundarias (megafonía, Doña Amparo y el otro tú) las hago yo con la voz gratis, como en La Guardia de Noche.
+
+CÓMO GRABARLO EN ELEVENLABS
+- Usa la MISMA voz de narrador que en La Guardia de Noche. Así el canal tiene una sola voz
+  y el BLOQUE 0 sirve para todas las series que vengan.
+- Ajustes: Multilingual v2 · Stability 40 · Similarity 75 · Style 20 · Speed 1.05
+- Copia cada bloque desde la primera frase hasta la línea de guiones, pégalo y dale Generate.
+  No copies los títulos con #####, ni las líneas de guiones, ni las etiquetas «(si gana la A)» / «(si gana la B)».
+- Un MP3 por bloque. Nómbralos así (o mándamelos en este orden y ya):
+    0_canal.mp3   1_circular_p1.mp3   2_circular_p2.mp3   3_circular_p3.mp3   4_circular_p4.mp3   5_circular_p5.mp3
+- No tienes que grabar todo hoy: graba el BLOQUE 0 y la PARTE 1 para lanzar mañana.
+  Cada parte siguiente la puedes grabar el día que toque publicarla.
+- Las frases ya llevan sus pausas (puntos y «…»). Yo corto cada frase y la pongo en su lugar.
+- En las partes 2 a 5, la primera frase viene en dos versiones (si gana la A / si gana la B).
+  Se graban las dos; uso la que gane la votación y la otra queda para el video largo.
+- Los números van escritos en letra a propósito: así ElevenLabs los lee bien.
+
+Tamaño aproximado (caracteres de ElevenLabs):
+  Bloque 0 ≈ 500 · Parte 1 ≈ 1.400 · Parte 2 ≈ 1.200 · Parte 3 ≈ 1.200 · Parte 4 ≈ 1.200 · Parte 5 ≈ 1.200
+  Total ≈ 6.800 (cabe en el plan gratuito de 10.000 al mes).
+
+##################################################################
+BLOQUE 0 — FRASES DEL CANAL (se graban una vez y sirven para todas las series)
+##################################################################
+Ganó la A.
+
+Ganó la B.
+
+Vota en los comentarios para la siguiente parte.
+
+Vota en los comentarios: ¿cómo termina?
+
+Este es el final.
+
+¿Te lo esperabas? Cuéntame qué habrías hecho tú. Y sígueme: la próxima historia empieza mañana.
+
+Esta es la historia completa. Sin cortes. Y al final… lo que pasaba si elegías lo contrario. Ponte audífonos.
+
+¿Y si hubieras elegido distinto? Esto es lo que habría pasado.
+
+Si llegaste hasta aquí, suscríbete y activa la campanita. Cada semana abrimos un archivo nuevo.
+------------------------------------------------------------------
+
+##################################################################
+PARTE 1 — «EL ÚLTIMO METRO»
+##################################################################
+Te quedas dormido en el último metro de la línea circular… y al despertar, el tren no para en ninguna estación.
+
+Por el altavoz, una voz cansada:
+
+Es la una y treinta y cuatro de la mañana.
+
+En el vagón solo quedan tú, una señora con un carrito de mandado… y un muchacho con la capucha puesta que no levanta la vista del celular.
+
+El panel anuncia: próxima estación. Pero pasan sin frenar. Y la siguiente. Y la siguiente.
+
+Todas con luz… y nadie esperando en el andén.
+
+Entonces lo ves.
+
+En el último vagón, alguien avanza puerta por puerta. Muy alto. Demasiado delgado. Con gorra de revisor.
+
+Va pidiendo los boletos… y cada vez que marca uno, la luz de ese vagón se apaga.
+
+Llega al muchacho.
+
+Cuando vuelve la luz, solo queda su celular en el piso… todavía vibrando.
+
+La señora aprieta su carrito y te susurra:
+
+El tren frena por fin. Una estación sin nombre, completamente a oscuras.
+
+Se abren las puertas.
+
+Y en el andén, alguien te saluda con la mano. Trae tu chaqueta. Tiene tu cara.
+
+Te vibra el celular. Es tu mamá: «¿Ya llegaste? Te acabo de ver entrar a la casa.»
+
+El revisor entra a tu vagón. Le quedan tres asientos para llegar a ti.
+
+Las puertas empiezan a pitar. ¿Qué haces?
+
+Opción A: saltas al andén oscuro, donde te espera el otro tú. Opción B: le quitas el boleto a la señora… y se lo das al revisor.
+
+En la parte dos vas a descubrir por qué esa señora lleva once vueltas en este tren.
+------------------------------------------------------------------
+
+##################################################################
+PARTE 2 — «VUELTA DOCE»
+##################################################################
+(si gana la A)
+Saltaste al andén oscuro. Hacía frío… y el otro tú ya no estaba. Solo escuchaste el pitido de las puertas. Y de pronto estabas otra vez en tu asiento, como si nunca te hubieras bajado.
+
+(si gana la B)
+Le quitaste el boleto a la señora y se lo diste al revisor. Clac. Lo marcó… y no pasó nada. Doña Amparo ni se movió. Solo sonrió, como si ya lo supiera.
+
+El tren arranca otra vez. Y el panel ya no dice «próxima estación». Dice: «vuelta doce».
+
+Doña Amparo cuenta con los dedos y te mira:
+
+No le crees. Hasta que abres tu galería.
+
+Tenías doscientas fotos. Ahora tienes ciento ochenta. Y en ninguna sales tú.
+
+Te escribe tu mamá: «¿Quién eres? ¿Por qué tienes el celular de mi hijo?»
+
+El tren entra a un túnel y las luces parpadean. En la ventana, tu reflejo tarda un segundo en moverse.
+
+Al fondo, clac. Un vagón se apaga. Luego otro. El revisor ya viene de regreso.
+
+Ciento cincuenta fotos. Ciento veinte.
+
+Y te llega un mensaje de un número que te sabes de memoria: el tuyo.
+
+«No le hagas caso a la señora. Yo sé cómo salir. Contéstame.»
+
+¿Qué haces? A: llamas a tu mamá, antes de que se olvide de ti por completo. B: le contestas al otro tú… desde tu propio número.
+
+En la parte tres vas a ver qué lleva doña Amparo en su carrito.
+------------------------------------------------------------------
+
+##################################################################
+PARTE 3 — «EL CARRITO»
+##################################################################
+(si gana la A)
+Llamaste a tu mamá. Contestó medio dormida. Le dijiste tu nombre… y tardó en responder: «No conozco a nadie que se llame así». Y colgó.
+
+(si gana la B)
+Le contestaste al otro tú. Escribía rápido, igualito que tú: «Mira lo que hay en el carrito de la señora.»
+
+Doña Amparo se queda dormida. Por primera vez, su mano suelta el carrito.
+
+Lo abres despacio. Está lleno de boletos. Cientos. Todos con el mismo agujero.
+
+Y en cada boleto, una foto pegada. Tus fotos. Las que desaparecieron de tu celular.
+
+Hasta abajo hay una nueva. Es de esta noche: tú, dormido en este vagón… tomada desde el asiento de enfrente.
+
+El asiento de doña Amparo.
+
+Cuando levantas la vista, ella ya tiene los ojos abiertos. No dice nada. Solo te sonríe… y cierra el carrito.
+
+Revisas tu celular. Noventa fotos. Sesenta. Ya no queda ninguna de tu cumpleaños.
+
+Clac. Se apaga el vagón de al lado. Al revisor le quedan tres asientos. Dos.
+
+Te vibra el celular. Tu propio número otra vez: «Ya viene. Rompe tu boleto.»
+
+Pero doña Amparo te agarra la muñeca:
+
+¿Qué haces? A: rompes tu boleto, como dice el otro tú. B: lo escondes en el carrito, como dice doña Amparo… entre cientos de boletos marcados.
+
+En la parte cuatro llegas a la cabina del conductor… y escuchas una voz que conoces muy bien.
+------------------------------------------------------------------
+
+##################################################################
+PARTE 4 — «LA CABINA»
+##################################################################
+(si gana la A)
+Rompiste tu boleto. El revisor pasó a tu lado… y no te vio. Como si ya no existieras.
+
+(si gana la B)
+Escondiste tu boleto en el carrito. El revisor metió su mano larga entre los boletos, sacó uno al azar… clac. No era el tuyo. Y en algún lugar del tren, una luz se apagó.
+
+Doña Amparo señala hacia el frente del tren:
+
+Seis vagones. Cinco. Cuatro. Todos vacíos. En cada uno, un celular tirado en el piso… vibrando.
+
+En el último, alguien escribió con el dedo en la ventana empañada: «no contestes».
+
+Llegas a la cabina. La puerta está abierta. No hay conductor. La palanca se mueve sola.
+
+Y por el altavoz, el aviso de siempre:
+
+Pero esta vez no es la voz cansada de siempre. Es tu voz.
+
+En el radio de la cabina parpadea una luz roja. Alguien espera que contestes.
+
+Te vibra el celular. Tu mamá, por fin: «Ya llegó mi hijo. Está aquí conmigo, cenando.» Y una foto: el otro tú, sentado en tu lugar de la mesa… mirando a la cámara.
+
+En el panel aparece: «vuelta trece». Y nadie ha pasado nunca de la vuelta trece.
+
+¿Qué haces? A: contestas el radio y hablas con el otro tú. B: jalas el freno de emergencia… aunque la próxima estación esté a oscuras.
+
+La parte cinco es el final… y solo uno de ustedes dos se baja de este tren.
+------------------------------------------------------------------
+
+##################################################################
+PARTE 5 — «LA ESTACIÓN CON LUZ» · FINAL
+##################################################################
+(si gana la A)
+Contestaste el radio. Y del otro lado, con tu misma voz, el otro tú te dio las gracias… por prestarle tu vida.
+
+(si gana la B)
+Jalaste el freno de emergencia. Las chispas iluminaron el túnel… y por el radio, con tu misma voz, el otro tú gritó que no.
+
+Doña Amparo aparece detrás de ti, con su carrito:
+
+Son las cinco de la mañana. Y por primera vez, el tren se detiene en una estación con luz. Sin letrero. Solo una banca… y una escalera hacia la calle.
+
+Pero el revisor ya está en tu vagón. Clac. Clac. Las luces se apagan detrás de ti, una por una.
+
+Doña Amparo saca un boleto del fondo del carrito. Sin marcar. El último que le quedaba. Y te lo pone en la mano:
+
+Las puertas se abren. Bajas. Y a tus espaldas escuchas el último clac.
+
+Cuando volteas, el vagón está a oscuras. Y el carrito de mandado… vacío.
+
+Llegas a tu casa amaneciendo. Tu mamá abre la puerta y te abraza. Te reconoce.
+
+Dice que te estuvo esperando toda la noche. Que nunca llegaste a cenar.
+
+En tu celular regresan las fotos. Todas. Doscientas.
+
+Doscientas una.
+
+La última es de hace un minuto: tú, en la puerta de tu casa… tomada desde un andén a oscuras.
+
+Y en el andén, alguien te saluda con la mano.
+
+Te llega un mensaje. De tu propio número: «Nos vemos en la vuelta trece.»
+------------------------------------------------------------------
+
+##################################################################
+VOCES SECUNDARIAS — NO las grabes tú (las hago yo con voz gratis)
+Van aquí solo para que veas el guion completo y dónde entra cada una.
+##################################################################
+MEGAFONÍA (voz cansada con filtro de radio)
+  P1, después de «Por el altavoz, una voz cansada:»
+    Señores pasajeros. No bajen en ninguna estación que esté a oscuras.
+
+DOÑA AMPARO (señora mayor, voz baja)
+  P1, después de «te susurra:»
+    Si te marca, te quedas. Yo ya llevo once vueltas.
+  P2, después de «cuenta con los dedos y te mira:»
+    Vuelta doce. Cada vuelta que das, el mundo se olvida un poco de ti.
+  P3, después de «te agarra la muñeca:»
+    No. Escóndelo aquí. Lo que está en el carrito, él no lo ve.
+  P4, después de «señala hacia el frente del tren:»
+    La cabina. Si alguien puede parar este tren, es desde ahí.
+  P5, después de «con su carrito:»
+    Ya casi amanece. Una vez por noche, este tren para en una estación con luz. Una sola.
+  P5, después de «te lo pone en la mano:»
+    Bájate. Alguien tiene que llegar a su casa.
+
+EL OTRO TÚ (voz joven, idéntica pero un poco más lenta, con filtro de radio)
+  P4, después de «el aviso de siempre:»
+    Señores pasajeros. No bajen en ninguna estación que esté a oscuras.
+------------------------------------------------------------------
