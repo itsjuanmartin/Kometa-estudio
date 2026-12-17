@@ -1,0 +1,5 @@
+[
+ {"id": "r6", "text": "Las etiquetas se pueden cambiar de lugar. A quien se la pongas... se queda por ti.", "ref": "projects/guardia-p4/voz_ref/ramirez.wav", "exag": 0.55},
+ {"id": "r7a", "text": "Denme las suyas.", "ref": "projects/guardia-p4/voz_ref/ramirez.wav", "exag": 0.6},
+ {"id": "r7b", "text": "Llevo treinta años esquivando la mía... y ya me cansé.", "ref": "projects/guardia-p4/voz_ref/ramirez.wav", "exag": 0.6, "check": "Llevo 30 años esquivando la mía y ya me cansé."}
+]

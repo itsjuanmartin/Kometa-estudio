@@ -1,0 +1,134 @@
+{
+ "title": "LA GUARDIA DE NOCHE · Parte 4",
+ "duration": 90.43,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "vacio"
+   },
+   "end": 6.71
+  },
+  {
+   "id": "s02",
+   "start": 6.71,
+   "params": {
+    "scene": "circulo"
+   },
+   "end": 11.56
+  },
+  {
+   "id": "s03",
+   "start": 11.56,
+   "params": {
+    "scene": "etiqueta"
+   },
+   "end": 16.0
+  },
+  {
+   "id": "s04",
+   "start": 16.0,
+   "params": {
+    "scene": "acerca"
+   },
+   "end": 22.94
+  },
+  {
+   "id": "s05",
+   "start": 22.94,
+   "params": {
+    "scene": "musica"
+   },
+   "end": 29.05
+  },
+  {
+   "id": "s06",
+   "start": 29.05,
+   "params": {
+    "scene": "avanza"
+   },
+   "end": 33.48
+  },
+  {
+   "id": "s07",
+   "start": 33.48,
+   "params": {
+    "scene": "miras"
+   },
+   "end": 37.02
+  },
+  {
+   "id": "s08",
+   "start": 37.02,
+   "params": {
+    "scene": "gorra"
+   },
+   "end": 43.299
+  },
+  {
+   "id": "s09",
+   "start": 43.299,
+   "params": {
+    "scene": "pecho"
+   },
+   "end": 48.039
+  },
+  {
+   "id": "s10",
+   "start": 48.039,
+   "params": {
+    "scene": "acomoda"
+   },
+   "end": 55.759
+  },
+  {
+   "id": "s11",
+   "start": 55.759,
+   "params": {
+    "scene": "cinco"
+   },
+   "end": 59.359
+  },
+  {
+   "id": "s12",
+   "start": 59.359,
+   "params": {
+    "scene": "amanece"
+   },
+   "end": 65.639
+  },
+  {
+   "id": "s13",
+   "start": 65.639,
+   "params": {
+    "scene": "anio"
+   },
+   "end": 70.409
+  },
+  {
+   "id": "s14",
+   "start": 70.409,
+   "params": {
+    "scene": "cafe"
+   },
+   "end": 75.939
+  },
+  {
+   "id": "s15",
+   "start": 75.939,
+   "params": {
+    "scene": "saluda"
+   },
+   "end": 82.819
+  },
+  {
+   "id": "s16",
+   "start": 82.819,
+   "params": {
+    "scene": "fin"
+   },
+   "end": 90.43
+  }
+ ]
+}
