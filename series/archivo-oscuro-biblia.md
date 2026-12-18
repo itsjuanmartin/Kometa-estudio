@@ -129,3 +129,14 @@ Las dos opciones llevan siempre al mismo punto de la historia, cambiando solo el
 - La Parte 1 se fija en el perfil.
 - La siguiente parte sale cuando la anterior lleve ~24 h (para que dé tiempo a votar).
 - Kometa se promociona solo en la bio y en un reel aparte de vez en cuando, nunca dentro de las historias.
+
+## 8. Reglas de retención (aprendidas el 18/12/2026, tras Guardia P1–P4)
+Datos propios: en IG/TikTok la Parte 1 tiene 5–7 veces más vistas que la P3; en YouTube la P4 cayó a 27,6 % visto (90 s).
+Las tres pruebas que pasa cada guion antes de grabarse:
+1. **La primera frase abre una pregunta.** Arranca en el momento más raro (alguien haciendo algo que no se entiende), nunca con un dato, contexto o presentación. El contexto («es la una y treinta…») va DESPUÉS.
+2. **La respuesta va al final.** Cada parte cierra una pregunta pequeña en el último tramo y abre una más grande para la siguiente. Nunca resolver el misterio central antes del 80 % del video.
+3. **Algo nuevo cada 10–15 s.** Antes de escribir, apunta 3–4 giros (las cosas empeoran o cambian de golpe). Ningún tramo de más de 20 s sin novedad.
+Aplicación al formato por partes:
+- «Ganó la A/B» NO es la primera frase hablada (es un dato: la gente desliza). Va como etiqueta en pantalla ≤1,5 s ENCIMA de la acción; la primera frase hablada es la consecuencia rara del voto.
+- Duración objetivo 60–75 s (no 90+).
+- Escribir el guion al revés: primero la última frase (el golpe), luego la primera (lo más raro), y el medio sin destripar el final.
