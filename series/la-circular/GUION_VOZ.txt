@@ -18,8 +18,8 @@ CÓMO GRABARLO EN ELEVENLABS
 - Los números van escritos en letra a propósito: así ElevenLabs los lee bien.
 
 Tamaño aproximado (caracteres de ElevenLabs):
-  Bloque 0 ≈ 500 · Parte 1 ≈ 1.400 · Parte 2 ≈ 1.200 · Parte 3 ≈ 1.200 · Parte 4 ≈ 1.200 · Parte 5 ≈ 1.200
-  Total ≈ 6.800 (cabe en el plan gratuito de 10.000 al mes).
+  Bloque 0 ≈ 600 · Parte 1 ≈ 1.050 (recortada para que dure ~65 s) · Parte 2 ≈ 1.200 · Parte 3 ≈ 1.200 · Parte 4 ≈ 1.200 · Parte 5 ≈ 1.200
+  Total ≈ 6.500 (caben en tus 10.000 créditos; hoy solo gastas ~1.650).
 
 ##################################################################
 BLOQUE 0 — FRASES DEL CANAL (se graban una vez y sirven para todas las series)
@@ -46,43 +46,27 @@ Si llegaste hasta aquí, suscríbete y activa la campanita. Cada semana abrimos 
 ##################################################################
 PARTE 1 — «EL ÚLTIMO METRO»
 ##################################################################
-Te quedas dormido en el último metro de la línea circular… y al despertar, el tren no para en ninguna estación.
+Te quedas dormido en el último metro de la línea circular… y al despertar, el tren ya no para en ninguna estación.
 
-Por el altavoz, una voz cansada:
+Es la una y treinta y cuatro de la mañana. En el vagón solo quedan tú, una señora con un carrito de mandado… y un muchacho con capucha, pegado al celular.
 
-Es la una y treinta y cuatro de la mañana.
+Pasan estaciones con luz… sin frenar. Y nadie esperando en el andén.
 
-En el vagón solo quedan tú, una señora con un carrito de mandado… y un muchacho con la capucha puesta que no levanta la vista del celular.
+Entonces lo ves. En el último vagón, alguien avanza puerta por puerta. Muy alto. Demasiado delgado. Con gorra de revisor.
 
-El panel anuncia: próxima estación. Pero pasan sin frenar. Y la siguiente. Y la siguiente.
+Cada vez que marca un boleto… la luz de ese vagón se apaga.
 
-Todas con luz… y nadie esperando en el andén.
-
-Entonces lo ves.
-
-En el último vagón, alguien avanza puerta por puerta. Muy alto. Demasiado delgado. Con gorra de revisor.
-
-Va pidiendo los boletos… y cada vez que marca uno, la luz de ese vagón se apaga.
-
-Llega al muchacho.
-
-Cuando vuelve la luz, solo queda su celular en el piso… todavía vibrando.
+Llega al muchacho. Cuando vuelve la luz, solo queda su celular en el piso… todavía vibrando.
 
 La señora aprieta su carrito y te susurra:
 
-El tren frena por fin. Una estación sin nombre, completamente a oscuras.
-
-Se abren las puertas.
-
-Y en el andén, alguien te saluda con la mano. Trae tu chaqueta. Tiene tu cara.
+El tren frena en una estación sin nombre, completamente a oscuras. En el andén, alguien te saluda. Trae tu chaqueta. Tiene tu cara.
 
 Te vibra el celular. Es tu mamá: «¿Ya llegaste? Te acabo de ver entrar a la casa.»
 
-El revisor entra a tu vagón. Le quedan tres asientos para llegar a ti.
+Al revisor le quedan tres asientos para llegar a ti. Las puertas empiezan a pitar. ¿Qué haces?
 
-Las puertas empiezan a pitar. ¿Qué haces?
-
-Opción A: saltas al andén oscuro, donde te espera el otro tú. Opción B: le quitas el boleto a la señora… y se lo das al revisor.
+Opción A: saltas al andén, donde te espera el otro tú. Opción B: le quitas el boleto a la señora… y se lo das al revisor.
 
 En la parte dos vas a descubrir por qué esa señora lleva once vueltas en este tren.
 ------------------------------------------------------------------
