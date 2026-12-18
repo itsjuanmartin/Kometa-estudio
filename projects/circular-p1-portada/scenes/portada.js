@@ -12,6 +12,7 @@ registerShot('s01', { kind: '3d',
     L.led(g, 'PARTE 1', W / 2, 470, { px: 12 });
     Z.fit(g, 0.74, () => L.sign(g, W / 2, 700), 700);
     text(g, 'ÚLTIMO TREN · 01:34', W / 2, 850, { size: 44, font: FONTS.ui, weight: 900, color: '#fff', spacing: 6 });
-    g.save(); g.fillStyle = 'rgba(200,16,46,.92)'; g.beginPath(); g.roundRect(W / 2 - 330, 1330, 660, 84, 16); g.fill(); g.restore();
-    text(g, '¿TÚ QUÉ HARÍAS?', W / 2, 1373, { size: 50, font: FONTS.ui, weight: 900, color: '#fff', spacing: 3 });
-    Z.watermark(g, '@Archivo.Oscuro.lat', { y: 1470 }); } });
+    g.save(); g.fillStyle = 'rgba(200,16,46,.94)'; g.beginPath(); g.roundRect(W / 2 - 350, 1310, 700, 170, 18); g.fill(); g.restore();
+    text(g, 'LE QUEDAN 3 ASIENTOS', W / 2, 1362, { size: 48, font: FONTS.ui, weight: 900, color: '#fff', spacing: 0 });
+    text(g, 'PARA LLEGAR A TI.', W / 2, 1430, { size: 48, font: FONTS.ui, weight: 900, color: '#fff', spacing: 0 });
+    Z.watermark(g, '@Archivo.Oscuro.lat', { y: 1525 }); } });

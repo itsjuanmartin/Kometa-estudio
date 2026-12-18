@@ -12,9 +12,12 @@ const CL = EDL.clips;
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const wt = (ci, word, nth = 0, end = false) => { const ws = CL[ci].words.filter(w => norm(w.w) === norm(word)); const w = ws[Math.min(nth, ws.length - 1)]; return w ? (end ? w.e : w.s) : CL[ci].t; };
 const clipsOf = (shot) => CL.filter(c => c.shot === shot);
+const C = Object.fromEntries(CL.map((c, i) => [c.id, i]));            // índice de cada frase por su id (lines.py)
+const K_ = (id) => CL[C[id]];
+const wi = (id, word, nth = 0, end = false) => wt(C[id], word, nth, end);
 const SEAT = [0.95, 1.12, -10.6], DOOR_Z = -9;
 const GHOST = [-2.65, -0.5, -9.3];
-const RULE_T = CL[3].t + CL[3].d + 0.1;                         // la regla se fija al terminar la megafonía
+const RULE_T = K_('mega').t + K_('mega').d + 0.1;                         // la regla se fija al terminar la megafonía
 const RULE = 'NO BAJES EN ESTACIONES A OSCURAS';
 const SH = Object.fromEntries(E.shots.map(s => [s.params?.scene, s]));
 const G0 = (sc) => SH[sc]?.start ?? 0;                          // inicio global de un plano
@@ -78,9 +81,9 @@ const big = (g, s, y, a = 1, o = {}) => text(g, s, W / 2, y, { size: o.size ?? 1
 const SC = {
   // 0:00 · te despiertas (párpados) — gancho
   despierta: { kind: '3d', init: (K) => baseT(K),
-    draw(S, t) { S.cars[0].set(1, t); S.cars[1].set(1, t); S.tun.update(t, 42); S.dust.update(t); const k = ease.inOut(clamp(t / 2.6));
+    draw(S, t) { S.cars[0].set(1, t); S.cars[1].set(1, t); S.tun.update(t, 42); S.dust.update(t); const k = ease.inOut(clamp(t / 1.1));
       const c = cam(S, 60, SEAT, [lerp(0.3, -1.5, k), lerp(0.2, 1.15, k), lerp(-10.0, -8.5, k)]); c.rotation.z += lerp(0.25, 0, k); L.sway(c, t); },
-    overlay(g, t, info) { L.eyelids(g, t, 1.5); common(g, t, info); } },
+    overlay(g, t, info) { L.eyelids(g, t, 0.45); common(g, t, info); } },
 
   // 0:04 · el tren no para — DETALLE ESCONDIDO: el Revisor en el cristal
   ventana: { kind: '3d', init: (K) => { const S = baseT(K); S.rev.visible = true; S.rev.position.set(...GHOST); S.rev.rotation.y = Math.PI / 2; S.rev.faceLight.intensity = 0.5; return S; },
@@ -92,8 +95,8 @@ const SC = {
   megafonia: { kind: '3d', init: (K) => baseT(K),
     draw(S, t) { S.cars[0].set(1, t + 6); S.tun.update(t + 6, 42); S.dust.update(t); const k = ease.inOut(clamp(t / 8));
       const c = cam(S, lerp(50, 26, k), [0.25, 1.5, -9.4], [0, 2.18, -10.2]); L.sway(c, t, 0.6); },
-    overlay(g, t, info) { const gt = info.globalT, on = gt > CL[3].t && gt < CL[3].t + CL[3].d;
-      const gl = (Math.abs(gt - CL[3].t) < 0.35 ? 1 : 0) + (on && Math.sin(t * 7) > 0.88 ? 0.6 : 0); L.glitch(g, t, gl, 3);
+    overlay(g, t, info) { const M = K_('mega'), gt = info.globalT, on = gt > M.t && gt < M.t + M.d;
+      const gl = (Math.abs(gt - M.t) < 0.35 ? 1 : 0) + (on && Math.sin(t * 7) > 0.88 ? 0.6 : 0); L.glitch(g, t, gl, 3);
       common(g, t, info, { capY: 700 });
       if (on) { g.save(); g.fillStyle = 'rgba(10,12,18,.78)'; g.beginPath(); g.roundRect(W / 2 - 300, 1250, 600, 120, 24); g.fill(); g.strokeStyle = '#ffb23a'; g.lineWidth = 3; g.stroke();
         text(g, 'MEGAFONÍA', W / 2 - 250, 1290, { size: 30, font: 'monospace', weight: 900, color: '#ffb23a', align: 'left' });
@@ -121,19 +124,17 @@ const SC = {
 
   // 0:29 · próxima estación… y no para. Contador 1-2-3
   estaciones: { kind: '3d', init: (K) => baseT(K),
-    draw(S, t, info) { const gt = info.globalT; const bumps = [wt(7, 'frenar'), wt(8, 'siguiente', 0), wt(8, 'siguiente', 1)]; const i = Math.max(0, bumps.filter(b => gt >= b).length - 1);
-      S.cars[0].set(1, t + 16); S.tun.update(t + 16, 46, [0.6, 3.7, 5.4]); S.dust.update(t);
-      ledPanel(S, 'PROXIMA ESTACION', ['SAN LAZARO', 'CUATRO VIENTOS', 'EL PINAR'][i]);
-      const c = cam(S, lerp(56, 44, ease.inOut(clamp(t / 7))), [0.35, 1.4, -11.2], [-0.25, 1.75, -18]); L.sway(c, t); },
-    overlay(g, t, info) { const gt = info.globalT; common(g, t, info); const bumps = [wt(7, 'frenar'), wt(8, 'siguiente', 0), wt(8, 'siguiente', 1)]; const n = bumps.filter(b => gt >= b).length;
-      if (n) Z.counter(g, gt - bumps[0], 'ESTACIONES SIN PARAR', n, { bumpAt: bumps[n - 1] - bumps[0] }); } },
+    draw(S, t) { S.cars[0].set(1, t + 16); S.tun.update(t + 16, 46); S.dust.update(t);
+      ledPanel(S, 'LINEA CIRCULAR', Math.floor(t * 2) % 2 ? 'ULTIMO TREN' : '01:34');
+      const c = cam(S, lerp(30, 46, ease.inOut(clamp(t / 3.2))), [0.35, 1.4, -11.2], [0.1, 1.9, -18]); L.sway(c, t); },
+    overlay(g, t, info) { common(g, t, info); } },
 
   // 0:36 · por la ventanilla: andenes iluminados y vacíos (cortes rápidos)
   andenes: { kind: '3d', init: (K) => baseT(K),
-    draw(S, t) { S.cars[0].set(1, t + 20); S.tun.update(t + 20, 40, [0.05, 1.1, 2.15]); S.dust.update(t); const cut = Math.floor(t / 1.05) % 3;
+    draw(S, t) { S.cars[0].set(1, t + 20); S.tun.update(t + 20, 40, [0.1, 0.85, 1.6]); S.dust.update(t); const cut = Math.floor(t / 0.75) % 3;
       const P = [[[-0.6, 1.4, -7.0], [-3, 1.25, -8.2]], [[-0.4, 1.2, -12.0], [-3, 1.1, -10.0]], [[-0.7, 1.5, -4.0], [-3, 1.3, -5.6]]][cut];
       const c = cam(S, 50, ...P); L.sway(c, t); },
-    overlay(g, t, info) { common(g, t, info); Z.counter(g, 2, 'ESTACIONES SIN PARAR', 3 + Math.floor(t / 1.05), { bumpAt: 1 + Math.floor(t / 1.05) * 1.05 - t + 2 }); } },
+    overlay(g, t, info) { common(g, t, info); Z.counter(g, t, 'ESTACIONES SIN PARAR', 1 + Math.floor(t / 0.75), { bumpAt: Math.floor(t / 0.75) * 0.75 }); } },
 
   // 0:39 · «Entonces lo ves»: silueta al fondo, dos vagones atrás
   silueta: { kind: '3d', init: (K) => { const S = baseT(K, { fog: [24, 95] }); S.cars[2].set(1); S.rev.visible = true; S.rev.position.set(0.2, 0, carZ(2) - 5); S.rev.rotation.y = 0; return S; },
@@ -143,54 +144,54 @@ const SC = {
 
   // 0:41 · avanza puerta por puerta; «muy alto» (contrapicado); «gorra de revisor» (detalle)
   revisor: { kind: '3d', init: (K) => { const S = baseT(K, { fov: 40, fog: [18, 80] }); S.rev.visible = true; S.cars[2].set(1); return S; },
-    draw(S, t, info) { const gt = info.globalT, t1 = wt(11, 'Muy') - 0.1, t2 = wt(11, 'Con') - 0.1;
+    draw(S, t, info) { const gt = info.globalT, t1 = wi('entra', 'entra') - 0.1, t2 = wi('alto', 'demasiado', 1) - 0.1;
       S.cars[0].set(1, t + 25); S.cars[1].set(1, t + 25); S.cars[2].set(1, t + 25); S.tun.update(t + 25, 42); S.dust.update(t); const R = S.rev;
       if (gt < t1) { const w = ease.inOut(clamp(t / 4)); R.position.set(0.1, 0, lerp(carZ(1) - 10, carZ(1) - 3, w)); R.rotation.y = 0; walk(R, t, w); R.neck.rotation.x = 0.28; R.upper.rotation.x = 0;
         const c = cam(S, 30, [0.32, 1.45, -8.2], [0.05, 1.6, -30]); L.sway(c, t, 0.8); }
       else if (gt < t2) { const lt = gt - t1; R.position.set(0, 0, carZ(1) + 0.4 - lt * 0.15); walk(R, lt, 0.5); R.upper.rotation.x = 0.5; R.neck.rotation.x = 0.4;    // se agacha para pasar la puerta
         const c = cam(S, 52, [0.55, 0.55, carZ(1) + 3.2], [0, 2.0, carZ(1) + 0.2]); L.handheld(c, lt, 0.6); }
-      else { const lt = gt - t2; R.position.set(0, 0, carZ(0) - 15.5); R.upper.rotation.x = 0; R.neck.rotation.x = 0.25; R.head.rotation.z = 0.12 * Math.sin(lt * 0.8);
-        const k = ease.inOut(clamp(lt / 1.8)); const c = cam(S, lerp(30, 22, k), [0.6, 1.95, -12.4], [0, lerp(2.05, 2.2, k), -15.5]); L.handheld(c, lt, 0.5); } },
+      else { const lt = gt - t2; R.faceLight.intensity = 0; R.position.set(0, 0, carZ(0) - 15.5); R.upper.rotation.x = 0; R.neck.rotation.x = 0.25; R.head.rotation.z = 0.12 * Math.sin(lt * 0.8);
+        const k = ease.inOut(clamp(lt / 1.8)); const c = cam(S, lerp(44, 36, k), [0.6, 1.15, -12.6], [0, lerp(1.6, 1.85, k), -15.5]); L.handheld(c, lt, 0.5); } },
     overlay(g, t, info) { common(g, t, info, { vig: 0.7, capY: 1180 }); } },
 
   // 0:50 · efecto dominó: cada «clac» apaga un vagón
   domino: { kind: '3d', init: (K) => { const S = baseT(K, { fov: 40, fog: [20, 90] }); S.rev.visible = true; return S; },
-    draw(S, t, info) { const gt = info.globalT, c1 = wt(12, 'marca'), c2 = wt(12, 'apaga');
+    draw(S, t, info) { const gt = info.globalT, c1 = wi('hombre', 'marcando'), c2 = wi('oscuras', 'oscuras');
       S.cars[0].set(1, t + 34); S.cars[2].set(gt < c1 ? 1 : 0, t); S.cars[1].set(gt < c2 ? 1 : 0, t); S.tun.update(t + 34, 42); S.dust.update(t);
-      const R = S.rev; const w = ease.inOut(clamp((gt - c1) / (c2 - c1 + 1.6))); R.position.set(0.15, 0, lerp(carZ(1) - 9, carZ(1) + 1.5, w)); R.rotation.y = 0; walk(R, t, w);
+      const R = S.rev; const w = ease.inOut(clamp(gt / (c2 + 1.6))); R.position.set(0.15, 0, lerp(carZ(1) - 9, carZ(1) + 1.5, w)); R.rotation.y = 0; walk(R, t, w);
       const punch = Math.max(Math.exp(-Math.max(0, gt - c1) * 5) * (gt > c1 - 0.3 ? 1 : 0), Math.exp(-Math.max(0, gt - c2) * 5) * (gt > c2 - 0.3 ? 1 : 0)); R.arms[1].sh.rotation.x = -1.0 * punch;
-      const c = cam(S, lerp(38, 30, ease.inOut(clamp(t / 6))), [0.32, 1.45, -8.2], [0.05, 1.62, -30]); L.sway(c, t, 0.8);
+      const kz = ease.inOut(clamp((t - 0.4) / 6.5)); const c = cam(S, lerp(13, 34, kz), [0.32, 1.45, -8.2], [lerp(R.position.x, 0.05, kz), lerp(1.95, 1.62, kz), lerp(R.position.z, -30, kz)]); L.sway(c, t, 0.8);
       for (const cc of [c1, c2]) if (gt > cc) c.position.x += Math.sin(t * 70) * 0.05 * Math.exp(-(gt - cc) * 9); },
     overlay(g, t, info) { const gt = info.globalT; common(g, t, info, { vig: 0.7 });
-      for (const cc of [wt(12, 'marca'), wt(12, 'apaga')]) { flash(g, gt > cc && gt < cc + 0.08 ? 0.18 : 0); if (gt > cc && gt < cc + 0.7) big(g, 'CLAC', 1240, clamp(1 - (gt - cc) / 0.7)); } } },
+      for (const cc of [wi('hombre', 'marcando'), wi('oscuras', 'oscuras')]) { flash(g, gt > cc && gt < cc + 0.08 ? 0.18 : 0); if (gt > cc && gt < cc + 0.7) big(g, 'CLAC', 1240, clamp(1 - (gt - cc) / 0.7)); } } },
 
   // 0:56 · llega al muchacho. Clac. Apagón. Solo queda su celular vibrando
   clac: { kind: '3d', init: (K) => { const S = baseT(K); S.rev.visible = true; S.chaval.visible = true; S.rev.position.set(0.15, 0, -9.35); S.rev.rotation.y = Math.PI / 2;
       const fp = L.iphone({ color: '#2a2a2e' }); fp.rotation.set(-Math.PI / 2, 0, 0.5 + Math.PI); fp.position.set(0.45, 0.006, -9.9); S.train.add(fp); fp.visible = false; return Object.assign(S, { fp }); },
-    draw(S, t, info) { const gt = info.globalT, cl = CL[13].t + CL[13].d - 0.05, back = CL[14].t - 0.1, after = gt > back;
+    draw(S, t, info) { const gt = info.globalT, cl = wi('clac', 'luz'), back = K_('vuelve').t - 0.1, after = gt > back;
       S.cars[0].set(gt > cl && gt < back ? 0 : 1, t + 40); S.tun.update(t + 40, 42); S.dust.update(t);
       S.chaval.visible = !after; S.chavalPhone.visible = !after; S.rev.visible = !after; S.fp.visible = after;
-      const R = S.rev; const reach = ease.inOut(clamp((gt - CL[13].t) / 0.9)); R.arms[1].sh.rotation.x = -1.2 * reach; R.upper.rotation.x = 0.3 * reach; R.neck.rotation.x = 0.5;
+      const R = S.rev; const reach = ease.inOut(clamp((gt - K_('clac').t) / 0.9)); R.arms[1].sh.rotation.x = -1.2 * reach; R.upper.rotation.x = 0.3 * reach; R.neck.rotation.x = 0.5;
       if (after) { S.fp.position.x = 0.45 + Math.sin(t * 80) * 0.002 * (Math.sin(t * 6) > 0 ? 1 : 0); S.fp.paint((c, w, h) => L.drawCall(c, w, h, gt - back, { name: 'Mamá', time: '01:36', batt: 9 })); }
       if (!after) cam(S, 42, [-0.75, 1.3, -11.4], [0.6, 1.25, -9.4]);
       else { const k = ease.inOut(clamp((gt - back) / 1.2)); cam(S, lerp(42, 28, k), [lerp(-0.6, 0.3, k), lerp(1.2, 0.42, k), lerp(-11.2, -10.3, k)], [0.45, 0.0, -9.9]); }
       L.handheld(S.stage.camera, t); },
-    overlay(g, t, info) { const gt = info.globalT, cl = CL[13].t + CL[13].d - 0.05, back = CL[14].t - 0.1;
-      if (gt > cl && gt < back) { black(g); big(g, 'CLAC', 960, clamp(1 - (gt - cl) / 0.6), { size: 150 }); Z.watermark(g); return; }
-      common(g, t, info); } },
+    overlay(g, t, info) { const gt = info.globalT, cl = wi('clac', 'luz'), back = K_('vuelve').t - 0.1, c0 = wi('clac', 'clac');
+      if (gt > cl && gt < back) { black(g); Z.watermark(g); return; }
+      common(g, t, info); flash(g, gt > c0 && gt < c0 + 0.08 ? 0.2 : 0); if (gt > c0 && gt < c0 + 0.7) big(g, 'CLAC', 1150, clamp(1 - (gt - c0) / 0.7), { size: 150, glow: 24, glowColor: '#ff2e3e' }); } },
 
   // 1:03 · Doña Amparo susurra — círculo rojo en las 11 marcas del carrito
   amparo: { kind: '3d', init: (K) => baseT(K),
     draw(S, t) { S.cars[0].set(1, t + 48); S.tun.update(t + 48, 42); S.dust.update(t); S.amparo.neck.rotation.y = -0.55 * ease.inOut(clamp((t - 1) / 0.7));
       const k = ease.inOut(clamp(t / 7)); cam(S, lerp(46, 54, k), [lerp(0.8, 0.95, k), 1.3, lerp(-7.8, -8.0, k)], [-0.65, lerp(1.0, 0.85, k), -6.2]); L.handheld(S.stage.camera, t, 0.7); },
-    overlay(g, t, info, S) { const gt = info.globalT, tc = wt(16, 'once'); common(g, t, info, { vig: 0.8, capY: 1180 });
+    overlay(g, t, info, S) { const gt = info.globalT, tc = wi('once', 'once'); common(g, t, info, { vig: 0.8, capY: 1180 });
       if (gt > tc) { const [x, y] = L.toScreen(S.stage.camera, -0.5, 0.46, -6.14); L.redCircle(g, gt - tc, x, y, 95); if (gt > tc + 0.4) text(g, '11', Math.min(x + 120, 840), y - 90, { size: 70, font: FONTS.ui, weight: 900, color: '#ff2e3e', glow: 14, glowColor: '#ff2e3e' }); } } },
 
   // 1:10 · frena por fin, con chispas, en la estación a oscuras
   frenada: { kind: '3d', init: (K) => { const S = baseS(K, { shell: true, fog: [16, 80], ambient: 0.2, exposure: 1.0 }); S.dbl.visible = false;
       const sp = [-1, 1].map(s => { const p = L.sparks(140, s + 7); p.position.set(s * 1.0, -1.02, -2.5); S.train.add(p); return p; }); return Object.assign(S, { sp }); },
-    draw(S, t) { const u = clamp(t / 5.2), z = -60 * (1 - u) * (1 - u); S.train.position.z = z;
-      S.sp.forEach(p => p.update(t, u < 0.97 ? 1 : clamp((5.4 - t) / 0.3))); S.cars.forEach((c, i) => c.set(i === 0 ? 1 : 0, t)); S.sta.update(t); S.dust.update(t);
+    draw(S, t) { const u = clamp(t / 3.3), z = -60 * (1 - u) * (1 - u); S.train.position.z = z;
+      S.sp.forEach(p => p.update(t, u < 0.97 ? 1 : clamp((3.5 - t) / 0.3))); S.cars.forEach((c, i) => c.set(i === 0 ? 1 : 0, t)); S.sta.update(t); S.dust.update(t);
       const c = cam(S, 48, [2.15, -0.55, lerp(9, 6, u)], [lerp(0.9, 0.2, u), lerp(-0.6, 0.2, u), -30]); const sh = 0.02 * (1 - u); c.position.x += Math.sin(t * 60) * sh; c.position.y += Math.cos(t * 47) * sh; L.handheld(c, t); },
     overlay(g, t, info) { common(g, t, info); } },
 
@@ -200,8 +201,8 @@ const SC = {
     overlay(g, t, info) { common(g, t, info); } },
 
   saluda: { kind: '3d', init: (K) => baseS(K),
-    draw(S, t) { S.cars[0].set(1, t + 13); S.sta.update(t + 3); S.dust.update(t); openDoors(S, 1);
-      const appear = clamp((t - 0.1) / 1.0); S.dbl.position.x = lerp(-3.6, -2.75, ease.out(appear)); wave(S.dbl, t, ease.inOut(clamp((t - 1.0) / 0.5)));
+    draw(S, t) { S.cars[0].set(1, t + 13); S.sta.update(t + 3); S.dust.update(t); openDoors(S, clamp(t / 0.5));
+      const appear = clamp((t - 0.25) / 0.6); S.dbl.position.x = lerp(-3.6, -2.75, ease.out(appear)); wave(S.dbl, t, ease.inOut(clamp((t - 0.8) / 0.4)));
       const k = ease.inOut(clamp(t / 3.2)); cam(S, lerp(52, 40, k), [lerp(0.85, 0.3, k), 1.2, lerp(-10.2, -9.6, k)], [-2.75, 1.25, DOOR_Z + 0.1]); L.handheld(S.stage.camera, t); },
     overlay(g, t, info) { common(g, t, info); } },
 
@@ -210,7 +211,7 @@ const SC = {
       S.dbl.neck.rotation.z = 0.18 * ease.inOut(clamp((t - 1.4) / 1)); S.dbl.head.rotation.y = 0.05 * Math.sin(t * 0.7);
       const k = ease.inOut(clamp(t / 3)); cam(S, lerp(30, 22, k), [-1.05, 1.5, DOOR_Z - 0.15], [-2.75, lerp(1.45, 1.66, k), DOOR_Z + 0.1]); L.handheld(S.stage.camera, t, 0.6); },
     overlay(g, t, info) { const sg = g.createLinearGradient(0, 0, W, 0); sg.addColorStop(0, 'rgba(0,0,0,.6)'); sg.addColorStop(0.55, 'rgba(0,0,0,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H);
-      common(g, t, info, { vig: 0.85, capY: 1250 }); const tc = wt(20, 'Tiene'); flash(g, info.globalT > tc && info.globalT < tc + 0.1 ? 0.12 : 0); } },
+      common(g, t, info, { vig: 0.85, capY: 1250 }); const tc = wi('cara', 'tiene'); flash(g, info.globalT > tc && info.globalT < tc + 0.1 ? 0.12 : 0); } },
 
   // 1:24 · te vibra el celular: chat con mamá
   chat: { kind: '3d', init: (K) => { const S = baseS(K); const { THREE } = T;
@@ -235,7 +236,7 @@ const SC = {
       const duck = clamp(1 - Math.abs(z + CAR) / 1.1); R.upper.rotation.x = 0.55 * duck; R.neck.rotation.x = 0.25 + 0.3 * duck; walk(R, t, w);
       R.head.rotation.z = t > 3.2 ? 0.32 * ease.inOut(clamp((t - 3.2) / 0.8)) : 0;
       const c = cam(S, lerp(46, 38, ease.inOut(clamp((t - 2) / 2))), [SEAT[0] - 0.25, SEAT[1] + 0.12, SEAT[2]], [0, 1.55, -18]); L.handheld(c, t); },
-    overlay(g, t, info, S) { common(g, t, info); const tt = info.globalT - wt(22, 'tres'), cm = S.stage.camera;
+    overlay(g, t, info, S) { common(g, t, info); const tt = info.globalT - wi('tres', 'tres'), cm = S.stage.camera;
       if (tt > 0) [[-14.6, '3'], [-13.0, '2'], [-11.6, '1']].forEach(([z, n], i) => { const [x, y, ok] = L.toScreen(cm, 0.75, 1.0, z); if (!ok) return; const k = ease.outBack(clamp((tt - i * 0.25) / 0.35)); if (k <= 0) return;
         g.save(); g.translate(Math.min(Math.max(x, 200), 860), Math.min(y, 1400)); g.scale(k, k); g.shadowColor = '#ff2e3e'; g.shadowBlur = 30; text(g, n, 0, 0, { size: i === 0 ? 150 : 110, font: FONTS.ui, weight: 900, color: i === 0 ? '#ff3b47' : 'rgba(255,255,255,.75)' }); g.restore(); }); } },
 
@@ -244,7 +245,7 @@ const SC = {
     draw(S, t) { S.cars[0].set(1, t + 29); S.sta.update(t + 15); openDoors(S, 1, Math.sin(t * 12) > 0 ? 4 : 0);
       const cut = t > 1.4; if (!cut) cam(S, 46, [SEAT[0] - 0.2, 1.15, SEAT[2] + 0.3], [-3, 1.2, DOOR_Z]); else cam(S, lerp(38, 28, ease.inOut(clamp((t - 1.4) / 2))), [SEAT[0] - 0.25, SEAT[1] + 0.12, SEAT[2]], [0, 1.6, -18]);
       L.handheld(S.stage.camera, t); },
-    overlay(g, t, info) { common(g, t, info, { noCap: info.globalT > wt(23, 'Qué') - 0.05 }); const q = info.globalT - wt(23, 'Qué');
+    overlay(g, t, info) { common(g, t, info, { noCap: info.globalT > wi('pitan', 'qué') - 0.05 }); const q = info.globalT - wi('pitan', 'qué');
       if (Math.sin(t * 12) > 0) { g.fillStyle = 'rgba(255,40,40,.08)'; g.fillRect(0, 0, W, H); }
       if (q > 0) { const k = ease.outBack(clamp(q / 0.35)); g.save(); g.translate(W / 2, 700); g.scale(k, k); big(g, '¿QUÉ HACES?', 0, 1, { size: 104, spacing: 4 }); g.restore(); } } },
 
@@ -252,8 +253,8 @@ const SC = {
   dilema: { kind: '3d', init: (K) => { const S = baseS(K); S.rev.visible = true; S.rev.position.set(0, 0, -14.2); S.rev.head.rotation.z = 0.32; return S; },
     draw(S, t) { S.cars[0].set(1, t + 33); S.sta.update(t + 18); openDoors(S, 1, Math.sin(t * 12) > 0 ? 4 : 0);
       const c = cam(S, lerp(34, 26, ease.inOut(clamp(t / 9))), [SEAT[0] - 0.25, SEAT[1] + 0.12, SEAT[2]], [0, 1.6, -18]); L.handheld(c, t); },
-    overlay(g, t, info) { L.look(g, t, { vig: 0.6, grain: 0.06 }); Z.partChip(g, 1); const gt = info.globalT, ta = wt(24, 'A') - 0.2, tb = wt(24, 'B') - 0.2;
-      Z.fit(g, 0.72, () => L.abCards(g, gt - ta, ['Saltas al andén', 'donde te espera el otro tú', iconA], ['Le das al revisor', 'el boleto de la señora', iconB], { timer: CL[24].d + 0.4 }));
+    overlay(g, t, info) { L.look(g, t, { vig: 0.6, grain: 0.06 }); Z.partChip(g, 1); const gt = info.globalT, ta = wi('ab', 'A') - 0.2, tb = wi('ab', 'B') - 0.2;
+      Z.fit(g, 0.72, () => L.abCards(g, gt - ta, ['Saltas al andén', 'donde te espera el otro tú', iconA], ['Le das al revisor', 'el boleto de la señora', iconB], { timer: K_('ab').d + 0.4 }));
       if (gt < tb) { g.save(); g.globalAlpha = 0.55; g.fillStyle = '#000'; g.fillRect(140, 1080, 800, 400); g.restore(); }      // la B aparece cuando la nombra
       Z.watermark(g); } },
 
@@ -276,12 +277,53 @@ const SC = {
       if (t > 2.0) { const k = ease.outBack(clamp((t - 2.0) / 0.4)); g.save(); g.translate(W / 2, 1400); g.scale(k, k); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-340, -64, 680, 128, 64); g.fill();
         text(g, 'SÍGUEME · PARTE 2', 0, 2, { size: 46, font: FONTS.ui, weight: 900, color: '#0b0d12' }); g.restore(); }
       Z.watermark(g); } },
+  // 1:16 · adelanto de la parte 2: Doña Amparo gira hacia ti; círculo en las 11 marcas
+  teaser: { kind: '3d', init: (K) => baseT(K),
+    draw(S, t) { S.cars[0].set(t > 3.6 ? (Math.sin(t * 40) > 0 ? 1 : 0) : 1, t + 60); S.tun.update(t + 60, 42); S.dust.update(t);
+      S.amparo.neck.rotation.y = 0.6 * (1 - ease.inOut(clamp((t - 0.4) / 0.9))); S.amparo.neck.rotation.x = 0.25 * (1 - ease.inOut(clamp((t - 0.4) / 0.9)));
+      const k = ease.inOut(clamp(t / 4)); cam(S, lerp(40, 30, k), [lerp(1.0, 0.8, k), 1.35, lerp(-7.9, -7.6, k)], [-0.95, lerp(1.2, 1.32, k), -6.6]); L.handheld(S.stage.camera, t, 0.5); },
+    overlay(g, t, info, S) { const gt = info.globalT, tc = wi('teaser', 'once'); common(g, t, info, { vig: 0.8, capY: 1180 });
+      if (gt > tc) { const k = ease.outBack(clamp((gt - tc) / 0.35)); g.save(); g.translate(Z.SAFE.cx, 1290); g.scale(k, k); text(g, '11 VUELTAS', 0, 0, { size: 96, font: FONTS.ui, weight: 900, color: '#ff2e3e', glow: 18, glowColor: '#ff2e3e', spacing: 4 }); g.restore(); } } },
+
+  // 1:20 · animación final: un boleto cae, el revisor lo marca (CLAC) — «VOTA EN LOS COMENTARIOS» — A / B — sígueme
+  outro: { kind: '2d',
+    draw(g, t, info) { const cx = Z.SAFE.cx; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      const v = g.createRadialGradient(cx, 700, 40, cx, 700, 900); v.addColorStop(0, 'rgba(35,48,143,.55)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+      // vagones pasando al fondo (franjas de ventanas que se apagan una por una)
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) { const x = ((i * 150 - t * 260 * (r ? 0.6 : 1)) % 1350 + 1350) % 1350 - 150, y = r ? 1700 : 140;
+        const off = (i + r * 3) % 4 === Math.floor(t * 1.6) % 4; g.fillStyle = off ? 'rgba(20,24,34,.9)' : 'rgba(255,214,150,.16)'; g.fillRect(x, y, 110, 60); }
+      // el boleto cae girando y se queda; el CLAC le hace el agujero
+      const drop = ease.outBack(clamp(t / 0.6)), rot = lerp(-0.6, -0.08, drop) + Math.sin(t * 2.2) * 0.03 * Math.exp(-t);
+      g.save(); g.translate(cx, lerp(-400, 520, drop)); g.rotate(rot); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 50;
+      g.fillStyle = '#ece4c8'; g.beginPath(); g.roundRect(-300, -170, 600, 340, 18); g.fill(); g.shadowBlur = 0;
+      g.fillStyle = '#23308f'; g.fillRect(-300, -170, 600, 86); g.fillStyle = '#8a9096'; g.fillRect(-300, -170, 96, 86); text(g, '6', -252, -126, { size: 70, font: FONTS.ui, weight: 900, color: '#fff' });
+      text(g, 'LA CIRCULAR', 40, -126, { size: 52, font: FONTS.ui, weight: 900, color: '#fff', spacing: 3 });
+      text(g, 'BOLETO SENCILLO · 01:34', 0, -30, { size: 30, font: 'monospace', weight: 800, color: '#5d5540' });
+      text(g, 'PARTE 1', -60, 60, { size: 84, font: FONTS.ui, weight: 900, color: '#16130e', spacing: 4 });
+      g.strokeStyle = 'rgba(90,80,60,.5)'; g.setLineDash([10, 10]); g.lineWidth = 3; g.beginPath(); g.moveTo(170, -84); g.lineTo(170, 170); g.stroke(); g.setLineDash([]);
+      text(g, 'Nº 0135', 235, 130, { size: 26, font: 'monospace', weight: 800, color: '#5d5540' });
+      if (t > 0.9) { const k = ease.outBack(clamp((t - 0.9) / 0.15)); g.fillStyle = '#05070d'; g.beginPath(); g.arc(235, 20, 34 * k, 0, 7); g.fill(); }
+      g.restore();
+      if (t > 0.9 && t < 0.98) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, W, H); }
+      if (t > 0.9 && t < 1.6) text(g, 'CLAC', cx + 230, 300, { size: 90, font: FONTS.ui, weight: 900, color: '#ff2e3e', alpha: clamp(1 - (t - 0.9) / 0.7), glow: 20, glowColor: '#ff2e3e' });
+      // VOTA EN LOS COMENTARIOS
+      if (t > 1.2) { const k = ease.outBack(clamp((t - 1.2) / 0.35)); g.save(); g.translate(cx, 1010); g.scale(k, k); g.font = `900 80px "${FONTS.ui}"`; const vw = g.measureText('VOTA').width;
+        g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-vw / 2 - 22, -54, vw + 44, 104, 16); g.fill(); text(g, 'VOTA', 0, 0, { size: 80, font: FONTS.ui, weight: 900, color: '#05070d' });
+        text(g, 'EN LOS COMENTARIOS', 0, 98, { size: 56, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); }
+      const chip = (y, col, L1, L2, t0) => { if (t < t0) return; const k = ease.outBack(clamp((t - t0) / 0.3)); g.save(); g.translate(cx, y); g.scale(k, k); g.fillStyle = 'rgba(14,17,28,.94)'; g.beginPath(); g.roundRect(-330, -42, 660, 84, 20); g.fill(); g.strokeStyle = col; g.lineWidth = 5; g.stroke();
+        g.fillStyle = col; g.beginPath(); g.roundRect(-318, -32, 64, 64, 14); g.fill(); text(g, L1, -286, 2, { size: 44, font: FONTS.ui, weight: 900, color: '#fff' }); text(g, L2, 30, 2, { size: 33, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); };
+      chip(1210, '#2f7bff', 'A', 'SALTAS AL ANDÉN', 1.7); chip(1306, '#ff2e3e', 'B', 'LE DAS SU BOLETO', 1.95);
+      if (t > 2.4) { const b = Math.abs(Math.sin(t * 5)) * 14; g.save(); g.globalAlpha = clamp((t - 2.4) / 0.3); g.fillStyle = '#fff'; g.translate(cx, 1385 + b); g.beginPath(); g.moveTo(-26, -16); g.lineTo(26, -16); g.lineTo(0, 16); g.closePath(); g.fill(); g.restore();
+        text(g, 'Sígueme para no perderte la parte 2', cx, 1432, { size: 31, font: FONTS.ui, weight: 800, color: 'rgba(255,255,255,.78)', alpha: clamp((t - 2.5) / 0.3) }); }
+      L.look(g, t, { vig: 0.5, grain: 0.07 }); Z.partChip(g, 1); Z.watermark(g);
+      if (t < 0.22) L.glitch(g, t, 1.4, 12); g.fillStyle = 'rgba(255,255,255,.03)'; for (let y = (t * 140) % 6; y < H; y += 6) g.fillRect(0, y, W, 2);
+      const end = info.shot.end - info.shot.start; if (t > end - 0.4) { g.fillStyle = `rgba(0,0,0,${clamp((t - end + 0.4) / 0.4)})`; g.fillRect(0, 0, W, H); } } },
 };
 function iconA(g) { g.fillStyle = '#05070c'; g.beginPath(); g.roundRect(-20, -160, 250, 210, 18); g.fill(); g.strokeStyle = 'rgba(47,123,255,.8)'; g.lineWidth = 5; g.stroke();
   g.fillStyle = '#2b2f3a'; g.beginPath(); g.arc(105, -90, 26, 0, 7); g.fill(); g.fillStyle = JACKET; g.beginPath(); g.roundRect(72, -62, 66, 90, 14); g.fill(); g.save(); g.translate(138, -55); g.rotate(-2.4); g.fillRect(-8, 0, 16, 60); g.restore(); }
 function iconB(g) { g.save(); g.translate(105, -55); g.rotate(-0.12); g.fillStyle = '#ebe3c6'; g.beginPath(); g.roundRect(-115, -70, 230, 140, 10); g.fill(); g.fillStyle = '#0d0f16'; for (const x of [-40, 40]) { g.beginPath(); g.arc(x, -10, 16, 0, 7); g.fill(); }
   g.fillStyle = '#7a6f50'; g.font = '700 22px monospace'; g.textAlign = 'center'; g.fillText('Nº 0135', 0, 50); g.restore(); }
-function drawChat(g, gt) { const w = 400, h = 820, b1 = wt(21, 'Ya') - 0.15, b2 = wt(21, 'Te', 1) - 0.15; g.fillStyle = '#0e1116'; g.fillRect(0, 0, w, h);
+function drawChat(g, gt) { const w = 400, h = 820, b1 = wi('mama', 'Ya') - 0.15, b2 = wi('mama', 'Te', 1) - 0.15; g.fillStyle = '#0e1116'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#e8eaee'; g.font = '700 22px sans-serif'; g.textAlign = 'left'; g.fillText('01:41', 28, 42); g.textAlign = 'right'; g.fillText('▮▮▮  11%', w - 24, 42);
   g.fillStyle = '#181c24'; g.fillRect(0, 62, w, 92); g.fillStyle = '#5a6a8a'; g.beginPath(); g.arc(64, 108, 28, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 26px sans-serif'; g.textAlign = 'center'; g.fillText('M', 64, 118);
   g.textAlign = 'left'; g.font = '800 30px sans-serif'; g.fillText('Mamá', 108, 104); const typing = (gt > b1 - 1.2 && gt < b1) || (gt > b1 + 0.6 && gt < b2); g.fillStyle = '#7fd18b'; g.font = '600 20px sans-serif'; g.fillText(typing ? 'escribiendo…' : 'en línea', 108, 132);

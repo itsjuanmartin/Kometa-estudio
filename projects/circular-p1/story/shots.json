@@ -1,190 +1,166 @@
 {
  "title": "LA CIRCULAR · Parte 1",
- "duration": 105.84,
+ "duration": 84.11,
  "shots": [
   {
    "id": "s01",
    "start": 0,
    "params": {
-    "scene": "despierta"
+    "scene": "domino"
    },
-   "end": 3.567
+   "end": 7.782
   },
   {
    "id": "s02",
-   "start": 3.567,
+   "start": 7.782,
    "params": {
-    "scene": "ventana"
+    "scene": "despierta"
    },
-   "end": 7.247
+   "end": 9.222
   },
   {
    "id": "s03",
-   "start": 7.247,
-   "params": {
-    "scene": "megafonia"
-   },
-   "end": 14.797
-  },
-  {
-   "id": "s04",
-   "start": 14.797,
+   "start": 9.222,
    "params": {
     "scene": "movil"
    },
-   "end": 17.459
+   "end": 11.434
   },
   {
-   "id": "s05",
-   "start": 17.459,
-   "params": {
-    "scene": "pasajeros"
-   },
-   "end": 21.615
-  },
-  {
-   "id": "s06",
-   "start": 21.615,
-   "params": {
-    "scene": "chaval"
-   },
-   "end": 25.76
-  },
-  {
-   "id": "s07",
-   "start": 25.76,
+   "id": "s04",
+   "start": 11.434,
    "params": {
     "scene": "estaciones"
    },
-   "end": 31.608
+   "end": 14.524
   },
   {
-   "id": "s08",
-   "start": 31.608,
+   "id": "s05",
+   "start": 14.524,
    "params": {
     "scene": "andenes"
    },
-   "end": 34.888
+   "end": 16.746
+  },
+  {
+   "id": "s06",
+   "start": 16.746,
+   "params": {
+    "scene": "megafonia"
+   },
+   "end": 24.011
+  },
+  {
+   "id": "s07",
+   "start": 24.011,
+   "params": {
+    "scene": "pasajeros"
+   },
+   "end": 26.967
+  },
+  {
+   "id": "s08",
+   "start": 26.967,
+   "params": {
+    "scene": "chaval"
+   },
+   "end": 29.837
   },
   {
    "id": "s09",
-   "start": 34.888,
-   "params": {
-    "scene": "silueta"
-   },
-   "end": 36.231
-  },
-  {
-   "id": "s10",
-   "start": 36.231,
+   "start": 29.837,
    "params": {
     "scene": "revisor"
    },
-   "end": 42.91
+   "end": 36.026
   },
   {
-   "id": "s11",
-   "start": 42.91,
-   "params": {
-    "scene": "domino"
-   },
-   "end": 48.422
-  },
-  {
-   "id": "s12",
-   "start": 48.422,
+   "id": "s10",
+   "start": 36.026,
    "params": {
     "scene": "clac"
    },
-   "end": 55.308
+   "end": 44.547
   },
   {
-   "id": "s13",
-   "start": 55.308,
+   "id": "s11",
+   "start": 44.547,
    "params": {
     "scene": "amparo"
    },
-   "end": 61.654
+   "end": 50.3
   },
   {
-   "id": "s14",
-   "start": 61.654,
+   "id": "s12",
+   "start": 50.3,
    "params": {
     "scene": "frenada"
    },
-   "end": 67.159
+   "end": 53.672
   },
   {
-   "id": "s15",
-   "start": 67.159,
-   "params": {
-    "scene": "puertas"
-   },
-   "end": 68.919
-  },
-  {
-   "id": "s16",
-   "start": 68.919,
+   "id": "s13",
+   "start": 53.672,
    "params": {
     "scene": "saluda"
    },
-   "end": 71.698
+   "end": 55.521
   },
   {
-   "id": "s17",
-   "start": 71.698,
+   "id": "s14",
+   "start": 55.521,
    "params": {
     "scene": "cara"
    },
-   "end": 73.944
+   "end": 57.666
   },
   {
-   "id": "s18",
-   "start": 73.944,
+   "id": "s15",
+   "start": 57.666,
    "params": {
     "scene": "chat"
    },
-   "end": 79.855
+   "end": 62.67
   },
   {
-   "id": "s19",
-   "start": 79.855,
+   "id": "s16",
+   "start": 62.67,
    "params": {
     "scene": "revisor2"
    },
-   "end": 84.058
+   "end": 65.424
   },
   {
-   "id": "s20",
-   "start": 84.058,
+   "id": "s17",
+   "start": 65.424,
    "params": {
     "scene": "pitan"
    },
-   "end": 87.362
+   "end": 67.923
   },
   {
-   "id": "s21",
-   "start": 87.362,
+   "id": "s18",
+   "start": 67.923,
    "params": {
     "scene": "dilema"
    },
-   "end": 97.48
+   "end": 75.213
   },
   {
-   "id": "s22",
-   "start": 97.48,
+   "id": "s19",
+   "start": 75.213,
    "params": {
-    "scene": "cierre"
+    "scene": "teaser"
    },
-   "end": 101.692
+   "end": 79.367
   },
   {
-   "id": "s23",
-   "start": 101.692,
+   "id": "s20",
+   "start": 79.367,
    "params": {
-    "scene": "replay"
+    "scene": "outro"
    },
-   "end": 105.84
+   "end": 84.11
   }
  ]
 }

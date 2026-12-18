@@ -1,55 +1,40 @@
-# LA CIRCULAR · Parte 1 — textos para publicar
+# LA CIRCULAR · Parte 1 «El último metro» — texto para publicar (v3, 19 dic 2026)
 
-Video: `LA_CIRCULAR_P1.mp4` (1080×1920, 30 fps, ~1:46). Portada: `LA_CIRCULAR_P1_portada.png`.
-Voces: Chatterbox Multilingual (licencia MIT, gratis y local, `tools/voz_natural.py`), con timbre latino. Megafonía con filtro de altavoz; Doña Amparo más grave. Diseño: placa de línea «6 · Circular» (guiño sutil, sin logos reales).
-Todos los textos quedan dentro de la zona segura de Reels/TikTok/Shorts: x 130–950, y 300–1520.
+Video: `entregas/LA_CIRCULAR_P1.mp4` (1080×1920, 1:24, −14 LUFS). Portada: `entregas/LA_CIRCULAR_P1_portada.png`.
+Narrador: ElevenLabs (Edoardo), acelerado y sin pausas muertas. Arranca en el momento más raro (el revisor apagando vagones).
 
----
-
-## Instagram Reels / TikTok
-
-**Descripción**
-
-Te quedas dormido en el último metro de la línea circular… y el tren ya no para. 🚇
-Hay una sola regla: no bajes en ninguna estación que esté a oscuras.
-
-¿Qué harías tú?
-🅰️ Saltas al andén oscuro, donde te espera el otro tú.
-🅱️ Le quitas el boleto a la señora y se lo das al revisor.
-
-Comenta A o B. La opción más votada decide la Parte 2. 👇
-
-#historiasdeterror #terror #creepypasta #historiasdemiedo #metro #reglas #parte1 #elige #animacion #miedo
-
-**Comentarios fijados (publícalos nada más subir el video y fíjalos):**
-1. `OPCIÓN A 🅰️ — saltar al andén`
-2. `OPCIÓN B 🅱️ — darle el boleto de la señora`
-
-**Portada:** sube `LA_CIRCULAR_P1_portada.png` como portada del Reel. Está diseñada para el recorte 3:4 de la cuadrícula.
-
----
-
-## YouTube Shorts
-
-**Título (≤ 60 caracteres):**
-El último metro no para… y el revisor viene por ti 🚇 Parte 1
-
+## INSTAGRAM REELS / TIKTOK
 **Descripción:**
-Te quedas dormido en el último metro de la línea circular. Son la 1:34 de la mañana, el tren ya no para en ninguna estación y un revisor demasiado alto va marcando boletos. Al que le marca el boleto, desaparece.
+Cada vagón que marca este revisor… se queda a oscuras 😨
+Te quedaste dormido en el último metro y el tren ya no para. ¿Qué haces? 👇
 
-¿A o B? Te leo en los comentarios: la opción ganadora decide la Parte 2.
+#historiasdeterror #terror #creepypasta #terrorlatino #metro
 
-#Shorts #historiasdeterror #terror #creepypasta #metro
-
-Música: "The House of Leaves" — Kevin MacLeod (incompetech.com). Licencia Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
-
-**Comentario fijado:** `¿A o B? 🅰️ saltar al andén · 🅱️ el boleto de la señora`
-
----
-
-## Crédito de música (obligatorio en TODAS las plataformas)
 Música: "The House of Leaves" — Kevin MacLeod (incompetech.com) · CC BY 4.0
 
-## Calendario
-- Sale mañana o el martes a la hora fija (prueba 14:00 o 21:00) y se fija en el perfil.
-- Después: Guardia P2 (opción ganadora de P1) → Circular P2 (opción ganadora de esta) → y así, alternando.
+**Comentario fijado:**
+🅰️ Saltas al andén / 🅱️ Le das el boleto de la señora
+
+**Historia IG:** portada de fondo + encuesta «¿A o B?» → «Saltas al andén» / «El boleto de la señora» + sticker de enlace al reel.
+
+## YOUTUBE SHORTS
+**Título:** Cada vagón que marca este revisor se queda a oscuras 😨 | La Circular Parte 1
+
+**Descripción:**
+Te quedaste dormido en el último metro de la línea circular. Es la 1:34, el tren ya no para y un revisor demasiado alto va marcando boletos… vagón por vagón.
+Historia de terror animada donde TÚ decides: comenta A o B y la opción ganadora decide la Parte 2.
+
+#shorts #historiasdeterror #terror #creepypasta #terrorlatino
+
+Música: "The House of Leaves" — Kevin MacLeod (incompetech.com)
+Licencia: Creative Commons: By Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/
+
+**Etiquetas:** historias de terror, terror, creepypasta, terror animado, historias de miedo, metro de noche, último metro, línea circular, revisor, la circular, archivo oscuro
+
+**Comentario fijado:**
+🅰️ Saltas al andén / 🅱️ Le das el boleto de la señora
+
+## Al subir
+- Portada: `LA_CIRCULAR_P1_portada.png` («Le quedan 3 asientos para llegar a ti»). En YouTube, fotograma 0:02–0:04 (el revisor al fondo del vagón).
+- Horario: entre 19:00 y 22:00 (hora de tu país). YouTube: lista «La Circular», «No es para niños», Entretenimiento.
+- Mañana, al empezar la Parte 2, cuenta los votos A/B del comentario fijado en las 3 redes y dime cuál ganó.
