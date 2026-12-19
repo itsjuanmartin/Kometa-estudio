@@ -3,53 +3,53 @@ Archivo Oscuro · historia interactiva en 4 partes (formato: reglas + reloj + di
 
 CÓMO GRABAR
 - ElevenLabs → Text to Speech → voz «Edoardo - Dark, Measured, Natural», modelo Eleven Multilingual v2 (la misma de LA CIRCULAR).
-- Pega SOLO lo que está entre ▼ PEGAR y ▲ FIN, de una sola vez. Descarga el MP3 y mándamelo.
-- Costo: ~1.066 créditos (te quedan ~1.900 para repetir si algo sale raro).
-- No te preocupes por el ritmo: yo recorto las pausas y lo acelero un poco, como en La Circular.
-- La línea «Ábreme. Soy yo…» la dice el mismo narrador A PROPÓSITO: es TU voz al otro lado de la puerta. Yo le pongo efecto de puerta.
+- Pega SOLO lo que está entre ▼ PEGAR
+Lo que vive en los espejos no puede tocarte… mientras no lo mires a los ojos.
 
-▼ PEGAR
-Lo que vive en los espejos no puede salir… a menos que lo mires.
+Hace cinco horas, sonó la misma alerta en todos los celulares. Hasta en los que estaban apagados:
 
-Y esta noche… está en todos.
+«Tapa todos los espejos. Y no le abras la puerta a nadie».
 
-A las once y cuarenta, sonó la misma alerta en todos los celulares. Hasta en los que estaban en silencio.
+La vecina del segundo pensó que era una broma… y se quedó mirándose en el espejo del ascensor.
 
-El vecino del segundo piso pensó que era una broma… y se puso a afeitarse frente al espejo.
+Su reflejo parpadeó primero.
 
-Aguantó siete segundos.
+Siete segundos después, el ascensor llegó a planta baja. Vacío.
 
-Su espejo sigue ahí. Él no.
+Primera regla: nada que refleje. Ni el espejo, ni la ventana, ni la tele apagada.
 
-Primera regla: tapa todo lo que refleje. El espejo del baño. Las ventanas. La tele apagada.
-
-La segunda regla… la descubrí tarde. La pantalla del celular, cuando se apaga, también es un espejo.
-
-Así que no dejo que se apague. Me queda diecinueve por ciento.
+Son las dos, me queda diecinueve por ciento, y no dejo que el celular se apague… porque una pantalla negra también es un espejo.
 
 A las dos y diez, tocan mi puerta.
 
-Y del otro lado… habla mi voz.
+«Ábreme… soy yo. Tengo mucho frío».
 
-Ábreme. Soy yo. Lo que está contigo… no eres tú.
+Es mi voz. Pero yo estoy aquí adentro.
 
-No abro. Se queda ahí cuarenta minutos, respirando. Después, nada.
+Segunda regla: no abras, aunque la voz sea la tuya.
 
-A las cuatro y cincuenta y ocho, el celular vibra. Uno por ciento.
+Se quedó cuarenta minutos al otro lado, respirando contra la puerta. Luego, nada.
 
-La pantalla se pone negra.
+Y a las cuatro y cincuenta y dos, oigo a don Ernesto en el pasillo. Tiene ochenta años. No tiene celular. Nunca le llegó la alerta.
 
-Y en mi mano tengo un espejo… y algo, adentro, se mueve.
+Camina con una vela… directo al espejo grande del pasillo.
 
-¿Lo lanzo lejos sin mirar… o cierro los ojos y lo sigo sosteniendo?
+Y adentro del espejo, algo ya se está acercando al vidrio.
+
+¿Salgo a taparle los ojos… o me quedo encerrado sin mirar?
 
 Vota en los comentarios para la siguiente parte.
 ▲ FIN
 
-VOCES SECUNDARIAS (las hago yo, gratis — no grabes nada)
-- Alerta de emergencia (voz robótica a propósito):
-  «Alerta de emergencia. Cubra todos los espejos. No mire ningún reflejo. No abra la puerta.»
+LO QUE PONGO YO (gratis)
+- Reloj en pantalla: 04:52 (apertura) → «HACE 5 HORAS» 23:40 → 23:41 → 02:00 → 02:10 → 04:52.
+- Alerta roja en todos los celulares con el texto «TAPA TODOS LOS ESPEJOS · NO LE ABRAS A NADIE» + tono de emergencia.
+- Contador 0→7 s en el ascensor. Lista de la regla 1 tachándose. Batería 19 %.
+- Única luz cálida del video: la vela de don Ernesto (todo lo demás azul noche).
+- Final: botones A/B estilo videojuego + «Vota en los comentarios».
 
-PRÓXIMAS PARTES (cuando tengas créditos otra vez)
-- Parte 2: dos versiones (A: lo lanzas / B: lo sostienes con los ojos cerrados). Te paso el guion cuando haya votos.
-- Gancho de la Parte 2 ya sembrado: «Lo que está contigo… no eres tú».
+COMENTARIO FIJADO
+🅰️ Sales a taparle los ojos / 🅱️ Te quedas encerrado sin mirar
+
+PRÓXIMAS PARTES
+- Parte 2 (A o B según votos). Semilla para después: la voz de la puerta volverá… y sabrá cosas que solo tú sabes.
