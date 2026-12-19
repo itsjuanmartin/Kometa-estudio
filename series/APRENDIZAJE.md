@@ -1,0 +1,39 @@
+# APRENDIZAJE — lo que nos gustó y lo que no (leer ANTES de cada video)
+
+Archivo «bola de nieve»: cada corrección del usuario y cada dato propio se apunta aquí, con fecha, para que el
+siguiente video salga mejor que el anterior. Regla: si el usuario corrige algo, se anota aquí en el mismo turno.
+
+## 1. Lecciones del usuario (feedback real)
+| Fecha | Lo que pasó | Regla que queda |
+|---|---|---|
+| 12/2026 | La voz gratuita sonaba «demasiado robótica» | Narrador SIEMPRE con voz buena (la graba el usuario en ElevenLabs). Voces gratis/Chatterbox solo para personajes secundarios. |
+| 12/2026 | «La voz va un poco lenta» | Todo narrador pasa por `prep.py`: pausas ≤0,32 s y atempo 1,10. |
+| 18/12 | «No hiciste lo de decir al inicio ganó tal…» | «Ganó la A/B» = etiqueta en pantalla ≤1,5 s encima de la acción; nunca la primera frase hablada. |
+| 18/12 | Final con tarjeta crema/amarilla | Prohibida. Final = animación cool + «Vota en los comentarios para la siguiente parte» hablado. |
+| 18/12 | Comentario fijado largo | Solo `🅰️ … / 🅱️ …`, nada más. |
+| 19/12 | «Quiero que te esfuerces» (guion No te mires) | Antes de escribir, desmontar la referencia beat a beat (segundo a segundo) y copiar la ESTRUCTURA, no la trama. |
+| 19/12 | «Ese fantasma del espejo asusta 0» (bolita negra con ojos y sonrisa) | Nada tierno: el monstruo es «tu cara, pero mal» (`series/creepy.js` → `wrong()`): proporciones humanas rotas, ojos negros con pupila mínima, boca demasiado ancha, cabeza ladeada, tics. Se ve en destellos, cada vez más cerca, y hay UN susto real con golpe. |
+| 19/12 | «La voz está más bajita que los sonidos» | La voz manda: con voz la cama (música+efectos) baja a −12 dB; sin voz vuelve a −2 dB. Solo los golpes de susto/suspenso quedan libres. |
+| 19/12 | (detectado en revisión) El susto del reflejo tapaba «moverse» | El golpe de susto va DESPUÉS de la palabra (en la pausa), nunca encima. Comprobar con `tools/revisar.py`. |
+| 19/12 | «Todo me sale pago» (recursos) | Recursos gratis conectados: SFXMint CC0, Poly Haven, ambientCG, Hugging Face, Wikimedia. Efectos propios con ElevenLabs sin preguntar (no guiones largos). |
+
+## 2. Datos propios del canal
+- IG/TikTok: la Parte 1 tiene 5–7× más vistas que la P3. YouTube: la P4 de 90 s cayó a 27,6 % visto → duración 60–75 s.
+- Lo que más funciona en la referencia: gancho imposible en la 1.ª frase, reglas numeradas en pantalla, dilema A/B tipo videojuego.
+
+## 3. Método aprendido (tutorial «canal de 300 M de vistas en 2 meses», youtu.be/TNT-9x8NCY0)
+1. **Motor = fábrica.** Carpeta con: hoja de reglas (biblia + `patron.md` + este archivo), piezas que se repiten
+   (`series/la-circular/metro.js`, `series/safe.js`, `series/creepy.js`) y el programa (`render.mjs`). El primer video cuesta; los siguientes reacomodan piezas.
+2. **Esencia propia.** Se copia el FORMATO, nunca la idea ni el personaje: «si lo haces igual vas a ser uno más». Cada serie tiene su monstruo/regla/objeto propio.
+3. **Investigación** (`series/investigacion/`): lo que funciona en canales de referencia (ganchos, miniaturas, textos, ritmo). Actualizar cada 1–2 semanas.
+4. **Aprendizaje** (este archivo): leerlo antes de cada video.
+5. **La cámara está viva casi todo el tiempo** (aunque casi no se note) y **viaja con la voz**: empuja hacia el objeto cuando el narrador lo nombra y se acerca a la cara cuando el personaje se asusta → `Z.wordPush()` en `series/safe.js`.
+6. **Primero una escena**, se compara con la referencia («¿por qué no se ve como la de ellos?»), se corrige, y solo entonces el video entero.
+7. **Correcciones en un solo mensaje** (gasta menos): juntar todos los fallos con su segundo exacto.
+8. **Revisión en dos pasadas antes de entregar**: una solo mirando la imagen, otra solo escuchando; anotar el segundo de cada fallo y corregir solo esos tramos → `python3 tools/revisar.py <video.mp4> --project projects/<p>`.
+9. **Voz**: elegirla escuchando varias (la que dan ganas de seguir oyendo). Ya elegidas: Edoardo (Circular), Alberto Rodríguez (No te mires).
+10. Opus construye (trabajo pesado); las decisiones se piensan antes de gastar.
+
+## 4. Pendiente de aplicar en las siguientes partes
+- 19/12: «No crees nuevamente los videos, ya los subí» → una vez entregado y subido, no se rehace; lo aprendido va a la siguiente parte.
+- No te mires P1 (ya subido) tenía el susto encima de «vidrio»: en `projects/notemires-p1` ya está corregido (susto tras la palabra) para reutilizar en la P2.

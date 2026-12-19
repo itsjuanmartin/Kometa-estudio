@@ -224,7 +224,7 @@ const SC = {
       clock(g, '04:53', gt, { y: 470 }); common(g, t, info, { capY: 1560 - 160 }); } },
 
   // 1:05 · adentro del espejo, algo se acerca al vidrio — una mano se apoya desde dentro
-  vidrio: { draw(g, t, info) { const gt = info.globalT, tv = wi('algo', 'vidrio') - 0.06, ta = wi('algo', 'algo'); g.fillStyle = '#070b22'; g.fillRect(0, 0, W, H);
+  vidrio: { draw(g, t, info) { const gt = info.globalT, tv = wi('algo', 'vidrio', 0, true) + 0.02, ta = wi('algo', 'algo'); g.fillStyle = '#070b22'; g.fillRect(0, 0, W, H);
       const hit = gt >= tv, ht = gt - tv;
       if (!hit) { const steps = [ta - 0.1, ta + 0.45, ta + 0.85], st = steps.filter(x => gt > x).length, jerk = steps.some(x => gt > x && gt < x + 0.07);
         g.save(); zoom(g, 1 + t * 0.05, CX, 1000); mirror(g, 140, 420, 800, 1180, () => { candle(g, 360, 1180, 2.0, t, 0.9); person(g, 300, 1300, 2.0, { col: '#5b5048', hair: 'white', hairCol: '#e8e6e0', glasses: true, side: true, flip: true, eyes: 'closed' });
@@ -244,7 +244,7 @@ const SC = {
       const btn = (y, col, L, l1, l2, at) => { const k = pop(gt - at, 0.35); if (k <= 0) return; g.save(); g.translate(CX, y); g.scale(k, k); g.shadowColor = col; g.shadowBlur = 40; rr(g, -350, -110, 700, 220, 30, col); g.shadowBlur = 0; rr(g, -350, 80, 700, 30, 0, 'rgba(0,0,0,.2)');
         rr(g, -320, -70, 120, 140, 22, 'rgba(255,255,255,.95)'); text(g, L, -260, 2, { size: 96, font: FONTS.ui, weight: 900, color: col });
         text(g, l1, 60, -30, { size: 56, font: FONTS.ui, weight: 900, color: '#fff' }); text(g, l2, 60, 34, { size: 40, font: FONTS.ui, weight: 900, color: 'rgba(255,255,255,.9)' }); g.restore(); };
-      btn(860, '#e5323b', 'A', 'SALIR', 'a taparle los ojos', K_('ab').t); btn(1130, '#2d6cf0', 'B', 'QUEDARME', 'encerrado sin mirar', tb);
+      btn(860, '#e5323b', 'A', 'SALIR', 'a taparle los ojos', Math.max(K_('ab').t, info.shot.start + 0.15)); btn(1130, '#2d6cf0', 'B', 'QUEDARME', 'encerrado sin mirar', tb);
       if (t > 0.4) { const p = clamp(1 - (t - 0.4) / (K_('ab').d + 0.6)); rr(g, 190, 1300, 700, 14, 7, 'rgba(255,255,255,.15)'); rr(g, 190, 1300, 700 * p, 14, 7, p < 0.3 ? P.red : '#fff'); }
       common(g, t, info, { noCap: true, vig: 0.4 }); } },
 

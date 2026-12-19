@@ -53,7 +53,7 @@ mus = load('assets/music/terror/Land_of_Phantoms.mp3', 6, D + 1, 2)[:n]
 if len(mus) < n: mus = np.vstack([mus, np.zeros((n - len(mus), 2), np.float32)])
 mus /= np.sqrt(np.mean(mus ** 2)) + 1e-9; mus *= 10 ** (-19 / 20)
 env = np.ones(n, np.float32)
-for a, b, l in [(tv - 0.1, tv + 0.8, 0.1), (tn - 0.1, tn + 1.0, 0.0), (tvd - 0.1, tvd + 0.7, 0.2), (OT - 0.05, OT + 0.9, 0.25)]:
+for a, b, l in [(tv - 0.1, tv + 0.8, 0.1), (tn - 0.1, tn + 1.0, 0.0), (wi('algo', 'vidrio', 0, True) - 0.3, wi('algo', 'vidrio', 0, True) + 0.8, 0.2), (OT - 0.05, OT + 0.9, 0.25)]:
     env[secs(a):secs(b)] = l
 env = smooth(env, 0.12); duck = 1 - 0.55 * np.clip(venv, 0, 1)
 add(mus * (env * duck)[:, None], 0, -11)
@@ -86,7 +86,7 @@ for i in range(4): add(S.footstep(0.3, seed=80 + i), tn - 0.6 + i * 0.35, -18 - 
 add(S.buzz(0.5), K('ernesto')['t'], -18); add(lp(noise(secs(2.5), 5, 'pink'), 2500) * 0.1, K('ernesto')['t'], -20)
 for i in range(10): add(S.footstep(0.3, seed=90 + i), K('ernesto')['t'] + 0.4 + i * 0.75, -20)
 add(TR.heartbeat(8.0, 80, 120), K('vela')['t'], -12)
-addh(TR.boom(1.6, 1.0), tvd - 0.04, -8)            # mano en el vidrio (capa pro abajo)
+addh(TR.boom(1.6, 1.0), wi('algo', 'vidrio', 0, True) + 0.02, -8)            # mano en el vidrio (capa pro abajo)
 add(TR.whoosh_up(0.5), K('ab')['t'] - 0.3, -10); add(TR.tick_tock(4.5, 2.0), K('ab')['t'], -15); add(S.pop(0.15), K('ab')['t'], -12); add(S.pop(0.15, pitch=0.8), wi('ab', 'o'), -12)
 add(TR.glitch_stutter(0.4, 11), OT, -9); add(S.swish(0.6), OT + 0.2, -10); addh(TR.boom(1.4, 1.0), OT + 0.7, -9)       # animación final
 add(S.pop(0.15), OT + 1.2, -12); add(S.pop(0.15), OT + 1.7, -12); add(S.pop(0.15, pitch=0.8), OT + 1.95, -12)
@@ -104,8 +104,8 @@ add(nrm(EL('glitch'), -18), te - 0.22, 0); add(nrm(EL('susurro'), -20), te, 0)  
 add(nrm(EL('drone_latido'), -24), K('vela')['t'] - 0.5, 0)                                          # pasillo
 TA = wi('algo', 'algo')
 for k, dt in enumerate((-0.1, 0.45, 0.85)): add(nrm(EL('glitch'), -19), TA + dt - 0.02, 0); add(TR.sub808(0.5, 0.8), TA + dt, -12)
-add(nrm(EL('riser'), -18), tvd - 0.06 - 4.0, 0)
-JS = tvd - 0.06                                                                                      # ¡SUSTO!
+add(nrm(EL('riser'), -18), wi('algo', 'vidrio', 0, True) + 0.02 - 4.0, 0)
+JS = wi('algo', 'vidrio', 0, True) + 0.02                                                                                      # ¡SUSTO!
 add(nrm(EL('jumpscare'), -8), JS, 0); add(nrm(EL('grito'), -12), JS + 0.03, 0); add(nrm(EL('mano_vidrio'), -14), JS, 0); add(nrm(MT('glass-shatter-01'), -14), JS + 0.02, 0)
 add(nrm(MT('tension-drone-01'), -26), K('ab')['t'], 0)
 add(nrm(EL('glitch'), -16), OT - 0.02, 0)
@@ -117,7 +117,7 @@ g0, g1 = secs(JS - 0.32), secs(JS - 0.02); mix[g0:g1] *= np.linspace(1, 0.08, g1
 # sin voz: música y efectos casi completos (-2 dB). Con voz: bajan a -12 dB para que el guion se entienda.
 # Los golpes de susto/suspenso quedan libres (fuertes) aunque haya voz.
 bed = (10 ** (-2 / 20) - (10 ** (-2 / 20) - 10 ** (-12 / 20)) * np.clip(venv, 0, 1)).astype(np.float32)
-for a, d in [(f, 0.35) for f in (0.95, 1.85, 2.7, 3.35)] + [(3.85, 0.8), (tb, 0.5), (tv, 0.7), (te, 0.5), (tk, 1.0), (tad, 0.5), (wi('algo', 'vidrio') - 0.06, 0.7)]: bed[secs(a - 0.04):secs(a + d)] = 10 ** (-2 / 20)
+for a, d in [(f, 0.35) for f in (0.95, 1.85, 2.7, 3.35)] + [(3.85, 0.8), (tb, 0.5), (tv, 0.7), (te, 0.5), (tk, 1.0), (tad, 0.5), (wi('algo', 'vidrio', 0, True) + 0.02, 0.3)]: bed[secs(a - 0.04):secs(a + d)] = 10 ** (-2 / 20)
 bed = smooth(bed, 0.06)
 mix = mix * bed[:, None] + (stereo(voice) + vx) * 10 ** (2 / 20)
 from pedalboard import Pedalboard, Compressor, HighShelfFilter, LowShelfFilter

@@ -52,3 +52,9 @@ export function fit(g, s, fn, cy = 960) { g.save(); g.translate(SAFE.cx, cy); g.
 // guías (solo para comprobar fotogramas: ?safe=1 o o.show)
 export function guides(g) { g.save(); g.strokeStyle = 'rgba(0,255,120,.8)'; g.lineWidth = 3; g.setLineDash([16, 10]); g.strokeRect(SAFE.x0, SAFE.y0, SAFE.x1 - SAFE.x0, SAFE.y1 - SAFE.y0);
   g.fillStyle = 'rgba(255,0,60,.18)'; g.fillRect(0, 0, W, 260); g.fillRect(0, 0, 98, H); g.fillRect(W - 98, 0, 98, H); g.fillRect(880, 1050, 200, 670); g.fillRect(0, 1575, W, H - 1575); g.restore(); }
+
+// Cámara que viaja con la voz: devuelve un factor de zoom (≥1) que empuja hacia adelante cada vez que el narrador
+// dice una de las palabras marcadas (times = segundos globales). Uso 2D: zoom(g, Z.wordPush(gt, [t1, t2]), x, y).
+// Uso 3D: fov = base / Z.wordPush(...). amt = cuánto empuja cada palabra; dur = cuánto tarda en asentarse.
+export function wordPush(gt, times, o = {}) { const amt = o.amt ?? 0.06, dur = o.dur ?? 0.5; let z = 1;
+  for (const t of times) { const k = gt - t; if (k > 0) z += amt * (k < dur ? 1 - Math.pow(1 - k / dur, 3) : 1); } return z; }
