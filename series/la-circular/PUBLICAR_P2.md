@@ -1,10 +1,10 @@
 # LA CIRCULAR · Parte 2 «Vuelta doce» (ganó la B) — texto para publicar
 
-Video: `entregas/LA_CIRCULAR_P2.mp4` (1080×1920). Portada: `entregas/LA_CIRCULAR_P2_portada.png`.
+Video: `entregas/LA_CIRCULAR_P2_v3.mp4` (1080×1920). Portada: `entregas/LA_CIRCULAR_P2_v2_portada.png`.
 
 ## INSTAGRAM REELS / TIKTOK
 Le diste su boleto al revisor… y ahora el panel dice «VUELTA 12» 😨
-Tus fotos se están borrando y tu mamá ya no sabe quién eres. ¿Qué haces? 👇
+Tus fotos se borran, tu mamá ya no sabe quién eres… y tu reflejo ya no eres tú. ¿Qué haces? 👇
 
 #historiasdeterror #terror #creepypasta #terrorlatino #metro
 

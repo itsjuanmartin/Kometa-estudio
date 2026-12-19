@@ -1,6 +1,6 @@
 # NO TE MIRES · Parte 1 — texto para publicar
 
-Video: `entregas/NO_TE_MIRES_P1.mp4` (1080×1920). Portada: `entregas/NO_TE_MIRES_P1_portada.png`.
+Video: `entregas/NO_TE_MIRES_P1_v3.mp4` (1080×1920). Portada: `entregas/NO_TE_MIRES_P1_v2_portada.png`.
 
 ## INSTAGRAM REELS / TIKTOK
 Lo que vive en los espejos no puede tocarte… mientras no lo mires 😨
