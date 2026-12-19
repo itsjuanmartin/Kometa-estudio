@@ -139,11 +139,11 @@ const SC = {
       me.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.38; if (o.material.color) o.material.color.lerp(new THREE.Color('#7f9cd8'), 0.35); o.material.depthWrite = false; } }); S.train.add(me);
       const pl = new THREE.PointLight('#9fb8ff', 1.4, 2.2, 1.6); pl.position.set(-1.5, 1.6, -10.6); S.train.add(pl); return Object.assign(S, { me }); },
     draw(S, t, info) { const gt = info.globalT, tm = wi('reflejo', 'tarda'); S.cars[0].set(1, t + 30); S.tun.update(t + 30, 46); S.dust.update(t);
-      const look = ease.inOut(clamp((gt - tm) / 0.4)), lag = ease.inOut(clamp((gt - tm - 1.0) / 0.4)); S.me.neck.rotation.y = -0.45 * lag; S.me.neck.rotation.x = 0.05;
+      const look = ease.inOut(clamp((gt - tm) / 0.4)), lag = ease.inOut(clamp((gt - (wi('reflejo', 'moverse', 0, true) + 0.03)) / 0.4)); S.me.neck.rotation.y = -0.45 * lag; S.me.neck.rotation.x = 0.05;
       const c = cam(S, lerp(46, 38, ease.inOut(clamp(t / 5))), [0.7, 1.35, -11.7], [-1.95, lerp(1.35, 1.3, look), lerp(-10.6, -10.3, look)]); L.sway(c, t, 0.7); },
     overlay(g, t, info, S) { const gt = info.globalT, tm = wi('reflejo', 'tarda'); common(g, t, info, { vig: 0.75, capY: 1250 });
-      if (gt > tm && gt < tm + 1.0) { const s = Math.min(1, gt - tm); g.save(); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.roundRect(Z.SAFE.cx - 150, 560, 300, 90, 18); g.fill(); text(g, `0:0${s.toFixed(1).replace('.', ',')}`, Z.SAFE.cx, 606 + 0, { size: 56, font: 'monospace', weight: 900, color: '#ff2e3e' }); g.restore(); }
-      if (gt > tm + 1.0) { const [x, y] = L.toScreen(S.stage.camera, -1.95, 1.45, -10.6); const j = gt - tm - 1.0;
+      if (gt > tm && gt < wi('reflejo', 'moverse', 0, true) + 0.03) { const s = Math.min(1, gt - tm); g.save(); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.roundRect(Z.SAFE.cx - 150, 560, 300, 90, 18); g.fill(); text(g, `0:0${s.toFixed(1).replace('.', ',')}`, Z.SAFE.cx, 606 + 0, { size: 56, font: 'monospace', weight: 900, color: '#ff2e3e' }); g.restore(); }
+      const TJ = wi('reflejo', 'moverse', 0, true) + 0.03; if (gt > TJ) { const [x, y] = L.toScreen(S.stage.camera, -1.95, 1.45, -10.6); const j = gt - TJ;
         if (j < 0.45) { g.save(); g.globalAlpha = 0.9; wrong(g, x, y + 10, 1.6 + j * 1.2, { t: gt, body: false, open: 0.9, pupil: 2.4, tilt: 0.45, seed: 8 }); g.restore(); if (j < 0.06) flash(g, 0.5); rgbSplit(g, 14 * (1 - j / 0.45) + 3); slices(g, 90 * (1 - j / 0.45), Math.floor(gt * 30)); }
         else { g.save(); g.globalAlpha = 0.28 + 0.1 * Math.sin(gt * 9); g.globalCompositeOperation = 'screen'; wrong(g, x, y + 10, 1.1, { t: gt, body: false, open: 0.4, tilt: 0.45, seed: 8 }); g.restore(); L.redCircle(g, j - 0.45, x, y, 130); } } } },
 

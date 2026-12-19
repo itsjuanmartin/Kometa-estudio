@@ -9,7 +9,7 @@ from scipy.ndimage import uniform_filter1d
 smooth = lambda x, w: uniform_filter1d(x.astype(np.float32), max(1, secs(w)), mode='nearest')
 E = json.load(open('projects/notemires-p1/edl.json')); CL = E['clips']; D = E['end']
 IX = {c['id']: i for i, c in enumerate(CL)}; K = lambda k: CL[IX[k]]
-n = secs(D); mix = np.zeros((n, 2), np.float32); voice = np.zeros(n, np.float32)
+n = secs(D); mix = np.zeros((n, 2), np.float32); voice = np.zeros(n, np.float32); vx = np.zeros((n, 2), np.float32)
 def add(x, at, g, buf=None):
     buf = mix if buf is None else buf; x = x if (x.ndim == 2 or buf.ndim == 1) else stereo(x); i = secs(at)
     if i < 0: x = x[-i:]; i = 0
@@ -35,11 +35,11 @@ for c in CL:
     r = np.sqrt(np.mean(np.concatenate(act) ** 2)) if act else 1e-3; g = TARGET - 20 * np.log10(r + 1e-9)
     x = fade(x * 10 ** (g / 20), 0.02, 0.05)
     if c['id'] == 'abreme':   # su voz detrás de la puerta: sin agudos, con cuerpo y un poco de sala
-        x = lp(x, 1500) * 1.5; add(reverb(stereo(x), size=0.9, wet=0.3), c['t'], -1); add(x * 0.0, c['t'], 0, voice); continue
+        x = lp(x, 1500) * 1.5; add(reverb(stereo(x), size=0.9, wet=0.3), c['t'], -1, vx); add(x * 0.0, c['t'], 0, voice); continue
     if c['id'] == 'alerta': x = np.tanh(bp(x, 250, 5000) * 1.6) / 1.4
     add(x, c['t'], 0, voice)
 vtot = voice.copy(); i = secs(K('abreme')['t']); vtot[i:i + secs(K('abreme')['d'])] += 0.05
-voice = np.tanh(voice * 1.25) / 1.25; mix += stereo(voice)
+voice = np.tanh(voice * 1.25) / 1.25
 fr = secs(0.05); venv = np.repeat([np.sqrt(np.mean(vtot[i:i+fr] ** 2)) for i in range(0, n, fr)], fr)[:n]
 venv = smooth((venv > 10 ** (-45 / 20)), 0.35)
 
@@ -112,6 +112,14 @@ add(nrm(EL('glitch'), -16), OT - 0.02, 0)
 # silencio total 0.25 s antes del susto (el contraste hace el miedo)
 g0, g1 = secs(JS - 0.32), secs(JS - 0.02); mix[g0:g1] *= np.linspace(1, 0.08, g1 - g0)[:, None]
 # master: compresión suave y brillo (pedalboard)
+
+# ---------- BALANCE: la voz manda ----------
+# sin voz: música y efectos casi completos (-2 dB). Con voz: bajan a -12 dB para que el guion se entienda.
+# Los golpes de susto/suspenso quedan libres (fuertes) aunque haya voz.
+bed = (10 ** (-2 / 20) - (10 ** (-2 / 20) - 10 ** (-12 / 20)) * np.clip(venv, 0, 1)).astype(np.float32)
+for a, d in [(f, 0.35) for f in (0.95, 1.85, 2.7, 3.35)] + [(3.85, 0.8), (tb, 0.5), (tv, 0.7), (te, 0.5), (tk, 1.0), (tad, 0.5), (wi('algo', 'vidrio') - 0.06, 0.7)]: bed[secs(a - 0.04):secs(a + d)] = 10 ** (-2 / 20)
+bed = smooth(bed, 0.06)
+mix = mix * bed[:, None] + (stereo(voice) + vx) * 10 ** (2 / 20)
 from pedalboard import Pedalboard, Compressor, HighShelfFilter, LowShelfFilter
 mix = Pedalboard([LowShelfFilter(cutoff_frequency_hz=90, gain_db=2.0), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=1.5), Compressor(threshold_db=-18, ratio=2.5, attack_ms=8, release_ms=120)])(mix.T.astype(np.float32), SR).T
 

@@ -9,7 +9,7 @@ from scipy.ndimage import uniform_filter1d
 smooth = lambda x, w: uniform_filter1d(x.astype(np.float32), max(1, secs(w)), mode='nearest')
 E = json.load(open('projects/circular-p2/edl.json')); CL = E['clips']; D = E['end']
 IX = {c['id']: i for i, c in enumerate(CL)}; K = lambda k: CL[IX[k]]
-n = secs(D); mix = np.zeros((n, 2), np.float32); voice = np.zeros(n, np.float32)
+n = secs(D); mix = np.zeros((n, 2), np.float32); voice = np.zeros(n, np.float32); vx = np.zeros((n, 2), np.float32)
 def add(x, at, g, buf=None):
     buf = mix if buf is None else buf; x = x if (x.ndim == 2 or buf.ndim == 1) else stereo(x); i = secs(at)
     if i < 0: x = x[-i:]; i = 0
@@ -38,13 +38,13 @@ for c in CL:
     r = np.sqrt(np.mean(np.concatenate(act) ** 2)) if act else 1e-3; g = TARGET - 20 * np.log10(r + 1e-9)
     if c['src'] == 'A': g -= 2.0
     x = fade(x * 10 ** (g / 20), 0.02, 0.05)
-    if c['src'] == 'M': add(reverb(stereo(x), size=2.2, wet=0.35), c['t'], -1); continue
-    if c['src'] == 'A': add(reverb(stereo(x), size=0.6, wet=0.12), c['t'], 0); continue
+    if c['src'] == 'M': add(reverb(stereo(x), size=2.2, wet=0.35), c['t'], -1, vx); continue
+    if c['src'] == 'A': add(reverb(stereo(x), size=0.6, wet=0.12), c['t'], 0, vx); continue
     add(x, c['t'], 0, voice)
 vtot = voice.copy()
 for c in CL:
     if c['src'] in 'MA': i = secs(c['t']); vtot[i:i + secs(c['d'])] += 0.05
-voice = np.tanh(voice * 1.25) / 1.25; mix += stereo(voice)
+voice = np.tanh(voice * 1.25) / 1.25
 fr = secs(0.05); venv = np.repeat([np.sqrt(np.mean(vtot[i:i+fr] ** 2)) for i in range(0, n, fr)], fr)[:n]
 venv = smooth((venv > 10 ** (-45 / 20)), 0.35)
 # ---------- tiempos clave ----------
@@ -80,7 +80,7 @@ add(S.whoosh(0.8, pitch=0.6), K('tunel')['t'] - 0.1, -10); add(TR.heartbeat(3.0,
 for cc in (f1, f2): addh(S.stamp(0.6), cc, -5); add(S.hit(0.6, seed=9, pitch=0.5), cc + 0.05, -10); add(S.buzz(0.3), cc + 0.05, -18)
 for i in range(7): add(S.footstep(0.25, seed=40 + i), K('regreso')['t'] - 0.5 + i * 0.5, -16)
 add(TR.tick_tock(1.2, 4.0), a150 - 0.2, -12); add(TR.sub808(0.9, 1.0), a150, -11); add(TR.sub808(0.9, 1.0), a120, -10); add(TR.glitch_stutter(0.3, 3), a120, -12)
-add(TR.vibrate(0.9), K('msg')['t'] + 0.05, -8); add(TR.reverse_swell(0.5), tt - 0.5, -8); addh(TR.boom(1.4, 1.1), tt, -7)   # el tuyo
+add(TR.vibrate(0.9), K('msg')['t'] + 0.05, -8); add(TR.reverse_swell(0.5), tt - 0.5, -8); addh(TR.boom(1.4, 1.1), wi('msg', 'tuyo', 0, True), -7)   # el tuyo
 for w in ('No', 'Yo', 'contestame'): add(TR.wa_pop(), wi('msg2', w) - 0.1, -9)
 add(TR.whoosh_up(0.5), tq - 0.3, -10); addh(TR.boom(1.2, 1.3), tq, -10)
 add(TR.tick_tock(8.5, 2.0), tq + 0.4, -16); add(S.pop(0.15), wi('ab', 'A') - 0.2, -12); add(S.pop(0.15, pitch=0.8), wi('ab', 'B') - 0.2, -12)
@@ -98,14 +98,22 @@ add(nrm(MT('subway-train-01'), -30), 0, 0)
 add(nrm(EL('metro_frenos'), -18), sw - 1.2, 0); add(nrm(EL('glitch'), -17), sw - 0.05, 0)                          # VUELTA 12
 add(nrm(EL('drone_latido'), -24), K('crees')['t'], 0)
 add(nrm(EL('braam'), -16), tv + 0.3, 0)                                                                              # ya no sales tú
-JS = tm + 1.0                                                                                                         # el reflejo te mira: SUSTO
+JS = wi('reflejo', 'moverse', 0, True) + 0.03                                                                                                         # el reflejo te mira: SUSTO
 g0, g1 = secs(JS - 0.3), secs(JS - 0.02); mix[g0:g1] *= np.linspace(1, 0.1, g1 - g0)[:, None]
-add(nrm(EL('riser'), -20), JS - 4.0, 0); add(nrm(EL('jumpscare'), -9), JS, 0); add(nrm(EL('grito'), -14), JS + 0.03, 0); add(nrm(EL('susurro'), -22), JS + 0.6, 0)
+add(nrm(EL('riser'), -27), JS - 4.0, 0); add(nrm(EL('jumpscare'), -9), JS, 0); add(nrm(EL('grito'), -14), JS + 0.03, 0); add(nrm(EL('susurro'), -22), JS + 0.6, 0)
 for cc in (f1, f2): add(nrm(MT('impact-slam-35'), -18), cc, 0)
-add(nrm(EL('glitch'), -17), tt - 0.02, 0)                                                                            # es tu número
+add(nrm(EL('glitch'), -17), wi('msg', 'tuyo', 0, True) - 0.02, 0)                                                                            # es tu número
 add(nrm(MT('tension-drone-01'), -26), tq, 0)
 add(nrm(MT('horror-creak-17'), -20), tcar + 0.2, 0); add(nrm(EL('susurro'), -21), tcar + 0.5, 0)                      # algo en el carrito
 add(nrm(EL('glitch'), -16), OT - 0.02, 0)
+
+# ---------- BALANCE: la voz manda ----------
+# sin voz: música y efectos casi completos (-2 dB). Con voz: bajan a -12 dB para que el guion se entienda.
+# Los golpes de susto/suspenso quedan libres (fuertes) aunque haya voz.
+bed = (10 ** (-2 / 20) - (10 ** (-2 / 20) - 10 ** (-12 / 20)) * np.clip(venv, 0, 1)).astype(np.float32)
+for a, d in [(tc, 0.4), (sw, 0.8), (tv + 0.3, 0.7), (wi('reflejo', 'moverse', 0, True) + 0.03, 0.5), (f1, 0.25), (f2, 0.25), (tcar, 0.6)]: bed[secs(a - 0.04):secs(a + d)] = 10 ** (-2 / 20)
+bed = smooth(bed, 0.06)
+mix = mix * bed[:, None] + (stereo(voice) + vx) * 10 ** (2 / 20)
 from pedalboard import Pedalboard, Compressor, HighShelfFilter, LowShelfFilter
 mix = Pedalboard([LowShelfFilter(cutoff_frequency_hz=90, gain_db=2.0), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=1.5), Compressor(threshold_db=-18, ratio=2.5, attack_ms=8, release_ms=120)])(mix.T.astype(np.float32), SR).T
 
