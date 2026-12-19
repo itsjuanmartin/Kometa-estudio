@@ -1,0 +1,110 @@
+{
+ "title": "¿Y si te tocará vivir si los nazis hubieran ganado?",
+ "duration": 85.84,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "despertar"
+   },
+   "end": 5.48
+  },
+  {
+   "id": "s02",
+   "start": 5.48,
+   "params": {
+    "scene": "altavoz"
+   },
+   "end": 11.735
+  },
+  {
+   "id": "s03",
+   "start": 11.735,
+   "params": {
+    "scene": "escuela"
+   },
+   "end": 16.335
+  },
+  {
+   "id": "s04",
+   "start": 16.335,
+   "params": {
+    "scene": "germania"
+   },
+   "end": 26.262
+  },
+  {
+   "id": "s05",
+   "start": 26.262,
+   "params": {
+    "scene": "casi"
+   },
+   "end": 36.425
+  },
+  {
+   "id": "s06",
+   "start": 36.425,
+   "params": {
+    "scene": "invasion"
+   },
+   "end": 41.516
+  },
+  {
+   "id": "s07",
+   "start": 41.516,
+   "params": {
+    "scene": "lista"
+   },
+   "end": 52.025
+  },
+  {
+   "id": "s08",
+   "start": 52.025,
+   "params": {
+    "scene": "porque"
+   },
+   "end": 54.553
+  },
+  {
+   "id": "s09",
+   "start": 54.553,
+   "params": {
+    "scene": "dunkerque"
+   },
+   "end": 62.08
+  },
+  {
+   "id": "s10",
+   "start": 62.08,
+   "params": {
+    "scene": "barcos"
+   },
+   "end": 70.625
+  },
+  {
+   "id": "s11",
+   "start": 70.625,
+   "params": {
+    "scene": "aqui"
+   },
+   "end": 73.389
+  },
+  {
+   "id": "s12",
+   "start": 73.389,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 80.298
+  },
+  {
+   "id": "s13",
+   "start": 80.298,
+   "params": {
+    "scene": "pedido"
+   },
+   "end": 85.84
+  }
+ ]
+}
