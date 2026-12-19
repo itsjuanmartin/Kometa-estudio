@@ -1,0 +1,110 @@
+{
+ "title": "LA CIRCULAR · Parte 2",
+ "duration": 65.86,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "boleto"
+   },
+   "end": 5.16
+  },
+  {
+   "id": "s02",
+   "start": 5.16,
+   "params": {
+    "scene": "sonrisa"
+   },
+   "end": 7.45
+  },
+  {
+   "id": "s03",
+   "start": 7.45,
+   "params": {
+    "scene": "panel"
+   },
+   "end": 11.399
+  },
+  {
+   "id": "s04",
+   "start": 11.399,
+   "params": {
+    "scene": "dedos"
+   },
+   "end": 18.597
+  },
+  {
+   "id": "s05",
+   "start": 18.597,
+   "params": {
+    "scene": "galeria"
+   },
+   "end": 25.469
+  },
+  {
+   "id": "s06",
+   "start": 25.469,
+   "params": {
+    "scene": "chat"
+   },
+   "end": 29.323
+  },
+  {
+   "id": "s07",
+   "start": 29.323,
+   "params": {
+    "scene": "reflejo"
+   },
+   "end": 34.136
+  },
+  {
+   "id": "s08",
+   "start": 34.136,
+   "params": {
+    "scene": "regreso"
+   },
+   "end": 39.486
+  },
+  {
+   "id": "s09",
+   "start": 39.486,
+   "params": {
+    "scene": "galeria2"
+   },
+   "end": 42.103
+  },
+  {
+   "id": "s10",
+   "start": 42.103,
+   "params": {
+    "scene": "yo"
+   },
+   "end": 48.69
+  },
+  {
+   "id": "s11",
+   "start": 48.69,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 58.108
+  },
+  {
+   "id": "s12",
+   "start": 58.108,
+   "params": {
+    "scene": "teaser"
+   },
+   "end": 61.117
+  },
+  {
+   "id": "s13",
+   "start": 61.117,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 65.86
+  }
+ ]
+}
