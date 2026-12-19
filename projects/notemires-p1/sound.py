@@ -77,7 +77,7 @@ for w in ('espejo', 'ventana', 'tele'): add(S.swish(0.5), wi('regla1', w) + 0.1,
 add(S.stamp(0.5), K('regla1')['t'], -10)
 add(TR.heartbeat(4.0, 60, 75), K('dos')['t'], -16); add(S.blip(0.15, pitch=0.7), wi('dos', '19'), -12)
 add(S.buzz(0.3), wi('negra', 'negra'), -14); add(TR.reverse_swell(0.5), te - 0.5, -10); addh(S.stinger(1.6, seed=9), te, -10)
-for k in range(3): addh(S.knock(0.6, seed=62 + k), tk + k * 0.3, -4)                                                   # TOC TOC TOC
+for k in range(3): addh(S.knock(0.6, seed=62 + k), tk + k * 0.3, -9)                                                   # TOC TOC TOC
 add(TR.reverse_swell(0.6), tad - 0.6, -9); addh(TR.boom(1.4, 1.1), tad, -7)                                            # aquí adentro
 add(S.stamp(0.5), K('regla2')['t'], -10)
 br = np.concatenate([lp(noise(secs(1.4), 70 + k, 'pink'), 700) * np.sin(np.linspace(0, np.pi, secs(1.4))) ** 2 for k in range(4)]).astype(np.float32) * 0.5
@@ -86,10 +86,34 @@ for i in range(4): add(S.footstep(0.3, seed=80 + i), tn - 0.6 + i * 0.35, -18 - 
 add(S.buzz(0.5), K('ernesto')['t'], -18); add(lp(noise(secs(2.5), 5, 'pink'), 2500) * 0.1, K('ernesto')['t'], -20)
 for i in range(10): add(S.footstep(0.3, seed=90 + i), K('ernesto')['t'] + 0.4 + i * 0.75, -20)
 add(TR.heartbeat(8.0, 80, 120), K('vela')['t'], -12)
-add(TR.reverse_swell(0.8), tvd - 0.8, -8); addh(S.glass(1.2), tvd, -8); addh(TR.boom(1.6, 1.0), tvd + 0.02, -8)            # mano en el vidrio
+addh(TR.boom(1.6, 1.0), tvd - 0.04, -8)            # mano en el vidrio (capa pro abajo)
 add(TR.whoosh_up(0.5), K('ab')['t'] - 0.3, -10); add(TR.tick_tock(4.5, 2.0), K('ab')['t'], -15); add(S.pop(0.15), K('ab')['t'], -12); add(S.pop(0.15, pitch=0.8), wi('ab', 'o'), -12)
 add(TR.glitch_stutter(0.4, 11), OT, -9); add(S.swish(0.6), OT + 0.2, -10); addh(TR.boom(1.4, 1.0), OT + 0.7, -9)       # animación final
 add(S.pop(0.15), OT + 1.2, -12); add(S.pop(0.15), OT + 1.7, -12); add(S.pop(0.15, pitch=0.8), OT + 1.95, -12)
+
+
+# ---------- CAPA PRO: ElevenLabs (assets/sfx/eleven) + SFXMint CC0 (assets/sfx/sfxmint) ----------
+EL = lambda f: load(f'assets/sfx/eleven/{f}.mp3', ch=2); MT = lambda f: load(f'assets/sfx/sfxmint/_muestra/{f}.mp3', ch=2)
+def nrm(x, db): x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9); return x * 10 ** (db / 20)
+# gancho: cada apagón del espejo = glitch + golpe sub; al quedarse, riser → braam
+for f in (0.95, 1.85, 2.7, 3.35): add(nrm(EL('glitch'), -20), f - 0.02, 0); add(TR.sub808(0.6, 0.85), f, -10)
+add(nrm(EL('susurro'), -24), 0.6, 0); add(nrm(EL('riser')[-secs(1.6):], -22), 3.85 - 1.6, 0); add(nrm(EL('braam'), -15), 3.85, 0)
+add(nrm(MT('ambience-rain-03'), -30), 0, 0)
+add(nrm(MT('door-knock-01'), -14), tk - 0.05, 0)
+add(nrm(EL('glitch'), -18), te - 0.22, 0); add(nrm(EL('susurro'), -20), te, 0)                      # cara detrás de tu hombro
+add(nrm(EL('drone_latido'), -24), K('vela')['t'] - 0.5, 0)                                          # pasillo
+TA = wi('algo', 'algo')
+for k, dt in enumerate((-0.1, 0.45, 0.85)): add(nrm(EL('glitch'), -19), TA + dt - 0.02, 0); add(TR.sub808(0.5, 0.8), TA + dt, -12)
+add(nrm(EL('riser'), -18), tvd - 0.06 - 4.0, 0)
+JS = tvd - 0.06                                                                                      # ¡SUSTO!
+add(nrm(EL('jumpscare'), -8), JS, 0); add(nrm(EL('grito'), -12), JS + 0.03, 0); add(nrm(EL('mano_vidrio'), -14), JS, 0); add(nrm(MT('glass-shatter-01'), -14), JS + 0.02, 0)
+add(nrm(MT('tension-drone-01'), -26), K('ab')['t'], 0)
+add(nrm(EL('glitch'), -16), OT - 0.02, 0)
+# silencio total 0.25 s antes del susto (el contraste hace el miedo)
+g0, g1 = secs(JS - 0.32), secs(JS - 0.02); mix[g0:g1] *= np.linspace(1, 0.08, g1 - g0)[:, None]
+# master: compresión suave y brillo (pedalboard)
+from pedalboard import Pedalboard, Compressor, HighShelfFilter, LowShelfFilter
+mix = Pedalboard([LowShelfFilter(cutoff_frequency_hz=90, gain_db=2.0), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=1.5), Compressor(threshold_db=-18, ratio=2.5, attack_ms=8, release_ms=120)])(mix.T.astype(np.float32), SR).T
 
 mix = fade(mix, 0.0, 0.4); mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
 write_wav(sys.argv[1], mix)

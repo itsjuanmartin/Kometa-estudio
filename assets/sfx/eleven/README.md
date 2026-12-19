@@ -1,0 +1,11 @@
+# Efectos ElevenLabs (eleven_text_to_sound_v3)
+Generados con la cuenta del canal (19 dic 2026). Uso libre en nuestros videos según los términos de ElevenLabs.
+- jumpscare.mp3 — golpe de susto orquestal + sub + chirrido (2 s)
+- braam.mp3 — braam de tráiler (3 s)
+- riser.mp3 — subida de tensión que corta seco (4 s)
+- susurro.mp3 — susurro distorsionado detrás del espejo (3 s)
+- mano_vidrio.mp3 — mano golpeando vidrio + uñas (3 s)
+- glitch.mp3 — transición glitch estilo edit (1.5 s)
+- grito.mp3 — chillido inhumano corto (2 s)
+- metro_frenos.mp3 — frenos de metro en túnel (5 s)
+- drone_latido.mp3 — drone grave con latido (10 s)

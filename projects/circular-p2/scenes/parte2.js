@@ -4,6 +4,7 @@ import { E, registerShot, ease, clamp, lerp, text, FONTS } from '/engine/core.js
 import * as L from '/series/la-circular/metro.js';
 import * as Z from '/series/safe.js';
 import { EDL } from './_edl.js';
+import { wrong, rgbSplit, slices, cracks } from '/series/creepy.js';
 const { W, H, CAR, JACKET, carZ } = L;
 let T;
 const CL = EDL.clips;
@@ -104,7 +105,7 @@ const SC = {
     draw(S, t, info) { const gt = info.globalT, sw = wi('panel', 'Vuelta') - 0.05; S.cars[0].set(1, t + 12); S.tun.update(t + 12, 42); S.dust.update(t);
       const glitchy = gt > sw - 0.3 && gt < sw; ledPanel(S, 'LINEA CIRCULAR', gt < sw ? (glitchy && Math.sin(t * 60) > 0 ? '##### ####' : 'PROXIMA ESTACION') : 'VUELTA 12');
       const k = ease.inOut(clamp(t / 4)); const c = cam(S, lerp(36, 22, k), [0.15, 1.7, -14.6], [0, 2.02, -18]); L.sway(c, t, 0.5); },
-    overlay(g, t, info) { const gt = info.globalT, sw = wi('panel', 'Vuelta') - 0.05; L.glitch(g, t, Math.abs(gt - sw) < 0.25 ? 1.2 : 0, 5); common(g, t, info, { capY: 1250 });
+    overlay(g, t, info) { const gt = info.globalT, sw = wi('panel', 'Vuelta') - 0.05; L.glitch(g, t, Math.abs(gt - sw) < 0.25 ? 1.2 : 0, 5); if (Math.abs(gt - sw) < 0.25) rgbSplit(g, 9); common(g, t, info, { capY: 1250 });
       if (gt > sw) { const k = ease.outBack(clamp((gt - sw) / 0.35)); g.save(); g.translate(Z.SAFE.cx, 600); g.scale(k, k); text(g, 'VUELTA 12', 0, 0, { size: 120, font: FONTS.ui, weight: 900, color: '#ff9a1f', glow: 22, glowColor: '#ff6a00', spacing: 4 }); g.restore(); } } },
 
   // 0:13 · doña Amparo cuenta con los dedos, te mira y habla
@@ -142,7 +143,9 @@ const SC = {
       const c = cam(S, lerp(46, 38, ease.inOut(clamp(t / 5))), [0.7, 1.35, -11.7], [-1.95, lerp(1.35, 1.3, look), lerp(-10.6, -10.3, look)]); L.sway(c, t, 0.7); },
     overlay(g, t, info, S) { const gt = info.globalT, tm = wi('reflejo', 'tarda'); common(g, t, info, { vig: 0.75, capY: 1250 });
       if (gt > tm && gt < tm + 1.0) { const s = Math.min(1, gt - tm); g.save(); g.fillStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.roundRect(Z.SAFE.cx - 150, 560, 300, 90, 18); g.fill(); text(g, `0:0${s.toFixed(1).replace('.', ',')}`, Z.SAFE.cx, 606 + 0, { size: 56, font: 'monospace', weight: 900, color: '#ff2e3e' }); g.restore(); }
-      if (gt > tm + 1.0) { const [x, y] = L.toScreen(S.stage.camera, -1.95, 1.45, -10.6); L.redCircle(g, gt - tm - 1.0, x, y, 120); } } },
+      if (gt > tm + 1.0) { const [x, y] = L.toScreen(S.stage.camera, -1.95, 1.45, -10.6); const j = gt - tm - 1.0;
+        if (j < 0.45) { g.save(); g.globalAlpha = 0.9; wrong(g, x, y + 10, 1.6 + j * 1.2, { t: gt, body: false, open: 0.9, pupil: 2.4, tilt: 0.45, seed: 8 }); g.restore(); if (j < 0.06) flash(g, 0.5); rgbSplit(g, 14 * (1 - j / 0.45) + 3); slices(g, 90 * (1 - j / 0.45), Math.floor(gt * 30)); }
+        else { g.save(); g.globalAlpha = 0.28 + 0.1 * Math.sin(gt * 9); g.globalCompositeOperation = 'screen'; wrong(g, x, y + 10, 1.1, { t: gt, body: false, open: 0.4, tilt: 0.45, seed: 8 }); g.restore(); L.redCircle(g, j - 0.45, x, y, 130); } } } },
 
   // 0:39 · al fondo, clac: los vagones se apagan y el revisor viene de regreso
   regreso: { kind: '3d', init: (K) => { const S = baseT(K, { fov: 40, fog: [20, 90] }); S.rev.visible = true; S.cars[2].set(1); return S; },
@@ -169,7 +172,7 @@ const SC = {
       S.cars[0].set(1, t + 44); S.tun.update(t + 44, 42); S.dust.update(t); const c = cam(S, 50, [SEAT[0], SEAT[1] + 0.05, SEAT[2]], [-0.6, 0.55, -9.4]); L.handheld(c, t, 0.6);
       S.ph.position.x = t < 0.6 ? Math.sin(t * 90) * 0.003 : 0;
       S.ph.paint((cx, w, h) => L.drawWA(cx, w, h, gt, { name: 'Yo (mi número)', avatar: JACKET, time: '01:55', batt: 5, status: 'en línea', typing: [m1 - 1.6, m1], msgs: [{ at: m1, text: 'No le hagas caso a la señora.', time: '01:55' }, { at: m2, text: 'Yo sé cómo salir.', time: '01:55' }, { at: m3, text: 'Contéstame.', time: '01:55' }] })); },
-    overlay(g, t, info) { const gt = info.globalT, tt = wi('msg', 'tuyo'); common(g, t, info, { vig: 0.6, capY: 600 }); flash(g, gt > tt && gt < tt + 0.08 ? 0.2 : 0);
+    overlay(g, t, info) { const gt = info.globalT, tt = wi('msg', 'tuyo'); common(g, t, info, { vig: 0.6, capY: 600 }); flash(g, gt > tt && gt < tt + 0.08 ? 0.2 : 0); if (gt > tt && gt < tt + 0.3) { rgbSplit(g, 10); slices(g, 60, Math.floor(gt * 30)); }
       if (gt > tt && gt < K_('msg2').t + 0.3) { const k = ease.outBack(clamp((gt - tt) / 0.3)); g.save(); g.translate(Z.SAFE.cx, 1160); g.scale(k, k); g.fillStyle = '#ff2e3e'; g.beginPath(); g.roundRect(-300, -50, 600, 100, 16); g.fill(); text(g, 'ES TU NÚMERO', 0, 2, { size: 56, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); } } },
 
   // 0:56 · ¿QUÉ HACES? — tarjetas A/B
@@ -187,7 +190,8 @@ const SC = {
     draw(S, t, info) { const gt = info.globalT, tc = wi('teaser', 'carrito'); S.cars[0].set(gt > tc + 0.3 ? (Math.sin(t * 40) > 0 ? 1 : 0) : 1, t + 60); S.tun.update(t + 60, 42); S.dust.update(t);
       const j = gt > tc - 0.2 ? Math.sin(t * 34) * 0.012 * (Math.sin(t * 5) > 0 ? 1 : 0) : 0; S.cart.position.x = -0.5 + j; S.cart.rotation.z = j * 2;
       const k = ease.inOut(clamp(t / 4)); cam(S, lerp(44, 26, k), [lerp(0.6, 0.35, k), lerp(1.2, 0.95, k), lerp(-7.6, -6.9, k)], [-0.5, 0.55, -6.0]); L.handheld(S.stage.camera, t, 0.5); },
-    overlay(g, t, info) { const gt = info.globalT, tc = wi('teaser', 'carrito'); common(g, t, info, { vig: 0.85, capY: 1180 });
+    overlay(g, t, info, S) { const gt = info.globalT, tc = wi('teaser', 'carrito'); if (gt > tc + 0.3 && Math.sin(t * 40) <= 0) { const [x, y] = L.toScreen(S.stage.camera, -0.5, 0.62, -6.0); g.save(); g.shadowColor = '#fff'; g.shadowBlur = 16; g.fillStyle = '#f4f7ff'; for (const dx of [-22, 22]) { g.beginPath(); g.arc(x + dx, y, 6, 0, 7); g.fill(); } g.restore(); }
+      common(g, t, info, { vig: 0.85, capY: 1180 });
       if (gt > tc) { const k = ease.outBack(clamp((gt - tc) / 0.35)); g.save(); g.translate(Z.SAFE.cx, 640); g.scale(k, k); text(g, '¿QUÉ HAY ADENTRO?', 0, 0, { size: 76, font: FONTS.ui, weight: 900, color: '#ff2e3e', glow: 18, glowColor: '#ff2e3e', spacing: 2 }); g.restore(); } } },
   outro: { kind: '2d',
     draw(g, t, info) { const cx = Z.SAFE.cx; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);

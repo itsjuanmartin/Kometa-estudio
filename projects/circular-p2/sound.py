@@ -76,7 +76,7 @@ add(TR.reverse_swell(0.6), K('doce')['t'] - 0.6, -12); addh(TR.boom(1.4, 1.0), K
 add(S.swish(0.4), K('crees')['t'] + 1.0, -16); add(S.tick(0.1, pitch=1.2), t180, -10); add(TR.sub808(0.9, 1.0), t180, -12)
 add(TR.reverse_swell(0.5), tv - 0.5, -9); addh(TR.braam(2.2, 0.8), tv + 0.3, -8)                                     # ya no sales tú
 add(TR.vibrate(0.9), K('mama')['t'] + 0.05, -7); add(TR.wa_pop(), wi('mama', 'Quién') - 0.1, -9); add(TR.wa_pop(), wi('mama', 'Por') - 0.1, -9)
-add(S.whoosh(0.8, pitch=0.6), K('tunel')['t'] - 0.1, -10); add(TR.heartbeat(3.0, 70, 90), tm, -12); addh(S.stinger(1.6, seed=8), tm + 1.0, -10)
+add(S.whoosh(0.8, pitch=0.6), K('tunel')['t'] - 0.1, -10); add(TR.heartbeat(3.0, 70, 90), tm, -12); 
 for cc in (f1, f2): addh(S.stamp(0.6), cc, -5); add(S.hit(0.6, seed=9, pitch=0.5), cc + 0.05, -10); add(S.buzz(0.3), cc + 0.05, -18)
 for i in range(7): add(S.footstep(0.25, seed=40 + i), K('regreso')['t'] - 0.5 + i * 0.5, -16)
 add(TR.tick_tock(1.2, 4.0), a150 - 0.2, -12); add(TR.sub808(0.9, 1.0), a150, -11); add(TR.sub808(0.9, 1.0), a120, -10); add(TR.glitch_stutter(0.3, 3), a120, -12)
@@ -89,6 +89,25 @@ addh(S.stinger(3.0, seed=7), K('teaser')['t'] + 0.2, -12); add(TR.reverse_swell(
 add(TR.glitch_stutter(0.4, 11), OT, -9); add(S.whoosh(0.6, pitch=0.9), OT + 0.05, -12)                              # animación final
 addh(S.stamp(0.6), OT + 0.9, -3); addh(TR.boom(1.4, 1.0), OT + 0.92, -8)
 add(S.pop(0.15), OT + 1.2, -12); add(S.pop(0.15), OT + 1.7, -12); add(S.pop(0.15, pitch=0.8), OT + 1.95, -12); add(TR.wa_pop(), OT + 2.45, -12)
+
+
+# ---------- CAPA PRO: ElevenLabs (assets/sfx/eleven) + SFXMint CC0 ----------
+EL = lambda f: load(f'assets/sfx/eleven/{f}.mp3', ch=2); MT = lambda f: load(f'assets/sfx/sfxmint/_muestra/{f}.mp3', ch=2)
+def nrm(x, db): x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9); return x * 10 ** (db / 20)
+add(nrm(MT('subway-train-01'), -30), 0, 0)
+add(nrm(EL('metro_frenos'), -18), sw - 1.2, 0); add(nrm(EL('glitch'), -17), sw - 0.05, 0)                          # VUELTA 12
+add(nrm(EL('drone_latido'), -24), K('crees')['t'], 0)
+add(nrm(EL('braam'), -16), tv + 0.3, 0)                                                                              # ya no sales tú
+JS = tm + 1.0                                                                                                         # el reflejo te mira: SUSTO
+g0, g1 = secs(JS - 0.3), secs(JS - 0.02); mix[g0:g1] *= np.linspace(1, 0.1, g1 - g0)[:, None]
+add(nrm(EL('riser'), -20), JS - 4.0, 0); add(nrm(EL('jumpscare'), -9), JS, 0); add(nrm(EL('grito'), -14), JS + 0.03, 0); add(nrm(EL('susurro'), -22), JS + 0.6, 0)
+for cc in (f1, f2): add(nrm(MT('impact-slam-35'), -18), cc, 0)
+add(nrm(EL('glitch'), -17), tt - 0.02, 0)                                                                            # es tu número
+add(nrm(MT('tension-drone-01'), -26), tq, 0)
+add(nrm(MT('horror-creak-17'), -20), tcar + 0.2, 0); add(nrm(EL('susurro'), -21), tcar + 0.5, 0)                      # algo en el carrito
+add(nrm(EL('glitch'), -16), OT - 0.02, 0)
+from pedalboard import Pedalboard, Compressor, HighShelfFilter, LowShelfFilter
+mix = Pedalboard([LowShelfFilter(cutoff_frequency_hz=90, gain_db=2.0), HighShelfFilter(cutoff_frequency_hz=7000, gain_db=1.5), Compressor(threshold_db=-18, ratio=2.5, attack_ms=8, release_ms=120)])(mix.T.astype(np.float32), SR).T
 
 mix = fade(mix, 0.0, 0.4); mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
 write_wav(sys.argv[1], mix)

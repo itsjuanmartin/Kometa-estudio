@@ -4,6 +4,7 @@
 import { E, registerShot, ease, clamp, lerp, text, FONTS } from '/engine/core.js';
 import * as Z from '/series/safe.js';
 import { EDL } from './_edl.js';
+import { wrong, rgbSplit, slices, cracks, dirt, filmGrain } from '/series/creepy.js';
 const W = 1080, H = 1920, CX = 540;
 const CL = EDL.clips;
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -28,7 +29,7 @@ function clock(g, str, gt, o = {}) { const y = o.y ?? 720, x = 200; g.save(); g.
   circ(g, x, y, 9, o.col || '#fff'); text(g, str, x + 24, y + 2, { size: 54, font: FONTS.ui, weight: 900, color: '#fff', align: 'left', spacing: 1 });
   if (o.tag) { g.font = `900 26px "${FONTS.ui}"`; const tw = g.measureText(o.tag).width + 30; rr(g, x - 12, y - 78, tw, 42, 10, o.tagCol || P.red); text(g, o.tag, x + 3, y - 56, { size: 26, font: FONTS.ui, weight: 900, color: '#fff', align: 'left', spacing: 2 }); }
   g.restore(); }
-function common(g, t, info, o = {}) { vig(g, o.vig ?? 0.7); grain(g, t); Z.partChip(g, 1);
+function common(g, t, info, o = {}) { vig(g, o.vig ?? 0.7); filmGrain(g, t); Z.partChip(g, 1);
   if (!o.noCap) for (const c of clipsOf(info.shot.params.scene)) Z.captionClip(g, info.globalT, c, { y: o.capY ?? 560, box: true, hot: '#ffffff', size: 70 });
   Z.watermark(g); const d = info.shot.end - info.shot.start; if (t < 0.12 && info.shot.start > 0) { g.fillStyle = `rgba(0,0,0,${0.6 * (1 - t / 0.12)})`; g.fillRect(0, 0, W, H); } }
 const zoom = (g, s, cx = CX, cy = H / 2) => { g.translate(cx, cy); g.scale(s, s); g.translate(-cx, -cy); };
@@ -56,12 +57,13 @@ function person(g, x, y, s, o = {}) { g.save(); g.translate(x, y); g.scale(s * (
   g.restore(); }
 // «el otro»: la cosa del espejo (silueta negra, ojos blancos, sonrisa)
 const other = (g, x, y, s, o = {}) => person(g, x, y, s, { col: P.ink, skin: '#05070f', hairCol: '#020308', eyes: 'glow', mouth: o.smile ? 'smile' : null, ...o });
+
 function candle(g, x, y, s, t, a = 1) { g.save(); g.globalAlpha = a; const f = 1 + Math.sin(t * 13) * 0.06 + Math.sin(t * 7.3) * 0.05;
   const gl = g.createRadialGradient(x, y - 40 * s, 10, x, y - 40 * s, 420 * s * f); gl.addColorStop(0, 'rgba(255,190,90,.55)'); gl.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = gl; g.fillRect(x - 500 * s, y - 520 * s, 1000 * s, 1000 * s);
   rr(g, x - 14 * s, y - 30 * s, 28 * s, 70 * s, 6 * s, '#efe6d0'); g.save(); g.translate(x, y - 42 * s); g.scale(f, f); g.fillStyle = '#ffd27a'; g.beginPath(); g.ellipse(0, 0, 10 * s, 22 * s, 0, 0, 7); g.fill(); g.fillStyle = '#fff6d8'; g.beginPath(); g.ellipse(0, 4 * s, 4 * s, 9 * s, 0, 0, 7); g.fill(); g.restore(); g.restore(); }
 function mirror(g, x, y, w, h, inner, o = {}) { g.save(); rr(g, x - 18, y - 18, w + 36, h + 36, 16, o.frame || '#3b4a80');
   g.beginPath(); g.roundRect(x, y, w, h, 8); g.clip(); const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#22346e'); gr.addColorStop(1, '#0d1638'); g.fillStyle = gr; g.fillRect(x, y, w, h);
-  if (inner) inner(); g.fillStyle = 'rgba(200,220,255,.07)'; g.beginPath(); g.moveTo(x + w * 0.15, y); g.lineTo(x + w * 0.4, y); g.lineTo(x + w * 0.1, y + h); g.lineTo(x - w * 0.15, y + h); g.fill(); g.restore(); }
+  if (inner) inner(); dirt(g, x, y, w, h, Math.round(x + y)); g.fillStyle = 'rgba(200,220,255,.07)'; g.beginPath(); g.moveTo(x + w * 0.15, y); g.lineTo(x + w * 0.4, y); g.lineTo(x + w * 0.1, y + h); g.lineTo(x - w * 0.15, y + h); g.fill(); g.restore(); }
 function phone(g, x, y, s, screen, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.rot || 0); rr(g, -150, -300, 300, 600, 44, '#0c0f1c'); g.save(); g.beginPath(); g.roundRect(-136, -286, 272, 572, 34); g.clip(); screen(g); g.restore(); rr(g, -40, -276, 80, 20, 10, '#000'); g.restore(); }
 
 // ---------- escenarios ----------
@@ -80,9 +82,13 @@ function door(g, x, y, w, h, o = {}) { rr(g, x - 20, y - 20, w + 40, h + 20, 6, 
 // ---------- planos ----------
 const SC = {
   // 0:00 · 04:52 — el espejo del pasillo; adentro, algo se acerca. Gancho: la regla del monstruo.
-  espejo: { draw(g, t, info) { g.save(); zoom(g, 1 + t * 0.03); const hw = hallway(g);
-      mirror(g, hw.vx - hw.mw / 2, hw.vy - hw.mh / 2, hw.mw, hw.mh, () => { g.fillStyle = 'rgba(5,8,22,.6)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(60,90,170,.25)'; g.fillRect(0, 0, W, H); const k = clamp(t / 4.5); other(g, hw.vx + 10, hw.vy + 120 + k * 60, 0.55 + k * 0.6, { smile: t > 3.4 }); });
-      const fl = Math.sin(t * 31) > 0.85 && t % 1.7 < 0.3 ? 0.35 : 0; g.fillStyle = `rgba(0,0,0,${fl})`; g.fillRect(0, 0, W, H); g.restore();
+  espejo: { draw(g, t, info) { const FL = [0.95, 1.85, 2.7, 3.35], fi = FL.filter(f => t > f).length, inF = FL.some(f => t > f && t < f + 0.13), stay = t > 3.85;
+      const SZ = [[0.34, true], [0.5, true], [1.05, false], [1.45, false], [2.05, false]];
+      g.save(); zoom(g, 1 + t * 0.03 + (stay ? (t - 3.85) * 0.12 : 0)); const hw = hallway(g);
+      mirror(g, hw.vx - hw.mw / 2, hw.vy - hw.mh / 2, hw.mw, hw.mh, () => { g.fillStyle = 'rgba(5,8,22,.55)'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(60,90,170,.22)'; g.fillRect(0, 0, W, H);
+        if (inF || stay) { const [sc, body] = SZ[stay ? 4 : fi]; if (body) wrong(g, hw.vx + 10, hw.vy + 30, sc, { t, seed: 2 }); else wrong(g, hw.vx, hw.vy + 30, sc, { t, body: false, open: stay ? 0.35 + 0.4 * clamp((t - 3.9) / 0.5) : 0.15, tilt: 0.35, seed: 2 }); } });
+      g.restore(); if (inF) { g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, W, H); }
+      if (inF || (stay && t < 4.05)) { rgbSplit(g, 9); slices(g, 60, Math.floor(t * 30)); }
       clock(g, '04:52', info.globalT); common(g, t, info, { capY: 1300 });
       if (t < 0.35) { g.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; g.fillRect(0, 0, W, H); } } },
 
@@ -161,7 +167,8 @@ const SC = {
   pantalla: { draw(g, t, info) { const gt = info.globalT, tn = wi('negra', 'negra'), te = wi('negra', 'espejo'); g.fillStyle = '#070b22'; g.fillRect(0, 0, W, H);
       const dark = gt > tn; phone(g, CX, 1000, 1.7, (c) => { if (!dark) { c.fillStyle = '#cfe0ff'; c.fillRect(-140, -290, 280, 580); text(c, '19%', 0, -200, { size: 40, font: FONTS.ui, weight: 900, color: '#22305c' }); return; }
         c.fillStyle = '#04060c'; c.fillRect(-140, -290, 280, 580); c.fillStyle = 'rgba(160,180,230,.08)'; c.beginPath(); c.moveTo(-140, -290); c.lineTo(-20, -290); c.lineTo(-140, 0); c.fill();
-        const a = clamp((gt - te + 0.3) / 0.5); c.save(); c.globalAlpha = 0.45 + 0.55 * a; c.fillStyle = 'rgba(70,95,170,.35)'; c.fillRect(-140, -290, 280, 580); other(c, 0, 220, 1.0, { smile: gt > te + 0.3 }); c.restore(); });
+        const a = clamp((gt - te + 0.3) / 0.5); c.save(); c.globalAlpha = 0.45 + 0.55 * a; c.fillStyle = 'rgba(70,95,170,.35)'; c.fillRect(-140, -290, 280, 580); person(c, -30, 170, 0.95, { col: '#2a3666', skin: '#46507a', hairCol: '#0a0d1c', eyes: 'open' }); if (gt > te - 0.2) { const pk = ease.out(clamp((gt - te + 0.2) / 0.5)); wrong(c, 150 - pk * 70, -40, 0.85, { t: gt, body: false, open: gt > te + 0.35 ? 0.7 : 0.15, tilt: 0.55, seed: 4 }); } c.restore(); });
+      if (gt > te - 0.2 && gt < te + 0.05) { rgbSplit(g, 8); slices(g, 50, Math.floor(gt * 30)); }
       if (dark && gt < te + 0.2) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, W, H); }
       common(g, t, info, { capY: 470 }); } },
 
@@ -212,20 +219,27 @@ const SC = {
       for (let i = 0; i < 4; i++) { rr(g, 40 + i * 230 - t * 20, 640, 120, 640, 6, '#121c46'); }
       const mx = 760; const wx = lerp(220, 520, clamp(t / 3.6));
       mirror(g, mx, 560, 260, 840, () => { person(g, mx + 260 - (wx - 220) * 0.25 + 40, 1080, 1.0, { col: '#5b5048', hair: 'white', hairCol: '#e8e6e0', glasses: true, side: true, flip: true }); candle(g, mx + 260 - (wx - 220) * 0.25 - 30, 990, 0.9, t, 0.9);
-        g.save(); g.globalAlpha = clamp(t / 3); other(g, mx + 230, 1040, 1.05, {}); g.restore(); }, { frame: '#4a5a90' });
+        g.save(); g.globalAlpha = 0.25 + 0.75 * clamp(t / 3); wrong(g, mx + 175, 990, 0.72, { t: gt, tilt: 0.45, seed: 3 }); g.restore(); }, { frame: '#4a5a90' });
       g.save(); g.translate(wx, 0); candle(g, 70, 990, 1.0, t); person(g, 0, 1080, 1.05, { col: '#5b5048', hair: 'white', hairCol: '#e8e6e0', glasses: true, side: true }); g.restore();
       clock(g, '04:53', gt, { y: 470 }); common(g, t, info, { capY: 1560 - 160 }); } },
 
   // 1:05 · adentro del espejo, algo se acerca al vidrio — una mano se apoya desde dentro
-  vidrio: { draw(g, t, info) { const gt = info.globalT, tv = wi('algo', 'vidrio'); g.fillStyle = '#070b22'; g.fillRect(0, 0, W, H);
-      g.save(); zoom(g, 1 + t * 0.05, CX, 1000); mirror(g, 140, 420, 800, 1180, () => { candle(g, 360, 1180, 2.0, t, 0.9); person(g, 300, 1300, 2.0, { col: '#5b5048', hair: 'white', hairCol: '#e8e6e0', glasses: true, side: true, flip: true, eyes: 'closed' });
-        const k = ease.inOut(clamp(t / 3)); other(g, 700 - k * 60, 1250 + k * 60, 1.2 + k * 1.1, { smile: gt > tv - 0.6 });
-        if (gt > tv) { const a = clamp((gt - tv) / 0.25); g.save(); g.globalAlpha = a; g.fillStyle = '#d9e4ff'; g.translate(560, 900); rr(g, -60, -40, 120, 140, 50, 'rgba(230,238,255,.9)'); for (let i = 0; i < 4; i++) rr(g, -58 + i * 30, -150, 24, 120, 12, 'rgba(230,238,255,.9)'); rr(g, 64, -10, 26, 80, 12, 'rgba(230,238,255,.9)'); g.restore(); } });
-      g.restore(); if (gt > tv) { g.fillStyle = `rgba(255,255,255,${0.35 * Math.exp(-(gt - tv) * 8)})`; g.fillRect(0, 0, W, H); }
+  vidrio: { draw(g, t, info) { const gt = info.globalT, tv = wi('algo', 'vidrio') - 0.06, ta = wi('algo', 'algo'); g.fillStyle = '#070b22'; g.fillRect(0, 0, W, H);
+      const hit = gt >= tv, ht = gt - tv;
+      if (!hit) { const steps = [ta - 0.1, ta + 0.45, ta + 0.85], st = steps.filter(x => gt > x).length, jerk = steps.some(x => gt > x && gt < x + 0.07);
+        g.save(); zoom(g, 1 + t * 0.05, CX, 1000); mirror(g, 140, 420, 800, 1180, () => { candle(g, 360, 1180, 2.0, t, 0.9); person(g, 300, 1300, 2.0, { col: '#5b5048', hair: 'white', hairCol: '#e8e6e0', glasses: true, side: true, flip: true, eyes: 'closed' });
+          const S = [[760, 1200, 0.55, true], [700, 1150, 0.85, true], [640, 900, 1.7, false], [600, 880, 2.4, false]][st]; if (S[3]) wrong(g, S[0], S[1], S[2], { t: gt, seed: 5 }); else wrong(g, S[0], S[1], S[2], { t: gt, body: false, open: 0.25 + st * 0.12, tilt: 0.4, seed: 5 }); });
+        g.restore(); if (jerk) { rgbSplit(g, 10); slices(g, 70, Math.floor(gt * 30)); } }
+      else { const sh = Math.exp(-ht * 7) * 38; g.save(); g.translate((Math.sin(gt * 97) * sh), Math.cos(gt * 71) * sh); g.fillStyle = '#02030a'; g.fillRect(-60, -60, W + 120, H + 120);
+        g.save(); zoom(g, 1.12 - Math.min(ht, 0.5) * 0.1, CX, 980); wrong(g, CX, 930, 4.3, { t: gt, body: false, open: 1, pupil: 2.2, tilt: 0.22, seed: 5 });
+        g.translate(CX + 300, 1420); g.rotate(-0.35); g.fillStyle = 'rgba(225,232,245,.92)'; rr(g, -70, -40, 140, 150, 55, 'rgba(225,232,245,.92)'); for (let i = 0; i < 4; i++) rr(g, -66 + i * 35, -200, 26, 175, 13, 'rgba(225,232,245,.92)'); rr(g, 74, -10, 30, 95, 14, 'rgba(225,232,245,.92)'); g.restore();
+        cracks(g, CX + 300, 1330, 900, clamp(ht / 0.05), 9); g.restore();
+        if (ht < 0.07) { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); } else { rgbSplit(g, 16 * Math.exp(-ht * 4) + 4); if (ht < 0.3) slices(g, 120, Math.floor(gt * 30)); g.fillStyle = `rgba(255,20,30,${0.22 * Math.exp(-ht * 5)})`; g.fillRect(0, 0, W, H); } }
       common(g, t, info, { capY: 470 }); } },
 
   // 1:08 · dilema A/B estilo videojuego
   dilema: { draw(g, t, info) { const gt = info.globalT, tb = wi('ab', 'o'); g.fillStyle = '#060a1e'; g.fillRect(0, 0, W, H); const hw = hallway(g); g.fillStyle = 'rgba(4,6,16,.72)'; g.fillRect(0, 0, W, H); candle(g, hw.vx - 40, hw.vy + 120, 0.6, t, 0.8);
+      if (t < 0.4) cracks(g, CX + 300, 1330, 900, 1 - t / 0.4, 9);
       text(g, '¿QUÉ HAGO?', CX, 600, { size: 96, font: FONTS.ui, weight: 900, color: '#fff', alpha: clamp(t / 0.3), spacing: 3 });
       const btn = (y, col, L, l1, l2, at) => { const k = pop(gt - at, 0.35); if (k <= 0) return; g.save(); g.translate(CX, y); g.scale(k, k); g.shadowColor = col; g.shadowBlur = 40; rr(g, -350, -110, 700, 220, 30, col); g.shadowBlur = 0; rr(g, -350, 80, 700, 30, 0, 'rgba(0,0,0,.2)');
         rr(g, -320, -70, 120, 140, 22, 'rgba(255,255,255,.95)'); text(g, L, -260, 2, { size: 96, font: FONTS.ui, weight: 900, color: col });
@@ -236,7 +250,7 @@ const SC = {
 
   // 1:12 · animación final: el espejo se cubre con una sábana… y algo parpadea debajo — VOTA
   outro: { draw(g, t, info) { g.fillStyle = '#05081a'; g.fillRect(0, 0, W, H); const v = g.createRadialGradient(CX, 640, 40, CX, 640, 900); v.addColorStop(0, 'rgba(45,65,140,.6)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(0, 0, W, H); rain(g, t, 0.5);
-      const mx = CX - 170, my = 400, mw = 340, mh = 470; mirror(g, mx, my, mw, mh, () => { other(g, CX, my + 420, 0.9, { smile: t > 1.1 }); });
+      const mx = CX - 170, my = 400, mw = 340, mh = 470; mirror(g, mx, my, mw, mh, () => { wrong(g, CX, my + 230, 1.55, { t, body: false, open: 0.2 + 0.5 * clamp(t / 0.6), tilt: 0.35, seed: 6 }); });
       const drop = ease.out(clamp((t - 0.15) / 0.55)); g.fillStyle = '#e4dccb'; g.beginPath(); g.moveTo(mx - 40, my - 40); g.lineTo(mx + mw + 40, my - 40); g.lineTo(mx + mw + 50, my - 40 + (mh + 110) * drop); g.quadraticCurveTo(CX, my - 10 + (mh + 60) * drop, mx - 50, my - 40 + (mh + 110) * drop); g.fill();
       if (t > 0.9) { const bl = (t % 2.2) > 2.0; for (const x of [-34, 34]) { g.save(); g.shadowColor = '#fff'; g.shadowBlur = 20; circ(g, CX + x, my + 200, bl ? 2 : 11, '#ffffff'); g.restore(); } }
       if (t > 1.2) { const k = pop(t - 1.2, 0.35); g.save(); g.translate(CX, 1040); g.scale(k, k); g.font = `900 80px "${FONTS.ui}"`; const vw = g.measureText('VOTA').width; rr(g, -vw / 2 - 22, -54, vw + 44, 104, 16, '#fff'); text(g, 'VOTA', 0, 0, { size: 80, font: FONTS.ui, weight: 900, color: '#05081a' }); text(g, 'EN LOS COMENTARIOS', 0, 98, { size: 56, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); }
@@ -244,7 +258,7 @@ const SC = {
         rr(g, -318, -32, 64, 64, 14, col); text(g, L1, -286, 2, { size: 44, font: FONTS.ui, weight: 900, color: '#fff' }); text(g, L2, 30, 2, { size: 33, font: FONTS.ui, weight: 900, color: '#fff' }); g.restore(); };
       chip(1240, '#e5323b', 'A', 'SALES A TAPARLE LOS OJOS', 1.7); chip(1336, '#2d6cf0', 'B', 'TE QUEDAS ENCERRADO', 1.95);
       if (t > 2.4) text(g, 'Sígueme para no perderte la parte 2', CX, 1440, { size: 31, font: FONTS.ui, weight: 800, color: 'rgba(255,255,255,.78)', alpha: clamp((t - 2.5) / 0.3) });
-      vig(g, 0.5); grain(g, t); Z.partChip(g, 1); Z.watermark(g);
+      vig(g, 0.5); filmGrain(g, t); Z.partChip(g, 1); Z.watermark(g);
       const end = info.shot.end - info.shot.start; if (t > end - 0.4) { g.fillStyle = `rgba(0,0,0,${clamp((t - end + 0.4) / 0.4)})`; g.fillRect(0, 0, W, H); } } },
 };
 for (const shot of E.shots) { const def = SC[shot.params?.scene]; if (def) registerShot(shot.id, { kind: '2d', ...def }); }
