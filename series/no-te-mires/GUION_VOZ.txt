@@ -1,3 +1,70 @@
+NO TE MIRES — GUION DE VOZ · PARTE 2 «LA TERCERA REGLA» (ganó la B: te quedaste encerrado sin mirar)
+Archivo Oscuro · historia interactiva en 4 partes (formato: reglas + reloj + dilema A/B)
+
+CÓMO GRABAR
+- ElevenLabs → Text to Speech → la MISMA voz y ajustes que usaste en la Parte 1. Modelo Eleven Multilingual v2.
+- Un solo MP3 (2_p2). Pega SOLO lo que está entre ▼ PEGAR y ▲ FIN.
+- Las frases entre «comillas» (don Ernesto y la alerta) léelas con tu misma voz: yo las filtro
+  (detrás de la puerta / alerta del celular), igual que en la Parte 1.
+- NO digas «Ganó la B»: eso va escrito en pantalla.
+
+▼ PEGAR
+Don Ernesto entró al espejo a las cuatro y cincuenta y dos. A las cuatro y cincuenta y tres… tocó mi puerta.
+
+No salí. No miré. Me quedé con la espalda contra la puerta y los ojos cerrados.
+
+Solo oí caer la vela… y el vidrio crujir, como hielo.
+
+Luego, tres golpes suaves.
+
+«Muchacho, ábreme. Ya se fue. Ya pasó».
+
+Es su voz. Así que le pregunto algo que solo él sabría: ¿cómo se llamaba su perrita?
+
+«Canela. Se murió en marzo. Tú me ayudaste a enterrarla».
+
+Es verdad. Todo es verdad.
+
+A las cinco y diez, me llega una segunda alerta:
+
+«Tercera regla: lo que sale del espejo sabe todo lo que sabía el que entró».
+
+Me queda cinco por ciento. Y del otro lado de la puerta, don Ernesto se ríe bajito.
+
+«También sé cosas de ti, muchacho. Sé que no tapaste el espejo del baño».
+
+No lo tapé. Se me olvidó.
+
+Y desde el baño, alguien golpea el vidrio. Por dentro.
+
+Tres por ciento. Cuando el celular se apague, su pantalla negra también va a ser un espejo.
+
+«Ábreme», dice don Ernesto. «Yo sé cómo llegar vivo hasta que amanezca».
+
+¿Entro al baño a ciegas a tapar el espejo… o le abro la puerta a don Ernesto?
+
+Vota en los comentarios para la siguiente parte.
+▲ FIN
+
+LO QUE PONGO YO (gratis)
+- Etiqueta en pantalla «GANÓ LA B» ≤1,5 s al inicio (no hablada).
+- Reloj: 04:52 → 04:53 (golpe) → 05:10 (alerta) → 05:14. Chip «● PARTE 2».
+- Reglas fijas en pantalla: 1 nada que refleje · 2 no abras aunque la voz sea la tuya · 3 (nueva, aparece con golpe braam).
+- Batería 5 % → 3 %, parpadeando en rojo. La pantalla negra del celular como amenaza (reflejo asomando al final).
+- Recuerdo de Canela: foto vieja cálida (único color cálido junto a la vela caída).
+- Susto real: golpe en el espejo del baño DESPUÉS de «por dentro» (nunca encima de la palabra), con el reflejo «tu cara, pero mal» en destello.
+- Voz de don Ernesto filtrada detrás de la puerta; risa baja con eco.
+- Final: botones A/B estilo videojuego + «Vota en los comentarios».
+
+COMENTARIO FIJADO
+🅰️ Entras al baño a ciegas / 🅱️ Le abres a don Ernesto
+
+SEMILLA PARA LA PARTE 3
+- Canela no se murió en marzo: don Ernesto nunca tuvo perrita. (La alerta 3 era verdad a medias: sabe lo que TÚ sabes.)
+
+##################################################################
+PARTE 1 — YA GRABADA Y SUBIDA (archivo)
+##################################################################
 NO TE MIRES — GUION DE VOZ · PARTE 1
 Archivo Oscuro · historia interactiva en 4 partes (formato: reglas + reloj + dilema A/B)
 

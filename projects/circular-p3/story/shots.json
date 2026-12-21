@@ -1,0 +1,126 @@
+{
+ "title": "LA CIRCULAR · Parte 3",
+ "duration": 76.67,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "chat"
+   },
+   "end": 5.939
+  },
+  {
+   "id": "s02",
+   "start": 5.939,
+   "params": {
+    "scene": "dormida"
+   },
+   "end": 10.448
+  },
+  {
+   "id": "s03",
+   "start": 10.448,
+   "params": {
+    "scene": "abrir"
+   },
+   "end": 11.697
+  },
+  {
+   "id": "s04",
+   "start": 11.697,
+   "params": {
+    "scene": "boletos"
+   },
+   "end": 20.925
+  },
+  {
+   "id": "s05",
+   "start": 20.925,
+   "params": {
+    "scene": "nueva"
+   },
+   "end": 27.721
+  },
+  {
+   "id": "s06",
+   "start": 27.721,
+   "params": {
+    "scene": "frente"
+   },
+   "end": 29.521
+  },
+  {
+   "id": "s07",
+   "start": 29.521,
+   "params": {
+    "scene": "ojos"
+   },
+   "end": 36.365
+  },
+  {
+   "id": "s08",
+   "start": 36.365,
+   "params": {
+    "scene": "galeria"
+   },
+   "end": 39.921
+  },
+  {
+   "id": "s09",
+   "start": 39.921,
+   "params": {
+    "scene": "apagon"
+   },
+   "end": 42.379
+  },
+  {
+   "id": "s10",
+   "start": 42.379,
+   "params": {
+    "scene": "revisor"
+   },
+   "end": 44.778
+  },
+  {
+   "id": "s11",
+   "start": 44.778,
+   "params": {
+    "scene": "yo"
+   },
+   "end": 49.396
+  },
+  {
+   "id": "s12",
+   "start": 49.396,
+   "params": {
+    "scene": "muneca"
+   },
+   "end": 57.512
+  },
+  {
+   "id": "s13",
+   "start": 57.512,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 66.504
+  },
+  {
+   "id": "s14",
+   "start": 66.504,
+   "params": {
+    "scene": "teaser"
+   },
+   "end": 71.931
+  },
+  {
+   "id": "s15",
+   "start": 71.931,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 76.67
+  }
+ ]
+}
