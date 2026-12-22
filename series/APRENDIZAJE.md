@@ -22,6 +22,7 @@ siguiente video salga mejor que el anterior. Regla: si el usuario corrige algo, 
 
 ## 2. Datos propios del canal
 - IG/TikTok: la Parte 1 tiene 5–7× más vistas que la P3. YouTube: la P4 de 90 s cayó a 27,6 % visto → duración 60–75 s.
+- 22/12 · YSTT Short «¿Y si ganaban los nazis?» (estilo globo realista + fotos de archivo + textos centrados, 1:26): 1,3 mil vistas en 14 h, **65,9 % de reproducción promedio**, 2.º de los últimos 10. → Este estilo SE QUEDA para YSTT. Los comentarios debaten el «qué pasaría en otros países» (Italia, España): buena semilla para el siguiente.
 - Lo que más funciona en la referencia: gancho imposible en la 1.ª frase, reglas numeradas en pantalla, dilema A/B tipo videojuego.
 
 ## 3. Método aprendido (tutorial «canal de 300 M de vistas en 2 meses», youtu.be/TNT-9x8NCY0)
