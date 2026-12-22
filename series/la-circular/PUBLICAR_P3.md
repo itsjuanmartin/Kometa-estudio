@@ -1,6 +1,6 @@
 # LA CIRCULAR · Parte 3 «El carrito» (ganó la B) — texto para publicar
 
-Video: `entregas/LA_CIRCULAR_P3.mp4` (1080×1920, 76,7 s).
+Video: `entregas/LA_CIRCULAR_P3.mp4` (1080×1920, 76,7 s). Portada: `entregas/LA_CIRCULAR_P3_portada.png`.
 
 ## INSTAGRAM REELS / TIKTOK
 Abriste el carrito de doña Amparo… y estaba lleno de boletos con TUS fotos 😨
