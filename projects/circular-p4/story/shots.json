@@ -1,0 +1,118 @@
+{
+ "title": "LA CIRCULAR · Parte 4",
+ "duration": 79.53,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "mano"
+   },
+   "end": 7.819
+  },
+  {
+   "id": "s02",
+   "start": 7.819,
+   "params": {
+    "scene": "luz"
+   },
+   "end": 10.672
+  },
+  {
+   "id": "s03",
+   "start": 10.672,
+   "params": {
+    "scene": "senala"
+   },
+   "end": 16.845
+  },
+  {
+   "id": "s04",
+   "start": 16.845,
+   "params": {
+    "scene": "vagones"
+   },
+   "end": 20.056
+  },
+  {
+   "id": "s05",
+   "start": 20.056,
+   "params": {
+    "scene": "celus"
+   },
+   "end": 24.073
+  },
+  {
+   "id": "s06",
+   "start": 24.073,
+   "params": {
+    "scene": "ventana"
+   },
+   "end": 28.867
+  },
+  {
+   "id": "s07",
+   "start": 28.867,
+   "params": {
+    "scene": "cabina"
+   },
+   "end": 34.066
+  },
+  {
+   "id": "s08",
+   "start": 34.066,
+   "params": {
+    "scene": "altavoz"
+   },
+   "end": 44.252
+  },
+  {
+   "id": "s09",
+   "start": 44.252,
+   "params": {
+    "scene": "radio"
+   },
+   "end": 48.597
+  },
+  {
+   "id": "s10",
+   "start": 48.597,
+   "params": {
+    "scene": "mama"
+   },
+   "end": 58.75
+  },
+  {
+   "id": "s11",
+   "start": 58.75,
+   "params": {
+    "scene": "panel"
+   },
+   "end": 63.127
+  },
+  {
+   "id": "s12",
+   "start": 63.127,
+   "params": {
+    "scene": "dilema"
+   },
+   "end": 70.962
+  },
+  {
+   "id": "s13",
+   "start": 70.962,
+   "params": {
+    "scene": "teaser"
+   },
+   "end": 74.788
+  },
+  {
+   "id": "s14",
+   "start": 74.788,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 79.53
+  }
+ ]
+}
