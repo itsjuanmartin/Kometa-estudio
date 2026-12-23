@@ -1,0 +1,70 @@
+LA LLORONA — GUION DE VOZ · PARTE 1 «LAS REGLAS DE LA ABUELA»
+Archivo Oscuro · historia interactiva por partes (formato: reglas + reloj + celular + dilema A/B)
+Leyenda popular (dominio público). Personajes, reglas y giros: propios del canal.
+
+CÓMO GRABAR
+- ElevenLabs → Text to Speech → la voz de narrador que prefieras para esta serie
+  (sugerencia: la misma de La Circular, ya funciona). Modelo Eleven Multilingual v2.
+- Un solo MP3 (1_p1). Pega SOLO lo que está entre ▼ PEGAR y ▲ FIN.
+- Las frases entre «comillas» de la abuela y de tu hermanito léelas tú con tu voz normal.
+- La VOZ DE LA LLORONA («¿Dónde están mis hijos?» y el «¡Aaay, mis hijos!») NO la grabes: la hago yo aparte.
+
+▼ PEGAR
+El monitor de bebé de tu hermanito empezó a llorar… pero tu hermanito está dormido en tus brazos.
+
+Son las once y cincuenta y ocho. Lo estás cuidando en la casa de tu abuela, la que está junto al canal.
+
+Antes de irse al velorio, tu abuela te dejó tres reglas escritas en una servilleta.
+
+Primera: si oyes el llanto lejos, está cerca. Si lo oyes cerca, está lejos.
+
+Segunda: esconde los zapatos de los niños. Ella los cuenta.
+
+Tercera: si dice el nombre del niño, tápale los oídos.
+
+Por el monitor se oye agua. Como si alguien caminara dentro del canal.
+
+Y luego, pegada al micrófono, una mujer susurra:
+
+Ahora el llanto viene de afuera. Lejos. Del otro lado del canal.
+
+Lejos. Está cerca.
+
+Cuentas los zapatos de la entrada: los tuyos, los de tu hermanito… y un tercer par. Chiquito. Empapado.
+
+Tú no tienes otro hermano.
+
+Te vibra el celular. Es tu abuela: «¿Ya escondiste los zapatos? No se va hasta contar a todos los niños de la casa».
+
+Tu hermanito abre los ojos, mira hacia la ventana y sonríe: «Mamá».
+
+Pero tu mamá está trabajando en otra ciudad.
+
+Y desde la ventana, una voz de mujer dice su nombre.
+
+¿Qué haces? Opción A: avientas los zapatos mojados al canal. Opción B: le tapas los oídos y lo escondes en el ropero.
+
+Vota en los comentarios para la siguiente parte.
+▲ FIN
+
+VOCES QUE HAGO YO (ElevenLabs, voz de mujer, llorosa, con eco de agua)
+- Tras «una mujer susurra:» → ¿Dónde están mis hijos?
+- Tras «Del otro lado del canal.» → ¡Aaay, mis hijos! (lejana, larga)
+- Tras «dice su nombre.» → Matías… (susurro, se oye al revés en el último fotograma)
+
+LO QUE PONGO YO (gratis)
+- Reloj: 23:58 → 23:59 → 00:00 justo en el dilema. Chip «● PARTE 1».
+- La servilleta con las 3 reglas escritas a mano; cada regla se queda pegada en pantalla al decirla.
+- Monitor de bebé con barras de sonido que se mueven solas (luz verde → roja).
+- Contador de zapatos: 1, 2… 3 (golpe 808 + charco que se extiende).
+- WhatsApp de la abuela (batería baja, «en línea»).
+- Detalle escondido (para «¿lo has visto?» en la P2): en el segundo 4, en la ventana, una mujer de blanco con el pelo mojado; solo dura 0,5 s.
+- La Llorona se ve SOLO en destellos («la cara, pero mal»: velo mojado, boca demasiado abierta). Un susto real con golpe, DESPUÉS de «su nombre».
+- Final: botones A/B estilo videojuego + «Vota en los comentarios».
+
+COMENTARIO FIJADO
+🅰️ Avientas los zapatos al canal / 🅱️ Lo escondes en el ropero
+
+SEMILLAS PARA LAS SIGUIENTES PARTES
+- El velorio al que fue la abuela es el de un niño que nadie del pueblo conoce.
+- El tercer par de zapatos tiene bordado un nombre: el tuyo.
