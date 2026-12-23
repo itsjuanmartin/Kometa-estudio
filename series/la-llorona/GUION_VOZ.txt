@@ -1,14 +1,24 @@
-LA LLORONA — GUION DE VOZ · PARTE 1 «LAS REGLAS DE LA ABUELA»
-Archivo Oscuro · historia interactiva por partes (formato: reglas + reloj + celular + dilema A/B)
-Leyenda popular (dominio público). Personajes, reglas y giros: propios del canal.
+LA LLORONA — GUION COMPLETO DE VOZ DEL NARRADOR (5 partes + final alternativo para YouTube)
+Archivo Oscuro · leyenda popular (dominio público); historia, reglas, personajes y giros propios del canal.
+Grabas TODO de una vez y me lo mandas. Con esto armo las 5 partes y el video largo de YouTube.
 
-CÓMO GRABAR
-- ElevenLabs → Text to Speech → la voz de narrador que prefieras para esta serie
-  (sugerencia: la misma de La Circular, ya funciona). Modelo Eleven Multilingual v2.
-- Un solo MP3 (1_p1). Pega SOLO lo que está entre ▼ PEGAR y ▲ FIN.
-- Las frases entre «comillas» de la abuela y de tu hermanito léelas tú con tu voz normal.
-- La VOZ DE LA LLORONA («¿Dónde están mis hijos?» y el «¡Aaay, mis hijos!») NO la grabes: la hago yo aparte.
+CÓMO GRABARLO EN ELEVENLABS
+- La MISMA voz de narrador de La Circular (Edoardo) → así ya tengo las frases del canal grabadas.
+  (Si prefieres otra voz para esta serie, graba también el bloque 0_canal del final.)
+- Multilingual v2 · Stability 40 · Similarity 75 · Style 20 · Speed 1.05
+- 6 MP3, uno por bloque. Copia SOLO el texto que hay entre ▼ PEGAR y ▲ FIN.
+    1_p1 · 2_p2 · 3_p3 · 4_p4 · 5_p5 · 6_youtube
+- Partes 2 a 5: las DOS primeras frases son las dos versiones del voto (primero la A, luego la B).
+  Se graban seguidas tal cual; yo uso la que gane y la otra va al video largo.
+- Los mensajes de WhatsApp entre «comillas» los lees tú. Las VOCES de personajes
+  (la Llorona, la abuela cuando habla en persona o en audio, y Matías) NO: esas las hago yo
+  con ElevenLabs. En el texto quedan como una frase que termina en dos puntos.
+- Si una frase te sale rara, vuelve a generar solo ese bloque.
+- Costo aproximado: ~6.300 caracteres (≈ 6.300 créditos con Multilingual v2). Te sobran.
 
+##################################################################
+1_p1 — PARTE 1 «LAS REGLAS DE LA ABUELA»
+##################################################################
 ▼ PEGAR
 El monitor de bebé de tu hermanito empezó a llorar… pero tu hermanito está dormido en tus brazos.
 
@@ -36,7 +46,7 @@ Tú no tienes otro hermano.
 
 Te vibra el celular. Es tu abuela: «¿Ya escondiste los zapatos? No se va hasta contar a todos los niños de la casa».
 
-Tu hermanito abre los ojos, mira hacia la ventana y sonríe: «Mamá».
+Matías abre los ojos, mira hacia la ventana y sonríe:
 
 Pero tu mamá está trabajando en otra ciudad.
 
@@ -47,24 +57,189 @@ Y desde la ventana, una voz de mujer dice su nombre.
 Vota en los comentarios para la siguiente parte.
 ▲ FIN
 
-VOCES QUE HAGO YO (ElevenLabs, voz de mujer, llorosa, con eco de agua)
-- Tras «una mujer susurra:» → ¿Dónde están mis hijos?
-- Tras «Del otro lado del canal.» → ¡Aaay, mis hijos! (lejana, larga)
-- Tras «dice su nombre.» → Matías… (susurro, se oye al revés en el último fotograma)
+##################################################################
+2_p2 — PARTE 2 «EL TERCER PAR»
+##################################################################
+▼ PEGAR
+Aventaste los zapatos mojados al canal. No se hundieron. Flotaron contra la corriente… de regreso a tu puerta.
 
-LO QUE PONGO YO (gratis)
-- Reloj: 23:58 → 23:59 → 00:00 justo en el dilema. Chip «● PARTE 1».
-- La servilleta con las 3 reglas escritas a mano; cada regla se queda pegada en pantalla al decirla.
-- Monitor de bebé con barras de sonido que se mueven solas (luz verde → roja).
-- Contador de zapatos: 1, 2… 3 (golpe 808 + charco que se extiende).
-- WhatsApp de la abuela (batería baja, «en línea»).
-- Detalle escondido (para «¿lo has visto?» en la P2): en el segundo 4, en la ventana, una mujer de blanco con el pelo mojado; solo dura 0,5 s.
-- La Llorona se ve SOLO en destellos («la cara, pero mal»: velo mojado, boca demasiado abierta). Un susto real con golpe, DESPUÉS de «su nombre».
-- Final: botones A/B estilo videojuego + «Vota en los comentarios».
+Escondiste a Matías en el ropero y le tapaste los oídos. Desde adentro, te dijo muy bajito que ahí ya había alguien.
 
-COMENTARIO FIJADO
-🅰️ Avientas los zapatos al canal / 🅱️ Lo escondes en el ropero
+Se va la luz. Solo queda el foquito verde del monitor… y el llanto, ahora dentro de la casa. Muy cerca.
 
-SEMILLAS PARA LAS SIGUIENTES PARTES
-- El velorio al que fue la abuela es el de un niño que nadie del pueblo conoce.
-- El tercer par de zapatos tiene bordado un nombre: el tuyo.
+Cerca. Está lejos. Respiras.
+
+Con la linterna del celular alumbras la entrada. Los zapatos mojados están ahí otra vez. Alineados. Como si alguien los hubiera acomodado.
+
+Adentro de uno hay un nombre bordado con hilo rojo. Es el tuyo.
+
+Debajo de la puerta empieza a entrar agua. Despacio. Sin hacer ruido.
+
+Te escribe tu abuela: «No toques esos zapatos. Hace once años te los quité de los pies, en la orilla del canal».
+
+Hace once años, tú tenías cuatro. La edad de Matías.
+
+El monitor deja de llorar. Ahora cuenta. Una voz de mujer, muy despacio:
+
+Y en el ropero, algo rasca la puerta por dentro.
+
+¿Qué haces? Opción A: llamas a tu abuela para que te diga la verdad. Opción B: sigues el rastro de agua hasta el patio.
+
+En la parte tres vas a saber por qué el velorio de esta noche es de un niño que nadie del pueblo conoce.
+
+Vota en los comentarios para la siguiente parte.
+▲ FIN
+
+##################################################################
+3_p3 — PARTE 3 «EL VELORIO»
+##################################################################
+▼ PEGAR
+Llamaste a tu abuela. Contestó por videollamada desde el velorio… y detrás de ella, el ataúd chiquito estaba abierto. Y vacío.
+
+Seguiste el rastro de agua hasta el patio. No iba hacia el canal. Venía del canal… y entraba por la ventana del cuarto de Matías.
+
+Tu abuela te manda un audio. Está llorando:
+
+Corres al ropero. La puerta está abierta. Matías ya no está.
+
+Y lo oyes en dos lugares al mismo tiempo: llorando debajo de su cama… y riéndose a lo lejos, en la orilla del canal.
+
+Primera regla: si lo oyes lejos, está cerca. Si lo oyes cerca, está lejos.
+
+Pero esta vez no sabes de quién es cada voz.
+
+Son las doce y trece. Te escribe tu abuela: «Ya voy para allá. No dejes que diga su nombre».
+
+Desde el canal, una mujer grita:
+
+Y la risa de tu hermanito se apaga de golpe.
+
+¿Qué haces? Opción A: buscas debajo de la cama, donde lo oyes cerca. Opción B: corres al canal, donde lo oyes lejos.
+
+En la parte cuatro, por fin vas a ver su cara.
+
+Vota en los comentarios para la siguiente parte.
+▲ FIN
+
+##################################################################
+4_p4 — PARTE 4 «EL CANAL»
+##################################################################
+▼ PEGAR
+Buscaste debajo de la cama. Solo estaba su pijama, empapada… y un camino de huellas chiquitas hacia la puerta del patio.
+
+Corriste al canal. En la orilla, las huellas de tu hermanito entraban al agua… y no salían.
+
+El canal está quieto. Demasiado quieto. Y en medio, con el agua a la cintura, hay una mujer de blanco.
+
+Tiene el velo pegado a la cara. Y de la mano, con el agua hasta las rodillas… lleva a Matías.
+
+Él no llora. Está tranquilo. Como dormido de pie.
+
+Ella levanta la otra mano. Trae tus zapatos. Los del nombre bordado.
+
+Y por primera vez, deja de llorar. Te los ofrece.
+
+Entiendes el trato: un niño por otro. Tú por él.
+
+Detrás de ti llega tu abuela, corriendo, con las velas del velorio todavía prendidas. Te grita:
+
+La mujer se inclina sobre tu hermanito… y empieza a decir su nombre.
+
+Con cada letra, él da un paso más hacia lo hondo.
+
+¿Qué haces? Opción A: te pones los zapatos, para que suelte a tu hermanito. Opción B: te metes al agua y le tapas los oídos, como dice la tercera regla.
+
+La parte cinco es el final… y alguien de tu familia se va a quedar en el canal para siempre.
+
+Vota en los comentarios para la siguiente parte.
+▲ FIN
+
+##################################################################
+5_p5 — PARTE 5 «EL ÚLTIMO VELORIO» · FINAL
+##################################################################
+▼ PEGAR
+Te pusiste los zapatos. Estaban helados… y te quedaron perfectos, como si hubieras crecido adentro de ellos. Ella soltó a tu hermanito.
+
+Te metiste al agua y le tapaste los oídos. Su nombre se quedó a la mitad… y ella dejó de mirarlo a él. Ahora te miraba a ti.
+
+Su mano te agarra la muñeca. Está fría como el fondo del canal. Y empieza a jalarte.
+
+El agua te llega al pecho. Al cuello.
+
+Entonces tu abuela se mete al canal. Despacio. Con una vela en la mano:
+
+La mujer de blanco te suelta. Mira a tu abuela… y por primera vez no se oye un llanto. Se oye un suspiro.
+
+Tu abuela te da la vela y te dice al oído:
+
+Las dos se hunden despacio. Sin hacer ruido. La vela no se apaga.
+
+Al día siguiente, el pueblo hace otro velorio. Esta vez el ataúd no lleva un muñeco. Lleva la foto de tu abuela.
+
+Esa noche, en casa de tu mamá, lejos de cualquier canal, Matías duerme tranquilo.
+
+A las once y cincuenta y ocho, el monitor de bebé se prende solo.
+
+No llora. Es la voz de una señora mayor, muy cansada, que pregunta despacio:
+
+Este es el final. ¿Te lo esperabas? Cuéntame en los comentarios qué habrías hecho tú.
+▲ FIN
+
+##################################################################
+6_youtube — SOLO PARA EL VIDEO LARGO (final alternativo)
+##################################################################
+▼ PEGAR
+Si tu abuela no se hubiera metido al agua… ella te habría jalado hasta el fondo. Y tus zapatos, por fin, se habrían quedado con su dueño.
+
+Once años después, Matías cuidaría a su propio hijo, en una casa junto a un canal.
+
+A las once y cincuenta y ocho, el monitor de bebé empezaría a llorar.
+
+Y por el micrófono, una voz que él conoce muy bien susurraría: «¿Dónde está mi hermanito?».
+
+Si algún día cuidas a un niño cerca del agua… y el monitor llora solo… no preguntes quién es.
+
+Podría ser alguien de tu familia.
+▲ FIN
+
+##################################################################
+0_canal — SOLO SI USAS UNA VOZ DISTINTA A LA DE LA CIRCULAR
+##################################################################
+▼ PEGAR
+Ganó la A.
+
+Ganó la B.
+
+Vota en los comentarios para la siguiente parte.
+
+Esta es la historia completa. Sin cortes. Y al final… lo que pasaba si elegías lo contrario. Ponte audífonos.
+
+¿Y si hubieras elegido distinto? Esto es lo que habría pasado.
+
+Si llegaste hasta aquí, suscríbete y activa la campanita. Cada semana abrimos un archivo nuevo.
+▲ FIN
+
+##################################################################
+VOCES DE PERSONAJES — NO las grabes (las hago yo con ElevenLabs)
+##################################################################
+LA LLORONA (mujer, llorosa, eco de agua; nunca grita salvo donde se indica)
+  P1, tras «una mujer susurra:» → ¿Dónde están mis hijos?
+  P1, tras «Del otro lado del canal.» (de fondo) → ¡Aaay, mis hijos!
+  P1, tras «dice su nombre.» → Matías…
+  P2, tras «muy despacio:» → Uno… dos…
+  P3, tras «una mujer grita:» → ¡Matías!
+  P4, tras «empieza a decir su nombre.» → Ma… tí…
+LA ABUELA (señora mayor, voz quebrada, de pueblo)
+  P3, audio tras «Está llorando:» → Cada año el pueblo le vela a un muñeco vestido de niño, para que ella crea que encontró a uno de los suyos. Hace once años no lo hicimos… y vino por ti. Tu abuelo te sacó del agua. Pero ella se quedó con tus zapatos.
+  P4, tras «Te grita:» → ¡No te los pongas! ¡Tápale los oídos!
+  P5, tras «Con una vela en la mano:» → Hace once años te quité a mi nieto. Esta vez me llevas a mí.
+  P5, tras «te dice al oído:» → Cuida a tu hermano. Y nunca vivan junto al agua.
+  P5, tras «pregunta despacio:» (por el monitor, filtro de radio) → ¿Dónde están mis nietos?
+MATÍAS (niño de 4 años)
+  P1, tras «sonríe:» → Mamá.
+
+COMENTARIOS FIJADOS
+  P1: 🅰️ Avientas los zapatos al canal / 🅱️ Lo escondes en el ropero
+  P2: 🅰️ Llamas a tu abuela / 🅱️ Sigues el rastro de agua
+  P3: 🅰️ Buscas debajo de la cama / 🅱️ Corres al canal
+  P4: 🅰️ Te pones los zapatos / 🅱️ Le tapas los oídos
