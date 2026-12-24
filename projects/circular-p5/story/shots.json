@@ -1,0 +1,94 @@
+{
+ "title": "LA CIRCULAR · Parte 5",
+ "duration": 79.0,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "params": {
+    "scene": "freno"
+   },
+   "end": 7.426
+  },
+  {
+   "id": "s02",
+   "start": 7.426,
+   "params": {
+    "scene": "amparo"
+   },
+   "end": 10.294
+  },
+  {
+   "id": "s03",
+   "start": 10.294,
+   "params": {
+    "scene": "estacion"
+   },
+   "end": 18.689
+  },
+  {
+   "id": "s04",
+   "start": 18.689,
+   "params": {
+    "scene": "revisor"
+   },
+   "end": 24.842
+  },
+  {
+   "id": "s05",
+   "start": 24.842,
+   "params": {
+    "scene": "boleto"
+   },
+   "end": 31.096
+  },
+  {
+   "id": "s06",
+   "start": 31.096,
+   "params": {
+    "scene": "bajas"
+   },
+   "end": 40.449
+  },
+  {
+   "id": "s07",
+   "start": 40.449,
+   "params": {
+    "scene": "casa"
+   },
+   "end": 49.234
+  },
+  {
+   "id": "s08",
+   "start": 49.234,
+   "params": {
+    "scene": "fotos"
+   },
+   "end": 55.8
+  },
+  {
+   "id": "s09",
+   "start": 55.8,
+   "params": {
+    "scene": "ultima"
+   },
+   "end": 62.385
+  },
+  {
+   "id": "s10",
+   "start": 62.385,
+   "params": {
+    "scene": "mensaje"
+   },
+   "end": 66.83
+  },
+  {
+   "id": "s11",
+   "start": 66.83,
+   "params": {
+    "scene": "outro"
+   },
+   "end": 79.0
+  }
+ ]
+}
