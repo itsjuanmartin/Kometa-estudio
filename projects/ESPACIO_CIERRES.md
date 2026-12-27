@@ -15,3 +15,6 @@ Todos los videos terminan con una llamada a seguir (texto en pantalla, unos 2,4 
 - Explicar con gráficas dentro de la escena (comparaciones, contadores), medidor vistoso.
 - Cámara con intención, cortes limpios. Tierra y Luna de los recursos, solo donde encajen.
 - Textos objetivos y concretos: qué es, cuánto mide, qué te pasa. Señalar en la imagen aquello de lo que se habla.
+- Ritmo por etapas: bajar, frenar, resaltar, explicar, seguir. Cada texto unos 4 s, con descanso entre uno y otro.
+- Textos a la izquierda (x 72 a 868) y por encima de y=1520: a la derecha y abajo van los botones de Instagram y TikTok.
+- Todo lo que se nombra se resalta: contorno, etiqueta, escáner o foco.
