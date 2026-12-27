@@ -38,7 +38,7 @@ def over(im,f):
     if TIERRA and 3.5<=t<5.8:   # 21 Tierras, a la misma escala, de borde a borde
         n=min(21,int((t-3.5)/.055)+1); fa=min(1,(5.8-t)/.18); e=TIERRA.copy(); e.putalpha(e.getchannel('A').point(lambda v:int(v*fa)))
         for i in range(n): im.alpha_composite(e,(20+int(i*49.6),1300))
-    text(im,70,400 if t<13 else 240,'Recreación 3D con datos reales',F(NUN,26),(215,215,215),'ls',.9)
+    if not SAT<=f<516: text(im,70,400 if t<13 else 240,'Recreación 3D con datos reales',F(NUN,26),(215,215,215),'ls',.9)
     for a,b,L,y in CAP:
         if a<=t<b:
             al=min(1,(t-a)/.18+(.99 if a==0 else .15),(b-t)/.18)
