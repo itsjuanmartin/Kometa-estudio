@@ -1027,7 +1027,7 @@ function viewCont(){
   let all=S.posts.slice().sort((a,b)=>(b.madeAt||'').localeCompare(a.madeAt||'')||chO(a.ch)-chO(b.ch)||a.order-b.order);
   if(f.ch!=='all') all=all.filter(p=>p.ch===f.ch);
   const done=p=>pfs(p).every(pl=>p.st?.[pl]==='subido');
-  const secs=[['nuevo','🆕','Recién hecho',all.filter(recent)],['porsubir','⏳','Por subir',all.filter(p=>!done(p))],['subido','✅','Subido',all.filter(done)],
+  const secs=[['nuevo','🆕','Recién hecho',all.filter(recent)],['porsubir','⏳','Por subir',all.filter(p=>!done(p))],['subido','✅','Subido',all.filter(done)],['archivado','🗄️','Archivado',(S.archived||[]).slice().sort((a,b)=>(a.ep||'').localeCompare(b.ep||'')||a.order-b.order)],
     ['largo','▶️','Vídeos largos',all.filter(p=>p.kind==='largo')],['short','📱','Shorts / Reels',all.filter(p=>p.kind==='short')]];
   secs[0][3].sort((a,b)=>madeMs(b)-madeMs(a));
   const chBtns=S.channels.filter(c=>c.status==='activo').sort((a,b)=>a.order-b.order).map(c=>btn('ch',c.id,esc(c.name))).join('');
@@ -1682,7 +1682,8 @@ async function saveCaps(){
 
 /* ---- canal en foco ---- */
 let FOCUS=(()=>{try{return localStorage.getItem('focus')||'ytt'}catch(e){return 'ytt'}})();
-function withFocus(fn){if(FOCUS==='all')return fn();const keep={};for(const k of ['posts','stats','voices','ideas','drafts','live','usage']){if(!Array.isArray(S[k]))continue;keep[k]=S[k];S[k]=S[k].filter(x=>!x.ch||x.ch===FOCUS||x.ch==='all')}keep.channels=S.channels;S.channels=S.channels.filter(c=>c.id===FOCUS||c.status!=='activo');try{return fn()}finally{Object.assign(S,keep)}}
+function withFocus(fn){const keepP=S.posts;S.archived=keepP.filter(p=>p.archived&&(FOCUS==='all'||p.ch===FOCUS));S.posts=keepP.filter(p=>!p.archived);try{return withFocus0(fn)}finally{S.posts=keepP}}
+function withFocus0(fn){if(FOCUS==='all')return fn();const keep={};for(const k of ['posts','stats','voices','ideas','drafts','live','usage']){if(!Array.isArray(S[k]))continue;keep[k]=S[k];S[k]=S[k].filter(x=>!x.ch||x.ch===FOCUS||x.ch==='all')}keep.channels=S.channels;S.channels=S.channels.filter(c=>c.id===FOCUS||c.status!=='activo');try{return fn()}finally{Object.assign(S,keep)}}
 function syncFocus(){const el=document.getElementById('focus');if(!el)return;const act=S.channels.filter(c=>c.status==='activo').sort((a,b)=>a.order-b.order);if(FOCUS!=='all'&&!act.some(c=>c.id===FOCUS)&&act.length)FOCUS=act[0].id;el.innerHTML=act.map(c=>`<option value="${esc(c.id)}" ${FOCUS===c.id?'selected':''}>🎯 ${esc(c.name)}</option>`).join('')+`<option value="all" ${FOCUS==='all'?'selected':''}>Todos los canales</option>`}
 document.addEventListener('change',e=>{if(e.target.id!=='focus')return;FOCUS=e.target.value;try{localStorage.setItem('focus',FOCUS)}catch(err){}if(S.filter)S.filter.ch='all';render();scrollTo(0,0)});
 /* ---- diálogo propio (confirm() está bloqueado dentro del Home) ---- */
