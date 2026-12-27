@@ -7,6 +7,7 @@ svg,.j,.t{position:absolute}svg{left:0;top:0}.k{font-weight:900;font-stretch:125
 .l{font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.06}
 .b{background:#ff4b2b;color:#fff;font-weight:800;font-stretch:108%;line-height:1.16;letter-spacing:-.01em;position:absolute;box-shadow:0 18px 50px rgba(0,0,0,.55)}`;
 const P={
+avatar:[600,600,`<div style="position:absolute;inset:0;background:#ff4b2b"></div><img class=j src=jup.png style="width:760px;left:-80px;top:235px"><div class="t k" style="left:42px;top:92px;font-size:120px" data-fit=520>KOMETA</div>`],
 vertical:[720,1040,`<img class=j src=jup.png style="width:1120px;left:-150px;top:350px">
 <div class="t k" style="left:44px;top:64px;font-size:142px" data-fit=632>KOMETA</div><div class="t l" style="left:48px;top:206px;font-size:50px">Tu idea,<br>convertida en reel.</div>
 <div class=b style="right:44px;bottom:64px;width:500px;font-size:40px;padding:30px 34px;border-radius:38px 38px 10px 38px">Kometa, hazme un reel sobre…</div>`],
