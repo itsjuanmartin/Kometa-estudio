@@ -15,8 +15,9 @@ CAP=[(0,3.1,[('LOS ANILLOS DE SATURNO',WHT,ANT,104),('PUEDEN DESAPARECER',GOLD,A
 (13.2,14.9,[('Grosor típico:',WHT,NUN,66),('UNOS 10 METROS',GOLD,ANT,138)],1300),
 (15.1,17.1,[('Si midieran como un campo de fútbol,',WHT,NUN,52),('serían más finos',GOLD,NUN,78),('que un pelo',GOLD,NUN,78)],1300),
 (17.3,18.9,[('Por eso, vistos de canto,',WHT,NUN,62),('DESAPARECEN',GOLD,ANT,150)],1300),
-(19.2,21.4,[('Desde la Tierra, pasó',WHT,NUN,70),('en marzo de 2025',GOLD,NUN,70)],1330),
-(21.6,24,[('PRÓXIMA VEZ: 2038',GOLD,ANT,128),('¿Dónde estarás tú?',WHT,NUN,70)],1290)]
+(19.1,20.6,[('Desde la Tierra, pasó',WHT,NUN,70),('en marzo de 2025',GOLD,NUN,70)],1330),
+(20.7,22.1,[('PRÓXIMA VEZ:',WHT,ANT,96),('2038',GOLD,ANT,170)],1290),
+(22.2,24,[('SÍGUEME',GOLD,ANT,150),('antes de que desaparezcan',WHT,NUN,70)],1290)]
 HERE=os.path.dirname(os.path.abspath(__file__))
 TIERRA=Image.open(HERE+'/build/tierra.png').resize((49,49),Image.LANCZOS) if os.path.exists(HERE+'/build/tierra.png') else None
 def text(im,x,y,s,f,c,anchor,al):

@@ -21,8 +21,8 @@ CAP=[(0,3.3,[('SI CAES EN JÚPITER',B,A,124),('¿TOCAS EL SUELO?',G,A,140)],1300
 (45.0,47.8,[('HIDRÓGENO',B,A,112),('CONVERTIDO EN METAL',G,A,112)],1320),
 (48.3,50.8,[('Más caliente que',B,N,70),('la superficie del Sol',G,N,70)],1400),
 (52.0,55.3,[('Ni el núcleo es sólido:',B,N,68),('está difuminado',G,N,82)],1390),
-(56.0,58.0,[('NUNCA HUBO SUELO',G,A,132)],1350),
-(58.1,60,[('¿En qué planeta',B,N,76),('caemos ahora?',G,N,86)],1370)]
+(55.9,57.5,[('NUNCA HUBO SUELO',G,A,132)],1350),
+(57.6,60,[('SÍGUEME',G,A,150),('para ver más allá',B,N,82)],1310)]
 def es(v): return f'{v:,.0f}'.replace(',','.')
 TP=[(-146,153,22.7),(-900,1600,4000),(-20000,8000,2.0e6),(-30000,11000,6e6),(-42000,15000,1.6e7),(-69911,24000,4.5e7)]
 def datos(t):
@@ -45,7 +45,7 @@ def hud(im,t):
     v=round(v,-3) if v>30000 and not up else round(v,-2) if v>3000 and not up else v; lab='ALTURA' if up else 'PROFUNDIDAD'
     rows=[((70,232),lab,F(N,32),G),((70,330),es(v),F(A,96),B),((70+F(A,96).getlength(es(v))+14,330),'km',F(N,42),B)]
     if tc is not None:
-        m='≈ ' if a<-146 else ''; ps=('casi vacío' if p<.02 else f'{p:.1f}'.replace('.',',')+' atm' if p<30 else f'≈ {es(round(p,-3))} atm' if p<1e6 else f'≈ {p/1e6:.0f} millones atm'); tt=round(tc,-2) if abs(tc)>1000 else round(tc)
+        m='~ ' if a<-146 else ''; ps=('casi vacío' if p<.02 else f'{p:.1f}'.replace('.',',')+' atm' if p<30 else f'~ {es(round(p,-3))} atm' if p<1e6 else f'~ {p/1e6:.0f} millones atm'); tt=round(tc,-2) if abs(tc)>1000 else round(tc)
         rows+=[((70,384),f'{m}{es(tt)} °C',F(N,38),B),((70,430),ps,F(N,32),(225,225,225))]
     rows.append(((70,474 if tc is not None else 374),'Recreación 3D' if a>-146 else 'Recreación 3D · según modelos',F(N,24),(205,205,205)))
     # corte del planeta
