@@ -7,3 +7,11 @@ Todos los videos terminan con una llamada a seguir (texto en pantalla, unos 2,4 
 5. SÍGUEME antes de que se acabe el oxígeno
 6. SÍGUEME, aún queda mucho universo
 7. SÍGUEME antes de que desaparezcan — Saturno (anillos)
+
+# Normas del canal (pedidas por el dueño)
+- Nada de «recreación 3D» ni «datos reales» en pantalla. Volar sobre lo lógico.
+- Música con tensión y pulso, nunca de dormir. ASMR realista por encima.
+- Una idea por texto, pocas palabras y tiempo de sobra: se ve y se lee a la vez.
+- Explicar con gráficas dentro de la escena (comparaciones, contadores), medidor vistoso.
+- Cámara con intención, cortes limpios. Tierra y Luna de los recursos, solo donde encajen.
+- Textos objetivos y concretos: qué es, cuánto mide, qué te pasa. Señalar en la imagen aquello de lo que se habla.

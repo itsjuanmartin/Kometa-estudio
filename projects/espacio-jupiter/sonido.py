@@ -85,12 +85,43 @@ for k in range(20):
     a=44.6+q.random()*5.8; n=int(3.2*SR); t=np.arange(n)/SR; f=q.choice([146.8,220,293.7,440,587.3,880,1174.7])*q.uniform(.985,1.015); x=sum(np.sin(2*np.pi*f*m*t+q.random()*6)*np.exp(-t/(1.3/m**.6))*g for m,g in ((1,1),(2.76,.5),(5.4,.25),(8.9,.1)))*(1-np.exp(-t/q.uniform(.02,.5))); put(x,a,.020,q.uniform(-1,1),1.0)
 # --- núcleo: rugido que crece y silencio de golpe a los 55,6
 add(shaped(lambda t,f:(f/160.)**-.6*bell(f,320,2.0)*I(t,[50.4,53,55.3,55.6,55.9],[0,.45,1,.9,0])*(1+.4*slow(33,9)(t)),42),.95,.3)
-# --- cama musical muy baja
-def pad(fr,a,b,g):
-    e=np.interp(T,[a,a+2.5,b-2,b],[0,1,1,0]); 
-    for i,f in enumerate(fr):
-        for d,p in ((-.3,.3),(.27,.7)): add((np.sin(2*np.pi*(f+d)*T+i)+.25*np.sin(4*np.pi*(f+d)*T))[:,None]*e[:,None]*np.array([1-p,p]),g,.5)
-pad([36.7,55,73.4,110],0,12,.018); pad([34.6,51.9,69.3,103.8,123.5],10,37,.012); pad([32.7,49,65.4,77.8],36,55.6,.016); pad([73.4,110,146.8,220,277.2,440],55.6,60,.022)
+# --- música: pulso de tensión a 100 ppm (los cortes caen a compás), en re menor
+BT=.6; MU=np.zeros((N,2)); MW=np.zeros((N,2))
+def pm(x,at,g,pan=0,w=0):
+    i=int(at*SR); x=x[:max(0,N-i)]; y=x[:,None]*np.array([np.cos((pan+1)*np.pi/4),np.sin((pan+1)*np.pi/4)])*1.3*g; MU[i:i+len(x)]+=y; MW[i:i+len(x)]+=y*w
+def nota(f,d,br,dec):   # sinte oscuro: armónicos que se apagan antes cuanto más agudos
+    n=int(d*SR); t=np.arange(n)/SR; o=np.zeros(n)
+    for k in range(1,int(min(24,5000/f))+1): o+=(np.sin(2*np.pi*f*k*t)+.8*np.sin(2*np.pi*f*1.006*k*t+k))/k*np.exp(-t*(dec+k*3.2/br))*np.exp(-k/(5*br))
+    return o*np.minimum(1,t/.004)*np.minimum(1,(d-t)/.02)
+def tambor(f,d,seed,r=.25):
+    n=int(d*SR); t=np.arange(n)/SR; q=np.random.default_rng(seed).normal(size=n); q=sosfilt(butter(2,[180,1400],'band',fs=SR,output='sos'),q); return np.sin(2*np.pi*(f*t+f*.05*(1-np.exp(-t/.03))))*np.exp(-t/(d*.24))+r*q*np.exp(-t/.05)
+def metalico(seed): n=int(.05*SR); t=np.arange(n)/SR; return sosfilt(butter(2,6000,'high',fs=SR,output='sos'),np.random.default_rng(seed).normal(size=n))*np.exp(-t/.011)
+def metalbajo(f,d):    # golpe grave de cine, afinado
+    n=int(d*SR); t=np.arange(n)/SR; o=sum((np.sin(2*np.pi*f*k*t*(1+.0015*c)+c*k))/k**.75*np.exp(-((k-1-9*np.exp(-t/.5))/5).clip(0)**2) for k in range(1,16) for c in (-1,0,1)); return np.tanh(o*.5)*np.minimum(1,t/.03)*np.exp(-t/(d*.30))
+D2=73.416; st=lambda k:D2*2**(k/12); ARP=[0,7,12,7,15,12,7,14, 0,7,12,7,15,14,12,7]; BAJ=[0,0,-4,-4,3,3,-2,-2]
+nivel=lambda t:np.interp(t,[0,.1,4.8,9.5,9.6,12,16.8,24,31.1,31.3,36.9,37.0,44.4,51.2,55.5,55.6,57.55,57.6,60],[.34,.36,.45,.85,1,.62,.72,1.0,1.0,.30,.36,.62,.74,.9,1.25,0,0,.85,.85])
+for k in range(int(D/BT*4)):
+    at=k*BT/4; bar=int(at/(BT*4)); g=nivel(at); q=k%16
+    if at>55.45 and at<57.55 or at>59.2: continue
+    ini=at<9.6; son=31.2<at<36.9; hon=37<=at<55.6; raiz=BAJ[(bar//2)%8] if not hon else [0,1,0,-2][(bar//2)%4]
+    if (not ini or at>4.8) and not son and (not hon or q%2==0):
+        br=float(np.interp(at,[4.8,9.6,9.7,16,28,31,37,44,51,55],[.35,.9,1,.65,1.35,1.3,.45,.6,.8,1.6])); pm(nota(st(ARP[q]+raiz+(0 if hon else 12))*(.5 if hon else 1),.30,br,6),at,.030*g*(1.25 if q%4==0 else .85),[-.55,.55][k%2],.22)
+    if q%4==0 and not ini and not son: pm(tambor(52,.55,k),at,.30*g)
+    if q in (6,14) and (16.8<at<31.2 or 44.4<at<55.5): pm(tambor(84,.35,k,.5),at,.15*g,.3,.3)
+    if q in (3,11,15) and (22<at<31.2 or at>51.2 and at<55.5): pm(tambor(118,.25,k,.6),at,.10*g,-.35,.3)
+    if k%2==1 and (12<at<31.2 or at>57.5): pm(metalico(k),at,.050*g,[.5,-.5][(k//2)%2],.1)
+    if son and q%4==0: pm(metalico(k)*.8,at,.055,.2,.5)      # solo un tictac junto a la sonda
+    if q==0 and not son: x=nota(st(raiz-12),2.35,.8,.55); pm(x,at,.080*g)
+    if at>=53 and at<55.45 and q%2==0: pm(tambor(96,.18,k,.5),at,.16*(at-52)/3.5)
+for at,g,f in ((0,.10,36.7),(9.6,.22,36.7),(24.0,.17,29.1),(37.0,.20,36.7),(44.4,.20,38.9),(51.2,.20,36.7),(57.6,.16,36.7)): pm(metalbajo(f,3.6),at,g,0,.4)
+for b,d in ((9.6,3.6),(24.0,2.0),(44.4,1.8),(51.2,1.8),(55.6,2.4)):   # subidas que desembocan en cada corte
+    n=int(d*SR); t=np.arange(n)/SR; u=t/d; x=np.random.default_rng(int(b)).normal(size=n); y=np.zeros(n)
+    for c in range(24): lo=300*2**(c/6); y+=0 if lo>5000 else sosfilt(butter(1,[lo,lo*1.12],'band',fs=SR,output='sos'),x)*np.exp(-((np.log2(lo/300)-4*u)/.7)**2)
+    fr=st(0)*2**(u*1.0); y=y/y.std()*.05+.035*sum(np.sin(2*np.pi*np.cumsum(fr*k)/SR)/k for k in (1,2,3,4,5)); pm(y*u**2.2*np.minimum(1,(d-t)/.015),b-d,1.0,0,.25)
+for i,k in enumerate((12,15,19,24)): pm(nota(st(k),1.6,1.3,1.6),57.6+i*BT/2,.060,(-1)**i*.4,.6)
+for f,g in ((36.7,.05),(38.9,.03),(73.4,.022),(77.8,.016)): MU+=(np.sin(2*np.pi*f*T)*(1+.4*np.sin(2*np.pi*.21*T+f))*np.interp(T,[31,32.5,36.6,37.2],[0,1,1,0]))[:,None]*g   # roce grave junto a la sonda
+GM=np.interp(T,[0,4.8,9.5,12,24,31,37,55.5,57.6],[3.0,2.6,2.0,2.1,2.3,1.6,2.0,2.0,2.1])[:,None]; MU*=GM; MW*=GM
+mix*=np.interp(T,[23,24.5,30.8,32],[1,.66,.66,1])[:,None]; mix+=MU; wet+=MW
 # golpe de entrada y del corte
 for at,g in ((9.6,.6),(37.0,.5),(44.4,.6),(51.2,.5),(55.62,.8)):
     n=int(2*SR); t=np.arange(n)/SR; put(np.sin(2*np.pi*(31*t+55*.07*(1-np.exp(-t/.07))))*np.exp(-t/.55),at,g,0,.3)
@@ -98,4 +129,5 @@ for at,g in ((9.6,.6),(37.0,.5),(44.4,.6),(51.2,.5),(55.62,.8)):
 n=int(3.2*SR); t=np.arange(n)/SR; ir=np.random.default_rng(1).normal(size=(n,2))*np.exp(-t/.75)[:,None]; ir=sosfilt(butter(1,[140,5200],'band',fs=SR,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
 mix+=.75*np.stack([fftconvolve(wet[:,c],ir[:,c])[:N] for c in (0,1)],1)
 mix=sosfilt(butter(2,24,'high',fs=SR,output='sos'),mix,axis=0); mix*=np.interp(T,[0,.02,59.2,60],[0,1,1,0])[:,None]
+for n_,a_,b_ in (('casco',0,7),('nubes',13,20),('tormenta',24,30),('sonda',32,36),('fondo',38,44),('metal',45,51),('final',57.6,60)): sl=slice(int(a_*SR),int(b_*SR)); print(n_,'musica %.1f  resto %.1f dB'%(20*np.log10(MU[sl].std()),20*np.log10((mix-MU)[sl].std())))
 mix=np.tanh(mix*1.15)/1.05; mix*=.89/np.abs(mix).max(); wavfile.write(sys.argv[1],SR,(mix*32767).astype(np.int16))
