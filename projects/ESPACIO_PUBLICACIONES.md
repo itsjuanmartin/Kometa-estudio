@@ -17,3 +17,6 @@ A un lado, 430 grados. A un paso, 170 bajo cero. Y el planeta más pegado al Sol
 ⚠️ Contiene destellos.
 #mercurio #espacio #planetas #astronomia #asmr
 Comentario fijado: 🔥 si eliges el Sol, 🧊 si eliges la sombra
+
+## Próximo video: ¿Hacia dónde va el Sol?
+Formato de referencia: @planet.flyover «Where is our Sun going?». Una sola pregunta arriba, un plano continuo que se aleja: Sol con planetas dejando estelas en hélice → disco de la Vía Láctea de canto → galaxia entera con la vuelta completa. Texto «Una vuelta a la Vía Láctea cada 217 millones de años», «no está a escala», 25–30 s, música tranquila y final que enlaza con el principio.
