@@ -54,7 +54,7 @@ def bloque(i):
     return R,tot
 @lru_cache(None)
 def velo(h,YC=YC):
-    y,x=np.mgrid[0:H//4,0:W//4]; m=np.exp(-((y*4-YC-20)/(h*.62+90))**4-((x*4-W/2)/720)**4)*105; return Image.fromarray(np.dstack([np.zeros_like(m)]*3+[m]).astype(np.uint8),'RGBA').resize((W,H),Image.BILINEAR)
+    y,x=np.mgrid[0:H//4,0:W//4]; m=np.exp(-((y*4-YC-20)/(h*.66+110))**2-((x*4-W/2)/640)**4)*112; return Image.fromarray(np.dstack([np.zeros_like(m)]*3+[m]).astype(np.uint8),'RGBA').resize((W,H),Image.BILINEAR)
 def fade(im,al):
     if al>=.995: return im
     im=im.copy(); im.putalpha(im.getchannel('A').point(lambda v:int(v*max(0,al)))); return im
@@ -105,7 +105,7 @@ def hud(im,t):
 def capas(im,t):   # rótulo de capa bajo el medidor
     for a,b,n,s in CAPAS:
         if a<=t<b:
-            k=eo((t-a)/.4); al=k*min(1,(b-t)/.25); l=Image.new('RGBA',(W,130),(0,0,0,0)); d=ImageDraw.Draw(l); f=F(CH,38); g=F(CS,24); w=f.getlength(s); x=72; r=x+(w+48)*k
+            k=eo((t-a)/.4); al=k*min(1,(b-t)/.25); l=Image.new('RGBA',(W,130),(0,0,0,0)); d=ImageDraw.Draw(l); f=F(CH,38); g=F(CS,24); w=max(280,f.getlength(s)); x=72; r=x+(w+48)*k
             d.rectangle((x,14,r,118),fill=(8,12,18,150)); d.rectangle((x,14,x+7,118),fill=G+(255,)); d.text((x+24,46),f'CAPA {n} DE 6',font=g,fill=G+(255,),anchor='ls'); 
             for q in range(6): xx=x+190+q*22; d.rectangle((xx,30,xx+16,44),fill=(G if q<n else (255,255,255))+(255 if q<n else 70,))
             d.text((x+24,98),s,font=f,fill=(255,255,255,255),anchor='ls'); M=Image.new('L',(W,130),0); ImageDraw.Draw(M).rectangle((x,0,max(x+1,r),130),fill=255); l.putalpha(Image.fromarray((np.asarray(l.getchannel('A'))*(np.asarray(M)>0)).astype(np.uint8))); im.alpha_composite(fade(l,al),(0,508))
@@ -118,7 +118,7 @@ def marca(im,x,y,r,tx,al,lado=-1,sub=None,ry=None):   # diana + línea + etiquet
     if sub: d.text((a0,y2+36),sub,font=F(CS,28),fill=G+(255,),anchor='ls')
     z=Image.new('RGBA',(W,H),(0,0,0,0)); z.putalpha(l.getchannel('A').filter(ImageFilter.GaussianBlur(7)).point(lambda v:int(min(255,v*2.4)*.75))); im.alpha_composite(fade(z,al)); im.alpha_composite(fade(l,al))
 # ---------- gráficas dentro de la escena
-TI=Image.open(HERE+'/build/tierra.png')
+TI=Image.open(HERE+'/build/tierra.png').convert('RGBA')
 def etiqueta(d,x,y,s,al,c=B,z=38):
     f=F(CH,z); d.text((x,y),s,font=f,fill=c+(int(255*al),),anchor='mm',stroke_width=3,stroke_fill=(0,0,0,int(190*al)))
 def graficas(im,t):
@@ -142,9 +142,12 @@ def graficas(im,t):
         al=eo((t-34.1)/.3)*min(1,(37-t)/.2); mt=58*min(1,(t-34.1)/2.25); dead=t>=36.4; l=Image.new('RGBA',(W,H),(0,0,0,0)); q=ImageDraw.Draw(l); y=1385
         if not dead or int(t*10)%3: etiqueta(q,540,y,'SEÑAL PERDIDA' if dead else f'{int(mt):02d}:{int(mt*60)%60:02d}',1,RJ if dead else B,72 if dead else 84)
         P=[(200+j*4,y-92+(0 if dead else math.sin(j*.5+t*26)*20*math.sin(j*.021)*(1-.6*mt/58)*(.6+.4*math.sin(j*1.7+t*40)))) for j in range(171)]; q.line(P,fill=(RJ if dead else (150,232,255))+(255,),width=4,joint='curve'); im.alpha_composite(fade(l,al))
+@lru_cache(None)
+def sombra_hud():   # oscurece la esquina del medidor solo cuando el fondo es claro
+    y,x=np.mgrid[0:H//4,0:W//4]*4; m=150*np.exp(-(x/620.)**2-((y-330)/250.)**2)+70*np.exp(-((x-930)/210.)**2-((y-320)/200.)**2)+60*np.exp(-(y/260.)**2); z=np.zeros_like(m); return Image.fromarray(np.dstack([z,z,z,np.clip(m,0,185)]).astype(np.uint8),'RGBA').resize((W,H),Image.BILINEAR)
 def comp(p,f):
     t=f/FPS; x=cv2.imread(p); x=cv2.resize(x,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); x+= (x-cv2.GaussianBlur(x,(0,0),2.2))*.45; n=np.random.default_rng(f).normal(0,3.0,(H//2,W//2)).astype(np.float32); x+=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
-    im=Image.fromarray(np.clip(x,0,255).astype(np.uint8)[:,:,::-1]).convert('RGBA'); graficas(im,t); hud(im,t); capas(im,t); rotulos(im,t); return im.convert('RGB')
+    im=Image.fromarray(np.clip(x,0,255).astype(np.uint8)[:,:,::-1]).convert('RGBA'); graficas(im,t); lu=float(np.asarray(im.convert('L').crop((40,180,620,520)).resize((8,8))).mean())/255; im.alpha_composite(fade(sombra_hud(),min(1,max(0,(lu-.12)*1.9)))); hud(im,t); capas(im,t); rotulos(im,t); return im.convert('RGB')
 def job(a): return comp(*a).tobytes()
 if __name__=='__main__':
     D=sys.argv[1]; P=lambda f:f'{D}/f{f:04d}.jpg'
