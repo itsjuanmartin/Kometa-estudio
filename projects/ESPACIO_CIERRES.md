@@ -1,6 +1,7 @@
 # Cierres del canal de espacio
 Todos los videos terminan con una llamada a seguir (texto en pantalla, unos 2,4 s). No repetir la misma en videos seguidos.
-1. SÍGUEME para ver más allá — Júpiter
+1. SÍGUEME para más videos así. Me ayudas a crear más — Júpiter
+1b. SÍGUEME para ver más allá
 2. SÍGUEME y seguimos cayendo
 3. SÍGUEME, el próximo planeta es peor
 4. SÍGUEME si quieres llegar más lejos

@@ -123,10 +123,10 @@ export void metal(uniform int w,uniform int h,uniform int y0,uniform int y1,cons
   foreach_tiled(y=y0...y1,x=0...w){ v3 acc=V(0,0,0); for(uniform int s2=0;s2<2;s2++){
     v3 d=ray(c,x+.25f+.5f*s2,y+.25f+.5f*s2,w,h),o=V(c.pos[0],c.pos[1],c.pos[2]); float s=.05f; 
     for(uniform int i=0;i<90;i++){v3 p=o+d*s; float e=msdf(A,p,t); if(e<.0025f*s||s>60) break; s+=max(e,.004f);}
-    v3 bg=V(1.5,.62,.18)*(.25f+.8f*k01); v3 C=bg;
+    v3 bg=mix3(V(.16,.24,.46),V(1.25,.62,.24),ss(.80,1,k01))*(.45f+.8f*k01); v3 C=bg;   // plata azulada; al final asoma el fuego del núcleo
     cif(s<60){v3 p=o+d*s; float e=.03f+.004f*s; float f0=msdf(A,p,t); v3 n=nrm(V(msdf(A,p+V(e,0,0),t)-f0,msdf(A,p+V(0,e,0),t)-f0,msdf(A,p+V(0,0,e),t)-f0)); float nd=-dot3(n,d); v3 r=d+n*(2*nd);
       float fr=.62f+.38f*pw(1-sat(nd),4); v3 col=menv(r,k01)*V(1.0,.93,.86)*fr; v3 r2=nrm(r+V(.25,.1,-.2)); col=col*.7f+menv(r2,k01)*V(1,.9,.8)*.3f;
-      float ao=sat(msdf(A,p+n*.5f,t)*2.6f+.25f); col=col*ao; C=mix3(bg,col,ex(-s*.045f));}
+      float ao=sat(msdf(A,p+n*.5f,t)*2.6f+.25f); col=col*ao; float L=dot3(col,V(.30,.55,.15)); v3 pl=mix3(V(.035,.060,.13)+V(.62,.74,1.0)*L*1.05f,V(1.05,1.0,.96)*L*1.15f,ss(.45,1.5,L)); col=mix3(pl,col,.10f+.65f*ss(.84,1,k01)); C=mix3(bg,col,ex(-s*.045f));}
     acc=acc+C*.5f;}
     int k=(y*w+x)*3; out[k]=acc.x; out[k+1]=acc.y; out[k+2]=acc.z;}}
 // ---------- SONDA Galileo (metros). out RGBA

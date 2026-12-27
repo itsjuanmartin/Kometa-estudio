@@ -36,7 +36,7 @@ def breath(d,inh,seed):
     return y
 def click(f,d,seed): q=np.random.default_rng(seed); n=int(.12*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*f*t)+.6*np.sin(2*np.pi*f*2.71*t)+q.normal(size=n)*.5)*np.exp(-t/d)
 for k,(a,i,o) in enumerate(RESP):
-    g=[1.1,1.05,.9,.8,.9,.85,.65,.7,.85,.8][k]; put(breath(i,True,k+1),a,.150*g,-.08); put(breath(o,False,k+40),a+i+.06,.190*g,.08); put(click(900,.006,k),a-.02,.05*g,-.2); put(click(620,.009,k+9),a+i,.055*g,.2)
+    g=[1.1,1.05,.9,.8,.9,.85,.65,.7,.85,.8,.55][k]; put(breath(i,True,k+1),a,.150*g,-.08); put(breath(o,False,k+40),a+i+.06,.190*g,.08); put(click(900,.006,k),a-.02,.05*g,-.2); put(click(620,.009,k+9),a+i,.055*g,.2)
 # --- vacío: zumbido leve del traje
 add(shaped(lambda t,f:(bell(f,92,.18)+.5*bell(f,184,.1)+.10*bell(f,5200,.5))*I(t,[0,8,10,50,55,60],[1,1,0,0,.8,1]),1,False),.35)
 # --- entrada: rugido de plasma
@@ -107,11 +107,11 @@ def tambor(f,d,seed,r=.25):
 def metalico(seed): n=int(.05*SR); t=np.arange(n)/SR; return sosfilt(butter(2,6000,'high',fs=SR,output='sos'),np.random.default_rng(seed).normal(size=n))*np.exp(-t/.011)
 def metalbajo(f,d):    # golpe grave de cine, afinado
     n=int(d*SR); t=np.arange(n)/SR; o=sum((np.sin(2*np.pi*f*k*t*(1+.0015*c)+c*k))/k**.75*np.exp(-((k-1-9*np.exp(-t/.5))/5).clip(0)**2) for k in range(1,16) for c in (-1,0,1)); return np.tanh(o*.5)*np.minimum(1,t/.03)*np.exp(-t/(d*.30))
-D2=73.416; MT=lambda T:np.interp(T,[0,18,43.2,54.0,64.8,74.4,84,90,93.6,97],[0,9.6,24,31.2,37,44.4,51.2,55.6,57.6,60]); st=lambda k:D2*2**(k/12); ARP=[0,7,12,7,15,12,7,14, 0,7,12,7,15,14,12,7]; BAJ=[0,0,-4,-4,3,3,-2,-2]
+D2=73.416; MT=lambda T:np.interp(T,[0,18,43.2,54.0,64.8,74.4,84,90,93.6,100],[0,9.6,24,31.2,37,44.4,51.2,55.6,57.6,60]); st=lambda k:D2*2**(k/12); ARP=[0,7,12,7,15,12,7,14, 0,7,12,7,15,14,12,7]; BAJ=[0,0,-4,-4,3,3,-2,-2]
 nivel=lambda T:np.interp(MT(T),[0,.1,4.8,9.5,9.6,12,16.8,24,31.1,31.3,36.9,37.0,44.4,51.2,55.5,55.6,57.55,57.6,60],[.34,.36,.45,.85,1,.62,.72,1.0,1.0,.30,.36,.62,.74,.9,1.25,0,0,.85,.85])
 for k in range(int(D/BT*4)):
     A_=k*BT/4; at=float(MT(A_)); bar=int(A_/(BT*4)); g=nivel(A_); q=k%16
-    if A_>89.85 and A_<93.5 or A_>96.3: continue
+    if A_>89.85 and A_<93.5 or A_>99.2: continue
     ini=at<9.6; son=31.2<at<36.9; hon=37<=at<55.6; raiz=BAJ[(bar//2)%8] if not hon else [0,1,0,-2][(bar//2)%4]
     if (not ini or at>4.8) and not son and (not hon or q%2==0):
         br=float(np.interp(at,[4.8,9.6,9.7,16,28,31,37,44,51,55],[.35,.9,1,.65,1.35,1.3,.45,.6,.8,1.6])); pm(nota(st(ARP[q]+raiz+(0 if hon else 12))*(.5 if hon else 1),.30,br,6),A_,.030*g*(1.25 if q%4==0 else .85),[-.55,.55][k%2],.22)
@@ -137,6 +137,6 @@ for at,g in ((4.8,.45),(18.0,.6),(64.8,.5),(74.4,.6),(84.0,.5),(90.02,.8)):
 # reverberación
 n=int(3.2*SR); t=np.arange(n)/SR; ir=np.random.default_rng(1).normal(size=(n,2))*np.exp(-t/.75)[:,None]; ir=sosfilt(butter(1,[140,5200],'band',fs=SR,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
 mix+=.75*np.stack([fftconvolve(wet[:,c],ir[:,c])[:N] for c in (0,1)],1)
-mix=sosfilt(butter(2,24,'high',fs=SR,output='sos'),mix,axis=0); mix*=np.interp(T,[0,.02,96.1,97],[0,1,1,0])[:,None]
-for n_,a_,b_ in (('casco',0,4.5),('mancha',5,13),('plasma',18,21),('nubes',23,42),('tormenta',44,53),('sonda',56,63),('fondo',66,74),('metal',75,83),('nucleo',85,90),('silencio',90.3,93.4),('final',93.6,97)): sl=slice(int(a_*SR),int(b_*SR)); print(n_,'musica %.1f  resto %.1f dB'%(20*np.log10(MU[sl].std()),20*np.log10((mix-MU)[sl].std())))
+mix=sosfilt(butter(2,24,'high',fs=SR,output='sos'),mix,axis=0); mix*=np.interp(T,[0,.02,99.2,100],[0,1,1,0])[:,None]
+for n_,a_,b_ in (('casco',0,4.5),('mancha',5,13),('plasma',18,21),('nubes',23,42),('tormenta',44,53),('sonda',56,63),('fondo',66,74),('metal',75,83),('nucleo',85,90),('silencio',90.3,93.4),('final',93.6,99.5)): sl=slice(int(a_*SR),int(b_*SR)); print(n_,'musica %.1f  resto %.1f dB'%(20*np.log10(MU[sl].std()),20*np.log10((mix-MU)[sl].std())))
 mix=np.tanh(mix*1.15)/1.05; mix*=.89/np.abs(mix).max(); wavfile.write(sys.argv[1],SR,(mix*32767).astype(np.int16))

@@ -24,9 +24,10 @@ CAP=[(0,4.3,[('SI CAES EN JÚPITER',B,A,122),('¿HAY SUELO?',G,A,186)]),
 (80.0,83.8,[('Más caliente que',B,N,92),('la superficie del Sol',G,A,112)]),
 (85.7,89.7,[('Ni siquiera el centro',B,N,92),('es sólido',G,A,156)]),
 (90.6,93.4,[('NUNCA HUBO SUELO',G,A,150)]),
-(93.7,97.1,[('SÍGUEME',G,A,196),('para ver más allá',B,N,98)])]
+(93.7,100.1,[('SÍGUEME',G,A,196),('para más videos así',B,N,100)]),
+(96.3,100.1,[('Me ayudas a crear más',G,N,84)])]
 CAPAS=[(22.6,29.6,1,'HIELO DE AMONÍACO'),(30.0,42.8,2,'NUBES DE AZUFRE'),(43.6,53.8,3,'NUBES DE AGUA'),(65.6,74.2,4,'HIDRÓGENO LÍQUIDO'),(74.9,83.8,5,'HIDRÓGENO METÁLICO'),(84.5,89.8,6,'NÚCLEO')]
-YD={1:1425,2:1425}; YC,XI,XD=1330,72,868   # textos a la izquierda y por encima del pie: libres de los botones de Instagram y TikTok
+YD={1:1425,2:1425,16:1265,17:1490}; YC,XI,XD=1330,72,868   # textos a la izquierda y por encima del pie: libres de los botones de Instagram y TikTok
 def es(v): return f'{v:,.0f}'.replace(',','.')
 TP=[(-146,153,22.7),(-900,1600,4000),(-20000,8000,2.0e6),(-30000,11000,6e6),(-42000,15000,1.6e7),(-69911,24000,4.5e7)]
 def datos(t):
@@ -59,12 +60,12 @@ def fade(im,al):
     if al>=.995: return im
     im=im.copy(); im.putalpha(im.getchannel('A').point(lambda v:int(v*max(0,al)))); return im
 def rotulos(im,t):
-    for i,(a,b,L) in enumerate(CAP):
-        if a<=t<b:
-            R,tot=bloque(i); out=min(1,(b-t)/.22) if b<DUR else 1; im.alpha_composite(fade(velo(tot,YD.get(i,YC)),out*(1 if a==0 else eo((t-a)/.35))))
-            for w,x,y,n in R:
-                k=1 if a==0 else eo((t-a-n*.06)/.28)
-                if k>0: im.alpha_composite(fade(w,k*out),(max(0,x),y+int((1-k)*34-(1-out)*14)))
+    act=[(i,a,b,*bloque(i),min(1,(b-t)/.22) if b<DUR else 1) for i,(a,b,L) in enumerate(CAP) if a<=t<b]
+    for i,a,b,R,tot,out in act: im.alpha_composite(fade(velo(tot,YD.get(i,YC)),out*(1 if a==0 else eo((t-a)/.35))*(.4 if i==17 else 1)))
+    for i,a,b,R,tot,out in act:
+        for w,x,y,n in R:
+            k=1 if a==0 else eo((t-a-n*.06)/.28)
+            if k>0: im.alpha_composite(fade(w,k*out),(max(0,x),y+int((1-k)*34-(1-out)*14)))
 # ---------- medidor del traje
 SS=2
 @lru_cache(None)
