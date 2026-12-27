@@ -15,7 +15,7 @@ CAP=[(0,3.1,[('LOS ANILLOS DE SATURNO',WHT,ANT,104),('PUEDEN DESAPARECER',GOLD,A
 (13.2,14.9,[('Grosor típico:',WHT,NUN,66),('UNOS 10 METROS',GOLD,ANT,138)],1300),
 (15.1,17.1,[('Si midieran como un campo de fútbol,',WHT,NUN,52),('serían más finos',GOLD,NUN,78),('que un pelo',GOLD,NUN,78)],1300),
 (17.3,18.9,[('Por eso, vistos de canto,',WHT,NUN,62),('DESAPARECEN',GOLD,ANT,150)],1300),
-(19.3,21.4,[('Desde la Tierra, pasó',WHT,NUN,70),('en marzo de 2025',GOLD,NUN,70)],1330),
+(19.2,21.4,[('Desde la Tierra, pasó',WHT,NUN,70),('en marzo de 2025',GOLD,NUN,70)],1330),
 (21.6,24,[('PRÓXIMA VEZ: 2038',GOLD,ANT,128),('¿Dónde estarás tú?',WHT,NUN,70)],1290)]
 HERE=os.path.dirname(os.path.abspath(__file__))
 TIERRA=Image.open(HERE+'/build/tierra.png').resize((49,49),Image.LANCZOS) if os.path.exists(HERE+'/build/tierra.png') else None
@@ -45,10 +45,11 @@ def over(im,f):
             for s,c,fn,sz in L: text(im,W//2,y+(1-al)*18,s,F(fn,sz),c,'ma',al); y+=int(sz*1.28)
     return im.convert('RGB')
 def grade(p,f):
-    if f>=SAT: p=f'{HERE}/build/luna/m{f-SAT+1:03d}.jpg'
+    if f>=516: p=f'{HERE}/build/luna/m{f-SAT+1:03d}.jpg'
+    elif f>=SAT: p=f'{HERE}/build/noche/n{f-SAT+1:03d}.jpg'
     im=Image.open(p).convert('RGB').resize((W,H),Image.LANCZOS); x=np.asarray(im,np.float32)/255
     s=im.resize((W//6,H//6)); g=np.asarray(s,np.float32)/255; g=np.clip(g-.62,0,1)*1.6; g=Image.fromarray((np.clip(g,0,1)*255).astype('u1')).filter(ImageFilter.GaussianBlur(12)).resize((W,H),Image.BICUBIC); x=1-(1-x)*(1-.55*np.asarray(g,np.float32)/255)
-    for c,w in ((144,9),(312,9),(456,9)): x=x+(np.array([1,.96,.88])-x)*max(0,1-abs(f-c)/w)**1.6*.9
+    for c,w in ((144,9),(312,9),(456,9),(516,6)): x=x+(np.array([1,.96,.88])-x)*max(0,1-abs(f-c)/w)**1.6*.9
     x+=np.random.default_rng(f).normal(0,.011,(H//2,W//2,1)).repeat(2,0).repeat(2,1); return Image.fromarray((np.clip(x,0,1)*255).astype('u1'))
 def audio(path):
     sr=48000; n=int(END/FPS*sr); t=np.arange(n)/sr; r=np.random.default_rng(3)
