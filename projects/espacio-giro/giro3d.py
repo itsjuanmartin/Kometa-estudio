@@ -45,7 +45,7 @@ def ppos(i, t):    # posición del planeta (unidades de escena)
 def eje(i):
     e = math.radians(PL[i][6]); az = .7 + i
     return np.array([math.sin(e) * math.cos(az), math.sin(e) * math.sin(az), math.cos(e)])
-def giro(i, t): return -(t / DIA) * (23.93 / PL[i][5])
+def giro(i, t): return -(t / DIA) * (23.93 / abs(PL[i][5]))   # el giro al revés (Venus, Urano) ya lo da el eje volcado (>90°)
 
 # ---------------- cámara: llaves (tiempo, cuál) y tramos suaves entre ellas
 CEN = [6.6 + 6.0 * i for i in range(8)]             # centro de cada visita
@@ -132,11 +132,19 @@ def capa(lineas, y0, anchor='lm', x=72):
 @lru_cache(None)
 def titulo(): return capa([('ASÍ GIRA', B, A, 130), ('CADA PLANETA', GO, A, 150), ('(y uno lo hace al revés)', B, N, 64)], 300)
 @lru_cache(None)
-def cta(): return capa([('SÍGUENOS', GO, A, 190), ('para más vídeos así', B, N, 96)], 1260)
+def cta(): return capa([('SÍGUENOS', GO, A, 190), ('para más vídeos así', B, N, 96)], 1180)
+@lru_cache(None)
+def cta2(): return capa([('y guarda el vídeo para verlo con sonido', B, N, 62), ('¿En qué planeta caemos', GO, A, 88), ('en el siguiente vídeo?', GO, A, 88)], 1310)
 @lru_cache(None)
 def ficha(i):
     p = PL[i]; h, c, l1, l2 = HERO[i]; hz = min(138, int(138 * 800 / Fo(A, 138).getlength(h)))
     return capa([(p[0], B, A, 96), (h, c, A, hz), ('', B, N, 14), (l1, B, N, 66), (l2, B, N, 66)], 240)
+@lru_cache(None)
+def brillo():
+    c = chip(1); w, h = c.size; im = Image.new('RGBA', (w + 60, h + 60), (0, 0, 0, 0)); m = Image.new('L', im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((30, 30, w + 28, h + 28), 22, outline=255, width=12)
+    g = m.filter(ImageFilter.GaussianBlur(13)).point(lambda v: min(255, v * 4)); col = Image.new('RGBA', im.size, HERO[1][1] + (255,)); col.putalpha(g); im.alpha_composite(col)
+    d = ImageDraw.Draw(im); d.rounded_rectangle((30, 30, w + 28, h + 28), 22, outline=(255, 210, 180, 255), width=4); return im
 @lru_cache(None)
 def chip(i):
     s = PL[i][9]; fn = Fo(CH, 46); l = int(fn.getlength(s)); im = Image.new('RGBA', (l + 60, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -151,7 +159,9 @@ def textos(im, t):
     if a > 0: im.alpha_composite(fade(titulo(), a))
     for i, c in enumerate(CEN):
         a = ss(c - 2.2, c - 1.6, t) * (1 - ss(c + 1.9, c + 2.4, t))
-        if a > 0: im.alpha_composite(fade(ficha(i), a), (0, int((1 - a) * 20))); im.alpha_composite(fade(chip(i), a), (72, 690 + int((1 - a) * 20)))
+        if a <= 0: continue
+        im.alpha_composite(fade(ficha(i), a), (0, int((1 - a) * 20))); im.alpha_composite(fade(chip(i), a), (72, 690 + int((1 - a) * 20)))
+        if i == 1: im.alpha_composite(fade(brillo(), a * (.15 + .85 * (.5 + .5 * math.sin(t * 6.0)) ** 1.5)), (72 - 30, 690 - 30 + int((1 - a) * 20)))
     a = ss(CEN[-1] + 2.5, CEN[-1] + 3.0, t) * (1 - ss(D - 1.15, D - .7, t))
     if a > 0: im.alpha_composite(fade(cta(), a))
     im.alpha_composite(fade(pie(), .9))
@@ -162,14 +172,14 @@ def guias(u):
     for i, c in enumerate(CEN):
         a = ss(c - 1.5, c - .8, u) * (1 - ss(c + 1.7, c + 2.2, u))
         if a <= 0: continue
-        cam = camara(u); C = S0 + ppos(i, u) * K; R = PL[i][3] * K; e = eje(i); sg = 1 if PL[i][5] > 0 else -1
+        cam = camara(u); C = S0 + ppos(i, u) * K; R = PL[i][3] * K; e = eje(i); sg = 1   # mismo sentido que la textura (respecto a su eje)
         cpos = cam[:3]; cx, cy, cz = proy(cam, C); rho = R * cam[12] / cz
         def vis(P):
             q = P - C; x, y, z = proy(cam, P)
             if np.linalg.norm(q) < R * 1.001: return False, x, y
             if q @ (cpos - C) < 0 and math.hypot(x - cx, y - cy) < rho: return False, x, y
             return z > 0, x, y
-        col = np.array(HERO[i][1][::-1], np.float32) / 255 * 1.3; colA = np.array([1, 1, 1], np.float32)
+        col = np.array(HERO[i][1][::-1], np.float32) / 255 * 1.3 * ((1 + .7 * math.sin(u * 6.0)) if i == 1 else 1); colA = np.array([1, 1, 1], np.float32)
         # eje
         pts = [C + e * R * k for k in np.linspace(-1.75, 1.75, 140)]
         prev = None

@@ -403,10 +403,10 @@ CAP = [(0, 3.7, [('¿Y SI CAES', B, A_, 140), ('HASTA EL CENTRO', G, A_, 140), (
        (44.2, 47.2, [('Y aun así es SÓLIDO:', G, A_, 112), ('la presión no le', B, N_, 86), ('deja derretirse', B, N_, 86)]),
        (47.6, 51.0, [('En el centro', B, N_, 92), ('FLOTARÍAS', G, A_, 160), ('la gravedad es cero', B, N_, 88)]),
        (51.3, 54.6, [('Con un túnel, llegarías', B, N_, 86), ('al otro lado en', B, N_, 86), ('42 MINUTOS', G, A_, 150)]),
-       (54.9, DUR + .1, [('SÍGUENOS', G, A_, 196), ('para más vídeos así', B, N_, 100)]),
-       (55.9, DUR + .1, [('¿Hasta qué capa llegarías tú?', G, N_, 76)])]
+       (54.9, DUR + .1, [('SÍGUENOS', G, A_, 196)]),
+       (55.7, DUR + .1, [('y guarda este vídeo', B, N_, 100), ('si te gustó', G, A_, 136)])]
 HIP = (24.3, 28.2)      # la etiqueta HIPÓTESIS va con el agua de la ringwoodita
-YD = {15: 1180, 16: 1450}; YC, XI, XD = 330, 72, 790
+YD = {15: 1120, 16: 1370}; YC, XI, XD = 330, 72, 790
 @lru_cache(None)
 def bloque(i):
     Lns = CAP[i][2]; Rr = []; Tt = []; tot = 0
@@ -433,7 +433,7 @@ def fade(im, al):
 def rotulos(im, t):
     act = [(i, a, b, *bloque(i), min(1, (b - t) / .22) if b < DUR else 1) for i, (a, b, L) in enumerate(CAP) if a <= t < b]
     for i, a, b, Rr, tot, yc, out in act:
-        if i != 16: im.alpha_composite(fade(velo(tot, yc), out * (1 if a == 0 else eo((t - a) / .35))))
+        if True: im.alpha_composite(fade(velo(tot, yc), out * (1 if a == 0 else eo((t - a) / .35))))
     for i, a, b, Rr, tot, yc, out in act:
         for wd, x, y, n in Rr:
             k = 1 if a == 0 else eo((t - a - n * .06) / .28)
@@ -615,11 +615,43 @@ def audio():
         if k + L < n: cp[k:k + L] += r.normal(size=L) * np.exp(-np.arange(L) / (L / 6)) * r.uniform(.1, .7)
     out += st(cp * .6, 200)
     pad = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t) + .3 * np.sin(2 * np.pi * 110 * t)) * env([(54.6, 0), (56, .10), (57.2, .10), (DUR, 0)]); out += pad[:, None]
-    sys.path.insert(0, HERE + '/../comun'); from casco import Casco; sys.path.pop(0)
+    # ---- TIERRA: lo que se oye al atravesar el suelo, como bus aparte y bien presente
+    ti = np.zeros((n, 2)); A0 = T_IMP
+    ev = lambda P: env(P)
+    # golpe de entrada: estallido de tierra y grava
+    i = int(A0 * sr); L = int(2.2 * sr); e = np.exp(-np.arange(L) / (.45 * sr))
+    g = np.zeros(L); k = 0
+    while k < L - 2000:
+        k += int(r.exponential(sr * .0025 * (1 + k / L * 6))); m = int(r.integers(120, 900))
+        if k + m < L: g[k:k + m] += bp(r.normal(size=m), 700, 7000) * np.exp(-np.arange(m) / (m / 5)) * r.uniform(.2, 1)
+    ti[i:i + L] += st(g * e * 1.4 + lp(r.normal(size=L), 300) * e * 5, 400)
+    # tierra que pasa rozando: arena y polvo corriendo alrededor del casco
+    ar = bp(r.normal(size=n), 180, 1600) * 2.4 * (1 + .45 * lp(r.normal(size=n), 3) * 30).clip(.3, 2)
+    ti += st(ar * ev([(A0, 0), (A0 + .15, 1.3), (16, 1.0), (24, .9), (30, .7), (34, .35), (41, .15), (42, 0)]), 1300)
+    # grava: granos densos que crujen
+    gv = np.zeros(n); k = int(A0 * sr)
+    while k < int(36 * sr):
+        k += int(r.exponential(sr * .0045)); m = int(r.integers(90, 700))
+        if k + m < n: gv[k:k + m] += bp(r.normal(size=m), 900, 6500) * np.exp(-np.arange(m) / (m / 5)) * r.uniform(.05, .6)
+    ti += st(gv * ev([(A0, 0), (A0 + .1, 1.4), (17, 1.1), (24, .9), (30, .6), (36, 0)]), 260)
+    # piedras que golpean el casco: clac con resonancia, a izquierda y derecha
+    k = int((A0 + .3) * sr)
+    while k < int(33 * sr):
+        k += int(r.exponential(sr * .28)); m = int(.22 * sr); f = r.uniform(1800, 3600); pn = r.uniform(-.8, .8); gg = r.uniform(.15, .55)
+        if k + m < n:
+            tt = np.arange(m) / sr; x = (np.sin(2 * np.pi * f * tt) * np.exp(-tt / .018) + bp(r.normal(size=m), 400, 5000) * np.exp(-tt / .006) * 2 + np.sin(2 * np.pi * 90 * tt) * np.exp(-tt / .03)) * gg
+            ti[k:k + m, 0] += x * (1 - pn) * .7; ti[k:k + m, 1] += x * (1 + pn) * .7
+    # roca que se muele: rugido grave áspero
+    gm = lp(r.normal(size=n), 140) * 9 * (1 + .6 * np.abs(np.sin(t * 1.3 + np.sin(t * .37) * 2))) + np.sign(np.sin(2 * np.pi * 37 * t + np.cumsum(r.normal(size=n)) * .002)) * .05
+    ti += st(lp(gm, 260) * ev([(A0, 0), (A0 + .2, 1.0), (20, 1.1), (28, 1.0), (34, .6), (41, .3), (42.5, 0)]), 2100)
+    def rms(x, a, b): return float(np.sqrt((x[int(a * sr):int(b * sr)] ** 2).mean()) + 1e-9)
+    sys.path.insert(0, HERE + '/../comun'); from casco import Casco, campana; sys.path.pop(0)
     C = Casco(DUR, sr); C.respira(RESP, lambda a: float(np.interp(a, [0, 4, 7, 10, 13, 30, 46, 50, 58], [1.15, 1.05, .85, .8, 1.0, .9, .9, 1.15, 1.0])))
     C.zumbido(lambda tt: np.interp(tt, [0, 5, 8, 12.6, 13.5, 47, 50, 58], [1, 1, .5, .5, .8, .8, 1, 1]))
     du = np.abs(C.mix).mean(1); du = np.convolve(du, np.ones(4800) / 4800, 'same'); du = np.clip(du / (np.percentile(du, 99) + 1e-9), 0, 1)
-    out = out / (np.abs(out).max() + 1e-9) * .6 * (1 - .4 * du)[:, None] + C.mix
+    out = out / (np.abs(out).max() + 1e-9) * .6 * (1 - .4 * du)[:, None]
+    ti = ti / rms(ti, 13.5, 30) * rms(C.mix, 13.5, 30) * 1.15
+    out = out + ti * (1 - .3 * du)[:, None] + C.mix + campana(DUR, sr, 54.9)
     out *= env([(0, 0), (.1, 1), (DUR - .5, 1), (DUR, 0)])[:, None]
     out = np.tanh(out * 1.15) / 1.05; out = out / np.abs(out).max() * .89
     import wave

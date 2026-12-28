@@ -87,7 +87,7 @@ def camsuelo(T):
         ws = sm(SALTO - .8, SALTO, T) * (1 - sm(SALTO + 2.6, SALTO + 3.4, T)); pit = pit * (1 - ws) + (-58 + 6 * math.sin((T - SALTO) * 1.3)) * ws
         wp = sm(47.4, 48.3, T) * (1 - sm(55.0, 56.4, T))
         if wp > 0:
-            pp = sonda_pos(T); tp = math.degrees(math.atan2(pp[1] + .6, math.hypot(pp[0], pp[2]))) - 6
+            pp = sonda_pos(T); tp = math.degrees(math.atan2(pp[1] + .6 + 3.4 * (1 - sm(SONDA_TOQUE - .2, SONDA_TOQUE + 1.6, T)), math.hypot(pp[0], pp[2]))) - 6
             yaw = yaw * (1 - wp) + (-14) * wp; pit = pit * (1 - wp) + tp * wp
         look = ME.pol(math.radians(yaw), math.radians(pit)); fov = 72; roll = .025 * math.sin(T * .5)
         r = 1 + 9 * math.exp(-q / .25); sh = (JE.wob(T, 1) * .0018 * r, JE.wob(T, 4) * .0018 * r)
@@ -107,11 +107,12 @@ def salto(T):   # altura de los pies en metros (con agacharse antes y amortiguar
     if q < 0: return -.16 * math.sin(math.pi * (q + .45) / .45 * .5) ** 2 if q < -.2 else -.16 * (1 - sm(-.2, 0, q))
     if q <= dur: return float(np.interp(q, _ST, _SY))
     return -.12 * math.sin(math.pi * min(1, (q - dur) / .6))
-SONDA_T0, SONDA_TOQUE = 48.4, 49.7
+SONDA_T0, SONDA_TOQUE = 47.5, 49.7
+K_LENTO = 1.2     # el vídeo se ve un 20 % más lento (imagen y sonido)
 def sonda_pos(T):   # metros, relativo a la cámara (y arriba): base de la sonda
     d = ME.pol(math.radians(-14), 0.); d = np.array(d) / np.linalg.norm(d)
     q = T - SONDA_TOQUE
-    y = -1.72 + (-q * 7.5 if q < 0 else .10 * math.exp(-q / .12) * abs(math.sin(q * 26)))   # cae a 7,5 m/s con el disco de freno y rebota
+    y = -1.72 + (-q * 4.5 if q < 0 else .10 * math.exp(-q / .12) * abs(math.sin(q * 26)))   # cae a 7,5 m/s con el disco de freno y rebota
     return np.array([d[0] * 8.5, y, d[2] * 8.5])
 def superficie(T):
     global MRr
@@ -178,6 +179,54 @@ def calor(x, T):   # el aire tiembla sobre el suelo a 465 °C
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); m = np.clip((yy / h - .35) * 2, 0, 1)
     return cv2.remap(x, xx + a * m * np.sin(yy / (h / 70) + T * 6.5) * np.sin(xx / (w / 9) + T * 1.3), yy + a * .7 * m * np.sin(xx / (w / 40) + T * 4.7), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
+def paracaidas(im, T, pp, M, pj, F, hz, amb, drift):
+    """paracaídas de franjas blancas y naranjas: baja la sonda; al tocar suelo se suelta, se desinfla y se va con el viento"""
+    q = T - SONDA_TOQUE; h, w = im.shape[:2]
+    if q > 6: return im
+    c = sm(0, 2.4, q)                                        # 0 lleno de aire, 1 caído en el suelo
+    top = pp + M @ np.array([0, 2.35, 0], np.float32)
+    if q < 0: C = pp + M @ np.array([0, 6.4, 0], np.float32)
+    else: C = pp + np.array([0, 6.4, 0]) * (1 - c) + np.array([0, .35, 0]) * c + np.array([drift[0], 0, drift[2]]) * (q * 1.4 - .25 * q * q if q < 2.8 else 2.0)
+    sw = .10 * math.sin(T * 1.7) if q < 0 else .35 * c
+    Rz = np.array([[math.cos(sw), -math.sin(sw), 0], [math.sin(sw), math.cos(sw), 0], [0, 0, 1]])
+    R = 2.4 * (1 + .35 * c); Hd = 1.25 * (1 - .85 * c); na, ne = 24, 7
+    az = np.linspace(0, 2 * math.pi, na + 1); el = np.linspace(0, math.pi / 2, ne + 1)
+    rug = 1 + .12 * c * np.sin(az[:, None] * 5 + T * 3) * np.cos(el[None, :])
+    P = np.stack([np.cos(az)[:, None] * np.cos(el)[None, :] * R * rug, np.sin(el)[None, :] * Hd + 0 * az[:, None], np.sin(az)[:, None] * np.cos(el)[None, :] * R * rug], -1)
+    P = P - np.array([0, Hd * .2, 0]); P = P @ Rz.T + C
+    S = np.zeros(P.shape[:2] + (3,)); 
+    for i in range(na + 1):
+        for j in range(ne + 1): S[i, j] = pj(P[i, j])
+    lay = np.zeros((h, w, 3), np.float32); A = np.zeros((h, w), np.float32); faces = []
+    up = Rz @ np.array([0, 1, 0])
+    for i in range(na):
+        for j in range(ne):
+            p4 = P[[i, i + 1, i + 1, i], [j, j, j + 1, j + 1]]; n = np.cross(p4[1] - p4[0], p4[3] - p4[0]); n /= (np.linalg.norm(n) + 1e-9)
+            faces.append((float(p4.mean(0) @ F), i, j, n))
+    faces.sort(key=lambda f: -f[0])
+    base = np.array([.92, .88, .82]) ; nar = np.array([.95, .40, .12])
+    for z, i, j, n in faces:
+        col = base if (i // 2) % 2 == 0 else nar
+        vis = np.array(list(F)) @ n; dentro = vis > 0
+        l = (.55 + .45 * max(0, n @ up)) if not dentro else .42 + .25 * max(0, -(n @ up))
+        tr = .25 if dentro else 0                                 # la luz atraviesa la tela vista desde abajo
+        cc = col * (l + tr) * np.array([1.0, .78, .55]) * .62
+        poly = np.int32(S[[i, i + 1, i + 1, i], [j, j, j + 1, j + 1], :2] * 16)
+        cv2.fillConvexPoly(lay, poly, cc.tolist(), cv2.LINE_8, 4); cv2.fillConvexPoly(A, poly, 1.0, cv2.LINE_8, 4)
+    # cuerdas
+    if q < 0: ends = [top] * na
+    else:
+        b = C - np.array([drift[0], 0, drift[2]]) * .6 + np.array([0, -1.6 + .9 * c, 0]); ends = [top * (1 - sm(0, .5, q)) + b * sm(0, .5, q)] * na
+    for i in range(0, na, 2):
+        a0 = S[i, 0]; e = pj(ends[i])
+        mid = ((a0[0] + e[0]) / 2 + (8 * c if q > 0 else 0), (a0[1] + e[1]) / 2 + (a0[2] * 1.2 * c if q > 0 else 0))
+        pts = np.int32(np.array([a0[:2], mid, e[:2]]) * 16)
+        th = max(1, int(a0[2] / 110))
+        cv2.polylines(lay, [pts], False, (.16, .12, .09), th, cv2.LINE_8, 4); cv2.polylines(A, [pts], False, .85, th, cv2.LINE_8, 4)
+    lay = cv2.GaussianBlur(lay, (0, 0), .7); A = cv2.GaussianBlur(A, (0, 0), .7)[..., None]
+    hzp = math.exp(-float(C @ F) * .012)
+    return im * (1 - A) + lay * hzp + amb * A * (1 - hzp)
+
 def venera(im, c, T):
     """Venera 13 (forma real: esfera sobre anillo y disco de frenado; el paracaídas lo soltó a 47 km). Toca suelo, se pone al rojo, humea y se carboniza."""
     global JRr
@@ -204,6 +253,7 @@ def venera(im, c, T):
         rr = k * (1.0 + 2.6 * q); g = np.exp(-(((xx - bx) / rr) ** 2 + ((yy - by + k * .2) / (rr * .32)) ** 2))[..., None] * math.exp(-q / .7)
         im = im * (1 - g * .55) + g * .55 * np.array([.62, .40, .20])
     amb = cv2.GaussianBlur(im, (0, 0), h / 20)
+    im = paracaidas(im, T, pp, M, pj, F, hz, amb, Rr * 1.15 + F * 1.1)
     im = im * (1 - al) + pr[..., :3] * hz + amb * al * (1 - hz)
     # resplandor del metal al rojo
     if he > .01:
@@ -278,9 +328,9 @@ CAP = [(0, 4.2, [('SI CAES EN VENUS', B, A, 118), ('¿TE QUEMAS', G, A, 156), ('
        (44.2, 48.4, [('¿Podrías quitarte el casco?', B, N, 90), ('NO: no hay oxígeno', G, A, 116), ('y te cocinas al instante', B, N, 90)]),
        (48.8, 53.0, [('La sonda Venera 13', B, N, 90), ('aguantó 127 minutos', G, A, 120), ('antes de freírse', B, N, 90)]),
        (53.4, 57.0, [('Y un día en Venus', B, N, 92), ('dura MÁS que su año', G, A, 124)]),
-       (57.4, DUR + .1, [('SÍGUENOS', G, A, 196), ('para más vídeos así', B, N, 100)]),
-       (59.0, DUR + .1, [('¿A qué planeta caemos mañana?', G, N, 80)])]
-YD = {14: 1240, 15: 1520}; YC, XI, XD = 1330, 72, 868
+       (57.4, DUR + .1, [('SÍGUENOS', G, A, 196)]),
+       (58.2, DUR + .1, [('y escribe en comentarios', B, N, 92), ('cuál será el', G, A, 124), ('siguiente planeta', G, A, 124)])]
+YD = {14: 1090, 15: 1390}; YC, XI, XD = 1330, 72, 868
 @lru_cache(None)
 def bloque(i):
     Lns = CAP[i][2]; Rr = []; T = []; tot = 0
@@ -403,16 +453,18 @@ def audio():
     out += st(cr2 * env([(50.6, 0), (52, 1), (54.5, .6), (56, 0)]), 250)
     i = int(SONDA_TOQUE * sr); L = int(1.5 * sr); e = np.exp(-np.arange(L) / (.25 * sr)); out[i:i + L] += st(np.sin(2 * np.pi * (60 + 50 * np.exp(-np.arange(L) / 2500)) * np.arange(L) / sr) * e * 1.4 + bp(r.normal(size=L), 300, 3000) * e * 1.5, 300)
     # ---- casco: respiración de Mercurio, protagonista; el resto se aparta cuando respiras
-    sys.path.insert(0, HERE + '/../comun'); from casco import Casco; sys.path.pop(0)
+    sys.path.insert(0, HERE + '/../comun'); from casco import Casco, campana; sys.path.pop(0)
     C = Casco(DUR, sr); C.respira(JE.RESP, lambda a: float(np.interp(a, [0, 6, 9, 20, 27, 31, 45, 62], [1.15, 1.05, .9, .8, .8, 1.0, .9, 1.0])))
     C.zumbido(lambda tt: np.interp(tt, [0, 8, 9.5, 30, 31, 62], [1, 1, .5, .5, .9, .9]))
     C.latido(30.9, 34.5, .30, .22, .82); C.latido(52.4, 56.5, .18, .30, .76)
     du = np.abs(C.mix).mean(1); du = np.convolve(du, np.ones(4800) / 4800, 'same'); du = np.clip(du / (np.percentile(du, 99) + 1e-9), 0, 1)
     out = out / (np.abs(out).max() + 1e-9) * .55 * (1 - .45 * du)[:, None] + C.mix
+    out += campana(DUR, sr, 57.4)
     out *= env([(0, 0), (.15, 1), (DUR - .6, 1), (DUR, 0)])[:, None]
     out = np.tanh(out * 1.15) / 1.05; out = out / np.abs(out).max() * .89
     import wave
-    with wave.open('build/audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
+    with wave.open('build/audio_base.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'build/audio_base.wav', '-af', f'atempo={1 / K_LENTO:.6f}', 'build/audio.wav'], check=True)
 
 if __name__ == '__main__':
     m = sys.argv[1]
@@ -424,8 +476,9 @@ if __name__ == '__main__':
         a, b, p, r = map(int, sys.argv[2:6]); os.makedirs('build/f', exist_ok=True)
         for n in range(a, b)[r::p]:
             q = f'build/f/{n:04d}.jpg'
-            if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', cuadro(n / FPS)[..., ::-1], [1, 95]); os.replace(q + '.t.jpg', q); print(n, flush=True)
+            if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', cuadro(n / FPS / K_LENTO)[..., ::-1], [1, 95]); os.replace(q + '.t.jpg', q); print(n, flush=True)
     elif m == 'audio': audio()
+    elif m == 'nframes': print(int(DUR * K_LENTO * FPS))
     elif m == 'montaje':
         os.makedirs('out', exist_ok=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', 'build/f/%04d.jpg', '-i', 'build/audio.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',

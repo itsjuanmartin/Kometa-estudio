@@ -39,3 +39,16 @@ class Casco:
     def latido(s, a, b, g0, g1, p):
         n = int(.32 * s.SR); t = np.arange(n) / s.SR; hb = np.sin(2 * np.pi * (46 * t + 18 * .03 * (1 - np.exp(-t / .03)))) * np.exp(-t / .085); at = a
         while at < b: g = np.interp(at, [a, b], [g0, g1]); s.put(hb, at, g); s.put(hb * .7, at + .19, g); at += p
+
+def campana(dur, sr, at, g=.30):
+    """cierre bonito: tres notas de campanita (acorde mayor) con eco suave, en estéreo"""
+    n = int(dur * sr); out = np.zeros((n, 2))
+    for k, (f, d, pan) in enumerate(((1046.5, 0, -.4), (1318.5, .16, .3), (1568.0, .32, 0), (2093.0, .52, -.1))):
+        i = int((at + d) * sr); L = min(int(2.6 * sr), n - i)
+        if L <= 0: continue
+        t = np.arange(L) / sr; e = np.exp(-t / .55) * (1 - np.exp(-t / .004))
+        x = (np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / .15) + .18 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t / .07)) * e * g * (1 if k < 3 else .55)
+        for dl, gg in ((0, 1), (.19, .35), (.41, .15)):
+            j = i + int(dl * sr); m = min(L, n - j)
+            if m > 0: out[j:j + m, 0] += x[:m] * gg * (1 - pan) * .7; out[j:j + m, 1] += x[:m] * gg * (1 + pan) * .7
+    return out
