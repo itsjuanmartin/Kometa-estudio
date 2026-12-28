@@ -16,3 +16,5 @@ Vive en la rama `gh-pages` (`index.html`, `m/` clips, `f/movil` y `f/ancho` foto
 - `plantilla.html` es la página final: se copia tal cual como `index.html` en `gh-pages`.
 - Fondo: `fondo.sh m` → video en bucle de 30 s (portada), giro de la galaxia (precio) e imágenes `g/` para iPhone en ahorro de batería.
 - El chat, el carrusel y los canales se mueven solos. El crédito de texturas del pie es obligatorio (CC BY 4.0).
+- Planetas en vivo (WebGL, `.pl[data-p]`, ajustes en `P`): mapas `m/p/*.webp` de Solar System Scope (CC BY 4.0) y NASA (Tierra, noche, Mercurio sin color). Se cargan y se liberan según la sección.
+- Aviso rojo cada 40 s con la fecha real (`FIN`). No usar un contador que se reinicie en cada visita: es una oferta falsa y en España/UE está prohibido.
