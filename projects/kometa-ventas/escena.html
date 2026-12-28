@@ -1,0 +1,121 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(fuentes/BarlowCondensed-ExtraBold.ttf);font-weight:800}@font-face{font-family:B;src:url(fuentes/BarlowCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:C;src:url(fuentes/ChakraPetch-Bold.ttf);font-weight:700}@font-face{font-family:C;src:url(fuentes/ChakraPetch-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:B;position:relative}
+#bg,#fx,#cap,#esc,#vel{position:absolute;inset:0;width:1080px;height:1920px}#bg{object-fit:cover}
+#cap{z-index:3}#esc{perspective:2600px}
+#tel{position:absolute;left:50%;top:50%;width:620px;height:1102px;margin:-551px 0 0 -310px;transform-style:preserve-3d}
+.marco{position:absolute;inset:-16px;border-radius:74px;background:linear-gradient(135deg,#5b5b66,#1b1b22 30%,#0c0c10 70%,#4a4a55);box-shadow:0 60px 140px rgba(0,0,0,.8),0 0 120px rgba(255,180,60,.13)}
+.pan{position:absolute;inset:0;border-radius:60px;overflow:hidden;background:#0b0b10}
+.cab{display:flex;align-items:center;gap:18px;padding:52px 36px 22px;border-bottom:1.5px solid rgba(255,255,255,.1)}.cab img{width:56px}.cab b{font:800 46px B;letter-spacing:.5px}.cab span{margin-left:auto;font:600 22px C;color:#b9b8c3}
+.msg{margin:34px 30px 0 74px;min-height:264px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:#1b1204;border-radius:36px 36px 10px 36px;padding:26px 30px;font:700 49px/1.08 B}
+.msg i{display:inline-block;width:4px;height:42px;background:#1b1204;margin-left:5px;vertical-align:-5px}
+.pas{padding:30px 40px 0;font:700 40px B}.pas div{display:flex;align-items:center;gap:20px;height:70px}.pas u{width:42px;height:42px;border-radius:50%;background:#ffc24a;display:grid;place-items:center;flex:none}
+.ok{position:absolute;left:28px;right:28px;bottom:40px;height:206px;border-radius:34px;background:#2b2214;display:flex;align-items:center;gap:26px;padding:20px}.ok .m{width:94px;height:166px;border-radius:16px;background:#000 center/cover;flex:none}.ok b{font:800 44px/1 B;display:block}.ok span{font:600 21px/1.3 C;color:#d2d0d8;display:block;margin-top:9px}
+#reel{position:absolute;overflow:hidden;background:#000}#reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:.96;text-shadow:0 4px 26px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.7);white-space:nowrap}.t em{font-style:normal;color:#ffc85a}.t s{text-decoration:none;color:#7fe6f2}
+.t small{display:block;font:600 34px/1.25 C;margin-top:22px;color:#f1f0ee}
+.izq{left:72px;right:auto;text-align:left}
+.hud{position:absolute;left:72px;top:226px;font:600 27px C;letter-spacing:2px;text-shadow:0 2px 14px #000c,0 0 4px #0009;border-left:5px solid #7fe6f2;padding-left:20px}.hud b{display:block;font:700 84px/1 C;letter-spacing:0}.hud p{height:9px;width:330px;margin-top:14px;background:#ffffff40;border-radius:5px;overflow:hidden}.hud p i{display:block;height:100%;background:linear-gradient(90deg,#7fe6f2,#fff)}
+</style><img id="bg"><canvas id="fx" width="1080" height="1920"></canvas><div id="vel"></div><div id="esc"></div><div id="cap"></div>
+<script>
+const $=q=>document.querySelector(q),L=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),S=(a,b,x)=>{x=L((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
+const out=(a,b,x)=>1-Math.pow(1-L((x-a)/(b-a)),3), n4=n=>String(n).padStart(4,'0'), x=$('#fx').getContext('2d');
+const PET='Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?',PAS=['Guion con gancho','Agujero negro animado','Subtítulos y música','Portada y texto'];
+const TIC='<svg width="28" viewBox="0 0 24 24" fill="none" stroke="#1b1204" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+async function pon(im,src){if(im.dataset.s===src)return;im.dataset.s=src;im.src=src;await im.decode()}
+/* teléfono: k = letras escritas, p = pasos (0-4 con fracción), ok = 0-1 aviso, ab = 0-1 reel abierto en la pantalla */
+const TEL=document.createElement('div');TEL.id='tel';TEL.innerHTML=`<div class="marco"></div><div class="pan"><div class="cab"><img src="fuentes/kometa.svg"><b>Kometa</b><span></span></div><div class="msg"></div><div class="pas"></div><div class="ok"><div class="m" style="background-image:url(build/ag/0170.jpg)"></div><div><b>Tu video está listo</b><span>vertical · sin marca de agua</span></div></div><div id="reel"><img></div></div>`;
+$('#esc').append(TEL);const q=s=>TEL.querySelector(s);
+async function tel({k,p,ok,ab,cuadro,cursor}){
+ q('.msg').innerHTML=PET.slice(0,k)+(cursor?'<i></i>':'');q('.cab span').textContent=ok>.5?'Terminado':p>0?'Creando…':'Tu idea';
+ q('.pas').innerHTML=PAS.map((s,i)=>{const a=out(0,1,(p-i)*1.6),z=.4+.6*a+.25*Math.sin(Math.PI*L((p-i)*1.6));return `<div style="opacity:${a};transform:translateX(${(1-a)*-30}px)"><u style="transform:scale(${z})">${TIC}</u>${s}</div>`}).join('');
+ const o=q('.ok');o.style.opacity=ok;o.style.transform=`translateY(${(1-ok)*60}px) scale(${1+.03*Math.sin(Math.PI*ok)})`;
+ const r=q('#reel');r.style.display=ab>0?'block':'none';const y0=1102-40-206+20;r.style.left=mix(48,0,ab)+'px';r.style.top=mix(y0,0,ab)+'px';r.style.width=mix(94,620,ab)+'px';r.style.height=mix(166,1102,ab)+'px';r.style.borderRadius=mix(16,0,ab)+'px';
+ if(ab>0)await pon(q('#reel img'),`build/ag/${n4(cuadro)}.jpg`)}
+const pose=(s,rx,ry,rz,y,x=0)=>{TEL.style.display=s>.004?'block':'none';TEL.style.transform=`translate3d(${x}px,${y}px,0) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`};
+const T=(html,y,sz,a,extra='',cl='')=>a<=0?'':`<div class="t ${cl}" style="top:${y}px;font-size:${sz}px;opacity:${L(a)};${extra}">${html}</div>`;
+const ent=(t,a,b,e=.22,s=.22)=>Math.min(S(a,a+e,t),1-S(b-s,b,t));
+const pop=(t,a)=>`transform:scale(${1+.10*(1-out(a,a+.35,t))})`;
+/* dentro del agujero: anillos de luz doblada y estrellas estiradas */
+const R=(n=>{let s=n;return()=>(s=(s*16807)%2147483647)/2147483647})(77),EST=Array.from({length:340},()=>[R()*TAU,R(),.25+R()*.75,R(),.5+R()]);
+function tunel(t,a,vel){if(a<=0)return;x.save();x.globalCompositeOperation='lighter';const cx=540,cy=1010;
+ for(let k=0;k<9;k++){const f=((t*vel*.32+k/9)%1+1)%1,r=26*Math.exp(f*4.0),al=Math.sin(Math.PI*f)**1.5*a;for(let j=0;j<5;j++){const an=k*1.9+t*.7,e=r*(1+j*.022);x.beginPath();x.ellipse(cx,cy,e,e*.97,an,.3,TAU*.62+.3);x.strokeStyle=`rgba(255,${190-j*16},${100-j*16},${al*(.42-j*.075)})`;x.lineWidth=1.5+r*.014*(1+j*.7);x.stroke();}}
+ for(const[an,f0,b,h,v]of EST){const f=((f0+t*vel*.36*v)%1+1)%1,r=16*Math.exp(f*4.4),r2=r*(1+.16*vel*f+.03),g=an+t*.22+1.1*(1-f);const al=a*b*Math.min(1,f*3);x.strokeStyle=h>.6?`rgba(255,205,130,${al})`:`rgba(220,232,255,${al*.8})`;x.lineWidth=.8+f*3.2;x.beginPath();x.moveTo(cx+Math.cos(g)*r,cy+Math.sin(g)*r);x.lineTo(cx+Math.cos(g-.03)*r2,cy+Math.sin(g-.03)*r2);x.stroke();}
+ x.restore();}
+
+/* ---------------- LOOP «este video no tiene final» · 15 s exactos */
+const DL=15;
+async function loop(t){t=((t%DL)+DL)%DL;x.clearRect(0,0,1080,1920);let cap='';
+ const sale=t>=12.2,u=sale?t-DL:t;                       // u: tiempo continuo a través del empalme (de -2,8 a 8)
+ const verFondo=u<8.3;$('#bg').style.display=verFondo&&u<7.4?'block':'none';
+ if(verFondo&&u<7.4){await pon($('#bg'),`build/gal/${n4(1+Math.round((u+2.8)*30))}.jpg`);$('#bg').style.opacity=.62*S(-2.5,-.7,u);$('#bg').style.transform=`scale(${1.5-.42*out(-2.8,0,u)})`;}
+ // teléfono
+ if(u<10.9||sale){
+  const k=Math.floor(L((u+.95)/3.15)*PET.length),p=u<2.9?0:L((u-2.9)/1.75)*4,ok=out(4.65,5.0,u),ab=S(5.25,5.75,u),cu=Math.min(207,Math.round(119+(u-5.25)*30));
+  await tel({k,p,ok,ab,cuadro:Math.max(119,cu),cursor:u<2.9&&(u<2.3||Math.floor(u*4)%2==0)});
+  const g=S(6.0,7.5,u),lleno=1080/620*1.005,e=1-g,w=TAU*u/DL;let s=mix(1.06,lleno,g);if(u<0)s=1.06*Math.exp(-4.8*Math.pow(L(-u/2.6),1.9));
+  let y=mix(178,0,g);if(u<0)y=mix(178,50,S(0,2.5,-u));
+  pose(s,e*(5+2*Math.sin(w*2)),e*(-13*Math.cos(w*2.2+.2)),e*(1.6*Math.sin(w*2+1))+(u<0?40*Math.pow(-u/2.8,2):0),y);
+  TEL.style.opacity=u<0?S(-2.65,-2.2,u):1;q('.marco').style.opacity=1-S(7.1,7.45,u);q('.pan').style.borderRadius=60*(1-S(6.9,7.5,u))+'px';$('#fx').style.zIndex=t>8.6&&t<13?2:0;
+  // caída: se agranda la sombra del agujero
+  const im=q('#reel img');const d=L((u-7.9)/2.7),z=Math.exp(3.6*Math.pow(d,1.75));im.style.transformOrigin='50% 56.2%';im.style.transform=`scale(${z}) rotate(${26*d*d}deg)`;im.style.filter=d>0?`blur(${2.4*d*d}px)`:'';im.style.opacity=1-S(.80,1,d);
+ }else pose(0,0,0,0,0);
+ const a=t>8.6&&t<14.6?Math.min(S(8.9,10.5,t),1-S(12.7,14.3,t)):0;tunel(t,a,1.25);
+ if(t>11&&t<13.6){const g=x.createRadialGradient(540,1010,0,540,1010,420),b=Math.sin(Math.PI*L((t-11)/2.6));g.addColorStop(0,`rgba(255,205,120,${.34*b})`);g.addColorStop(1,'rgba(255,180,80,0)');x.globalCompositeOperation='lighter';x.fillStyle=g;x.fillRect(0,500,1080,1020);x.globalCompositeOperation='source-over';}
+ // textos
+ cap+=T('ESTE VIDEO<br><em>NO TIENE FINAL</em>',222,136,Math.min(S(-1.35,-.75,u),1-S(2.6,2.85,u)));
+ cap+=T('TU IA HACE<br><em>TODO LO DEMÁS</em>',222,136,ent(u,2.9,6.2),pop(u,2.9));
+ cap+=T('¿YA EMPEZÓ<br><em>OTRA VEZ?</em>',470,150,ent(t,10.5,13.1,.35,.5),pop(t,10.5));
+ cap+=T(`<div style="display:flex;justify-content:center;align-items:center;gap:22px"><img src="fuentes/kometa.svg" height="86"><span>KOMETA</span></div><small>de tu idea al video · enlace en la bio</small>`,1330,92,ent(t,10.8,13.0,.4,.45));
+ $('#cap').innerHTML=cap;}
+
+/* ---------------- URANO «este planeta huele a huevo podrido» · 37 s */
+const v3=(a,b,k=1)=>a.map((q,i)=>q+b[i]*k),dt=(a,b)=>a.reduce((s,q,i)=>s+q*b[i],0),no=a=>{const l=Math.hypot(...a);return a.map(q=>q/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function eje(t,al){const a=S(4.2,6,t),d=4.6+1.75*a,g=8+90*S(5.3,7,t),w=.12*(t-4.2)/10,O=[d*Math.sin(w),.75,d*Math.cos(w)],F=no(v3([0,.02,0],O,-1)),Ri=no(cr(F,[0,1,0])),U=cr(Ri,F),e=g*Math.PI/180,P=[Math.sin(e)*Math.cos(.55),Math.cos(e),Math.sin(e)*Math.sin(.55)];
+ const pr=q=>{const r=v3(q,O,-1),z=dt(r,F);return[540+dt(r,Ri)/z*1500,960-dt(r,U)/z*1500]},tapa=q=>{const D=no(v3(q,O,-1)),B=dt(O,D),C=dt(O,O)-1,h=B*B-C;return h>0&&-B-Math.sqrt(h)<Math.hypot(...v3(q,O,-1))-.01};
+ x.strokeStyle=`rgba(255,200,90,${al})`;x.lineWidth=7;x.lineCap='round';x.shadowColor='#ffae30';x.shadowBlur=22;
+ for(const s of[1,-1]){x.beginPath();let on=0;for(let r=1.0;r<=1.62;r+=.02){const q=P.map(c=>c*r*s);if(tapa(q)){on=0;continue}const[a,b]=pr(q);on?x.lineTo(a,b):x.moveTo(a,b);on=1}x.stroke()}
+ const h=pr(P.map(c=>c*1.62)),h0=pr(P.map(c=>c*1.5)),n=Math.atan2(h[1]-h0[1],h[0]-h0[0]);x.beginPath();x.moveTo(h[0]+Math.cos(n)*34,h[1]+Math.sin(n)*34);x.lineTo(h[0]+Math.cos(n+2.3)*26,h[1]+Math.sin(n+2.3)*26);x.lineTo(h[0]+Math.cos(n-2.3)*26,h[1]+Math.sin(n-2.3)*26);x.closePath();x.fillStyle=`rgba(255,200,90,${al})`;x.fill();x.shadowBlur=0}
+const HIELO=Array.from({length:150},()=>[R(),R(),R(),.4+R()]);
+async function urano(t){x.clearRect(0,0,1080,1920);let cap='',ve='';const bg=$('#bg');
+ if(t<24.2){bg.style.display='block';bg.style.opacity=1;await pon(bg,`build/u/${n4(Math.min(725,Math.round(t*30)))}.jpg`);
+  const te=t>14.2?6*Math.max(0,1-Math.abs(t-16)/3)*.5:0;bg.style.transform=`scale(${1.012+(t>14.2?.006:0)}) translate(${Math.sin(t*31)*te}px,${Math.sin(t*37+1)*te}px)`}
+ else bg.style.display='none';
+ if(t>14.2&&t<24.2){x.save();x.globalCompositeOperation='lighter';for(const[a,b,c,v]of HIELO){const f=((c+t*v*.9)%1+1)%1,an=a*TAU,r=60*Math.exp(f*3.2),q=1+.08*v+.05*f;x.strokeStyle=`rgba(225,250,255,${.42*f*b})`;x.lineWidth=.8+2.6*f;x.beginPath();x.moveTo(540+Math.cos(an)*r,1000+Math.sin(an)*r);x.lineTo(540+Math.cos(an)*r*q,1000+Math.sin(an)*r*q);x.stroke()}x.restore()}
+ // visera del casco (gancho POV)
+ const vi=t<14.2?1:.6;ve+=t<24.2?`<div style="position:absolute;inset:0;opacity:${vi};background:radial-gradient(ellipse 78% 66% at 50% 50%,transparent 62%,rgba(0,8,14,.55) 86%,rgba(0,4,8,.92) 100%)"></div>`:'';
+ const sh='<div style="position:absolute;left:0;right:0;top:HH;height:560px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,14,22,AA),transparent)"></div>',som=(y,a)=>a>0?sh.replace('HH',y+'px').replace('AA',.5*L(a)):'';
+ const fl=1-S(0,.35,Math.abs(t-4.2))*1,f2=1-S(0,.3,Math.abs(t-14.2));if(f2>0&&t<24)ve+=`<div style="position:absolute;inset:0;background:#c9f3f5;opacity:${f2}"></div>`;if(fl>0)ve+=`<div style="position:absolute;inset:0;background:#02080c;opacity:${fl}"></div>`;
+ cap+=T('ESTE PLANETA<br>HUELE A <em>HUEVO<br>PODRIDO</em>',1080,142,1-S(3.9,4.15,t),`transform-origin:0 50%;transform:scale(${1+.06*(1-out(0,.5,t))})`,'izq');
+ cap+=T('<small style="margin:0;font-size:38px">un telescopio lo confirmó en 2018</small>',1512,40,ent(t,1.5,4.1),'','izq');
+ const e=ent(t,4.7,9.1,.4,.3);if(e>0)eje(t,e);
+ cap+=T('URANO',222,60,ent(t,4.5,9.1),'letter-spacing:14px;color:#7fe6f2');
+ cap+=T('<em>GIRA ACOSTADO</em>',296,146,ent(t,5.9,9.1),pop(t,5.9));cap+=T('<small>rueda por su órbita como una pelota</small>',1465,46,ent(t,6.9,9.1));
+ const an=6+72*L((t-9.8)/4.1),dia=an<42;
+ cap+=T('EN SUS POLOS<br>EL DÍA DURA <em>42 AÑOS</em>',222,112,ent(t,9.4,11.85),pop(t,9.4));cap+=T('Y LA NOCHE…<br><s>OTROS 42</s>',222,130,ent(t,11.9,14.1),pop(t,11.9));
+ const h=ent(t,9.7,14.1);if(h>0)cap+=`<div style="position:absolute;left:290px;width:500px;top:1475px;opacity:${h};font:600 34px C;text-align:center;text-shadow:0 2px 12px #000"><b style="font:700 66px/1 C;color:${dia?'#ffc85a':'#7fe6f2'}">AÑO ${Math.round(an)}</b><div style="height:12px;border-radius:6px;margin:16px 0 0;background:linear-gradient(90deg,#ffc85a 49.5%,#2b6f86 50.5%);position:relative"><i style="position:absolute;top:-9px;width:30px;height:30px;border-radius:50%;background:#fff;left:${an/84*100}%;margin-left:-15px"></i></div><div style="display:flex;justify-content:space-around;margin-top:14px"><span>DÍA</span><span>NOCHE</span></div></div>`;
+ // caída
+ const te=t<16.4?mix(-168,-224,S(14.2,16.3,t)):t<18.2?-224:mix(-224,-193,S(18.2,23,t)),hh=Math.min(S(14.3,14.7,t),1-S(24.0,24.2,t));
+ if(hh>0)cap+=`<div class="hud" style="opacity:${hh}">TEMPERATURA<b>${String(Math.round(te)).replace('-','−')} °C</b><p><i style="width:${mix(100,6,L((-te-150)/76))}%"></i></p></div>`;
+ cap=som(1090,ent(t,15.9,18.5))+som(1090,ent(t,18.7,24.1))+cap;
+ cap+=T('<s>−224 °C</s>',1190,190,ent(t,15.9,18.5),pop(t,15.9));cap+=T('<small style="font-size:42px;margin:0">el aire más frío medido<br>en un planeta</small>',1385,40,ent(t,16.3,18.5));
+ cap+=T('¿Y SI TE QUITAS<br><em>EL CASCO?</em>',1200,146,ent(t,18.7,20.9),pop(t,18.7));
+ cap+=T('NI LLEGAS<br><em>A OLERLO</em>',1180,156,ent(t,21.0,24.1,.12),pop(t,21));cap+=T('<small style="font-size:42px;margin:0">el frío y la falta de aire<br>te ganan antes</small>',1505,40,ent(t,21.8,24.1));
+ // giro
+ const c=Math.floor(25*out(24.45,25.35,t));
+ cap+=T(`UN HUEVO PODRIDO<br>TE TUVO AQUÍ<br><em style="font-size:300px;line-height:1">${c}</em><br><em>SEGUNDOS</em>`,560,124,ent(t,24.4,27.15,.12,.12));
+ cap+=T('ESO SE LLAMA',700,120,ent(t,27.2,29.3,.1,.2));cap+=T('<em>GANCHO</em>',812,330,ent(t,27.55,29.3,.08,.2),`transform:scale(${1+.5*(1-out(27.55,27.85,t))})`);
+ // venta
+ if(t>29.1){const u=t-29.2,fin=S(4.35,4.95,u);bg.style.display='block';await pon(bg,`build/gal/${n4(1+Math.round(Math.max(0,u)*30))}.jpg`);bg.style.opacity=mix(.55,.20,fin)*S(0,.5,u);bg.style.transform='scale(1.1)';
+  const ab=S(2.45,2.85,u);await tel({k:Math.floor(L((u-.35)/.95)*PET.length),p:L((u-1.35)/.75)*4,ok:out(2.05,2.3,u),ab,cuadro:Math.round(119+Math.max(0,u-2.45)*30)>207?Math.round(207+(u-2.45-88/30)*30):Math.round(119+Math.max(0,u-2.45)*30),cursor:u<1.35});
+  const i=out(0,.6,u);q('.pan').style.borderRadius='60px';pose(mix(mix(.7,1.02,i),.60,fin),5,-14+4*u*(1-.5*fin),1,mix(mix(700,215,i),-150,fin));TEL.style.opacity=S(0,.25,u);
+  cap+=T('KOMETA LE ENSEÑA<br>A TU IA <em>A HACERLOS</em>',222,122,ent(u,.1,4.5,.25,.25),pop(u,.1));
+  cap+=T('<div style="display:flex;justify-content:center;align-items:center;gap:26px"><img src="fuentes/kometa.svg" height="118"><span>KOMETA</span></div>',222,134,S(4.5,4.9,u));
+  cap+=T('TÚ PONES LA IDEA.<br><em>TU IA HACE EL VIDEO.</em>',1215,106,S(4.7,5.1,u));
+  cap+=T('<small style="margin:0;font-size:36px">un solo pago · sin suscripción</small>',1432,40,S(5.0,5.4,u));
+  if(u>5.1){const z=1+.035*Math.sin((u-5.1)*7);cap+=T(`<span style="display:inline-block;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:#1b1204;border-radius:60px;padding:20px 54px 24px;font-size:66px;text-shadow:none;transform:scale(${z})">ENLACE EN LA BIO</span>`,1510,66,S(5.1,5.4,u))}
+ }else pose(0,0,0,0,0);
+ $('#vel').innerHTML=ve;$('#cap').innerHTML=cap;}
+window.pinta=async(v,t)=>{await(v=='loop'?loop:urano)(t);await Promise.all([...document.images].filter(i=>i.src&&!i.complete).map(i=>i.decode().catch(()=>{})))};
+</script>
