@@ -146,7 +146,7 @@ CAP = [(0, 4.3, [('¿QUÉ HAY A', B, A, 118), ('12.262 METROS', G, A, 156), ('BA
        (57.6, 63.4, [('Y todo esto es solo', B, N, 92), ('el 0,2 % del camino', G, A, 120), ('al centro de la Tierra', B, N, 92)]),
        (63.8, 70.1, [('SÍGUENOS', G, A, 196), ('para más vídeos así', B, N, 100)]),
        (66.4, 70.1, [('¿A dónde bajamos mañana?', G, N, 84)])]
-YD = {15: 1500}; YC, XI, XD = 1330, 72, 868
+YD = {14: 1240, 15: 1520}; YC, XI, XD = 1330, 72, 868
 def es(v): return f'{v:,.0f}'.replace(',', '.')
 eo = lambda k: 1 - (1 - min(1, max(0, k))) ** 3
 @lru_cache(None)

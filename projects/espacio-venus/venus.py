@@ -187,7 +187,7 @@ CAP = [(0, 4.2, [('SI CAES EN VENUS', B, A, 118), ('¿TE QUEMAS', G, A, 156), ('
        (53.4, 57.0, [('Y un día en Venus', B, N, 92), ('dura MÁS que su año', G, A, 124)]),
        (57.4, DUR + .1, [('SÍGUENOS', G, A, 196), ('para más vídeos así', B, N, 100)]),
        (59.0, DUR + .1, [('¿A qué planeta caemos mañana?', G, N, 80)])]
-YD = {14: 1500}; YC, XI, XD = 1330, 72, 868
+YD = {13: 1240, 14: 1520}; YC, XI, XD = 1330, 72, 868
 @lru_cache(None)
 def bloque(i):
     Lns = CAP[i][2]; Rr = []; T = []; tot = 0
@@ -258,7 +258,7 @@ def audio():
     env = lambda P: np.interp(t, [a for a, b in P], [b for a, b in P])
     out = np.zeros((n, 2)); st = lambda x, d=900: np.stack([x, np.roll(x, d)], 1)
     # espacio: zumbido muy grave + el traje
-    out += (np.sin(2 * np.pi * 41 * t) * .06 + lp(r.normal(size=n), 90) * 1.5)[:, None] * env([(0, .6), (5, 1), (7.5, 1), (9, 0)])
+    out += ((np.sin(2 * np.pi * 41 * t) * .06 + lp(r.normal(size=n), 90) * 1.5) * env([(0, .6), (5, 1), (7.5, 1), (9, 0)]))[:, None]
     # entrada: rugido del plasma y viento creciente
     ro = lp(r.normal(size=n), 260) * 6 + bp(r.normal(size=n), 300, 3000) * .5; out += st(ro * env([(5.5, 0), (7.6, .5), (8.6, .9), (10.5, .45), (13, .25), (25, .28), (26.5, .5), (30.4, .65), (30.7, 0)]), 600)
     # lluvia de ácido: siseo
