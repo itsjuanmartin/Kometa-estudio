@@ -30,6 +30,6 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 
 ## Siguiente (después de los dos largos)
 - Short «¿Por qué pasa eso en Mercurio?» respondiendo a los comentarios del reel de Mercurio.
-  Estilo comunidad: comentario real en pantalla (nombre tapado), flechas/círculos/notas a mano,
+  Estilo comunidad: comentario real en pantalla con NOMBRE Y FOTO DE PERFIL BORROSOS (siempre, en cualquier vídeo que muestre comentarios), flechas/círculos/notas a mano,
   como si el creador lo hubiera montado él. Que se vea cool (3D del motor de Mercurio ya hecho).
   Falta: las capturas de esos comentarios (no están en esta sesión).
