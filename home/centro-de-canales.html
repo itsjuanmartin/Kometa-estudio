@@ -634,17 +634,21 @@ details[open]>.clist,details[open]>.sec,details.cmore[open]>input{animation:.32s
 .whg>div.lg{background:color-mix(in srgb,#ff3b30 12%,var(--panel));box-shadow:inset 0 0 0 1.5px #ff3b30}
 .whenc p{margin:0;font-size:12.5px;color:var(--muted)}
 
+
+.sbhead{display:flex;justify-content:space-between;align-items:center;gap:12px} .sbhead h1{margin:2px 0 4px;font-size:clamp(26px,7vw,34px);letter-spacing:-.01em} .hring.sm{width:78px;height:78px;flex:none}
+.mlist2{display:grid;gap:8px} .mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mrow .mi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--acc-soft)} .mrow span:nth-child(2){display:grid} .mrow small{color:var(--muted);font-size:12.5px} .mrow>span:last-child{color:var(--muted);font-size:20px}
+@media (max-width:759px){nav.tabs a{font-size:11px}}
 </style>
 
 <header class="top pad">
   <div class="topin">
     <span class="brand">Centro de Canales</span>
     <nav class="tabs" id="nav" aria-label="Secciones">
-      <a href="#hoy"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-6h6v6"/></svg>Hoy</a>
+      <a href="#hoy"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4h16v-4"/></svg>Subir</a>
       <a href="#calendario"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
-      <a href="#contenido"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Contenido</a>
-      <a href="#voces"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Voces</a>
-      <a href="#datos"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Datos</a>
+      <a href="#datos"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</a>
+      <a href="#mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</a>
     </nav>
     <select id="focus" class="focussel" aria-label="Canal en foco"></select><span class="sync" id="sync"><i></i><span>Conectando</span></span>
   </div>
@@ -833,20 +837,26 @@ function goalsBox(){
 function whenCard(){return `<section class="whenc"><div class="unh"><h2>⏰ Cuándo subir</h2><span class="lab">hora España</span></div>
   <div class="whg">${UPLOAD_SLOTS.map((t,i)=>`<div><b>${t}</b><small>${['Reel 1 · comida en España','Reel 2 · tarde España, mediodía LatAm','Reel 3 · pico de Instagram'][i]}</small></div>`).join('')}<div class="lg"><b>${LONG_SLOT}</b><small>Vídeo largo · viernes o domingo</small></div></div>
   <p>YouTube te ve sobre todo España (48 %); Instagram, Latinoamérica (Argentina, México, Colombia), activa de 15:00 a 24:00.</p></section>`}
-function upNext(){
+function upNext(skipToday){
   const td=today(), now=nowSpainHour(); const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
-  const ev=events().filter(e=>e.st!=='subido'&&e.d>=td);
+  const ev=events().filter(e=>e.st!=='subido'&&(skipToday?e.d>td:e.d>=td));
   const gs=grouped(ev).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,6);
   const lab=d=>d===td?'Hoy':d===addDays(td,1)?'Mañana':dlong(d);
   if(!gs.length) return `<section class="upnext empty1"><div class="unh"><h2>📌 Próximas publicaciones</h2></div><p>No hay nada programado para subir.</p><a class="btn pri" href="#contenido">✨ Crear el siguiente vídeo</a></section>`;
   const first=gs[0], soon=first.d===td;
   let last='';
-  return `<section class="upnext"><div class="unh"><h2>📌 Próximas publicaciones</h2><a href="#calendario" class="lab" style="color:var(--link)">Ver calendario ›</a></div>
+  return `<section class="upnext"><div class="unh"><h2>${skipToday?'📅 Próximos días':'📌 Próximas publicaciones'}</h2><a href="#calendario" class="lab" style="color:var(--link)">Ver calendario ›</a></div>
    ${gs.map((g,i)=>{const p=g.p,head=g.d!==last?`<div class="und ${g.d===td?'td':''}">${esc(lab(g.d))}</div>`:'';last=g.d;
      return head+`<div class="unc ${p.ch} ${i===0?'first':''}" data-card="${p.id}"><span class="unt">${esc(g.t)}</span><img src="${esc(p.img)}" alt="" loading="lazy"><span class="unb"><b>${esc(p.kind==='largo'?(p.copy?.title||p.epTitle):p.name)}</b><span class="stks">${g.pls.map(e=>`<span class="stk ${e.pl}">${PL[e.pl]}</span>`).join('')}</span></span>${p.dl?`<button class="btn sm pri" data-dl="${p.id}" aria-label="Descargar vídeo">⬇</button>`:'<span class="unp">🛠️</span>'}</div>`}).join('')}
    ${soon&&g0late(first,now)?'':''}</section>`;
 }
 const g0late=()=>false;
+function viewMas(){
+  const it=(h,i,t,d)=>`<a class="mrow" href="${h}"><span class="mi" aria-hidden="true">${i}</span><span><b>${t}</b><small>${d}</small></span><span aria-hidden="true">›</span></a>`;
+  return `<section class="sec"><div><h1>Más</h1><p class="sub">Lo que no usas a diario.</p></div>
+   <div class="mlist2">${it('#contenido','📚','Biblioteca de contenido','Todas las piezas, ideas y archivados')}${it('#proyectos','⭐️','Proyectos','Crear un vídeo nuevo: guion, voz y montaje')}${it('#voces','🎙️','Voces','Audios de ElevenLabs')}${it('#meta','💰','Monetización','Camino al Programa de Partners')}${it('#canal','➕','Añadir canal','Nuevo canal con su propuesta')}</div></section>
+   ${linksBox()}${spaceBox('mas')}`;
+}
 function viewHoy(){
   const td=today(), ev=events();
   const late=grouped(ev.filter(e=>e.d<td && e.st!=='subido'));
@@ -870,14 +880,12 @@ function viewHoy(){
   const lv=S.live.find(x=>x.id==='now'); const lvShow=lv&&lv.updated&&lv.seenFor!==lv.updated&&!liveHidden.has(lv.updated)&&(Date.now()-Date.parse(lv.updated)<(lv.pct>=100?24:12)*36e5);
   /* finished: shown until you tap OK, or 1 min after you first see it. The dismissal is saved in the database (seenFor), not in the browser, so it doesn't come back in the phone app */
   if(lvShow&&lv.pct>=100&&!viewHoy._t){const u=lv.updated;viewHoy._t=setTimeout(()=>{viewHoy._t=null;dismissLive(u)},60e3)}
-  return alert+alert2+upNext()+whenCard()+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+spaceBox('hoy')+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
-    ${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
+  const ring=totN?`<svg class="hring sm" viewBox="0 0 100 100" role="img" aria-label="${doneN} de ${totN} hechas"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--sunk)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${doneN}/${totN}</text></svg>`:'';
+  return alert+alert2+`<section class="sbhead"><div><span class="hdate">${esc(dlong(td))}</span><h1>${totN?(totN-doneN?`${totN-doneN} por subir hoy`:'Todo subido hoy 🎉'):'Hoy no toca subir nada'}</h1><span class="sub" style="margin:0">Toca una pieza para ver sus textos. Descarga, sube y marca cada red.</span></div>${ring}</section>`
+   +(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')
+   +`${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
     ${totN?`<section class="sec">${dayBlock(td,true)}</section>`:''}
-    ${nextDay?`<section class="sec"><details class="more" ${totN?'':'open'}><summary>${dlong(nextDay)} · ${grouped(ev.filter(e=>e.d===nextDay)).length} piezas</summary><div class="sec" style="margin-top:10px">${dayBlock(nextDay)}</div></details></section>`:''}
-    ${goalsBox()}
-    ${tipsBox()}
-    <section class="sec"><h2>Seguidores</h2><div class="kgrid">${chs}<a class="addch" href="#canal"><span>＋</span><b>Añadir canal</b><small>Te hago unas preguntas y preparo nombre, logo, banner, estilo y temas</small></a></div></section>
-    ${notes.length?`<a class="panel linkrow" href="#datos"><span>💡 <b>${notes.length} ${notes.length===1?'ajuste':'ajustes'} en prueba</b><span class="empty" style="display:block;font-size:13px">${esc(notes[0].title)}${notes.length>1?' y más':''}</span></span><span aria-hidden="true">›</span></a>`:''}`;
+    ${upNext(true)}`;
 }
 
 /* ---------- RENDIMIENTO ---------- */
@@ -1614,10 +1622,15 @@ function viewDatos(){
   const top=all.slice(0,8).map(topCard).join(''), rest=all.slice(8).map((r,i)=>topCard(r,i+8)).join('');
   const hist=S.stats.slice().sort((a,b)=>a.date<b.date?1:-1).map(s=>`<tr><td class="num">${esc(s.date)}</td><td><span class="chip ${s.ch}">${esc(chName(s.ch))}</span></td><td>${PL[s.pl]}</td><td class="r num">${fmt(s.f)}</td><td class="r num">${fmt(s.v)}</td><td>${esc(s.vl||'')} ${esc(s.vp||'')}</td><td class="empty" style="font-size:12.5px">${esc(s.note||'')}</td></tr>`).join('');
   const notes=S.notes.slice().sort((a,b)=>(a.done-b.done)||(a.order-b.order)).map(n=>`<label class="note ${n.done?'done':''}"><input type="checkbox" data-note="${n.id}" ${n.done?'checked':''}><span><b>${esc(n.title)}</b><p>${esc(n.text)}</p></span></label>`).join('');
-  return `<section class="sec"><div><h1>Datos</h1><p class="sub">Sube tus capturas de YouTube Studio, TikTok o Instagram y los números se apuntan solos.</p></div>${capBox()}</section>
-   ${usageSec()}
-   <section class="sec"><h2>Seguidores</h2><div class="kgrid">${chCards}</div></section>
+  return `<section class="sec"><div><h1>Estadísticas</h1><p class="sub">Cómo vas y qué hacer ahora.</p></div></section>
+   <section class="sec"><div class="kgrid">${chCards}</div>${S.channels.filter(c=>c.status==='activo').map(c=>monet(c.id)).join('')}</section>
+   ${tipsBox()}
+   ${whenCard()}
    <section class="sec"><h2>Lo que mejor funciona</h2><div class="topl">${top||'<p class="empty">Sin datos todavía.</p>'}</div>${rest?`<details class="more"><summary>Ver ${all.length-8} más</summary><div class="topl" style="margin-top:8px">${rest}</div></details>`:''}</section>
+   ${goalsBox()}
+   <section class="sec"><h2>📷 Actualizar con capturas</h2>${capBox()}</section>
+   <details class="csec" data-sec="d-ajustes"><summary><span class="ce" aria-hidden="true">⚙️</span><b>Más datos y ajustes</b></summary><div class="clist">
+   ${usageSec()}
    <section class="panel sec"><h2>Ajustes que estamos probando</h2><div>${notes||'<span class="empty">Sin ajustes.</span>'}</div></section>
    <section class="panel sec"><details class="more"><summary>Historial de capturas (${S.stats.length})</summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>Canal</th><th>Plataforma</th><th class="r">Seguidores</th><th class="r">Vistas / me gusta</th><th>Periodo</th><th>Nota</th></tr></thead><tbody>${hist}</tbody></table></div></details></section>
    <section class="panel sec"><label class="row" style="justify-content:space-between;gap:10px;cursor:pointer"><span><b>🌱 Modo ahorro</b><span class="empty" style="display:block;font-size:12.5px">Ver y usar el Home no gasta nada. Solo los botones con ✨ (guiones, ideas, sugerencias, leer capturas, crear canal) usan tu cuenta de Claude. Con el modo ahorro, te pregunto antes de cada uno.</span></span><input type="checkbox" data-ahorro ${ahorro?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"></label></section>
@@ -1632,7 +1645,7 @@ function viewDatos(){
      <label>Vistas<input type="number" id="sf-v" min="0" inputmode="numeric"></label>
      <label>Periodo<select id="sf-vp"><option>28 días</option><option>30 días</option><option>7 días</option><option>total</option></select></label>
      <label style="grid-column:1/-1">Nota<input type="text" id="sf-note"></label>
-     <button class="btn pri" type="submit">Guardar</button></form></details></section>`;
+     <button class="btn pri" type="submit">Guardar</button></form></details></section></div></details>`;
 }
 
 /* ---------- SUGERENCIAS ---------- */
@@ -1728,7 +1741,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='focus')return;FOCUS=e.t
 /* ---- diálogo propio (confirm() está bloqueado dentro del Home) ---- */
 function askDlg(msg){return new Promise(res=>{const d=document.createElement('div');d.id='askdlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="askc"><p></p><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" data-ans="0">Cancelar</button><button class="btn pri" data-ans="1">Continuar</button></div></div>`;d.querySelector('p').textContent=msg;const done=v=>{d.remove();res(v)};d.addEventListener('click',e=>{const b=e.target.closest('[data-ans]');if(b)done(b.dataset.ans==='1');else if(e.target===d)done(false)});document.body.appendChild(d);d.querySelector('[data-ans="1"]').focus()})}
 /* ---------- router ---------- */
-const V={hoy:viewHoy,calendario:viewCal,contenido:viewCont,voces:viewVoces,datos:viewDatos,proyectos:viewProj,canal:viewCanal,meta:viewMeta};
+const V={mas:viewMas,hoy:viewHoy,calendario:viewCal,contenido:viewCont,voces:viewVoces,datos:viewDatos,proyectos:viewProj,canal:viewCanal,meta:viewMeta};
 const route=()=>V[location.hash.slice(1)]?location.hash.slice(1):'hoy';
 function chColors(){let el=document.getElementById('chcol');if(!el){el=document.createElement('style');el.id='chcol';document.head.appendChild(el)}
   el.textContent=S.channels.filter(c=>c.color).map(c=>`:root{--${c.id}:${c.color};--${c.id}-soft:color-mix(in srgb,${c.color} 18%,var(--panel))} .${c.id}{--c:var(--${c.id});--cs:var(--${c.id}-soft)} .chip.${c.id}{background:var(--${c.id}-soft);color:var(--${c.id})}`).join('\n')}
@@ -1739,7 +1752,7 @@ function render(){
   const y=window.scrollY; $('#app').innerHTML=withFocus(()=>V[r]());syncFocus(); window.scrollTo(0,y);
 }
 /* smooth, app-like transitions between tabs and screens */
-const ORDER=['hoy','calendario','contenido','voces','datos','proyectos','canal','meta'];
+const ORDER=['hoy','calendario','datos','mas','contenido','proyectos','voces','meta','canal'];
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastRoute=route();
 function transition(update,dir){
