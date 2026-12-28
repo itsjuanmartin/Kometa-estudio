@@ -1,0 +1,93 @@
+############ NARRADOR ############
+
+=== N1 · INTRO ===
+Imagina que tenemos que irnos de la Tierra. No importa por qué. Hay que elegir un sitio nuevo… y llevar todo lo necesario para vivir allí.
+Vamos a ir mundo por mundo, viendo qué meteríamos en la mochila, y qué nota le damos.
+Y te adelanto algo: el mejor sitio para vivir fuera de la Tierra no es Marte. Ni siquiera es un planeta.
+
+=== N2 · MARTE (parte 1) ===
+Empezamos por el favorito de todos. Marte tiene algo increíble: su día dura casi lo mismo que el nuestro. Veinticuatro horas y cuarenta minutos.
+Y tiene agua, congelada en los polos y bajo el suelo.
+Pero el aire es tan fino que sin traje no duras ni un minuto. Y no tiene escudo magnético, así que recibe muchísima más radiación que aquí.
+
+=== N3 · MARTE (parte 2) ===
+Así que viviríamos bajo tierra, en túneles de lava antiguos.
+Y para cultivar, hay que lavar el suelo, porque tiene sales tóxicas.
+Nota: seis sobre diez. Bien… pero no es el mejor.
+
+=== N4 · LA LUNA ===
+La Luna está a solo tres días de viaje. Si algo sale mal, puedes volver.
+El problema: su noche dura dos semanas. Dos semanas a oscuras, a menos ciento setenta grados.
+Eso sí, en los cráteres de sus polos hay hielo. Agua para beber… y para fabricar oxígeno.
+Nota: cuatro. Buena para empezar, mala para quedarse.
+
+=== N5 · VENUS (parte 1) ===
+Si viste nuestro vídeo de caer en cada planeta, ya sabes que el suelo de Venus te mata en segundos.
+Pero a cincuenta kilómetros de altura, la presión es como la de la Tierra, y la temperatura, la de un día normal.
+Y aquí viene lo bonito: el aire que respiramos flota en la atmósfera de Venus. Un globo lleno de aire normal… se queda flotando.
+O sea, nuestra propia ciudad sería el globo.
+
+=== N6 · VENUS (parte 2) ===
+Nota: cinco. Precioso… pero si algo falla, caes.
+
+=== N7 · CTA A MITAD ===
+Si te está gustando el viaje, suscríbete. Es gratis, y me ayuda muchísimo a seguir haciendo estos vídeos.
+
+=== N8 · EUROPA (parte 1) ===
+Europa, una luna de Júpiter. Bajo su hielo hay un océano con más agua que todos los océanos de la Tierra juntos.
+Agua de sobra. Y quizá… vida.
+Pero Júpiter la baña en radiación. En la superficie, recibirías una dosis mortal en un solo día.
+
+=== N9 · EUROPA (parte 2) ===
+Así que tendríamos que vivir dentro del hielo… o en el propio océano.
+Nota: tres.
+
+=== N10 · MERCURIO ===
+¿Mercurio? ¿El planeta más cercano al Sol? Pues guarda una sorpresa: en sus polos hay cráteres donde el Sol nunca entra… y dentro hay hielo.
+Pero salir de ahí es asarte a cuatrocientos treinta grados.
+Nota: dos.
+
+=== N11 · TITÁN (parte 1) ===
+Titán, la luna más grande de Saturno. Y aquí todo cambia.
+Su aire es más denso que el nuestro. La presión, casi igual que en la Tierra.
+Eso significa que no necesitas traje presurizado. Solo ropa muy abrigada, y una mascarilla de oxígeno.
+
+=== N12 · TITÁN (parte 2) ===
+Hay ríos, lagos y lluvia. Pero no de agua: de metano.
+Y ahora lo mejor. Con tan poca gravedad y un aire tan espeso… si te atas unas alas a los brazos, podrías volar.
+
+=== N13 · TITÁN (parte 3) ===
+La NASA ya tiene preparada una misión para mandar un dron volador aquí: Dragonfly.
+Por eso hay científicos que dicen que, si algún día vivimos lejos de casa… podría ser aquí.
+Nota: siete. El primer puesto.
+
+=== N14 · FINAL ===
+Y ahora mira la mochila.
+Traje, oxígeno, refugio, escudo contra la radiación, calefacción, granjas, agua…
+Todo eso para sobrevivir en el mejor sitio que conocemos fuera de casa.
+Y aquí… lo tenemos gratis.
+
+=== N15 · CIERRE ===
+No hay planeta B. Cuídalo.
+Si te ha gustado, suscríbete, y dime en comentarios: ¿tú a cuál te irías? Yo, con esas alas… a Titán.
+
+
+############ ARIA (voz de la nave) ############
+
+=== A1 ===
+Aviso. Destino no confirmado. Seleccione un nuevo hogar.
+
+=== A2 ===
+Radiación elevada. Recomiendo refugio subterráneo.
+
+=== A3 ===
+Lluvia ácida detectada. Mantenga el traje sellado.
+
+=== A4 ===
+Exposición letal en veinticuatro horas.
+
+=== A5 ===
+Presión compatible. Puede desactivar el traje presurizado.
+
+=== A6 ===
+Destino confirmado: Tierra.
