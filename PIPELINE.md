@@ -98,3 +98,9 @@ Cada copy que se escriba para el Home (título de YouTube, descripción, texto d
 - TikTok: primera línea = gancho; corto y conversacional; invita a comentar; «la parte siguiente está en mi perfil».
 - Instagram: la primera frase (~125 caracteres, antes de «más») funciona sola; luego 1–2 frases de contexto; hashtags según las reglas de la casa.
 - Comentario fijado: votación con 2 emojis que se responde en un toque + adelanto del vídeo completo.
+
+## Horario de subida (actualizado 28 dic 2026, sustituye al de 13:00/20:00)
+Según las estadísticas: en YouTube el 48 % del público es de España; en Instagram la mayoría es de Latinoamérica (Argentina 24 %, México 16 %, Colombia 11 %), activa de 15:00 a 24:00 hora de España. 3 reels al día:
+- **13:00** (comida en España) · **18:00** (tarde en España, mediodía en Latinoamérica) · **21:30** (pico de Instagram).
+- **Vídeo largo: 19:30, viernes o domingo.**
+Toda pieza que se añada al Home lleva ya su `plan` con estas horas exactas (el Home las usa al aceptar un proyecto: UPLOAD_SLOTS / LONG_SLOT).

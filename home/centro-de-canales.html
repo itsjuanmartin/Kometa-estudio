@@ -627,6 +627,13 @@ details[open]>.clist,details[open]>.sec,details.cmore[open]>input{animation:.32s
 .unb{display:grid;gap:4px;min-width:0} .unb b{font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .unb .stks{display:flex;gap:4px;flex-wrap:wrap}
 .unp{font-size:18px;opacity:.7}
 
+
+.whenc{display:grid;gap:8px;padding:14px;border-radius:22px;background:var(--panel);border:1px solid var(--line)} .whenc h2{margin:0;font-size:17px} .whenc .unh{display:flex;justify-content:space-between;align-items:baseline}
+.whg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} @media(min-width:640px){.whg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.whg>div{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--acc-soft)} .whg b{font-family:var(--f-mono);font-size:20px} .whg small{font-size:12px;color:var(--muted);line-height:1.3}
+.whg>div.lg{background:color-mix(in srgb,#ff3b30 12%,var(--panel));box-shadow:inset 0 0 0 1.5px #ff3b30}
+.whenc p{margin:0;font-size:12.5px;color:var(--muted)}
+
 </style>
 
 <header class="top pad">
@@ -823,6 +830,9 @@ function goalsBox(){
    <div class="ggrid">${groups.map(ch=>`<div class="panel gcard ${ch}"><div class="chead">${ch==='all'?'<span class="uico">🧭</span>':logo(ch,'clogo sm')}<h2 style="margin:0;font-size:16px">${ch==='all'?'Estrategia':esc(chName(ch))}</h2></div>${items.filter(g=>(g.ch||'all')===ch).map(item).join('')}</div>`).join('')}</div></section>`;
 }
 
+function whenCard(){return `<section class="whenc"><div class="unh"><h2>⏰ Cuándo subir</h2><span class="lab">hora España</span></div>
+  <div class="whg">${UPLOAD_SLOTS.map((t,i)=>`<div><b>${t}</b><small>${['Reel 1 · comida en España','Reel 2 · tarde España, mediodía LatAm','Reel 3 · pico de Instagram'][i]}</small></div>`).join('')}<div class="lg"><b>${LONG_SLOT}</b><small>Vídeo largo · viernes o domingo</small></div></div>
+  <p>YouTube te ve sobre todo España (48 %); Instagram, Latinoamérica (Argentina, México, Colombia), activa de 15:00 a 24:00.</p></section>`}
 function upNext(){
   const td=today(), now=nowSpainHour(); const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
   const ev=events().filter(e=>e.st!=='subido'&&e.d>=td);
@@ -860,7 +870,7 @@ function viewHoy(){
   const lv=S.live.find(x=>x.id==='now'); const lvShow=lv&&lv.updated&&lv.seenFor!==lv.updated&&!liveHidden.has(lv.updated)&&(Date.now()-Date.parse(lv.updated)<(lv.pct>=100?24:12)*36e5);
   /* finished: shown until you tap OK, or 1 min after you first see it. The dismissal is saved in the database (seenFor), not in the browser, so it doesn't come back in the phone app */
   if(lvShow&&lv.pct>=100&&!viewHoy._t){const u=lv.updated;viewHoy._t=setTimeout(()=>{viewHoy._t=null;dismissLive(u)},60e3)}
-  return alert+alert2+upNext()+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+spaceBox('hoy')+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
+  return alert+alert2+upNext()+whenCard()+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+spaceBox('hoy')+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
     ${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
     ${totN?`<section class="sec">${dayBlock(td,true)}</section>`:''}
     ${nextDay?`<section class="sec"><details class="more" ${totN?'':'open'}><summary>${dlong(nextDay)} · ${grouped(ev.filter(e=>e.d===nextDay)).length} piezas</summary><div class="sec" style="margin-top:10px">${dayBlock(nextDay)}</div></details></section>`:''}
@@ -1263,8 +1273,10 @@ function igCopy(txt,i,fallback){const op=IG_OP[((i%3)+3)%3];let t=String(txt||''
   if(!t)t=String(fallback||'').replace(/^VIDEO COMPLETO EN EL LINK\s*\|\s*/i,'').trim()+'\n🔖 Síguenos y guarda este vídeo para que te salgan más historias como esta.';
   return op+' '+t}
 function placeholderFor(ch){return S.posts.find(p=>p.ch===ch&&p.kind==='largo'&&!p.projectId&&p.st?.yt==='produccion'&&!p.dl)}
-const UPLOAD_H=[13,20]; /* horario fijo de subida elegido por el creador */
-function slotHours(we){return UPLOAD_H.slice()}
+/* horario de subida (hora España), según el análisis del 28 dic 2026: YouTube 48 % España; Instagram mayoría Latinoamérica, activa 15:00–24:00 */
+const UPLOAD_SLOTS=['13:00','18:00','21:30'], LONG_SLOT='19:30', LONG_DAYS=[4,6]; /* vídeo largo: viernes o domingo */
+const UPLOAD_H=[13,18,21];
+function slotHours(we){return UPLOAD_SLOTS.slice()}
 function slotHoursHeat(we){const {g}=heatData('es');const t={};g.filter(c=>(c.wd>=5)===we&&c.h>=9).forEach(c=>t[c.h]=(t[c.h]||0)+c.sc);const two=[];for(const [h] of Object.entries(t).sort((a,b)=>b[1]-a[1])){if(two.every(x=>Math.abs(x-h)>=3))two.push(+h);if(two.length===2)break}return two.sort((a,b)=>a-b)}
 function lastPlanned(ch){let mx=today();for(const p of S.posts)if(p.ch===ch)for(const w of Object.values(p.plan||{}))if(w&&w.slice(0,10)>mx)mx=w.slice(0,10);return mx}
 const wdOf=d=>(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;
@@ -1276,10 +1288,11 @@ async function planProject(id){
     const ep=ph?.ep||E.code(E.n+1), base=ep.toLowerCase();
     /* dates: the long video on the placeholder's date or the day after the channel's last planned piece; shorts 2/day after it */
     let longD=ph?.plan?.yt?.slice(0,10)||addDays(lastPlanned(d.ch),1); if(longD<today())longD=addDays(today(),1);
-    const longH=UPLOAD_H.at(-1);
+    if(!ph)for(let k=0;k<7&&!LONG_DAYS.includes(wdOf(longD));k++)longD=addDays(longD,1);
+    const longH=LONG_SLOT;
     const titles=(d.kind==='short'?(d.shorts||[]).map(s=>s.title):(d.review?.shorts||[]).map(s=>s.titulo)).slice(0,5);
     while(titles.length<5)titles.push(`${d.title} · parte ${titles.length+1}`);
-    const sd=[];let day=d.kind==='largo'?addDays(longD,1):longD;while(sd.length<5){const hs=slotHours(wdOf(day)>=5);for(const h of hs){if(sd.length<5)sd.push(day+' '+String(h).padStart(2,'0')+':00')}day=addDays(day,1)}
+    const sd=[];let day=d.kind==='largo'?addDays(longD,1):longD;while(sd.length<5){const hs=slotHours(wdOf(day)>=5);for(const h of hs){if(sd.length<5)sd.push(day+' '+h)}day=addDays(day,1)}
     /* copys with the house rules */
     let copy={};try{const sf=await sampler();copy=await sf.json(`${chCtx(d.ch)}\nEpisodio: ${d.title}\nTítulos posibles: ${(d.review?.titulos||[]).join(' | ')}\nShorts (en orden, son Partes 1–5): ${titles.join(' | ')}\n${d.kind==='largo'?'Guion (resumen): '+String(d.script||'').slice(0,2500):''}
 Escribe los textos para subir. MÉTODO OBLIGATORIO: para CADA texto (título, descripción, texto de TikTok, texto de Instagram, comentario fijado) escribe en tu cabeza 5 versiones distintas, puntúa cada una de 1 a 10 en gancho en las primeras palabras, curiosidad que obliga a ver, claridad, encaje con lo que premia esa red y cumplimiento de las reglas; mejora la mejor con lo bueno de las otras y devuelve SOLO la versión final, lista para pegar tal cual sin tocar nada. Optimización por red: YouTube Shorts → título de 40–60 caracteres con la promesa al principio (lo que se ve en el feed), palabra clave buscable del tema y 1 emoji como máximo; TikTok → la primera línea es el gancho (se corta pronto), frase corta y conversacional, invita a comentar, menciona que la parte siguiente está en el perfil; Instagram → la primera frase (antes de «más», ~125 caracteres) tiene que funcionar sola, luego 1–2 frases de contexto; comentario fijado → tiene que provocar respuestas reales y estar atado a ESTE vídeo: nombra un momento, dato o decisión concreta que sale en el vídeo y pregunta algo personal sobre eso (¿en cuál te rindes tú?, ¿qué habrías hecho en su lugar?, ¿a quién crees tú?, ¿qué le dirías?), que se conteste en una línea pero deje opinar o elegir; el creador da su propia respuesta corta al final para romper el hielo («Yo no paso de los rayos ⚡»); prohibido lo genérico que valdría para cualquier vídeo («¿te gustó?», «¿qué opinas?», «suscríbete») y las preguntas que solo se responden con sí o no. Ej. bueno: «Las nubes que huelen a huevo podrido, los rayos o la presión que te aplasta… ¿en cuál te rindes tú? Yo no paso de los rayos ⚡😅». TONO OBLIGATORIO en todos los textos: escribe como alguien que sabe mucho del tema y se lo está contando a un amigo, tuteando y con frases naturales («Oye, ¿sabías que…?», «Lo que más me vuela la cabeza es…», «Y no es teoría:…»); suelta 1 dato concreto y real que demuestre que sabes (fecha, cifra, nombre); nada de frases de anuncio ni de robot («Descubre», «Te contamos», «Increíble historia», «No te lo pierdas», «Sumérgete»); termina preguntando a los comentarios si lo sabían o qué habrían hecho («¿Tú lo sabías? Te leo 👇»). Sin faltas, sin mayúsculas gritadas salvo la etiqueta inicial, sin datos inventados. Reglas: público 18–45 en español; título ganador que se reafirma en los primeros segundos; las descripciones de Shorts empiezan EXACTAMENTE con «VIDEO COMPLETO EN EL LINK |» y no pasan de 100 caracteres; texto de Instagram distinto al de YouTube y TikTok, que empieza (rotando entre Shorts, nunca dos seguidos iguales) por «HISTORIA COMPLETA EN EL LINK |», «LINK EN BIO |» o «HISTORIA COMPLETA EN MI PERFIL |», 2–3 frases que enganchen, la frase «🔖 Síguenos y guarda este vídeo para que te salgan más historias como esta.» y 5 hashtags; hashtags de Instagram y TikTok = 2 del tema concreto (personaje, caso o hecho, los más buscados) + #historiareal siempre + 1 amplio de descubrimiento que vaya con el Short (#curiosidades, #sabiasque, #casosreales, #misterio o #segundaguerramundial) + el del canal (${d.ch==='ao'?'#archivooscuro':'#ysitetocara'}), sin #fyp ni hashtags genéricos vacíos; comentario fijado = 1–2 frases naturales, como las escribiría el creador desde el móvil, tuteando, con una sola pregunta atada a un momento concreto del vídeo y su propia respuesta corta; nada de opciones en mayúsculas, listas, adelantos ni frases confusas; hechos no probados con «presunto».
@@ -1289,7 +1302,7 @@ Responde SOLO JSON: {${d.kind==='largo'?'"largo":{"title":"…","alts":["…","�
     const img=logoUrl(d.ch)||'';
     if(d.kind==='largo'){const lc=copy.largo||{};
       writes.push([ph?.id||base+'-largo',{ch:d.ch,ep,epTitle:d.title,kind:'largo',n:0,name:'Vídeo largo',order:ph?.order??order0+1,img:ph?.img||img,thumbs:[],cover:null,m:{},projectId:id,
-        plan:{yt:longD+' '+String(longH).padStart(2,'0')+':00'},st:{yt:'produccion'},copy:{title:lc.title||d.review?.titulos?.[0]||d.title,alts:lc.alts||d.review?.titulos?.slice(1)||[],desc:lc.desc||'',tags:lc.tags||'',pin:lc.pin||''}}]);}
+        plan:{yt:longD+' '+longH},st:{yt:'produccion'},copy:{title:lc.title||d.review?.titulos?.[0]||d.title,alts:lc.alts||d.review?.titulos?.slice(1)||[],desc:lc.desc||'',tags:lc.tags||'',pin:lc.pin||''}}]);}
     for(let i=0;i<5;i++){const sc=(copy.shorts||[])[i]||{};
       writes.push([base+'-s'+(i+1),{ch:d.ch,ep,epTitle:d.title,kind:'short',n:i+1,name:titles[i],order:order0+2+i,img,thumbs:[],cover:null,m:{},projectId:id,
         plan:{yt:sd[i],tt:sd[i],ig:sd[i]},st:{yt:'produccion',tt:'produccion',ig:'produccion'},copy:{title:sc.title||titles[i],desc:sc.desc||'VIDEO COMPLETO EN EL LINK | '+titles[i],ig:igCopy(sc.ig,i+(+ep.replace(/\D/g,'')||0),sc.desc||titles[i]),tt:sc.tt||'',pin:sc.pin||'',tags:sc.tags||'',cierre:'siguiente parte'}}]);}
@@ -1486,6 +1499,7 @@ function openPost(id,keep,only){
     ${postPls&&postPls.length<pfs(p).length?`<div class="cpls">Ahora toca: <b>${postPls.map(x=>PL[x]).join(' + ')}</b><button class="btn sm" data-allcopys="${p.id}">Ver copys de todas las redes</button></div>`:''}
     ${copys}
     ${field('Comentario fijado',c.pin)}
+    ${c.poll?.q?`<div class="field" style="border:2px solid var(--acc);border-radius:16px;padding:12px"><div class="fl"><span class="lab">📊 Encuesta de Instagram · SÍ lleva</span></div><p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Toca «Encuesta» al escribir el texto del post y pon esto:</p><div class="fl"><span class="lab">Pregunta</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(c.poll.q)}</pre>${(c.poll.opts||[]).map((o,i)=>`<div class="fl"><span class="lab">Opción ${i+1}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(o)}</pre>`).join('')}${c.poll.why?`<p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">💡 ${esc(c.poll.why)}</p>`:''}</div>`:c.noPoll?`<div class="field"><span class="lab">📊 Encuesta de Instagram · NO lleva</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${esc(c.noPoll)}</p></div>`:''}
     ${imgs.length?`<div class="sec"><span class="lab">${p.kind==='largo'?'Miniaturas de YouTube':'Portada'}</span><div class="thumbs">${imgs.map((m,i)=>`<figure><img src="${esc(m.src)}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}<button class="btn sm" data-img="${esc(m.src)}" data-n="${esc(((p.ep||'pieza')+'_'+(p.kind==='largo'?'miniatura_'+'ABC'[i]:'portada')).replace(/[^\w-]+/g,'_'))}" aria-label="Guardar ${esc(m.cap)}">⬇ Guardar</button></figcaption></figure>`).join('')}</div></div>`:''}
     ${!c.desc&&!c.ig&&!c.pin&&!c.tt?'<p class="empty">Esta pieza ya está publicada y no guardé su copy.</p>':''}
    </div>`;
