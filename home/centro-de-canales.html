@@ -654,6 +654,14 @@ details[open]>.clist,details[open]>.sec,details.cmore[open]>input{animation:.32s
 .wgc b{font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden} .wgc small{font-size:10.5px;font-weight:700;color:var(--muted)} .wgt{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
 .wge{color:var(--muted);text-align:center;font-size:12px;align-self:center;opacity:.5} .wgl{margin-left:49px} .wgl .wgc{min-height:0}
 .wgc.res{background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;align-content:center;text-align:center} .wgk i.rs{background:var(--line)}
+
+#dpov{position:fixed;inset:0;z-index:80} #dpov[hidden]{display:none} .dpbg{position:absolute;inset:0;background:rgb(0 0 0 / .55)}
+.dpsheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px;max-width:720px;margin:0 auto}
+.dpsheet .dph{display:flex;justify-content:space-between;align-items:center;gap:8px} .dpsheet h2{margin:0;font-size:20px;text-transform:capitalize}
+.dpc{display:grid;gap:6px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)} .dpc.no{box-shadow:inset 3px 0 0 #ff453a} .dpc.ok{box-shadow:inset 3px 0 0 #30d158} .dpc.sel{border-color:var(--acc)}
+.dpc h3{margin:0;font-size:16px;line-height:1.25} .dpt{font-family:var(--f-mono);font-size:15px} .dps{font-size:12px;font-weight:700;color:var(--muted)}
+.dpm{display:flex;flex-wrap:wrap;gap:6px} .dpm span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--acc-soft)}
+.dpc p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45} .dpf{display:grid;font-size:13.5px} .dpf .lab{font-size:11px} .dpc .btn{justify-self:start}
 </style>
 
 <header class="top pad">
@@ -1072,19 +1080,44 @@ function calKey(){
    <div class="kgrp"><span class="lab">Color = canal</span>${chs.map(c=>`<span class="kit"><i class="kdot" style="--c:var(--${c.id})"></i>${esc(c.name)}</span>`).join('')}</div>
    <div class="kgrp"><span class="lab">Redes</span><span class="stk yt">YouTube</span><span class="stk tt">TikTok</span><span class="stk ig">Instagram</span><span class="kit">✓ = subido</span></div></div>`;
 }
+
+/* vista previa de un día de la grilla (aunque el vídeo no esté creado) */
+function dayPreview(d,sel){
+  const PIL={aterrizaje:['🛬','Caída','💬 Interacción'],dentro:['🕳️','Viaje al interior','➕ Seguidores'],loop:['🔁','Loop','📤 Compartir'],especial:['📤','Especial','📤 Compartir'],largo:['🎬','Vídeo largo','➕ Seguidores']};
+  const gs=grouped(events().filter(e=>e.d===d)).sort((a,b)=>a.t.localeCompare(b.t));
+  const card=g=>{const p=g.p,k=p.kind==='largo'?'largo':(p.pillar||(/loop/i.test(p.name||'')?'loop':'aterrizaje')),[ic,lab,goal]=PIL[k]||PIL.aterrizaje,done=g.pls.every(e=>e.st==='subido'),ready=done||!!p.dl,c=p.copy||{};
+    return `<article class="dpc ${ready?'ok':'no'} ${p.id===sel?'sel':''}">
+      <div class="dph"><b class="dpt">${esc(g.t)}</b><span class="dps">${done?'✓ Subido':ready?'🟢 Listo para subir':'🔴 Falta crear'}</span></div>
+      <h3>${esc(p.name||'')}</h3>
+      <div class="dpm"><span>${ic} ${lab}</span><span>Objetivo: ${goal}</span></div>
+      ${p.brief?`<p>${esc(p.brief)}</p>`:''}
+      ${c.title?`<div class="dpf"><span class="lab">Título</span>${esc(c.title)}</div>`:''}
+      ${c.poll?`<div class="dpf"><span class="lab">Encuesta IG</span>${esc(c.poll.q)} → ${esc((c.poll.opts||[]).join(' / '))}</div>`:c.noPoll?`<div class="dpf"><span class="lab">Encuesta IG</span>No lleva</div>`:''}
+      ${ready?`<button class="btn sm" data-dpopen="${p.id}">Abrir ficha completa ›</button>`:''}
+    </article>`};
+  let m=document.getElementById('dpov');if(!m){m=document.createElement('div');m.id='dpov';document.body.appendChild(m)}
+  m.innerHTML=`<div class="dpbg" data-dpclose></div><section class="dpsheet" role="dialog" aria-label="Vista previa del día"><div class="dph"><h2>${esc(dlong(d))}</h2><button class="btn sm" data-dpclose>Cerrar</button></div>
+    ${gs.length?gs.map(card).join(''):'<p class="empty">Nada programado este día.</p>'}</section>`;
+  m.hidden=false; m.querySelector('.sel')?.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-wgd]');if(a&&!e.target.closest('#dpov')){e.preventDefault();dayPreview(a.dataset.wgd,a.dataset.wgp);return}
+  if(e.target.closest('[data-dpclose]')){document.getElementById('dpov').hidden=true;return}
+  const o=e.target.closest('[data-dpopen]');if(o){document.getElementById('dpov').hidden=true;const b=document.createElement('button');b.dataset.card=o.dataset.dpopen;b.hidden=true;document.getElementById('app').appendChild(b);b.click();b.remove()}
+},true);
 function weekGrid(td,ev){
   const wd=wdOf(td), end=addDays(td,6-wd||7), days=[], RES={'2026-12-31':'🎆 Año Nuevo · otra sesión'};for(let d=td;d<=end;d=addDays(d,1))days.push(d);
   const gs=grouped(ev.filter(e=>e.d>=td&&e.d<=end)), PI={aterrizaje:'🛬',dentro:'🕳️',loop:'🔁',especial:'📤'};
   const col=t=>{const h=+t.slice(0,2);return h<16?0:h<20?1:2};
   const stOf=g=>g.pls.every(e=>e.st==='subido')?['ok','✓ Subido']:g.p.dl?['ok','Listo']:['no','Falta crear'];
-  const cell=g=>{const [c,l]=stOf(g),ic=g.p.kind==='largo'?'🎬':(PI[g.p.pillar]||(/loop/i.test(g.p.name||'')?'🔁':'🛬'));return `<button class="wgc ${c}" data-card="${g.p.id}"><span class="wgt">${esc(g.t)} ${ic}</span><b>${esc((g.p.name||'').replace(/\s*[·(].*$/,'').slice(0,46))}</b><small>${l}</small></button>`};
+  const cell=g=>{const [c,l]=stOf(g),ic=g.p.kind==='largo'?'🎬':(PI[g.p.pillar]||(/loop/i.test(g.p.name||'')?'🔁':'🛬'));return `<button class="wgc ${c}" data-wgp="${g.p.id}" data-wgd="${g.d}"><span class="wgt">${esc(g.t)} ${ic}</span><b>${esc((g.p.name||'').replace(/\s*[·(].*$/,'').slice(0,46))}</b><small>${l}</small></button>`};
   const tot=gs.length, ok=gs.filter(g=>stOf(g)[0]==='ok').length;
   return `<section class="panel sec wgrid"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Esta semana</h2><span class="lab">${ok}/${tot} listos</span></div>
    <div class="wgk"><span><i class="ok"></i>Listo para subir</span><span><i class="no"></i>Falta crear</span><span><i class="rs"></i>Otra sesión</span><span>🛬 caída · 🕳️ viaje · 🔁 loop · 🎬 largo</span></div>
    <div class="wgh"><span></span><span>13:00</span><span>18:00</span><span>21:30</span></div>
    ${days.map(d=>{const dg=gs.filter(g=>g.d===d).sort((a,b)=>a.t.localeCompare(b.t)),sh=dg.filter(g=>g.p.kind!=='largo'),lg=dg.filter(g=>g.p.kind==='largo');
      const cols=[[],[],[]];sh.forEach(g=>cols[col(g.t)].push(g));
-     return `<div class="wgr"><span class="wgd">${esc(dlong(d).split(' ')[0].slice(0,3))}<br><b style="font-size:16px;color:var(--ink)">${+d.slice(8)}</b></span>${cols.map(c=>`<div class="wgs">${c.map(cell).join('')||(RES[d]?`<span class="wgc res"><small>${RES[d]}</small></span>`:'<span class="wge">—</span>')}</div>`).join('')}</div>${lg.length?`<div class="wgl">${lg.map(cell).join('')}</div>`:''}`}).join('')}
+     return `<div class="wgr"><span class="wgd" data-wgd="${d}" role="button" tabindex="0" style="cursor:pointer">${esc(dlong(d).split(' ')[0].slice(0,3))}<br><b style="font-size:16px;color:var(--ink)">${+d.slice(8)}</b></span>${cols.map(c=>`<div class="wgs">${c.map(cell).join('')||(RES[d]?`<span class="wgc res"><small>${RES[d]}</small></span>`:'<span class="wge">—</span>')}</div>`).join('')}</div>${lg.length?`<div class="wgl">${lg.map(cell).join('')}</div>`:''}`}).join('')}
   </section>`;
 }
 function viewCal(){
