@@ -152,3 +152,44 @@ export void probe(uniform int w,uniform int h,uniform int y0,uniform int y1,cons
     if(m==3){float an=atan2(p.z,p.x)*12/6.2831853f; float st=an-floor(an); col=col*(((int)floor(an)&3)==0?.62f:1.0f)*(.78f+.22f*ss(0,.07,min(st,1-st))); float hy=(p.y-5.1f)*7; hy=hy-floor(hy); col=col*(.8f+.2f*ss(0,.12,min(hy,1-hy))); li=li*.8f+.22f;}
     v3 rf=e+n*(-2*dot3(n,e)); float sp=m<2?pw(sat(rf.y*.72f+rf.x*.45f-rf.z*.3f),22)*.9f:0.0f; col=col*(li*g)+V(1,.8,.55)*sp; r0+=col.x*.25f; r1+=col.y*.25f; r2+=col.z*.25f; al+=.25f;}
     int k=(y*w+x)*4; out[k]=r0; out[k+1]=r1; out[k+2]=r2; out[k+3]=al;}}
+
+// ---------- Venera 13: esfera presurizada sobre anillo de aterrizaje, disco de frenado y antena. Unidades: metros, origen en el suelo.
+inline float cap(v3 p,v3 a,v3 b,float r){ v3 pa=p-a; v3 ba=b-a; float h=sat(dot3(pa,ba)/dot3(ba,ba)); return len(pa-ba*h)-r; }
+inline float venera13(v3 p,varying int &m){
+  float r=sqrt(p.x*p.x+p.z*p.z); float an=atan2(p.z,p.x);
+  float d=len(p-V(0,1.18f,0))-.62f; m=0;                                              // esfera
+  float bd=len(V(r-.62f,p.y-1.18f,0))-.045f; if(bd<d){d=bd;m=3;}                     // cinta dorada del ecuador
+  float tor=len(V(r-.92f,p.y-.20f,0))-.20f; tor=max(tor,-(len(V(r-.92f,p.y-.20f,0))-.13f)); tor=max(tor,-.02f-p.y+.02f); if(tor<d){d=tor;m=1;}   // anillo de aterrizaje
+  float a6=an*6/6.2831853f; a6=(a6-round(a6))*6.2831853f/6; v3 q=V(r*cos(a6),p.y,r*sin(a6));
+  float st=cap(q,V(.88f,.30f,0),V(.42f,.80f,0),.045f); if(st<d){d=st;m=1;}           // patas
+  float nk=max(abs(p.y-1.88f)-.14f,r-.24f); if(nk<d){d=nk;m=1;}                        // cuello
+  float dy=p.y-2.06f+.10f*sat(r/1.05f); float ds=max(abs(dy)-.025f,r-1.05f); ds=ds-.01f; if(ds<d){d=ds;m=2;}  // disco de frenado
+  float ant=max(abs(p.y-2.32f)-.22f,r-.10f); if(ant<d){d=ant;m=1;}
+  float tp=len(p-V(0,2.56f,0))-.12f; if(tp<d){d=tp;m=0;}
+  float a12=an*24/6.2831853f; a12=(a12-round(a12))*6.2831853f/24; float rib=max(abs(r*sin(a12))-.012f,max(abs(dy-.03f)-.012f,max(r-1.0f,.28f-r))); if(rib<d){d=rib;m=1;}  // costillas del disco
+  return d;}
+export void venera(uniform int w,uniform int h,uniform int y0,uniform int y1,const uniform Cam &c,const uniform float px[],const uniform float ax[],const uniform float A[],uniform float heat,uniform float chr,uniform float t,uniform float out[]){
+  foreach_tiled(y=y0...y1,x=0...w){ float r0=0,r1=0,r2=0,al=0,em=0; for(uniform int sm=0;sm<4;sm++){
+    v3 d=ray(c,x+.25f+.5f*(sm&1),y+.25f+.5f*(sm>>1),w,h); v3 oc=V(c.pos[0]-px[0],c.pos[1]-px[1],c.pos[2]-px[2]);
+    v3 o=V(dot3(oc,V(ax[0],ax[1],ax[2])),dot3(oc,V(ax[3],ax[4],ax[5])),dot3(oc,V(ax[6],ax[7],ax[8]))); v3 e=V(dot3(d,V(ax[0],ax[1],ax[2])),dot3(d,V(ax[3],ax[4],ax[5])),dot3(d,V(ax[6],ax[7],ax[8])));
+    v3 ce=V(-o.x,1.3f-o.y,-o.z); float b=dot3(ce,e); if(dot3(ce,ce)-b*b>3.6f||b<0) continue;
+    float s=max(.05f,b-2.5f); int m=0; bool hit=false; for(uniform int i=0;i<180;i++){float dd=venera13(o+e*s,m); if(dd<.0005f*s){hit=true;break;} s+=dd*.8f; if(s>b+3)break;}
+    if(!hit) continue; v3 p=o+e*s; int mm; float h_=.003f; float f0=venera13(p,mm); v3 n=nrm(V(venera13(p+V(h_,0,0),mm)-f0,venera13(p+V(0,h_,0),mm)-f0,venera13(p+V(0,0,h_),mm)-f0));
+    if(dot3(n,e)>0) n=n*-1.0f;
+    float ao=sat(venera13(p+n*.08f,mm)/.08f)*.6f+.4f; ao*=.55f+.45f*sat(p.y/.6f+.3f);
+    float li=(.50f+.42f*n.y+.18f*n.x)*ao;   // luz difusa del cielo de Venus
+    float g1=tex(A,p*9); float g2=tex(A,p*31+V(7,3,1));
+    v3 col=m==0?V(.78,.76,.72):m==1?V(.46,.46,.47):m==2?V(.62,.60,.56):V(.85,.62,.22);
+    if(m==0){ float pan=sin(atan2(p.z,p.x)*8)*sin((p.y-1.18f)*16); col=col*(.92f+.08f*ss(-.1,.1,pan)); }   // paneles del aislante
+    col=col*(.85f+.3f*g1);
+    // carbonizado: manchas negras que avanzan desde abajo
+    float cz=sat(chr*1.6f-p.y*.35f+(g1-.5f)*.9f+(g2-.5f)*.4f); col=mix3(col,V(.045,.038,.034)*(.7f+.6f*g2),ss(.15,.75,cz));
+    v3 rf=e+n*(-2*dot3(n,e)); float sp=(m!=0?.45f:.25f)*pw(sat(rf.y*.8f+.3f),8)*(1-cz);
+    v3 C=col*li*V(1.0,.80,.55)+V(1,.75,.45)*sp*.5f;
+    // calor: incandescencia desde la base, con vetas
+    float hz=heat*1.5f-p.y*.42f+(g1-.5f)*.7f+(g2-.5f)*.35f+.15f*sin(t*7+p.y*9+g2*6); float E=ss(.05,.95,hz)*heat;
+    E*=.75f+.25f*sin(t*11+g1*13);
+    v3 bb=mix3(mix3(V(.55,.04,.0),V(1.6,.45,.06),ss(.1,.55,E)),V(2.6,1.6,.7),ss(.6,1.0,E));
+    C=C*(1-.55f*E)+bb*E*1.05f;
+    r0+=C.x*.25f; r1+=C.y*.25f; r2+=C.z*.25f; al+=.25f; em+=E*.25f;}
+    int k=(y*w+x)*5; out[k]=r0; out[k+1]=r1; out[k+2]=r2; out[k+3]=al; out[k+4]=em;}}

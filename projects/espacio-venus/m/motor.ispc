@@ -63,7 +63,8 @@ export void suelo(uniform int w,uniform int h,uniform int y0,uniform int y1,cons
   foreach_tiled(y=y0...y1,x=0...w){ v3 acc=V(0,0,0); for(uniform int s2=0;s2<spp;s2++){ uniform float jx=(s2+.5f)/spp; uniform float jy=(s2*.618f+.31f)-floor(s2*.618f+.31f);
     v3 d=ray(c,x+jx,y+jy,w,h); float s=.0004f; float s0=s; float id; bool hit=false; v3 C;
     uniform float top=2.3f-S.oy; cif(top<0){ s=d.y<0?top/d.y*.96f:1e6f; }   // por encima de todo: salto directo
-    s0=s; cif(s<900) for(uniform int i=0;i<230;i++){ v3 p=d*s; float dh=p.y-alto(T,S,p.x,p.z,s*px,id,2); if(dh<s*px*.35f){hit=true;break;} s0=s; s+=max(dh*.48f,s*px*.8f); if(s>900||(d.y>0&&p.y>top+.5f+s*s*.0002f)) break; }
+    s0=s; cif(s<900) for(uniform int i=0;i<600;i++){ v3 p=d*s; float dh=p.y-alto(T,S,p.x,p.z,s*px,id,2); if(dh<s*px*.35f){hit=true;break;} s0=s; s+=max(dh*.55f,s*px*1.0f+s*.0015f); if(s>900||(d.y>0&&p.y>top+.5f+s*s*.0002f)) break; }
+    cif(!hit&&d.y<0){ hit=true; s0=s*.97f; }   // rasante sin acertar: se da por suelo lejano
     cif(!hit) C=cielo(d,sn,S.sunI,px,rs,A);
     else { for(uniform int i=0;i<5;i++){float m=.5f*(s+s0); v3 p=d*m; if(p.y-alto(T,S,p.x,p.z,m*px,id,2)<s*px*.35f) s=m; else s0=m;}
       v3 p=d*s; float wv=max(s*px,1.0e-5f); float e=wv*1.1f; float i2; float h0=alto(T,S,p.x,p.z,wv,id,3); float hx=alto(T,S,p.x+e,p.z,wv,i2,3)-alto(T,S,p.x-e,p.z,wv,i2,3); float hz=alto(T,S,p.x,p.z+e,wv,i2,3)-alto(T,S,p.x,p.z-e,wv,i2,3); v3 n=nrm(V(-hx,2*e,-hz)); {float TX=(p.x/S.cel[0]+S.cf[0][0]+(S.ci[0][0]&31))*4; float TZ=(p.z/S.cel[0]+S.cf[0][1]+(S.ci[0][1]&31))*4; float g=sat(1-s*22)*(id>0?.45f:.36f); cif(g>0) n=nrm(n+V(tex(A,V(TX*27,TZ*27,h0*27000))-.5f+.6f*(tex(A,V(TX*53,TZ*53,9))-.5f),0,tex(A,V(TX*27,TZ*27,h0*27000+40))-.5f+.6f*(tex(A,V(TX*53,TZ*53,60))-.5f))*g);} float nv=sat(-dot3(n,d)); float nl=dot3(n,sn);
@@ -80,7 +81,7 @@ export void suelo(uniform int w,uniform int h,uniform int y0,uniform int y1,cons
       float ls=2*sat(nl)/(sat(nl)+nv+.08f); v3 L=V(1.0,.66,.34)*(S.sunI*sh*(.55f*ls+.75f*sat(nl)));
       L=L+V(1.0,.60,.28)*(S.amb*(.35f+.65f*n.y))+V(1.0,.80,.60)*(S.amb*.8f*sat(-nl*.6f+.4f)*S.sunI);
       float ld=max(s*1000,1.2f); float cone=ss(.88,.995,dot3(d,V(c.f[0],c.f[1]-.10f,c.f[2])))+.05f; float LA=S.lamp*cone/(1+ld*ld*.010f); L=L+V(.90,.96,1.0)*(LA*(.25f+.75f*nv));
-      C=alb*L; { v3 dh=V(d.x,max(d.y,.015f),d.z); float fo=1-ex(-s*.42f); C=mix3(C,cielo(nrm(dh),sn,1.0f,px,rs,A)*.92f,sat(fo)); }
+      C=alb*L; { v3 dh=V(d.x,max(d.y,.015f),d.z); float fo=1-ex(-s*.20f); C=mix3(C,cielo(nrm(dh),sn,1.0f,px,rs,A)*.92f,sat(fo)); }
       if(S.hielo>0){ float hw=p.y+S.oy; float m=ss(S.hiB+.0012f,S.hiB-.0006f,h0+S.oy+(tex(A,V(TX*.25f,TZ*.25f,20))-.45f)*.0045f+(tex(A,V(TX,TZ,50))-.5f)*.0010f)*(id>0?0.0f:1.0f)*ss(.35,.8,n.y)*S.hielo*ss(0,.005,p.z-S.polo+(tex(A,V(TX*.5f,TZ*.5f,33))-.5f)*.016f); m=sat(m); cif(m>0){  float f1=tex(A,V(TX*1.0f,TZ*1.0f,11)); float f2=tex(A,V(TX*5+3,TZ*5,44)); float gr=ss(.10,.0,abs(f1-.5f)); 
           v3 nn=nrm(n+V(f2-.5f,0,tex(A,V(TX*5,TZ*5,90))-.5f)*.12f); float sp=pw(sat(-dot3(nn,d)),45)*.8f+pw(sat(-dot3(nrm(n+V(tex(A,V(TX*31,TZ*31,5))-.5f,0,tex(A,V(TX*31,TZ*31,64))-.5f)*2.6f),d)),420)*16; v3 ice=mix3(V(.36,.55,.68),V(.86,.95,1.0),sat(.10f+.75f*ss(.30,.75,f1)+.7f*gr+.5f*(f2-.5f))); v3 ci=ice*(L*.80f)+V(.03,.16,.30)*(LA*.30f+S.amb*1.5f)+V(.9,.97,1.0)*(sp*LA*.8f); C=mix3(C,ci,m);} }
       if(S.sunI>0&&S.lamp<=0) C=C+V(1,.8,.6)*0;

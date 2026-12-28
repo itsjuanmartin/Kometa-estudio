@@ -22,6 +22,7 @@ def carga(sub):
     for k in ('escena', 'tiempo'): sys.modules.pop(k, None)
     return m
 JE = carga('j'); ME = carga('m')
+ME.AMP = (1., .025 / 31.7, .55 / 1005)   # Venus: sin cráteres pequeños (la atmósfera quema los meteoritos)
 
 # ---------------- guion
 CUT_NUBES, CUT_SUELO, TOQUE = 8.0, 26.0, 30.6
@@ -31,7 +32,7 @@ def t_jup(T):                                   # tiempo del motor de Júpiter
     return 9.6 + (T - CUT_NUBES) * 1.13
 FLASH = [(21.2, (-9, -4, 26)), (22.5, (14, -9, 30)), (23.4, (-3, -14, 17)), (24.1, (-15, -10, 36))]
 JE.FLASH = FLASH
-JE.RESP = [(.1, 1.0, 1.4), (2.7, .9, 1.3), (5.3, .6, .9), (31.6, 1.2, 1.6), (35.2, 1.3, 1.8), (39.0, 1.2, 1.7), (43.4, 1.4, 1.9), (48.0, 1.3, 1.8), (52.4, 1.2, 1.7), (56.6, 1.4, 2.0)]
+JE.RESP = [(.15, 1.05, 1.4), (3.0, 1.1, 1.6), (6.2, 1.2, 1.7), (9.6, 1.0, 1.4), (13.2, .9, 1.2), (17.6, 1.0, 1.4), (27.2, .7, .9), (29.0, .6, .8), (31.6, 1.2, 1.6), (35.2, 1.3, 1.8), (39.0, 1.2, 1.7), (43.4, 1.4, 1.9), (48.0, 1.3, 1.8), (52.4, 1.2, 1.7), (56.6, 1.4, 2.0)]
 ME.RESP = JE.RESP
 # altitud real (km) para el marcador
 _alt = Pch([8, 10, 12, 16, 18, 20, 24, 26, 28, 29.8, TOQUE], [120, 80, 70, 58, 55, 52, 48, 42, 14, 1.2, 0])
@@ -74,7 +75,7 @@ def camsuelo(T):
     if T < TOQUE:     # descenso final en la neblina
         q = (T - CUT_SUELO) / (TOQUE - CUT_SUELO); hgt = math.exp(np.interp(q, [0, .55, 1], [math.log(1.4), math.log(.12), math.log(.0017)]))
         x, z = X0 - .03 * (1 - q), Z0 - .55 * (1 - q) ** 2
-        look = ME.pol(math.radians(8 + 10 * (1 - q)), math.radians(-62 + 50 * sm(.35, 1, q)))
+        look = ME.pol(math.radians(6 + 8 * (1 - q)), math.radians(float(np.interp(q, [0, .3, .55, .82, 1], [-52, -40, -33, -16, -12]))))
         fov = 74; roll = .08 * math.sin(T * .9) * (1 - q); sh = (JE.wob(T, 1) * .004, JE.wob(T, 4) * .004)
     else:
         q = T - TOQUE; im = math.exp(-q / .18) * math.sin(min(q, 1) * 40) * .0005
@@ -84,7 +85,7 @@ def camsuelo(T):
         pit = np.interp(T, [TOQUE, 31.6, 33, 38, 44, 48, 52, 57, 62], [-12, -18, -10, -6, -14, -24, -9, -4, -2])
         hgt += salto(T) / 1000
         ws = sm(SALTO - .8, SALTO, T) * (1 - sm(SALTO + 2.6, SALTO + 3.4, T)); pit = pit * (1 - ws) + (-58 + 6 * math.sin((T - SALTO) * 1.3)) * ws
-        wp = sm(47.4, 48.3, T) * (1 - sm(53.0, 54.2, T))
+        wp = sm(47.4, 48.3, T) * (1 - sm(55.0, 56.4, T))
         if wp > 0:
             pp = sonda_pos(T); tp = math.degrees(math.atan2(pp[1] + .6, math.hypot(pp[0], pp[2]))) - 6
             yaw = yaw * (1 - wp) + (-14) * wp; pit = pit * (1 - wp) + tp * wp
@@ -106,18 +107,18 @@ def salto(T):   # altura de los pies en metros (con agacharse antes y amortiguar
     if q < 0: return -.16 * math.sin(math.pi * (q + .45) / .45 * .5) ** 2 if q < -.2 else -.16 * (1 - sm(-.2, 0, q))
     if q <= dur: return float(np.interp(q, _ST, _SY))
     return -.12 * math.sin(math.pi * min(1, (q - dur) / .6))
-SONDA_T0, SONDA_TOQUE = 48.5, 49.9
-SONDA_P = None
-def sonda_pos(T):   # metros, relativo a la cámara (y arriba)
+SONDA_T0, SONDA_TOQUE = 48.4, 49.7
+def sonda_pos(T):   # metros, relativo a la cámara (y arriba): base de la sonda
     d = ME.pol(math.radians(-14), 0.); d = np.array(d) / np.linalg.norm(d)
-    y = -1.7 + max(0., SONDA_TOQUE - T) * 5.2
-    return np.array([d[0] * 8.0, y, d[2] * 8.0])
+    q = T - SONDA_TOQUE
+    y = -1.72 + (-q * 7.5 if q < 0 else .10 * math.exp(-q / .12) * abs(math.sin(q * 26)))   # cae a 7,5 m/s con el disco de freno y rebota
+    return np.array([d[0] * 8.5, y, d[2] * 8.5])
 def superficie(T):
     global MRr
     if MRr is None: MRr = ME.R(RH, 4, 3 if RH <= 1280 else 2)
     pos, look, fov, roll, sh = camsuelo(T); x, y, z = pos
     c = ME.cam((0, 0, 0), look, fov=fov, roll=roll, sh=sh)
-    S = ME.lugar(x, z, y, .26); S.sun[:] = ME.pol(math.radians(150), math.radians(62)); S.sunI = .30; S.amb = .55; S.lamp = 0.; S.hielo = 0.; S.hiB = 0.; S.sombra = .9 * sm(SALTO - .2, SALTO + .1, T) * (1 - sm(SALTO + 2.2, SALTO + 2.8, T)); S.expo = max(0., salto(T)); S.sx = 0.; S.sz = 0.; S.polo = 0.
+    S = ME.lugar(x, z, y, .26); de = 1 - sm(TOQUE - 1.0, TOQUE + 1.0, T); S.sun[:] = ME.pol(math.radians(150 - 40 * de), math.radians(62 - 34 * de)); S.sunI = .30 + .45 * de; S.amb = .55 - .25 * de; S.lamp = 0.; S.hielo = 0.; S.hiB = 0.; S.sombra = .9 * sm(SALTO - .2, SALTO + .1, T) * (1 - sm(SALTO + 2.2, SALTO + 2.8, T)); S.expo = max(0., salto(T)); S.sx = 0.; S.sz = 0.; S.polo = 0.
     S.edgeOn = 0.
     return MRr.run('suelo', c, ME.T_, MRr.A, S, float(math.radians(6)), MRr.spp), c
 
@@ -178,38 +179,67 @@ def calor(x, T):   # el aire tiembla sobre el suelo a 465 °C
     return cv2.remap(x, xx + a * m * np.sin(yy / (h / 70) + T * 6.5) * np.sin(xx / (w / 9) + T * 1.3), yy + a * .7 * m * np.sin(xx / (w / 40) + T * 4.7), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 def venera(im, c, T):
-    """Venera 13 cae con su paracaídas, toca suelo, suelta el paracaídas, se pone al rojo y se quema"""
+    """Venera 13 (forma real: esfera sobre anillo y disco de frenado; el paracaídas lo soltó a 47 km). Toca suelo, se pone al rojo, humea y se carboniza."""
     global JRr
     if JRr is None: JRr = JR(RH)
-    r = JRr
-    h, w = im.shape[:2]; pp = sonda_pos(T).astype(np.float32)
-    sw = .12 * math.sin(T * 2.1) * (T < SONDA_TOQUE); a = np.array([[math.cos(sw), -math.sin(sw), 0], [math.sin(sw), math.cos(sw), 0], [0, 0, 1]], np.float32)
+    r = JRr; h, w = im.shape[:2]; pp = sonda_pos(T).astype(np.float32); q = T - SONDA_TOQUE
+    sw = (.10 * math.sin(T * 1.7) if q < 0 else .0) ; tl = .13 * sm(0, .25, q)   # se balancea al caer y queda algo inclinada
+    ry = math.radians(30); Ry = np.array([[math.cos(ry), 0, math.sin(ry)], [0, 1, 0], [-math.sin(ry), 0, math.cos(ry)]])
+    a_ = sw + tl; Rz = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
+    M = (Rz @ Ry).astype(np.float32)
+    heat = sm(50.3, 52.6, T); char = sm(52.2, 54.6, T); he = heat * (1 - .75 * char)
     c2 = JE.Cam((ct.c_float * 3)(0, 0, 0), c.r, c.u, c.f, c.t)
-    r.h, r.w = h, w; pr = r.run('probe', 4, c2, pp, a.ravel().copy(), r.A, r.B); al = pr[..., 3:]
-    F = np.array(list(c.f)); Rr = np.array(list(c.r)); U = np.array(list(c.u)); z = pp @ F
-    py = h / 2 - (pp @ U) / z / c.t * h / 2; px = w / 2 + (pp @ Rr) / z / c.t * h / 2; rpx = .55 / z / c.t * h / 2
-    if T > SONDA_TOQUE:   # el paracaídas se suelta y se aleja
-        k = sm(SONDA_TOQUE + .1, SONDA_TOQUE + .7, T); yy = np.arange(h)[:, None, None]; al = al * (1 - k * (yy < py - rpx * .45))
-    lit = pr[..., :3] * np.array([1.0, .66, .36]) * .55
-    burn = sm(50.6, 52.4, T); char = sm(52.2, 53.6, T)
-    hotc = np.array([1.9, .55, .12]) * (.7 + .3 * math.sin(T * 9)) * burn * (1 - .6 * char)
-    lit = lit * (1 - .5 * burn) * (1 - .75 * char) + hotc * (al > .01)
-    amb = cv2.GaussianBlur(im, (0, 0), h / 14); hz = math.exp(-z * .02)
-    im = im * (1 - al) + (lit * hz + amb * al * (1 - hz))
+    r.h, r.w = h, w; pr = r.run('venera', 5, c2, pp, M.ravel().copy(), r.A, float(he), float(char), float(T)); al = pr[..., 3:4]; em = pr[..., 4]
+    F = np.array(list(c.f)); Rr = np.array(list(c.r)); U = np.array(list(c.u))
+    def pj(pt): z = pt @ F; return w / 2 + (pt @ Rr) / z / c.t * h / 2, h / 2 - (pt @ U) / z / c.t * h / 2, 1 / z / c.t * h / 2
+    zc = pp @ F; hz = math.exp(-zc * .012)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    if burn > 0:   # resplandor del metal al rojo
-        g = np.exp(-((xx - px) ** 2 + (yy - py) ** 2) / (2 * (rpx * 1.8) ** 2))[..., None]; im = im + g * np.array([1.2, .35, .08]) * burn * (1 - .7 * char) * .6
-    d = T - SONDA_TOQUE
-    if 0 < d < 2.5:   # polvo al tocar suelo
-        rr = rpx * (1.2 + 3 * d); g = np.exp(-((xx - px) ** 2 / (2 * rr ** 2) + (yy - py - rpx * .6) ** 2 / (2 * (rr * .35) ** 2)))[..., None]
-        im = im * (1 - g * .5 * math.exp(-d / .8)) + g * np.array([.55, .34, .16]) * .5 * math.exp(-d / .8)
-    if T > 50.8:   # humo que sube
-        q = np.random.default_rng(77)
-        for i in range(14):
-            t0 = 50.8 + i * .32; dd = T - t0
-            if dd < 0: continue
-            cx = px + (q.normal() * .4 + dd * 1.4) * rpx; cy = py - rpx * (.4 + dd * 1.6); rr = rpx * (.5 + .7 * dd); op = .85 * math.exp(-dd / 2.4) * sm(0, .3, dd)
-            g = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * rr ** 2))[..., None]; im = im * (1 - g * op) + g * op * np.array([.10, .08, .065])
+    bx, by, k = pj(pp + np.array([0, .3, 0], np.float32)); cx, cy, _ = pj(pp + np.array([0, 1.2, 0], np.float32))
+    # suelo que brilla y aire que tiembla alrededor
+    if he > 0:
+        g = np.exp(-(((xx - bx) / (k * 2.0)) ** 2 + ((yy - by) / (k * .45)) ** 2))[..., None]; im = im + g * np.array([1.4, .40, .07]) * he * .55
+        a = he * h / 1280 * 3.2; m = np.exp(-(((xx - cx) / (k * 1.6)) ** 2 + ((yy - cy + k * 1.2) / (k * 2.4)) ** 2))
+        im = cv2.remap(im.astype(np.float32), (xx + a * m * np.sin(yy / (h / 90) + T * 9)).astype(np.float32), (yy + a * .6 * m * np.sin(xx / (w / 60) + T * 7)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if 0 < q < 2.2:   # polvo del impacto
+        rr = k * (1.0 + 2.6 * q); g = np.exp(-(((xx - bx) / rr) ** 2 + ((yy - by + k * .2) / (rr * .32)) ** 2))[..., None] * math.exp(-q / .7)
+        im = im * (1 - g * .55) + g * .55 * np.array([.62, .40, .20])
+    amb = cv2.GaussianBlur(im, (0, 0), h / 20)
+    im = im * (1 - al) + pr[..., :3] * hz + amb * al * (1 - hz)
+    # resplandor del metal al rojo
+    if he > .01:
+        e = cv2.GaussianBlur(em, (0, 0), k * .25) * 1.2 + cv2.GaussianBlur(em, (0, 0), k * 1.1) * 1.6
+        im = im + e[..., None] * np.array([1.5, .5, .10]) * he * .55
+    # humo: bocanadas con textura de ruido, de la base hacia arriba, empujadas por el viento lento
+    if T > 50.9:
+        A = r.A; R_ = np.random.default_rng(5); out = im
+        for i in range(70):
+            t0 = 50.9 + i * .065 + R_.random() * .05; d = T - t0
+            if d <= 0: continue
+            ang = R_.random() * 6.283; rad = .45 * R_.random() ** .5
+            pt = pp + np.array([math.cos(ang) * rad * 1.6 + d * .32, 1.75 + R_.random() * .6 + d * (.85 - .12 * d) * (.8 + .4 * R_.random()), math.sin(ang) * rad * 1.6 + d * .08 - .5], np.float32)
+            sx, sy, kk = pj(pt); rr = kk * (.22 + .34 * d ** .8)
+            if rr < 1.5: continue
+            x0, x1, y0, y1 = int(max(0, sx - 2.2 * rr)), int(min(w, sx + 2.2 * rr)), int(max(0, sy - 2.2 * rr)), int(min(h, sy + 2.2 * rr))
+            if x1 <= x0 or y1 <= y0: continue
+            nz = cv2.resize(A[(i * 7 + int(d * 9)) % 128], (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
+            Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32); dd = np.sqrt(((X - sx) / rr) ** 2 + ((Y - sy) / rr) ** 2)
+            op = np.clip((1.25 - dd + (nz - .5) * 1.4) * 1.6, 0, 1) ** 1.5 * .46 * sm(0, .25, d) * math.exp(-d / 3.2) * min(1, 1.6 * sm(50.9, 51.6, T) + .2)
+            lit = .16 + .22 * np.clip((sy - Y) / rr * .5 + .5, 0, 1) + (nz - .5) * .12
+            col = lit[..., None] * np.array([.86, .70, .54]) * .75 + np.array([1.3, .40, .08]) * he * .55 * math.exp(-d / .8) * np.clip((Y - sy) / rr * .5 + .5, 0, 1)[..., None]
+            o = out[y0:y1, x0:x1]; out[y0:y1, x0:x1] = o * (1 - op[..., None]) + col * op[..., None]
+        im = out
+    # brasas que suben
+    if 50.8 < T < 55.2:
+        R_ = np.random.default_rng(9); ov = np.zeros((h, w), np.float32)
+        for i in range(90):
+            t0 = 50.8 + R_.random() * 3.6; d = T - t0
+            if not 0 < d < 1.6: continue
+            ang = R_.random() * 6.283
+            pt = pp + np.array([math.cos(ang) * .6 + d * .5 * R_.normal(), .4 + R_.random() * 1.4 + d * (1.1 + R_.random()), math.sin(ang) * .6], np.float32)
+            sx, sy, kk = pj(pt); vy = kk * 1.4 / FPS
+            if 0 <= sx < w and 0 <= sy < h:
+                cv2.line(ov, (int(sx), int(sy)), (int(sx), int(sy + max(1, vy))), float((1 - d / 1.6) * (.6 + R_.random())), max(1, int(h / 900)), cv2.LINE_AA)
+        ov = cv2.GaussianBlur(ov, (0, 0), h / 1100) * 2.5 + cv2.GaussianBlur(ov, (0, 0), h / 250) * 1.5; im = im + ov[..., None] * np.array([1.6, .55, .12]) * heat
     return im
 
 def escena(T):
@@ -226,7 +256,7 @@ def escena(T):
         if dust > .01: im = particulas(im, c, T * .3, 300, 4., np.array([.5, 1.5, -.6]), (.9 * dust, .55 * dust, .25 * dust), 2.2, 31)
         fl = sm(.3, 1, 1 - abs(T - 46) / 3) * 0
         im = particulas(im, c, T, 160, 5., np.array([.6, .25, .9]), (.35, .22, .10), 1.6, 33, .05)
-    if SONDA_T0 - .1 < T < 55.5: im = venera(im, c, T)
+    if SONDA_T0 < T < 56.8: im = venera(im, c, T)
     x = grade(im, T, True); x = calor(x, T)
     return x
 
@@ -240,7 +270,8 @@ CAP = [(0, 4.2, [('SI CAES EN VENUS', B, A, 118), ('¿TE QUEMAS', G, A, 156), ('
        (12.4, 16.0, [('¿Te quemaría? Sí:', B, N, 90), ('el ácido se come', G, A, 112), ('tu traje poco a poco', G, A, 112)]),
        (16.4, 20.0, [('A 55 km: unos 27 °C', G, A, 112), ('el sitio más parecido', B, N, 90), ('a la Tierra fuera de ella', B, N, 90)]),
        (20.4, 24.6, [('Y dentro de las nubes', B, N, 92), ('caen RAYOS', G, A, 150)]),
-       (25.0, 29.4, [('Bajo las nubes', B, N, 92), ('nunca ves el Sol:', G, A, 124), ('todo es naranja', B, N, 92)]),
+       (25.0, 27.7, [('Bajo las nubes', B, N, 92), ('nunca ves el Sol:', G, A, 124), ('todo es naranja', B, N, 92)]),
+       (27.9, 30.7, [('Sus cráteres son GRANDES:', G, A, 110), ('los meteoritos pequeños', B, N, 88), ('se queman antes de llegar', B, N, 88)]),
        (31.0, 35.0, [('AL TOCAR SUELO', B, N, 92), ('465 °C', RJ, A, 196), ('ahí se derrite el plomo', B, N, 92)]),
        (35.4, 39.4, [('¿Y la presión? 92 veces más:', B, N, 90), ('como estar a 900 m', G, A, 116), ('bajo el mar', G, A, 116)]),
        (39.8, 43.8, [('¿Y si intentas saltar?', B, N, 90), ('El aire es tan espeso', G, A, 112), ('que te frena', G, A, 112)]),
@@ -249,7 +280,7 @@ CAP = [(0, 4.2, [('SI CAES EN VENUS', B, A, 118), ('¿TE QUEMAS', G, A, 156), ('
        (53.4, 57.0, [('Y un día en Venus', B, N, 92), ('dura MÁS que su año', G, A, 124)]),
        (57.4, DUR + .1, [('SÍGUENOS', G, A, 196), ('para más vídeos así', B, N, 100)]),
        (59.0, DUR + .1, [('¿A qué planeta caemos mañana?', G, N, 80)])]
-YD = {13: 1240, 14: 1520}; YC, XI, XD = 1330, 72, 868
+YD = {14: 1240, 15: 1520}; YC, XI, XD = 1330, 72, 868
 @lru_cache(None)
 def bloque(i):
     Lns = CAP[i][2]; Rr = []; T = []; tot = 0
@@ -302,6 +333,23 @@ def hud(im, T):
         d.text((X + 270, yy), v, font=Fo(CH, 40), fill=(C if j == 0 else (255, 255, 255)) + (255,), anchor='ls', stroke_width=2, stroke_fill=(0, 0, 0, 140))
     d.text((X, Y + 272), 'Recreación con datos reales · sonido recreado', font=Fo(CS, 24), fill=(205, 200, 200, 175), anchor='ls')
     im.alpha_composite(fade(o, on), (0, 0))
+    senal(im, T)
+
+def senal(im, T):   # cronómetro de la señal de Venera 13: 127 minutos en 3 s, luego se pierde
+    k = sm(49.7, 50.1, T) * (1 - sm(56.4, 56.9, T))
+    if k <= 0: return
+    o = Image.new('RGBA', (460, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+    perdida = T >= 53.3; R = (255, 80, 60); V_ = (120, 255, 150)
+    d.rounded_rectangle((2, 2, 456, 146), 18, fill=(8, 10, 14, 190), outline=(R if perdida else V_) + (255,), width=3)
+    d.text((24, 42), 'SEÑAL DE VENERA 13', font=Fo(CS, 28), fill=(210, 215, 220, 255), anchor='ls')
+    if not perdida:
+        mi = 127 * sm(50.1, 53.2, T) ** 1.15; d.ellipse((414, 20, 434, 40), fill=V_ + (255 if int(T * 4) % 2 == 0 else 110,))
+        d.text((24, 104), f'{int(mi)} min', font=Fo(CH, 58), fill=(255, 255, 255, 255), anchor='ls')
+        bw = int(408 * mi / 127); d.rectangle((24, 118, 432, 130), fill=(40, 44, 50, 255)); d.rectangle((24, 118, 24 + bw, 130), fill=(255, int(220 - 140 * mi / 127), 90, 255))
+    else:
+        bl = 255 if int(T * 3) % 2 == 0 else 150
+        d.text((24, 106), 'SEÑAL PERDIDA', font=Fo(CH, 56), fill=R + (bl,), anchor='ls'); d.text((24, 134), 'tras 127 minutos', font=Fo(CS, 24), fill=(200, 200, 200, 220), anchor='ls')
+    im.alpha_composite(fade(o, k), (W - 460 - 50, 300))
 
 def cuadro(T):
     x = escena(T)
@@ -336,10 +384,6 @@ def audio():
     # superficie: aire espesísimo, viento lento y grave; siseo del calor; crujidos del traje
     wd = lp(r.normal(size=n), 140) * 5 * (1 + .4 * np.sin(t * .4)) * env([(TOQUE, 0), (TOQUE + .5, .9), (DUR, .9)]); out += st(wd, 2400)
     hs = bp(r.normal(size=n), 4000, 12000) * env([(TOQUE, 0), (TOQUE + 1, .07), (DUR - 2, .07), (DUR, 0)]); out += st(hs, 1300)
-    for a, ins, exh in JE.RESP:   # respiración dentro del casco
-        for t0, du, g in ((a, ins, .10), (a + ins + .1, exh, .13)):
-            i = int(t0 * sr); L = int(du * sr); e = np.sin(np.linspace(0, np.pi, L)) ** 1.5; x = bp(r.normal(size=L), 350, 2600) * e * g * (2.4 if t0 < 6 else 1.8 if t0 > 44 else 1)
-            out[i:i + L] += x[:, None]
     cr = np.zeros(n); k = int((TOQUE + 1) * sr)
     while k < n - 9000:
         k += int(r.exponential(sr * 2.2)); L = int(r.integers(1500, 8000)); cr[k:k + L] += bp(r.normal(size=L), 1500, 5000) * np.exp(-np.arange(L) / (L / 5)) * r.uniform(.05, .2) if k + L < n else 0
@@ -348,8 +392,25 @@ def audio():
     i = int(49.2 * sr); L = int(3 * sr); x = np.sin(2 * np.pi * np.cumsum(np.interp(np.arange(L), [0, L], [180, 120])) / sr) * np.exp(-np.arange(L) / (.8 * sr)) * .15 * (1 + .5 * np.sin(np.arange(L) / sr * 37)); out[i:i + L] += st(x, 500)
     # cierre
     pad = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t) + .3 * np.sin(2 * np.pi * 110 * t)) * env([(56.8, 0), (58.5, .10), (61, .10), (62, 0)]); out += pad[:, None]
+    # Venera 13: pitidos de telemetría, siseo del metal al rojo, chasquidos y tono plano al perder la señal
+    for k in range(13):
+        a = 50.0 + k * .26; i = int(a * sr); L = int(.06 * sr); out[i:i + L] += st(np.sin(2 * np.pi * 1760 * np.arange(L) / sr) * np.minimum(1, (L - np.arange(L)) / 300) * .5, 0)
+    i = int(53.3 * sr); L = int(1.6 * sr); out[i:i + L] += st(np.sin(2 * np.pi * 1760 * np.arange(L) / sr) * np.exp(-np.arange(L) / (.9 * sr)) * .45, 0)
+    fz = bp(r.normal(size=n), 2500, 9000) * env([(50.4, 0), (52.0, .9), (53.6, .7), (56, .1), (57, 0)]) * 1.2; out += st(fz, 400)
+    cr2 = np.zeros(n); k = int(50.6 * sr)
+    while k < int(56 * sr):
+        k += int(r.exponential(sr * .05)); L = int(r.integers(300, 1500)); cr2[k:k + L] += bp(r.normal(size=L), 800, 6000) * np.exp(-np.arange(L) / (L / 6)) * r.uniform(.2, 1.2)
+    out += st(cr2 * env([(50.6, 0), (52, 1), (54.5, .6), (56, 0)]), 250)
+    i = int(SONDA_TOQUE * sr); L = int(1.5 * sr); e = np.exp(-np.arange(L) / (.25 * sr)); out[i:i + L] += st(np.sin(2 * np.pi * (60 + 50 * np.exp(-np.arange(L) / 2500)) * np.arange(L) / sr) * e * 1.4 + bp(r.normal(size=L), 300, 3000) * e * 1.5, 300)
+    # ---- casco: respiración de Mercurio, protagonista; el resto se aparta cuando respiras
+    sys.path.insert(0, HERE + '/../comun'); from casco import Casco; sys.path.pop(0)
+    C = Casco(DUR, sr); C.respira(JE.RESP, lambda a: float(np.interp(a, [0, 6, 9, 20, 27, 31, 45, 62], [1.15, 1.05, .9, .8, .8, 1.0, .9, 1.0])))
+    C.zumbido(lambda tt: np.interp(tt, [0, 8, 9.5, 30, 31, 62], [1, 1, .5, .5, .9, .9]))
+    C.latido(30.9, 34.5, .30, .22, .82); C.latido(52.4, 56.5, .18, .30, .76)
+    du = np.abs(C.mix).mean(1); du = np.convolve(du, np.ones(4800) / 4800, 'same'); du = np.clip(du / (np.percentile(du, 99) + 1e-9), 0, 1)
+    out = out / (np.abs(out).max() + 1e-9) * .55 * (1 - .45 * du)[:, None] + C.mix
     out *= env([(0, 0), (.15, 1), (DUR - .6, 1), (DUR, 0)])[:, None]
-    out = out / np.abs(out).max() * .9
+    out = np.tanh(out * 1.15) / 1.05; out = out / np.abs(out).max() * .89
     import wave
     with wave.open('build/audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 

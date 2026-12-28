@@ -5,6 +5,7 @@ python3 tierra.py render ini fin paso resto -> build/f/NNNN.jpg
 python3 tierra.py audio                    -> build/audio.wav
 Motores: espacio-sol (Tierra y estrellas) y espacio-jupiter (nubes, magma, metal líquido)."""
 import numpy as np, cv2, sys, os, math, importlib, ctypes as ct
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from functools import lru_cache
 from scipy.interpolate import PchipInterpolator as Pch
@@ -46,8 +47,8 @@ ip = lambda z, T: float(np.interp(z, [a for a, b in T], [b for a, b in T]))
 _AL = Pch([0, 3.6, 5.2, 6.4, T_NUB, 8.8, T_SUE, 11.6, T_IMP], [5700, 4300, 1900, 420, 100, 12, 2.2, .35, 0])
 def alt(T): return float(_AL(min(T, T_IMP)))
 # respiración dentro del casco: (inicio, inspira, espira)
-RESP = [(.15, 1.0, 1.3), (2.75, .9, 1.2), (5.0, .55, .7), (6.3, .5, .6), (8.2, .55, .7), (9.6, .5, .6), (14.6, .9, 1.2), (19.2, .9, 1.3), (24.4, .8, 1.2),
-        (29.0, .7, 1.0), (33.6, .6, .9), (37.2, .6, .8), (40.6, .6, .8), (43.6, .5, .8), (47.6, 1.2, 1.8), (51.6, 1.1, 1.6), (55.4, 1.0, 1.5)]
+RESP = [(.15, 1.05, 1.4), (3.0, 1.1, 1.6), (6.2, .8, 1.0), (9.0, .7, .9), (13.6, 1.0, 1.4), (17.4, 1.0, 1.4), (21.4, .9, 1.3), (25.2, .9, 1.3),
+        (29.2, .8, 1.1), (33.0, .7, 1.0), (36.8, .7, 1.0), (40.6, .7, .9), (44.0, .8, 1.1), (48.2, 1.3, 1.9), (52.0, 1.2, 1.7), (55.6, 1.1, 1.6)]
 JE.RESP = RESP
 
 # ---------------- 1. la Tierra desde el espacio (motor de espacio-sol)
@@ -118,58 +119,126 @@ def nubes(T):
     return im * 1.2, c
 
 # ---------------- 3. el suelo se acerca (vista cenital, zoom infinito)
-@lru_cache(None)
-def ruido2(seed, n=512):
-    r = np.random.default_rng(seed); o = np.zeros((n, n), np.float32); a = 1; t = 0
-    for k in range(1, 7):
-        q = r.normal(size=(2 ** k, 2 ** k)).astype(np.float32); q = np.tile(q, (3, 3))
-        z = cv2.resize(q, (n * 3, n * 3), interpolation=cv2.INTER_CUBIC)[n:2 * n, n:2 * n]; o += a * z; t += a; a *= .6
-    o = (o - o.mean()) / o.std(); return o
-def mues(N, u, v):
-    n = N.shape[0]; return cv2.remap(N, (u % 1 * n).astype(np.float32), (v % 1 * n).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 def smv(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def hsh(cx, cy, k=0.): return (np.sin(cx * 12.9898 + cy * 78.233 + k * 37.719) * 43758.5453) % 1
-CROP = np.array([(.30, .40, .13), (.52, .48, .22), (.22, .33, .10), (.42, .31, .18), (.60, .55, .32), (.36, .45, .18), (.48, .40, .16)], np.float32)
+# ---- imagen real del satélite Sentinel-2 (ESA/Copernicus, 10 m por píxel): campos de Burgos, 25 jul 2023, con cúmulos
+SAT = {}
+def sat():
+    if not SAT:
+        g = np.load('build/sat_suelo.npy'); n = np.load('build/sat_nubes.npy'); pg, pn = [g], [n]
+        for _ in range(5): pg.append(cv2.pyrDown(pg[-1])); pn.append(cv2.pyrDown(pn[-1]))
+        SAT['g'], SAT['n'] = pg, pn
+    return SAT
+P0 = (3360., 3206.)        # punto de caída (píxel de la imagen): un campo de cereal
+FOVS = 64.
+def vista(pyr, hkm, rot, cen=P0, interp=cv2.INTER_LINEAR):
+    h, w = RH, RW; foot = 2 * hkm * math.tan(math.radians(FOVS) / 2) / .01; s = foot / h
+    L = int(np.clip(math.floor(math.log2(max(s, 1))), 0, len(pyr) - 1)); sl = s / 2 ** L; c, sn = math.cos(rot) * sl, math.sin(rot) * sl
+    cx, cy = cen[0] / 2 ** L, cen[1] / 2 ** L
+    M = np.array([[c, -sn, cx - c * w / 2 + sn * h / 2], [sn, c, cy - sn * w / 2 - c * h / 2]], np.float32)
+    return cv2.warpAffine(pyr[L], M, (w, h), flags=interp | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT), s
+def detalle(hkm, rot):
+    """detalle fotográfico (Poly Haven) multiplicado sobre el satélite cuando ya no da más resolución"""
+    import tunel as TU
+    h, w = RH, RW; foot = 2 * hkm * math.tan(math.radians(FOVS) / 2); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    c, sn = math.cos(rot), math.sin(rot); X = ((xx - w / 2) * c - (yy - h / 2) * sn) / h * foot; Y = ((xx - w / 2) * sn + (yy - h / 2) * c) / h * foot   # km
+    out = np.ones((h, w, 3), np.float32); col = None; wc = 0.
+    for per, nm in ((1.6, 'aerial_grass_rock'), (.40, 'aerial_rocks_02'), (.10, 'aerial_grass_rock'), (.025, 'aerial_rocks_02'), (.006, 'forest_ground_04'), (.0016, 'forest_ground_04')):
+        pp = per / foot * h                      # píxeles por repetición
+        k = smv(60, 300, pp) * (1 - smv(3000, 9000, pp))
+        if k <= 0: continue
+        pd, pn = TU.mat(nm); lod = math.log2(max(2048 / pp, 1)); L = int(min(lod, 6)); t = pd[L]; n = t.shape[0]
+        smp = cv2.remap(t, ((X / per + .37 * per) % 1 * n).astype(np.float32), ((Y / per + .61) % 1 * n).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        lu = smp.mean(2, keepdims=True); r = lu / (t.mean() + 1e-6)
+        out *= 1 + (np.clip(r, .45, 1.7) - 1) * k * .55
+        if per < .5: col = smp * k if col is None else col + smp * k; wc += k
+    if col is not None: col = col / max(wc, 1e-6); wc = smv(.45, .08, hkm)
+    return out, col, wc
 def suelo(T):
-    a = max(alt(T), .0008); h, w = RH, RW
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); sc = a / (RW * .62)      # km por píxel
-    rl = .25 * T; c, s_ = math.cos(rl), math.sin(rl); X = ((xx - w / 2) * c - (yy - h / 2) * s_) * sc + 3.37; Y = ((xx - w / 2) * s_ + (yy - h / 2) * c) * sc + 1.91
-    N1, N2, N3 = ruido2(1), ruido2(2), ruido2(3)
-    lod = lambda S: sm(S / 3, S / 12, sc)            # una escala aparece cuando ocupa varios píxeles
-    big = mues(N1, X / 30, Y / 30) * .75 + mues(N2, X / 7, Y / 7) * .25 * lod(7)
-    forest = np.clip((big - .55) * 3, 0, 1) * smv(.25, 1.2, np.hypot(X - 3.37, Y - 1.91))
-    # parcelas de cultivo (rectángulos irregulares)
-    S = .32; gx = X / S; gy = Y / (S * .62); cy = np.floor(gy); gx = gx + hsh(cy, 0, 5) * 3; cx = np.floor(gx)
-    hh = hsh(cx, cy); col = CROP[(hh * len(CROP)).astype(int) % len(CROP)] * (.85 + .3 * hsh(cx, cy, 2))[..., None]
-    fx, fy = gx - cx, gy - cy; ed = np.minimum(np.minimum(fx, 1 - fx) * S, np.minimum(fy, 1 - fy) * S * .62)   # km al borde
-    lf = lod(S)
-    col = col * lf + np.array([.36, .40, .18], np.float32) * (1 - lf)
-    # surcos dentro de cada parcela
-    ang = hsh(cx, cy, 3) * 3.14; u = X * np.cos(ang) + Y * np.sin(ang); rows = .5 + .5 * np.sin(u / .0035 * 6.283)
-    col = col * (1 - .22 * lod(.006) * rows)[..., None]
-    # caminos en algunos bordes
-    road = (hsh(cy, 0, 9) < .35) * np.exp(-(np.minimum(fy, 1 - fy) * S * .62 / max(.006, sc * .8)) ** 2) * lod(.05)
-    col = col * (1 - road[..., None] * .8) + np.array([.62, .58, .50], np.float32) * road[..., None] * .8
-    hedge = np.exp(-(ed / max(.004, sc * .9)) ** 2) * lod(.04) * .6
-    col = col * (1 - hedge[..., None] * .7) + np.array([.08, .14, .05], np.float32) * hedge[..., None] * .7
-    # bosque: copas de árboles
-    tr = mues(N1, X / 3, Y / 3) * lod(.08) + mues(N3, X / .4, Y / .4) * lod(.01) + mues(N2, X / .1, Y / .1) * lod(.0025) * .6
-    fc = np.array([.07, .15, .05], np.float32) * (1 + .35 * tr)[..., None]
-    col = col * (1 - forest[..., None]) + fc * forest[..., None]
-    # río
-    rv = mues(N2, X / 25, Y / 25) + smv(1.5, .3, np.hypot(X - 3.37, Y - 1.91)); river = np.exp(-((rv - .15) / .025) ** 2)
-    col = col * (1 - river[..., None] * .9) + np.array([.06, .11, .15], np.float32) * river[..., None] * .9
-    # hierba y tierra muy de cerca
-    g = mues(N1, X / .03, Y / .03) * lod(.0008) * .25 + mues(N3, X / .008, Y / .008) * lod(.0002) * .3
-    col = np.clip(col * (1 + g[..., None]), 0, None) ** 1.15 * 1.25
-    haze = sm(.6, 14, a); col = col * (1 - haze * .55) + np.array([.42, .55, .75], np.float32) * haze * .55
+    a = max(alt(T), .0009); rot = .22 * T + .3; S = sat()
+    g, s = vista(S['g'], a, rot); col = (g.astype(np.float32) / 255) ** 2.2 * (1.35 - .35 * smv(3, .3, a))
+    if s < 2.5:
+        d, cl, wc = detalle(a, rot); col = col * d
+        if cl is not None and wc > 0: col = col * (1 - wc) + cl * (.20 / (cl.mean() + 1e-6)) * wc
+    if a > 2.05:     # capa de cúmulos reales a 2 km (con paralaje respecto al suelo)
+        n, _ = vista(S['n'], a - 2.0, rot); al = n[..., 3:].astype(np.float32) / 255 * smv(2.05, 2.6, a); cn = (n[..., :3].astype(np.float32) / 255) ** 2.2 * 1.45
+        col = col * (1 - al) + cn * al
+    haze = sm(.8, 40, a); col = col * (1 - haze * .5) + np.array([.40, .55, .80], np.float32) * haze * .5
     sp = sm(T_SUE + .6, T_IMP, T)
     if sp > 0:     # desenfoque radial por la velocidad
-        acc = col.copy()
-        for z in (1.025, 1.05, 1.08):
+        h, w = col.shape[:2]; acc = col.copy()
+        for z in (1.012, 1.024, 1.038):
             M = cv2.getRotationMatrix2D((w / 2, h / 2), 0, 1 + (z - 1) * sp); acc += cv2.warpAffine(col, M, (w, h), borderMode=cv2.BORDER_REFLECT)
         col = acc / 4
     return col
+
+# ---- el pozo: roca real capa a capa (Poly Haven, CC0), con la linterna del casco
+VEL = 6.5                                     # unidades del pozo (radio 1) por segundo
+_TPZ = np.linspace(T_IMP, 48.5, 4000); _ZPZ = _PZ(_TPZ)
+def z_de_v(v, T): return np.interp(T_IMP + v / VEL, _TPZ, _ZPZ)   # v: profundidad visual absoluta de la pared
+_POZO = None
+def pozo():
+    global _POZO
+    import tunel as TU
+    if _POZO is None: _POZO = TU.Pozo(RW, RH, 80.)
+    return _POZO
+def temp_rgb(k):   # incandescencia: rojo oscuro -> naranja -> amarillo
+    k = np.clip(k, 0, 1.5)[..., None]
+    return np.where(k < .5, np.array([.6, .05, .0]) * (k / .5) ** 1.5, np.where(k < 1, np.array([.6, .05, 0]) + (np.array([1.8, .55, .08]) - np.array([.6, .05, 0])) * (k - .5) / .5,
+                    np.array([1.8, .55, .08]) + (np.array([2.6, 1.7, .7]) - np.array([1.8, .55, .08])) * (k - 1) / .5)).astype(np.float32)
+def capas_roca(T):
+    import tunel as TU
+    # (desde km, hasta km, textura, tamaño, tinte, saturación, brillo, destellos)
+    tabla = [(-1, .004, 'forest_ground_04', .9, (1, 1, 1), 1., .3, 0),
+             (.004, 3.0, 'cliff_side', 1.6, (1, 1, 1), 1.05, .5, 0),
+             (3.0, 20, 'rock_boulder_cracked', 1.3, (1, 1, 1), .9, .6, 0),
+             (20, 35, 'dark_rock', 1.1, (1.35, 1.25, 1.2), 1., .9, 0),
+             (35, 140, 'marble_cliff_02', 1.4, (.78, .92, .62), .45, .7, 0),
+             (140, 400, 'quarry_wall', 1.2, (.85, 1.0, 1.05), .7, 1.2, 1),
+             (400, 680, 'marble_cliff_02', 1.3, (.30, .58, 1.55), .6, 1.2, 2),
+             (680, 9000, 'rock_boulder_cracked', 1.2, (.55, .42, .38), .7, .4, 0)]
+    def f(v):
+        z = z_de_v(v, T); out = []
+        for z0, z1, nm, esc, ti, sa, gl, dst in tabla:
+            ez0 = max(.0008, z0 * .06); ez1 = max(.0008, z1 * .06)
+            w = smv(z0 - ez0, z0 + ez0, z) * (1 - smv(z1 - ez1, z1 + ez1, z)) if z0 > -1 else (1 - smv(z1 - ez1, z1 + ez1, z))
+            if w.max() <= .002: continue
+            out.append((w.astype(np.float32), TU.mat(nm, ti, sa), esc, emis(T, dst), gl))
+        return out
+    return f
+def emis(T, dst):
+    def e(alb, v, uu, vv, lam, att):
+        z = z_de_v(v, T); tc = np.interp(z, [a for a, b in _TZ], [b for a, b in _TZ])
+        k = np.clip((tc - 600) / 2000, 0, 1.4) ** 1.5 * (.45 + .75 * smv(560, 760, z))   # brillo rojo creciente; fuerte bajo los 660 km
+        lu = alb.mean(2); m = np.clip(1.25 - lu / (lu.mean() + 1e-6), 0, 1.6) ** 2.2   # grietas: brillan más
+        o = temp_rgb(k * (.15 + 1.0 * m)) * (k[..., None] > 0) * 1.1
+        if dst:   # destellos: diamantes (blanco) o cristales de ringwoodita (azul)
+            N = 55.; cx, cy = np.floor(uu * N), np.floor(vv * N); hh = hsh(cx, cy, dst)
+            fx, fy = uu * N - cx - .5, vv * N - cy - .5; d = np.sqrt(fx * fx + fy * fy)
+            tw = .5 + .5 * np.sin(T * 9 + hh * 60)
+            sp = (hh > .97) * np.exp(-(d / .13) ** 2) * tw * att * 16
+            o = o + sp[..., None] * (np.array([1.0, 1.0, 1.1]) if dst == 1 else np.array([.45, .75, 1.6]))
+        return o
+    return e
+def polvo(im, T, col, n=160, seed=3):
+    """partículas que suben por el pozo al caer (motas iluminadas por la linterna o brasas)"""
+    h, w = im.shape[:2]; lay = np.zeros((h, w), np.float32); q = np.random.default_rng(seed); f = h / 2 / math.tan(math.radians(40))
+    an = q.random(n) * 6.283; rr = .15 + .8 * q.random(n); d0 = q.random(n) * 6; br = q.random(n) ** 2
+    for i in range(n):
+        d = (d0[i] - T * VEL) % 6 + .2; d1 = d + VEL / FPS * .8
+        x0, y0 = w / 2 + math.cos(an[i]) * rr[i] / d * f, h / 2 + math.sin(an[i]) * rr[i] / d * f
+        x1, y1 = w / 2 + math.cos(an[i]) * rr[i] / d1 * f, h / 2 + math.sin(an[i]) * rr[i] / d1 * f
+        if not (-50 < x0 < w + 50 and -50 < y0 < h + 50): continue
+        cv2.line(lay, (int(x0 * 16), int(y0 * 16)), (int(x1 * 16), int(y1 * 16)), float(br[i] * min(1, 1.5 / d)), max(1, int(3 / d)), cv2.LINE_AA, 4)
+    return im + (lay[..., None] + cv2.GaussianBlur(lay, (0, 0), h * .004)[..., None]) * np.array(col, np.float32)
+def roca_pozo(T):
+    x = T - T_IMP; P = pozo(); z = prof(T)
+    roll = .10 * x + .25 * math.sin(x * .3); tl = (.05 * math.sin(x * 1.1) + JE.wob(T, 2) * .02, .05 * math.cos(x * .8) + JE.wob(T, 5) * .02)
+    off = (.18 * math.sin(x * .45), .18 * math.cos(x * .37))
+    hot = sm(520, 900, z)
+    im = P.render(VEL * x, capas_roca(T), roll=roll, tilt=tl, off=off, luz=1.15 * (1 - .6 * hot))
+    im = polvo(im, T, (.9, .75, .55) if z < 500 else (1.6, .55, .12), 150)
+    return im
 
 # ---------------- 4. bajo tierra: capa a capa
 def tunel(T, modo):
@@ -263,15 +332,9 @@ def JE_part(im, c, T, n, box, vel, col, th, seed, shut=.03):
 
 # ---------------- montaje de la imagen
 def bajo(T):
-    z = prof(T)
-    if T < 28.6:
-        im, c = tunel(T, 'metal'); im = roca(im, T)
-        dia = sm(19.6, 20.6, T) * (1 - sm(23.6, 24.6, T))
-        im = brillos(im, c, T, 260, (1.1, 1.0, .8), 1.0, 41, 6.)
-        if dia > 0: im = brillos(im, c, T, 160, (2.6 * dia, 3.0 * dia, 3.4 * dia), 1.6, 43, 6.)
-        if T > 27.4:
-            a = sm(27.4, 28.6, T); o, _ = tunel(T, 'fluido'); im = im * (1 - a) + manto(o, T) * a
-        return im
+    if T < 33.4: return roca_pozo(T)
+    if T < 34.4:      # la roca se funde: entras al hierro líquido
+        a = sm(33.4, 34.4, T); o = roca_pozo(T) if a < 1 else 0; m, c = tunel(T, 'fluido'); return o * (1 - a) + manto(m, T) * a + a * (1 - a) * 4
     if T < 40.4:
         im, c = tunel(T, 'fluido'); im = manto(im, T)
         im = brillos(im, c, T, 140, (1.6, .6, .15), 1.4, 47, 5.)
@@ -285,17 +348,17 @@ def bajo(T):
     return im
 
 def escena(T):
-    if T < T_NUB + .25:
-        im = espacio(T)
-        im = plasma(im, T)
-        if T > T_NUB - .3:
-            a = sm(T_NUB - .3, T_NUB + .25, T); o, c = nubes(T); im = im * (1 - a) + (o + plasma(np.zeros_like(o), T)) * a
-    elif T < T_SUE + .9:
-        im, c = nubes(T); im = plasma(im, T)
-        if T > T_SUE - .5:
-            a = sm(T_SUE - .5, T_SUE + .9, T); im = im * (1 - a) + suelo(T) * a
+    if T < 7.7:
+        im = plasma(espacio(T), T)
+    elif T < 8.3:     # del globo a la foto real del satélite, tapado por el fuego de la entrada
+        a = sm(7.7, 8.3, T); im = plasma(espacio(T) * (1 - a) + suelo(T) * a, T)
     elif T < T_IMP:
         im = suelo(T)
+        if T < 8.9: im = plasma(im, T)
+        b = sm(10.05, 10.4, T) * (1 - sm(10.75, 11.1, T))   # atraviesas los cúmulos
+        if b > 0:
+            o, c = nubes(T); L = o.mean(2, keepdims=True); o = np.clip(L * 1.25, 0, None) * np.array([1.0, 1.0, 1.03], np.float32) + np.array([.05, .08, .12], np.float32) * (1 - np.clip(L, 0, 1))
+            im = im * (1 - b) + o * b
     else:
         im = bajo(T)
         d = T - T_IMP
@@ -343,7 +406,7 @@ CAP = [(0, 3.7, [('¿Y SI CAES', B, A_, 140), ('HASTA EL CENTRO', G, A_, 140), (
        (54.9, DUR + .1, [('SÍGUENOS', G, A_, 196), ('para más vídeos así', B, N_, 100)]),
        (55.9, DUR + .1, [('¿Hasta qué capa llegarías tú?', G, N_, 76)])]
 HIP = (24.3, 28.2)      # la etiqueta HIPÓTESIS va con el agua de la ringwoodita
-YD = {15: 1180, 16: 1450}; YC, XI, XD = 330, 72, 868
+YD = {15: 1180, 16: 1450}; YC, XI, XD = 330, 72, 790
 @lru_cache(None)
 def bloque(i):
     Lns = CAP[i][2]; Rr = []; Tt = []; tot = 0
@@ -414,15 +477,70 @@ def hud(im, T):
         yy = Y + 66 + j * 50; d.text((X, yy), lb, font=Fo(CS, 30), fill=(200, 210, 220, 230), anchor='ls', stroke_width=2, stroke_fill=(0, 0, 0, 140))
         d.text((X + 250, yy), v, font=Fo(CH, 38), fill=(C if j == 0 else (255, 255, 255)) + (255,), anchor='ls', stroke_width=2, stroke_fill=(0, 0, 0, 140))
     d.text((X, Y + 66 + len(info) * 50 + 4), 'Recreación con datos reales · sonido recreado', font=Fo(CS, 22), fill=(205, 200, 200, 175), anchor='ls')
-    # regla vertical de capas (a la derecha, como en los vídeos de referencia va a un lado)
-    if T >= T_IMP - .2:
-        k = sm(T_IMP - .2, T_IMP + .6, T); rx, y0, y1 = 985, 600, 1160; z = prof(T)
-        sc = lambda zz: y0 + (y1 - y0) * (zz / 6371) ** .55
-        for a, b, nm, cc in CAPAS:
-            d.rectangle((rx, sc(a) + 1, rx + 12, sc(b) - 1), fill=cc + (int(200 * k),))
-        yv = sc(z); d.polygon([(rx - 8, yv), (rx - 26, yv - 11), (rx - 26, yv + 11)], fill=(255, 255, 255, int(255 * k)))
-        capa = next(c for c in CAPAS if z <= c[1]); fn = Fo(CS, 30); l = fn.getlength(capa[2])
-        d.text((rx - 34, yv), capa[2], font=fn, fill=capa[3] + (int(255 * k),), anchor='rm', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * k)))
+    im.alpha_composite(fade(o, on))
+    panel(im, T)
+
+# ---------------- panel derecho: la Tierra en corte con tu posición + cinta de profundidad con los hitos
+HITOS = [(-400, '400 km', 'Estación Espacial', (170, 210, 255)), (-100, '100 km', 'empieza el espacio', (170, 210, 255)),
+         (-8.8, '8,8 km', 'Everest: ya no hay oxígeno', (150, 230, 255)), (0, '0 km', 'SUELO', (255, 255, 255)),
+         (4, '4 km', 'la mina más honda', (230, 200, 150)), (12.3, '12 km', 'MÁXIMA EXCAVACIÓN HUMANA', (255, 200, 92)),
+         (35, '35 km', 'se acaba la corteza', (220, 190, 140)), (150, '150 km', 'diamantes', (150, 230, 255)),
+         (410, '410 km', 'agua atrapada en la roca', (120, 190, 255)), (660, '660 km', 'manto inferior', (255, 140, 80)),
+         (2900, '2.900 km', 'hierro líquido', (255, 170, 60)), (5150, '5.150 km', 'núcleo sólido', (255, 230, 150)), (6371, '6.371 km', 'CENTRO', (255, 255, 255))]
+def zsig(T): return -alt(T) if T < T_IMP else prof(T)
+def sval(z): return math.copysign(abs(z) ** (1 / 3), z)
+@lru_cache(None)
+def corte_base(R=104):
+    """dibujo de la Tierra partida: capas reales (radios a escala, la corteza exagerada para que se vea)"""
+    n = 2 * R + 40; yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); X = (xx - n / 2) / R; Y = (yy - n / 2) / R; r = np.sqrt(X * X + Y * Y)
+    ang = np.degrees(np.arctan2(-Y, X)); cut = (ang > -95) & (ang < -5)        # cuña abierta hacia abajo a la derecha
+    stops = [(0, (1.0, .97, .85)), (.19, (1.0, .86, .45)), (.20, (1.0, .62, .15)), (.545, (.95, .45, .08)), (.555, (.85, .22, .06)), (.88, (.55, .12, .05)), (.95, (.50, .30, .16)), (.965, (.42, .30, .20)), (1.0, (.42, .30, .20))]
+    col = np.zeros((n, n, 3), np.float32)
+    for k in range(3): col[..., k] = np.interp(r, [a for a, b in stops], [b[k] for a, b in stops])
+    sh = .75 + .25 * np.clip(-X * .5 - Y * .5 + .3, 0, 1); col *= sh[..., None]
+    for rb in (.19, .545, .89, .965): col *= (1 - .35 * np.exp(-((r - rb) / .006) ** 2))[..., None]
+    a = np.clip((1.0 - r) * R + .5, 0, 1); return col, cut, a, r, X, Y
+_TXP = None
+def corte(T):
+    global _TXP
+    R = 104; col, cut, a, r, X, Y = corte_base(R); n = col.shape[0]
+    if _TXP is None: _TXP = cv2.resize(tex_tierra() ** (1 / 2.2), (1024, 512), interpolation=cv2.INTER_AREA)
+    zz = np.sqrt(np.clip(1 - X * X - Y * Y, 0, 1)); lon = np.arctan2(X, zz) + T * .12 + 2.0; lat = np.arcsin(np.clip(-Y, -1, 1))
+    tx = cv2.remap(_TXP, ((lon / (2 * math.pi)) % 1 * 1024).astype(np.float32), ((.5 - lat / math.pi) * 512).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    lit = np.clip(-X * .55 - Y * .35 + zz * .75, 0, 1) ** .8 * .95 + .08
+    sur = tx * lit[..., None] * 1.25 + np.array([.25, .45, .9], np.float32) * (np.clip(1 - zz, 0, 1) ** 3 * .55)[..., None]
+    img = np.where(cut[..., None], col, sur)
+    rim = np.exp(-((r - 1.02) / .035) ** 2) * (r > 1); glow = np.array([.35, .6, 1.0]) * rim[..., None] * .9
+    rgb = np.clip(img * a[..., None] + glow, 0, 1); al = np.clip(a + rim * .9, 0, 1)
+    return np.dstack([rgb * 255, al * 255]).astype(np.uint8), n, R
+def panel(im, T):
+    on = sm(4.2, 5.0, T) * (1 - sm(54.4, 55.0, T))
+    if on <= 0: return
+    cx, cy = 935, 560; ci, n, R = corte(T); o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); o.alpha_composite(Image.fromarray(ci, 'RGBA'), (cx - n // 2, cy - n // 2))
+    d = ImageDraw.Draw(o); z = zsig(T)
+    # tú: punto que baja por el borde de la cuña (por fuera antes del impacto)
+    th = math.radians(-95); rr = (1 + .25 * math.log10(1 + max(0, -z)) / 3.8) if z < 0 else 1 - z / 6371
+    ux, uy = math.cos(th), -math.sin(th)
+    d.line([(cx + ux * R * rr, cy + uy * R * rr), (cx + ux * R * max(rr, 1), cy + uy * R * max(rr, 1))], fill=(255, 255, 255, 120), width=2)
+    if z > 0: d.line([(cx + ux * R, cy + uy * R), (cx + ux * R * rr, cy + uy * R * rr)], fill=(255, 230, 160, 230), width=3)
+    px, py = cx + ux * R * rr, cy + uy * R * rr
+    for rad, al_ in ((16, 50), (10, 110), (6, 255)): d.ellipse((px - rad, py - rad, px + rad, py + rad), fill=(255, 255, 255, al_) if rad == 6 else (255, 200, 92, al_))
+    # cinta
+    X0, Yc, sp, win = 1010, 920, 92, 2.6; sc = sval(z)
+    d.line([(X0, Yc - sp * win), (X0, Yc + sp * win)], fill=(255, 255, 255, 70), width=2)
+    for k in np.arange(math.floor(sc - win), math.ceil(sc + win) + 1):
+        y = Yc + (k - sc) * sp; f = max(0, 1 - abs(k - sc) / win); d.line([(X0 - 8, y), (X0, y)], fill=(255, 255, 255, int(110 * f)), width=2)
+    for zh, num, txt, cc in HITOS:
+        sv = sval(zh); y = Yc + (sv - sc) * sp; dist = abs(sv - sc)
+        if dist > win: continue
+        f = (1 - dist / win) ** .7; act = math.exp(-(dist / .22) ** 2); pas = (z >= zh)
+        fn = Fo(CS, int(22 + 6 * act)); fn2 = Fo(CH, int(24 + 8 * act))
+        a_ = int(255 * f * (1 if not pas or act > .2 else .55))
+        if act > .05: d.rounded_rectangle((X0 - 22 - max(fn.getlength(txt), fn2.getlength(num)) - 16, y - 34 - 6 * act, X0 - 14, y + 30 + 6 * act), 10, fill=(10, 12, 18, int(170 * act * f)), outline=cc + (int(200 * act),), width=2)
+        d.text((X0 - 24, y - 2), num, font=fn2, fill=cc + (a_,), anchor='rs', stroke_width=2, stroke_fill=(0, 0, 0, int(.6 * a_)))
+        d.text((X0 - 24, y + 24 + 4 * act), txt, font=fn, fill=(235, 235, 240, a_), anchor='rs', stroke_width=2, stroke_fill=(0, 0, 0, int(.6 * a_)))
+        d.ellipse((X0 - 6, y - 6, X0 + 6, y + 6), fill=cc + (int(255 * f),))
+    d.polygon([(X0 + 6, Yc), (X0 + 24, Yc - 11), (X0 + 24, Yc + 11)], fill=(255, 255, 255, 255))
     im.alpha_composite(fade(o, on))
 
 def cuadro(T):
@@ -476,13 +594,34 @@ def audio():
         a = 48.2 + k * 1.05
         for d_, g in ((0, 1), (.28, .7)):
             i = int((a + d_) * sr); L = int(.25 * sr); x = np.sin(2 * np.pi * 52 * np.arange(L) / sr) * np.exp(-np.arange(L) / (.06 * sr)) * .5 * g; out[i:i + L] += x[:, None]
-    for a, ins, exh in RESP:   # respiración dentro del casco
-        for t0, du, g in ((a, ins, .12), (a + ins + .1, exh, .15)):
-            i = int(t0 * sr); L = int(du * sr); e = np.sin(np.linspace(0, np.pi, L)) ** 1.5; x = bp(r.normal(size=L), 350, 2600) * e * g * (2.2 if t0 < 3 else 1.3 if t0 > 47 else 1)
-            out[i:i + L] += x[:, None]
+    # capas: al entrar en la roca, crujido y roce continuo de piedra; al llegar al calor, lava que burbujea y sisea
+    gr = np.zeros(n); k = int((T_IMP + .2) * sr)
+    while k < int(34 * sr):
+        k += int(r.exponential(sr * .012)); L = int(r.integers(200, 1400))
+        if k + L < n: gr[k:k + L] += bp(r.normal(size=L), 500, 6000) * np.exp(-np.arange(L) / (L / 5)) * r.uniform(.05, .5)
+    out += st(gr * env([(T_IMP, 0), (T_IMP + .3, 1.2), (21, 1.0), (28, .5), (34, .15)]) * .8, 350)
+    ro = lp(r.normal(size=n), 220) * 3.5 * (1 + .4 * np.sin(t * 2.3)); out += st(ro * env([(T_IMP, 0), (T_IMP + .2, 1.2), (20, .8), (34, .5)]), 1400)
+    for a0 in (17.8, 19.0, 21.6, 24.0, 26.2, 28.0):   # paso de capa: golpe y zumbido
+        i = int(a0 * sr); L = int(1.6 * sr); e = np.exp(-np.arange(L) / (.3 * sr)); out[i:i + L] += st(np.sin(2 * np.pi * (48 + 30 * np.exp(-np.arange(L) / 3000)) * np.arange(L) / sr) * e * .9 + bp(r.normal(size=L), 200, 2500) * e * 1.2, 500)
+    lv = np.zeros(n); k = int(26 * sr)
+    while k < int(41 * sr):
+        k += int(r.exponential(sr * .07)); L = int(r.integers(2500, 9000)); f0 = r.uniform(70, 260)
+        if k + L < n: lv[k:k + L] += np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * 2.2, L)) / sr) * np.exp(-np.arange(L) / (L / 4)) * r.uniform(.08, .3)
+    out += st(lv * env([(26, 0), (28.5, .8), (34, 1.0), (41, .6), (42, 0)]), 600)
+    hs = bp(r.normal(size=n), 2500, 9000) * env([(25, 0), (29, .35), (34, .5), (40.4, .3), (41.6, 0)]); out += st(hs, 900)
+    cp = np.zeros(n); k = int(27 * sr)
+    while k < int(41 * sr):
+        k += int(r.exponential(sr * .04)); L = int(r.integers(150, 600))
+        if k + L < n: cp[k:k + L] += r.normal(size=L) * np.exp(-np.arange(L) / (L / 6)) * r.uniform(.1, .7)
+    out += st(cp * .6, 200)
     pad = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t) + .3 * np.sin(2 * np.pi * 110 * t)) * env([(54.6, 0), (56, .10), (57.2, .10), (DUR, 0)]); out += pad[:, None]
+    sys.path.insert(0, HERE + '/../comun'); from casco import Casco; sys.path.pop(0)
+    C = Casco(DUR, sr); C.respira(RESP, lambda a: float(np.interp(a, [0, 4, 7, 10, 13, 30, 46, 50, 58], [1.15, 1.05, .85, .8, 1.0, .9, .9, 1.15, 1.0])))
+    C.zumbido(lambda tt: np.interp(tt, [0, 5, 8, 12.6, 13.5, 47, 50, 58], [1, 1, .5, .5, .8, .8, 1, 1]))
+    du = np.abs(C.mix).mean(1); du = np.convolve(du, np.ones(4800) / 4800, 'same'); du = np.clip(du / (np.percentile(du, 99) + 1e-9), 0, 1)
+    out = out / (np.abs(out).max() + 1e-9) * .6 * (1 - .4 * du)[:, None] + C.mix
     out *= env([(0, 0), (.1, 1), (DUR - .5, 1), (DUR, 0)])[:, None]
-    out = out / np.abs(out).max() * .9
+    out = np.tanh(out * 1.15) / 1.05; out = out / np.abs(out).max() * .89
     import wave
     with wave.open('build/audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 

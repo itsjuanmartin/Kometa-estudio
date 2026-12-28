@@ -77,7 +77,7 @@ class R:
             y=float(_alt(min(t,37.6))) if t<=37 else -146-(t-37)*6; x=t-9.6; rough=sm(10,12,t)*(1-sm(12,14,t))*3+.7+sm(20,30,t)*1.3
             pitch=float(PIT(t)); yaw=.10+.045*x+.12*math.sin(x*.35)
             f=np.array([math.sin(yaw)*math.cos(pitch),math.sin(pitch),math.cos(yaw)*math.cos(pitch)]); pos=np.array([x*1.15,y,x*3.3])
-            c,F,Rr,U=cam(pos,f,fov=72,roll=.10*math.sin(x*.55)+6.2832*(1-sm(-1.2,3.6,x)) if x<3.6 else .10*math.sin(x*.55)+.45*sm(9,11,x)*(1-sm(12,14.5,x))-.5*sm(16,18,x)*(1-sm(19,21,x)),sh=(wob(s.T,1)*.006*rough,wob(s.T,3)*.006*rough)); L=np.zeros(12,np.float32)
+            c,F,Rr,U=cam(pos,f,fov=72,roll=.10*math.sin(x*.55) if x<3.6 else .10*math.sin(x*.55)+.45*sm(9,11,x)*(1-sm(12,14.5,x))-.5*sm(16,18,x)*(1-sm(19,21,x)),sh=(wob(s.T,1)*.006*rough,wob(s.T,3)*.006*rough)); L=np.zeros(12,np.float32)
             for i,(p,I) in enumerate(flash(s.T)): L[i*4:i*4+4]=[*(pos+Rr*p[0]+np.array([0,p[1],0])+F*p[2]),I]
             im=s.run('nubes',3,c,s.A,s.B,float(t*.22),fr,float(pos[0]+f[0]*3),float(pos[2]+f[2]*3),float(np.interp(t,[11,14,20,30],[3,5.5,4.5,4.2])),L)
             if 30.6<t<37.2:   # sonda Galileo: en metros, relativa a la cámara

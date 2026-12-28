@@ -11,7 +11,7 @@ from scipy.interpolate import PchipInterpolator as PC
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import giro as G0
 L, fp, f, F32 = G0.L, G0.fp, G0.f, G0.F32
-W, H, FPS, D = 1080, 1920, 30, 36.0
+W, H, FPS, D = 1080, 1920, 30, 56.0
 XF = 1.2                                   # fundido del empalme
 TAU = 2 * math.pi
 ss = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(min(1., max(0., (x - a) / (b - a))))
@@ -26,6 +26,15 @@ PL = [('MERCURIO', 'mercury', 3.0, .16, .241, 1407.6, .03, .55, (0, 0, 0), '1 d�
       ('SATURNO', 'saturn', 13.2, .80, 29.46, 10.66, 26.7, .62, (.13, .11, .06), '1 día = 10 h 34 min', ['Gira tan rápido', 'que está achatado']),
       ('URANO', 'uranus', 16.0, .50, 84.0, -17.24, 97.8, .25, (.09, .26, .30), '1 día = 17 h 14 min', ['Gira tumbado,', 'como una pelota rodando']),
       ('NEPTUNO', 'neptune', 18.6, .48, 164.8, 16.11, 28.3, .90, (.07, .16, .55), '1 día = 16 h 6 min', ['Su año dura', '165 de los nuestros'])]
+RJ = (255, 120, 70); AZ = (140, 220, 255)
+HERO = [('CASI NO GIRA', (255, 200, 92), 'de un amanecer al siguiente', 'pasan 176 días'),
+        ('GIRA AL REVÉS', (255, 120, 70), 'allí el Sol sale por el oeste', 'y su día dura más que su año'),
+        ('1.670 km/h', (120, 200, 255), 'a esa velocidad giras tú', 'ahora mismo… y no lo notas'),
+        ('UN DÍA COMO EL NUESTRO', (255, 140, 90), 'solo 37 minutos más largo', 'que el de la Tierra'),
+        ('EL MÁS RÁPIDO', (255, 200, 120), 'el más grande da una vuelta', 'en menos de 10 horas'),
+        ('ACHATADO', (255, 215, 140), 'gira tan rápido que', 'se ensancha por el ecuador'),
+        ('GIRA TUMBADO', (130, 230, 240), 'su eje está a 98°:', 'rueda como una pelota'),
+        ('VIENTOS DE 2.000 km/h', (110, 150, 255), 'los más fuertes', 'de todo el Sistema Solar')]
 COL = [(.85, .78, .70), (1.2, .85, .40), (.30, .70, 1.6), (1.4, .45, .22), (1.2, .90, .60), (1.15, .98, .62), (.45, 1.15, 1.2), (.30, .50, 1.6)]
 AÑO = 26.0     # segundos que tarda la Tierra en dar la vuelta al Sol (órbitas aceleradas)
 DIA = 4.0      # segundos que dura un día terrestre (giros a velocidad real entre planetas)
@@ -39,8 +48,8 @@ def eje(i):
 def giro(i, t): return -(t / DIA) * (23.93 / PL[i][5])
 
 # ---------------- cámara: llaves (tiempo, cuál) y tramos suaves entre ellas
-CEN = [5.7 + 3.55 * i for i in range(8)]             # centro de cada visita
-KEYS = [(0, 'sol'), (.6, 'sol'), (3.4, 'todo')] + [(c - .95, i) for i, c in enumerate(CEN)] + [(c + .95, i) for i, c in enumerate(CEN)] + [(D - .9, 'sol'), (D + XF + .1, 'sol')]
+CEN = [6.6 + 6.0 * i for i in range(8)]             # centro de cada visita
+KEYS = [(0, 'sol'), (.6, 'sol'), (3.9, 'todo')] + [(c - 1.9, i) for i, c in enumerate(CEN)] + [(c + 1.9, i) for i, c in enumerate(CEN)] + [(D - .9, 'sol'), (D + XF + .1, 'sol')]
 KEYS.sort(key=lambda k: k[0])
 def pose(k, t):
     """posición y punto mirado (escena) para una llave en el instante t"""
@@ -126,7 +135,12 @@ def titulo(): return capa([('ASÍ GIRA', B, A, 130), ('CADA PLANETA', GO, A, 150
 def cta(): return capa([('SÍGUENOS', GO, A, 190), ('para más vídeos así', B, N, 96)], 1260)
 @lru_cache(None)
 def ficha(i):
-    p = PL[i]; return capa([(p[0], GO, A, 132), (p[9], B, CH, 64), ('', B, N, 26), (p[10][0], B, N, 70), (p[10][1], B, N, 70)], 250)
+    p = PL[i]; h, c, l1, l2 = HERO[i]; hz = min(138, int(138 * 800 / Fo(A, 138).getlength(h)))
+    return capa([(p[0], B, A, 96), (h, c, A, hz), ('', B, N, 14), (l1, B, N, 66), (l2, B, N, 66)], 240)
+@lru_cache(None)
+def chip(i):
+    s = PL[i][9]; fn = Fo(CH, 46); l = int(fn.getlength(s)); im = Image.new('RGBA', (l + 60, 84), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, l + 56, 80), 20, fill=(8, 10, 16, 175), outline=HERO[i][1] + (255,), width=3); d.text((30, 42), s, font=fn, fill=(255, 255, 255, 255), anchor='lm'); return im
 @lru_cache(None)
 def pie(): return capa([('Giros a velocidad real entre planetas · órbitas aceleradas · tamaños no a escala', (210, 210, 220), CS, 24)], 1560)
 def fade(im, a):
@@ -136,11 +150,54 @@ def textos(im, t):
     a = (1 - ss(3.3, 3.9, t)) if t < D / 2 else ss(D - .65, D - .03, t)
     if a > 0: im.alpha_composite(fade(titulo(), a))
     for i, c in enumerate(CEN):
-        a = ss(c - 1.25, c - .75, t) * (1 - ss(c + .95, c + 1.4, t))
-        if a > 0: im.alpha_composite(fade(ficha(i), a), (0, int((1 - a) * 20)))
-    a = ss(CEN[-1] + 1.3, CEN[-1] + 1.8, t) * (1 - ss(D - 1.15, D - .7, t))
+        a = ss(c - 2.2, c - 1.6, t) * (1 - ss(c + 1.9, c + 2.4, t))
+        if a > 0: im.alpha_composite(fade(ficha(i), a), (0, int((1 - a) * 20))); im.alpha_composite(fade(chip(i), a), (72, 690 + int((1 - a) * 20)))
+    a = ss(CEN[-1] + 2.5, CEN[-1] + 3.0, t) * (1 - ss(D - 1.15, D - .7, t))
     if a > 0: im.alpha_composite(fade(cta(), a))
     im.alpha_composite(fade(pie(), .9))
+
+def guias(u):
+    """eje de giro y flecha del sentido de giro, en 3D sobre el planeta que se visita"""
+    ov = np.zeros((H, W, 3), np.float32); tx = []
+    for i, c in enumerate(CEN):
+        a = ss(c - 1.5, c - .8, u) * (1 - ss(c + 1.7, c + 2.2, u))
+        if a <= 0: continue
+        cam = camara(u); C = S0 + ppos(i, u) * K; R = PL[i][3] * K; e = eje(i); sg = 1 if PL[i][5] > 0 else -1
+        cpos = cam[:3]; cx, cy, cz = proy(cam, C); rho = R * cam[12] / cz
+        def vis(P):
+            q = P - C; x, y, z = proy(cam, P)
+            if np.linalg.norm(q) < R * 1.001: return False, x, y
+            if q @ (cpos - C) < 0 and math.hypot(x - cx, y - cy) < rho: return False, x, y
+            return z > 0, x, y
+        col = np.array(HERO[i][1][::-1], np.float32) / 255 * 1.3; colA = np.array([1, 1, 1], np.float32)
+        # eje
+        pts = [C + e * R * k for k in np.linspace(-1.75, 1.75, 140)]
+        prev = None
+        for P in pts:
+            v, x, y = vis(P)
+            if v and prev is not None: cv2.line(ov, (int(prev[0] * 8), int(prev[1] * 8)), (int(x * 8), int(y * 8)), (colA * .9 * a).tolist(), 3, cv2.LINE_AA, 3)
+            prev = (x, y) if v else None
+        tp = proy(cam, C + e * R * 1.9); tx.append((tp[0], tp[1], f'eje {PL[i][6]:.0f}°'.replace('.', ','), a))
+        # flecha: anillo en el ecuador, rayas que fluyen en el sentido del giro
+        rr = R * (2.6 if i == 5 else 1.8 if i == 6 else 1.32)
+        b1 = np.cross(e, [0.3, 0.5, 0.8]); b1 /= np.linalg.norm(b1); b2 = np.cross(e, b1)
+        dcam = cpos - C; fr = math.atan2(dcam @ b2, dcam @ b1)
+        ph = np.linspace(fr - 2.3, fr + 2.3, 260); flow = u * 1.6 * sg
+        prev = None; last = None
+        for k, f_ in enumerate(ph):
+            P = C + rr * (math.cos(f_) * b1 + math.sin(f_) * b2); v, x, y = vis(P)
+            dash = (math.sin((f_ - flow) * 9) > -.2); w_ = min(1, (k / 30), (259 - k) / 30)
+            if v and prev is not None and dash: cv2.line(ov, (int(prev[0] * 8), int(prev[1] * 8)), (int(x * 8), int(y * 8)), (col * a * w_).tolist(), 6, cv2.LINE_AA, 3)
+            prev = (x, y) if v else None
+        # punta de flecha en el extremo hacia el que gira
+        f1 = fr + 1.25 * sg; P1 = C + rr * (math.cos(f1) * b1 + math.sin(f1) * b2); dv = sg * (-math.sin(f1) * b1 + math.cos(f1) * b2)
+        v1, x1, y1 = vis(P1); x2, y2, _ = proy(cam, P1 + dv * rr * .25)
+        if v1:
+            dx, dy = x2 - x1, y2 - y1; n = math.hypot(dx, dy) + 1e-6; dx, dy = dx / n, dy / n; L_ = 34
+            tri = np.array([[x1 + dx * L_, y1 + dy * L_], [x1 - dy * L_ * .6, y1 + dx * L_ * .6], [x1 + dy * L_ * .6, y1 - dx * L_ * .6]]) * 8
+            cv2.fillPoly(ov, [tri.astype(np.int32)], (col * a).tolist(), cv2.LINE_AA, 3)
+    ov = ov + cv2.GaussianBlur(ov, (0, 0), 9) * 1.4
+    return ov[..., ::-1], tx
 
 def render(t):   # t en [0, D + XF): lo que pasa de verdad
     o, cam, P = escena(t); return pelicula(o, t)
@@ -151,7 +208,12 @@ def cuadro(u):
         a = ss(0, XF, u); x = render(u) * a + render(u + D) * (1 - a); tt = u
     else: x = render(u); tt = u
     x = x + np.random.default_rng(int(u * FPS)).normal(size=(H, W, 1)).astype(np.float32) * .006
+    ov, tx = guias(u); x = 1 - (1 - np.clip(x, 0, 1)) * (1 - np.clip(ov, 0, 1))
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA')
+    if tx:
+        d = ImageDraw.Draw(im)
+        for x_, y_, s_, a_ in tx:
+            if 40 < x_ < W - 40 and 40 < y_ < H - 40: d.text((x_ + 14, y_), s_, font=Fo(CS, 34), fill=(255, 255, 255, int(230 * a_)), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a_)))
     textos(im, u if u >= XF else u)
     return np.asarray(im.convert('RGB'))
 

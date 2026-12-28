@@ -9,3 +9,4 @@ node_modules/
 assets/music/*/
 __pycache__/
 *.pyc
+projects/espacio-tierra/tex/
