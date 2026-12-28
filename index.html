@@ -6,17 +6,17 @@
 <title>Kometa · Haz videos como los nuestros</title>
 <meta name="description" content="Escribe una idea y recibe el reel terminado: guion, animación, subtítulos, música y portada. Funciona con tu cuenta gratuita de IA. Pago único de 14,90 €.">
 <meta name="theme-color" content="#07070a">
-<meta property="og:title" content="¿Te gustó el video? Haz el tuyo hoy">
+<meta property="og:title" content="Kometa: escribe tu idea, publica tu video">
 <meta property="og:description" content="Escribe una idea y recibe el reel terminado. Pago único.">
-<meta property="og:image" content="https://itsjuanmartin.github.io/Kometa-estudio/m/og.jpg">
-<link rel="icon" href="img/logo.jpg?v=2">
+<meta property="og:image" content="https://itsjuanmartin.github.io/Kometa-estudio/m/og.jpg?v=4">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml"><link rel="icon" href="img/icono.png" sizes="512x512"><link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070a;--s:#131318;--s2:#1d1d25;--t:#f6f5f3;--m:#b9b8c3;--a:#ffc24a;--ink:#1b1204;--msg:#2f6bff;--gold:#ffc85a;--d:'Barlow Condensed','Arial Narrow',sans-serif}
+:root{--bg:#07070a;--s:#131318;--s2:#1d1d25;--t:#f6f5f3;--m:#b9b8c3;--a:#ffc24a;--ink:#1b1204;--msg:#1a1a1f;--ln:rgba(255,255,255,.12);--gold:#ffc85a;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1204' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E");--d:'Barlow Condensed','Arial Narrow',sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--t);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}body{background:var(--bg);color:var(--t);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 img,video,canvas{display:block;max-width:100%}a{color:inherit}button{font:inherit}
 h1,h2,h3{font-family:var(--d);line-height:.93;letter-spacing:-.005em;text-wrap:balance}h1,h2{text-transform:uppercase}em{font-style:normal;color:var(--gold)}
 h1{font-size:clamp(56px,17vw,132px);font-weight:800}
@@ -31,7 +31,7 @@ h3{font-size:25px;font-weight:800;line-height:1.05}
 
 .top{position:sticky;top:0;z-index:40;display:block;text-decoration:none;color:#fff;background:rgba(7,7,10,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
-.top .of{font-size:13px;line-height:1.25;color:#cfcdd6;font-weight:500}.top .of b{display:block;color:#fff;font-size:15px;font-weight:800}
+.top .of{font-size:13px;line-height:1.25;color:#cfcdd6;font-weight:500}.top .of b{display:block;color:#fff;font:800 16px/1.15 Montserrat,sans-serif;letter-spacing:.03em}.mk{display:flex;align-items:center;gap:9px}.mk img{width:36px;height:34px}.top.fuera::after,.top.fuera .rel{display:none}
 .rel{display:flex;gap:5px;font-variant-numeric:tabular-nums}
 .rel span{display:flex;align-items:baseline;gap:2px;font-size:12px;font-weight:600;color:#a9a7b3}.rel b{font:800 25px/1 var(--d);color:var(--gold);min-width:1.02em;text-align:right}
 .rel span+span{padding-left:5px}
@@ -39,37 +39,49 @@ h3{font-size:25px;font-weight:800;line-height:1.05}
 
 /* LA CAÍDA: el scroll mueve la cámara */
 #caida{height:880vh;margin-top:-54px;position:relative}
-.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.esc{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
 .esc canvas,.fondo canvas{position:absolute;inset:0;width:100%;height:100%}
-.sombra{position:absolute;inset:auto 0 0;height:62%;opacity:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.34) 34%,rgba(0,0,0,.80) 78%,rgba(0,0,0,.88))}
-.acto{position:absolute;inset:54px 0 0;opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;pointer-events:none}
+.velo{position:absolute;inset:0;background:rgba(0,0,0,.72);opacity:0}.sombra{position:absolute;inset:auto 0 0;height:62%;opacity:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.34) 34%,rgba(0,0,0,.80) 78%,rgba(0,0,0,.88))}
+.acto{position:absolute;inset:54px 0 auto;height:calc(100vh - 54px);height:calc(100svh - 54px);opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;pointer-events:none}
 .acto .w{width:100%;display:flex;flex-direction:column}
 .fin .w{justify-content:flex-end;padding-bottom:112px}
 .acto h1{font-size:clamp(50px,min(17vw,9.6svh),132px)}.acto h2{font-size:clamp(44px,min(14vw,8.2svh),112px)}
 .cta .b{flex:1 1 100%;max-width:440px}
 /* invitación a bajar */
-.baja{position:absolute;z-index:4;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:76px;padding:8px 22px;border:0;background:none;color:#fff;font:700 17px/1.2 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
+.baja{position:absolute;z-index:4;left:50%;bottom:16px;bottom:calc(100lvh - 100svh + 14px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:76px;padding:8px 22px;border:0;background:none;color:#fff;font:700 17px/1.2 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
 .baja i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:cae 1.5s cubic-bezier(.5,0,.3,1) infinite}
 .baja i::after{content:"";width:11px;height:11px;margin-top:-5px;border:solid #17171b;border-width:0 3px 3px 0;transform:rotate(45deg)}
 @keyframes cae{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
 @media(prefers-reduced-motion:reduce){.baja i{animation:none}}
 .acto .sub{color:#fff;font-weight:500}
-.who{position:absolute;top:18px;display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.3}
+.who{text-shadow:0 1px 8px #000,0 0 3px #000;position:absolute;top:18px;display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.3}
 .who img{width:44px;height:44px;border-radius:50%;border:2px solid #f6c531}.who b{display:block;font-size:15.5px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .peq{font-size:13.5px;margin-top:14px;color:#e6e5ea}
 .tu{align-items:center;text-align:center}.tu h2{font-size:clamp(90px,31vw,300px);letter-spacing:-.015em;line-height:.84}
-.ask{background:var(--msg);color:#fff;border-radius:26px 26px 8px 26px;padding:20px 22px;font:700 clamp(21px,5.6vw,32px)/1.3 Figtree,sans-serif;align-self:flex-end;max-width:min(92%,620px);min-height:5.6em}
-.ask::after{content:"";display:inline-block;width:3px;height:1em;background:#fff;margin-left:3px;vertical-align:-.12em}
 .sal{align-items:center}.sal .w{align-items:center;justify-content:center;gap:18px;text-align:center}
-.trio{position:relative;height:min(62svh,600px);aspect-ratio:9/16}
-.trio>*{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);will-change:transform}
-.trio video{inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
-.trio .po{width:56%;top:7%;left:-4%;z-index:1}.trio .te{width:58%;bottom:9%;right:-4%;z-index:3;background:#fff;color:#17171b;padding:14px;text-align:left;font-size:13.5px;line-height:1.4;border-radius:18px}.te b{display:block;margin-bottom:3px}
+.chat{align-items:center}.chat .w{max-width:600px}.chat h2,.sal h2{font-size:clamp(40px,min(12vw,7svh),84px)}
+.ven{margin-top:clamp(14px,2.6svh,26px);border-radius:26px;background:rgba(16,15,17,.94);border:1px solid rgba(255,214,130,.28);box-shadow:0 40px 90px rgba(0,0,0,.65);overflow:hidden}
+.vt{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--ln);font-size:14px}.vt b{font:800 15px Montserrat,sans-serif}.vt span{margin-left:auto;color:#b7b5bf}
+.vt img{width:30px;height:28px}
+.msg{margin:16px 16px 0 44px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:var(--ink);border-radius:20px 20px 6px 20px;padding:14px 17px;font:700 clamp(17px,4.6vw,22px)/1.32 Figtree,sans-serif;min-height:calc(3.96em + 28px)}
+.msg::after{content:"";display:inline-block;width:2.5px;height:1em;background:var(--ink);margin-left:3px;vertical-align:-.12em}.msg.ya::after{display:none}
+.pas{list-style:none;padding:14px 18px 4px;display:grid;gap:clamp(6px,1.1svh,11px);font-weight:600;font-size:16px}
+.pas li{display:grid;grid-template-columns:24px 1fr;gap:11px;align-items:center;opacity:.28}.pas li::before{content:"";width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2.5px solid rgba(255,255,255,.4)}
+.pas .va{opacity:1}.pas .va::before{border-color:var(--gold) rgba(255,255,255,.16) rgba(255,255,255,.16);animation:gira .8s linear infinite}
+.pas .he{opacity:1}.pas .he::before{border:0;background:var(--gold) var(--tick) center/14px no-repeat}@keyframes gira{to{transform:rotate(1turn)}}
+.ok{display:flex;align-items:center;gap:13px;margin:12px 14px 14px;padding:9px;border-radius:17px;background:rgba(255,200,90,.13);opacity:0}.ok img{width:46px;height:62px;object-fit:cover;border-radius:10px}.ok b{display:block;font-size:16.5px}.ok span{font-size:13.5px;color:#d2d0d8;line-height:1.35;display:block}
+.bento{display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:1.12fr .56fr 1.18fr;gap:10px;width:min(100%,64svh,560px);text-align:left}
+.bento>*{position:relative;border-radius:22px;overflow:hidden;background:#121114;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.55);will-change:transform}
+.bv{grid-row:1/4;aspect-ratio:9/16;padding:0;color:#fff;cursor:pointer;pointer-events:auto;font:inherit}.bv video,.bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bp{background:linear-gradient(140deg,#2a1d08,#121114 70%)!important}.bp img{inset:12px 12px auto auto;width:52%;height:auto;aspect-ratio:9/16;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.et{position:absolute;left:10px;top:10px;z-index:2;background:rgba(0,0,0,.72);color:#fff;font:700 13px/1 Figtree,sans-serif;padding:7px 10px;border-radius:9px}
+.onda{position:absolute;inset:auto 14px 8px;height:34%;display:flex;align-items:center;gap:3px}.onda i{flex:1;border-radius:3px;background:var(--gold);height:var(--h);animation:late 1.1s ease-in-out var(--r) infinite alternate}@keyframes late{to{height:calc(var(--h)*.35)}}
+.bt{background:#f5f1e8!important;color:#17171b}.bt p{position:absolute;inset:42px 12px 6px;font-weight:600;font-size:clamp(13px,3.4vw,17px);line-height:1.32}
+.toca::after{content:"";position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% center/34px no-repeat;z-index:3}
 
 /* carrusel 3D */
 #reels{height:520vh;position:relative}
-.pista{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:54px;gap:clamp(12px,2.4vh,26px)}
+.pista{position:sticky;top:0;height:100vh;height:100lvh;box-sizing:border-box;padding-bottom:calc(100lvh - 100svh);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:54px;gap:clamp(12px,2.4vh,26px)}
 .pista::before{content:"";position:absolute;inset:0;background:var(--c,#1c120a);transition:background 1s}
 .pista>*{position:relative}
 .pista h2{font-size:clamp(36px,min(10.4vw,5.8svh),72px);text-align:center;padding-inline:20px}
@@ -83,9 +95,9 @@ section.n{padding-block:clamp(84px,13vw,150px)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 18px}
 .chips button{min-height:46px;padding:0 17px;border-radius:13px;border:0;background:var(--s2);color:var(--t);font-weight:600;cursor:pointer}
 .chips [aria-pressed=true]{background:#fff;color:#111}
-.pr{background:var(--msg);color:#fff;border-radius:28px 28px 8px 28px;padding:26px 24px;display:grid;gap:18px;max-width:820px}
+.pr{background:var(--msg);color:#fff;border:1px solid rgba(255,214,130,.3);border-radius:28px;padding:22px;display:grid;gap:18px;max-width:820px}
 .pr p{font:600 clamp(19px,5vw,27px)/1.38 Figtree,sans-serif;min-height:9.4em}
-.pr button{justify-self:start;min-height:48px;padding:0 20px;border:0;border-radius:13px;background:#fff;color:#1746c4;font-weight:800;cursor:pointer}
+.pr button{justify-self:start;min-height:48px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:var(--ink);font-weight:800;cursor:pointer}
 
 .vs{margin-top:34px;border-top:1px solid #2b2b34}
 .vs>div{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid #2b2b34;font-size:16.5px;line-height:1.3}
@@ -97,14 +109,32 @@ section.n{padding-block:clamp(84px,13vw,150px)}
 .si ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:13px;font-weight:500;font-size:16.5px}.si .no li{color:var(--m)}
 .cierre{text-align:center}.cierre h2{margin-bottom:30px}.cierre .b{width:100%;max-width:520px;min-height:66px;font-size:20px}
 
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}.pk article{background:var(--s);border:1px solid var(--ln);border-radius:24px;padding:16px 16px 18px;overflow:hidden}
+.pk h3{font-size:24px}.pk p{color:#c6c4ce;font-size:15px;line-height:1.35;margin-top:5px}
+.gr{grid-column:1/-1;border-color:rgba(255,200,90,.45)!important;background:linear-gradient(150deg,#2a1d08,#131217 62%)!important}.lg{display:flex;align-items:center;gap:16px}.lg img{width:92px;height:87px}.lg h3{font-size:33px;text-transform:uppercase;line-height:.95}
+.ti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.ti img{aspect-ratio:9/14;object-fit:cover;border-radius:12px;width:100%}
+.fo{position:relative;height:150px;margin:-16px -16px 14px;background:#1d1c21;overflow:hidden}.fo img{position:absolute;width:50%;left:14%;top:26px;border-radius:8px;transform:rotate(-7deg);box-shadow:0 12px 30px rgba(0,0,0,.5)}.fo img+img{left:38%;top:20px;transform:rotate(5deg)}
+.fo.un img{width:56%;left:22%;top:18px;transform:none}.fo i{position:absolute;right:14px;bottom:12px;width:54px;height:54px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231b1204' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 56% center/28px no-repeat}
+.fo.co{display:grid;place-items:center}.fo.co img{position:static;width:84px;transform:none;box-shadow:none;border-radius:0}
+.pc{margin-top:22px;text-align:center}.pc .b{width:100%;max-width:560px;min-height:64px;font-size:20px}.pc p{margin-top:13px;font-size:15px;color:#d5d3db}
+
+/* carrusel que rueda solo */
+#casa{overflow:hidden}.cin{margin-top:28px;display:flex;width:max-content;will-change:transform;touch-action:pan-y}
+.cin>*{flex:none;width:252px;margin-right:12px;background:var(--s);border:1px solid var(--ln);border-radius:24px;padding:16px;text-decoration:none;display:flex;flex-direction:column;min-height:330px}
+.pf{align-items:center;text-align:center}.pf .av{position:relative;margin:10px 0 14px}.pf .av img:first-child{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}.pf .av img+img{position:absolute;right:-6px;bottom:-2px;width:36px;height:36px;padding:7px;box-sizing:border-box;background:#0b0b0e;border-radius:50%}
+.pf b{font-size:18px;line-height:1.2}.pf span{color:#bbb9c4;font-size:14.5px;margin-top:4px}.pf i{margin-top:auto;font-style:normal;font-weight:800;background:#fff;color:#111;border-radius:12px;padding:12px 18px;width:100%;box-sizing:border-box;font-size:15px}
+.vi{padding:0!important;overflow:hidden;position:relative}.vi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vi>div{position:relative;margin-top:auto;padding:60px 16px 15px;background:linear-gradient(transparent,rgba(0,0,0,.9) 52%)}.vi .n1{display:flex;align-items:center;gap:9px;font:800 34px/1 var(--d)}.vi .n1 img{width:23px;height:23px}.vi p{font-size:14.5px;color:#e4e2e8;line-height:1.3;margin-top:5px}
+.re .rt{display:flex;align-items:center;gap:10px}.re .rt img{width:44px;height:44px;border-radius:50%;object-fit:cover}.re .rt img:last-child{width:22px;height:22px;border-radius:0;margin-left:auto}.re .es{color:var(--gold);letter-spacing:2px;margin:12px 0 8px}
+
 /* tarjetas que se apilan */
 .pila{margin-top:38px;display:grid;gap:18px}
-.pila article{position:sticky;border-radius:30px;padding:28px 24px 30px;min-height:min(430px,62svh);display:flex;flex-direction:column;box-shadow:0 -18px 50px rgba(0,0,0,.45);transform-origin:50% 0}
-.pila h3{font-size:clamp(50px,14vw,88px);font-weight:800;text-transform:uppercase;line-height:.9}
-.pila ol{padding:0;list-style:none;margin-top:auto;padding-top:26px;counter-reset:k;display:grid;gap:13px;font-weight:600;font-size:17px}
+.pila article{position:sticky;border-radius:30px;padding:28px 24px 30px;min-height:0;display:flex;flex-direction:column;box-shadow:0 -18px 50px rgba(0,0,0,.45);transform-origin:50% 0}
+.pila h3{font-size:clamp(44px,12vw,80px);font-weight:800;text-transform:uppercase;line-height:.9}
+.pila ol{padding:0;list-style:none;padding-top:24px;counter-reset:k;display:grid;gap:13px;font-weight:600;font-size:17px}
 .pila li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:10px}.pila li::before{content:counter(k);font:800 21px/1.25 var(--d)}
 .pila p{margin-top:12px;font-weight:500;max-width:46ch}
-.pila article:nth-child(1){top:72px;background:#ffc24a;color:var(--ink)}.pila article:nth-child(2){top:90px;background:#f4f2ee;color:#17171b}.pila article:nth-child(3){top:108px;background:#1d2f6b}
+.pila article{border:1px solid var(--ln)}.pila article:nth-child(1){top:72px;background:#17161a}.pila article:nth-child(2){top:86px;background:#1e1d22}.pila article:nth-child(3){top:100px;background:#26252b}
+.il{display:flex;align-items:center;gap:9px;margin-bottom:20px}.il i{width:66px;height:66px;border-radius:19px;background:#fff;display:grid;place-items:center}.il img{width:38px;height:38px}.il span{margin-left:auto;font-weight:700;font-size:14px;color:var(--gold)}.pila li::before{color:var(--gold)}
 
 /* precio sobre el interior del planeta */
 #precio{position:relative}
@@ -135,12 +165,12 @@ details{border-bottom:1px solid #2b2b34}
 summary{cursor:pointer;list-style:none;font:700 18px/1.35 Figtree,sans-serif;padding:19px 0;display:flex;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--gold);font-size:25px;line-height:.9}details[open] summary::after{content:"–"}details p{color:var(--m);padding-bottom:19px}
 footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:10px 24px}
-.bar{position:fixed;inset:auto 10px max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#131316;border-radius:18px;padding:9px 9px 9px 16px;box-shadow:0 14px 44px rgba(0,0,0,.55);transform:translateY(160%);visibility:hidden;transition:transform .25s,visibility .25s}
-.bar.on{transform:none;visibility:visible}.bar b{font:800 26px/1 var(--d);display:block}.bar span{font-size:12.5px;color:#55545e}.bar .b{min-height:50px;padding:0 24px;white-space:nowrap}
+.bar{position:fixed;inset:auto 10px max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#17161a;color:#fff;border:1px solid rgba(255,214,130,.3);border-radius:20px;padding:9px 9px 9px 16px;box-shadow:0 14px 44px rgba(0,0,0,.55);transform:translateY(160%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.on{transform:none;visibility:visible}.bar b{font:800 26px/1 var(--d);display:block}.bar span{font-size:12.5px;color:#bdbbc6}.bar .b{min-height:50px;padding:0 18px;white-space:nowrap;box-shadow:none;font-size:17px}
 @media(min-width:860px){
  .fin .w{padding-bottom:9vh}.acto.fin h1{max-width:9ch}.acto.fin h2{max-width:13ch}
  .trio .po{left:0}.trio .te{right:0}.pr p{min-height:5.6em}
- .pila article{padding:46px 48px;min-height:440px}
+ .pila article{padding:46px 48px}
  .yt{grid-template-columns:repeat(6,1fr)}.yt a{grid-column:span 2}.yt a:nth-child(-n+2){grid-column:span 3}
  .vs>div{font-size:20px;padding:21px 0}.si{grid-template-columns:1fr 1fr}.si>div{padding:38px}.cierre h2{max-width:16ch;margin-inline:auto}
  .baja{left:auto;right:max(34px,calc(50vw - 540px));transform:none}.bar{left:auto;width:430px;right:20px;bottom:20px}.rail{margin-inline:0;padding-inline:0}
@@ -149,24 +179,46 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
 </head>
 <body>
 <!-- CONTADOR: la fecha está al final, en FIN. Cuando se cumple, la barra y el contador desaparecen solos. -->
-<a class="top" id="top" href="#comprar"><div class="w"><div class="of"><b>Kometa a 14,90 €</b>Precio de lanzamiento</div><div class="rel" aria-label="Tiempo que queda"><span><b data-d>–</b>d</span><span><b data-h>–</b>h</span><span><b data-m>–</b>m</span><span><b data-s>–</b>s</span></div></div></a>
+<a class="top" id="top" href="#comprar"><div class="w"><div class="mk"><img src="img/kometa.svg" alt="" width="36" height="34"><div class="of"><b>KOMETA</b><span data-lanz>Lanzamiento a 14,90 €</span></div></div><div class="rel" aria-label="Tiempo que queda"><span><b data-d>–</b>d</span><span><b data-h>–</b>h</span><span><b data-m>–</b>m</span><span><b data-s>–</b>s</span></div></div></a>
 
 <main>
 <section id="caida" aria-label="Presentación">
- <div class="esc"><canvas id="c1" aria-hidden="true"></canvas><div class="sombra"></div>
+ <div class="esc"><canvas id="c1" aria-hidden="true"></canvas><div class="sombra"></div><div class="velo"></div>
   <div class="acto fin" data-a="-1,.095"><div class="w">
     <div class="who"><img src="img/logo.jpg?v=2" alt="" width="44" height="44"><span><b>¿Y si te tocará a ti?</b><a href="#videos" style="pointer-events:auto;display:inline-block;padding:4px 0 8px">Ver nuestros videos</a></span></div>
-    <h1>¿Te gustó el video? <em>Haz el tuyo hoy.</em></h1>
-    <p class="sub">Sin cámara, sin editar y sin salir tú. Escribes la idea y Kometa te devuelve el reel terminado.</p>
-    <div class="cta"><a class="b" data-buy="hero">Quiero el mío por 14,90 €</a></div>
+    <h1>Escribe tu idea. <em>Publica tu video.</em></h1>
+    <p class="sub">Kometa hace el guion, las animaciones, los subtítulos y la música. Tú no grabas ni editas nada.</p>
+    <div class="cta"><a class="b" data-buy="hero">Quiero crear mi video</a></div>
   </div></div>
   <div class="acto fin" data-a=".145,.33"><div class="w"><h2>¿Cuántas ideas tienes <em>guardadas en notas?</em></h2><p class="sub">Grabar da pereza, editar te quita la tarde y al final no publicas. Hasta que ves tu idea en la cuenta de otro.</p></div></div>
   <button class="baja" id="baja" type="button"><span>Baja y mira cómo funciona</span><i></i></button>
   <div class="acto tu" data-a=".365,.455"><div class="w"><h2>Sácala <em>hoy</em></h2></div></div>
-  <div class="acto fin" data-a=".49,.67" data-escribe><div class="w"><p class="sub" style="margin:0 0 14px;align-self:flex-end;font-weight:700">Se lo cuentas así, como a un amigo:</p><div class="ask" id="ask" aria-label="Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?"></div></div></div>
-  <div class="acto sal" data-a=".70,.97"><div class="w"><h2 style="font-size:clamp(38px,min(11.4vw,6.6svh),78px)">Y te devuelve <em>todo esto</em></h2><div class="trio" id="trio"><img class="po" src="m/portada.webp" alt="La portada que entrega Kometa"><video id="hv" src="m/agujero.mp4" poster="m/agujero.webp" muted loop playsinline preload="metadata"></video><div class="te"><b>Texto para publicar</b>Tus pies caen más rápido que tu cabeza… ¿Tú saltarías?</div></div><p class="sub" style="margin:0">El video, la portada y el texto. Solo te queda publicar.</p></div></div>
+  <div class="acto chat" data-a=".485,.715"><div class="w"><h2>Escríbelo <em>como te salga</em></h2>
+   <div class="ven" id="ven"><div class="vt"><img src="img/kometa.svg" alt="" width="30" height="28"><b>Kometa</b><span id="est">Lista para empezar</span></div>
+    <div class="msg" id="ask" aria-label="Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?"></div>
+    <ul class="pas" id="pas"><li>Guion con gancho</li><li>Agujero negro animado</li><li>Subtítulos y música</li><li>Portada y texto</li></ul>
+    <div class="ok" id="ok"><img src="m/agujero.webp" alt="" width="46" height="62"><div><b>Tu video está listo</b><span>20 segundos, vertical, sin marca de agua</span></div></div></div></div></div>
+  <div class="acto sal" data-a=".73,.99"><div class="w"><h2>Te llega <em>listo para publicar</em></h2>
+   <div class="bento" id="bento"><button class="bv" type="button" aria-label="Reproducir el video"><video id="hv" src="m/agujero.mp4?v=4" poster="m/agujero.webp" muted loop playsinline preload="auto"></video><span class="et">Video</span></button>
+    <div class="bp"><img src="m/portada.webp" alt="Portada que entrega Kometa"><span class="et">Portada</span></div>
+    <div class="bm"><span class="et">Música</span><div class="onda" aria-hidden="true"></div></div>
+    <div class="bt"><span class="et">Texto</span><p>Tus pies caen más rápido que tu cabeza… ¿Tú saltarías?</p></div></div>
+   <p class="sub">Descargas, subes y ya.</p></div></div>
  </div>
 </section>
+
+<section class="n" id="pack"><div class="w">
+  <h2>Todo esto <em>es tuyo</em></h2>
+  <p class="sub">Un solo pago de 14,90 €. Lo recibes en tu correo y lo usas cuando quieras.</p>
+  <div class="pk">
+   <article class="gr"><div class="lg"><img src="img/kometa.svg" alt="" width="92" height="87" loading="lazy"><div><h3>El sistema Kometa</h3><p>8 estilos y 11 mundos animados</p></div></div><div class="ti"><img src="m/agujero.webp" alt="Espacio" loading="lazy"><img src="m/cafe.webp" alt="Negocios" loading="lazy"><img src="m/peso.webp" alt="Curiosidades" loading="lazy"><img src="m/ahorro.webp" alt="Finanzas" loading="lazy"></div></article>
+   <article><div class="fo"><img src="img/p-guia2.webp" alt="" loading="lazy"><img src="img/p-guia.webp" alt="" loading="lazy"></div><h3>Guía paso a paso</h3><p>8 páginas en PDF</p></article>
+   <article><div class="fo un"><img src="img/p-tuto.webp" alt="" loading="lazy"><i></i></div><h3>Video de instalación</h3><p>En minuto y medio</p></article>
+   <article><div class="fo"><img src="img/p-ideas.webp" alt="" loading="lazy"><img src="img/p-ideas.webp" alt="" loading="lazy"></div><h3>60 ideas de reels</h3><p>Copias, pegas y listo</p></article>
+   <article><div class="fo co"><img src="img/ia-colab.svg" alt="" loading="lazy"></div><h3>Cuaderno de Google Colab</h3><p>Para hacerlos con cualquier IA</p></article>
+  </div>
+  <div class="pc"><a class="b" data-buy="pack">Quiero crear mi video</a><p>14,90 € una sola vez. 7 días de garantía. Pago seguro con Hotmart.</p></div>
+</div></section>
 
 <section id="reels" aria-label="Reels hechos con Kometa"><div class="pista" id="pista">
   <h2>Cada uno salió de <em>un solo mensaje</em></h2>
@@ -184,40 +236,44 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
    <div><s>Diseñar portada y texto</s><b>Te llegan con el reel</b></div>
    <div><s>Otra cuota cada mes</s><b>Pagas Kometa una vez</b></div>
   </div>
-  <a class="b" data-buy="antes" style="margin-top:34px">Quiero dejar de editar</a>
+  <a class="b" data-buy="antes" style="margin-top:34px">Quiero crear mi video</a>
 </div></section>
 
 <section class="n" style="padding-top:0"><div class="w">
   <h2>Úsalo para <em>vender lo tuyo</em></h2>
   <p class="sub">Toca tu negocio, copia el mensaje y pon tu usuario. También puedes hacerlos para tus clientes.</p>
   <div class="chips" id="ch"></div>
-  <div class="pr"><p id="pt"></p><button type="button" id="cp">Copiar mensaje</button></div>
+  <div class="pr"><div class="vt" style="padding:0 0 14px"><img src="img/kometa.svg" alt="" width="30" height="28"><b>Kometa</b><span>Tu mensaje</span></div><p id="pt"></p><button type="button" id="cp">Copiar mensaje</button></div>
 </div></section>
 
 <section class="n" id="ia" style="padding-top:0"><div class="w">
   <h2>Usa la IA que <em>ya tienes</em></h2>
   <p class="sub">También con cuenta gratuita. Eliges la tuya y un video de minuto y medio te enseña a instalarlo.</p>
   <div class="pila">
-    <article><h3>Claude</h3><p>La opción más cómoda. Se instala una vez y queda guardado, también en la cuenta gratuita.</p><ol><li>Subes kometa.zip a tus Skills</li><li>Escribes «Kometa, hazme un reel…»</li><li>Descargas y publicas</li></ol></article>
-    <article><h3>ChatGPT</h3><p>Sin instalar. Tu cuenta debe poder ejecutar código; la gratuita limita los archivos que subes al día.</p><ol><li>Adjuntas kometa.zip en el chat</li><li>Pegas el mensaje de la guía</li><li>Descargas y publicas</li></ol></article>
-    <article><h3>Gemini, Copilot y el resto</h3><p>Tu IA escribe el guion y Google Colab fabrica el video, gratis con una cuenta de Google.</p><ol><li>Le das SKILL.md a tu IA</li><li>Pegas su guion en el cuaderno</li><li>Pulsas ▶ y descargas</li></ol></article>
-  </div>
+    <article><div class="il"><i><img src="img/ia-claude.svg" alt="Claude" width="38" height="38" loading="lazy"></i><span>La más cómoda</span></div><h3>Claude</h3><p>Se instala una vez y queda guardado, también en la cuenta gratuita.</p><ol><li>Subes kometa.zip a tus Skills</li><li>Escribes «Kometa, hazme un reel…»</li><li>Descargas y publicas</li></ol></article>
+    <article><div class="il"><i><img src="img/ia-chatgpt.svg" alt="ChatGPT" width="38" height="38" loading="lazy"></i><span>Sin instalar</span></div><h3>ChatGPT</h3><p>Tu cuenta debe poder ejecutar código. La gratuita limita los archivos que subes al día.</p><ol><li>Adjuntas kometa.zip en el chat</li><li>Pegas el mensaje de la guía</li><li>Descargas y publicas</li></ol></article>
+    <article><div class="il"><i><img src="img/ia-gemini.svg" alt="Gemini" width="38" height="38" loading="lazy"></i><i><img src="img/ia-copilot.svg" alt="Copilot" width="38" height="38" loading="lazy"></i><i><img src="img/ia-colab.svg" alt="Google Colab" width="38" height="38" loading="lazy"></i><span>Con Google Colab</span></div><h3>Gemini, Copilot y más</h3><p>Tu IA escribe el guion y Google Colab fabrica el video, gratis con una cuenta de Google.</p><ol><li>Le das SKILL.md a tu IA</li><li>Pegas su guion en el cuaderno</li><li>Pulsas ▶ y descargas</li></ol></article>
+    </div>
+  <p style="margin-top:22px;font-size:13.5px;color:#9b99a6">Los nombres y logos son de sus dueños. Kometa es un producto independiente.</p>
 </div></section>
+
+<section class="n" id="casa" style="padding-top:0"><div class="w"><h2>Detrás hay <em>canales de verdad</em></h2><p class="sub">Kometa lo hacemos quienes publicamos estos videos. Más de 26.000 reproducciones entre Instagram, TikTok y YouTube. Toca un perfil y compruébalo.</p></div>
+ <div class="cin" id="cin"></div></section>
 
 <section id="precio"><div class="fondo"><canvas id="c2" aria-hidden="true"></canvas></div>
  <div class="enc"><div class="w">
-  <div class="lema"><h2>Tu próximo video <em>empieza aquí</em></h2></div>
+  <div class="lema"><h2><img src="img/kometa.svg" alt="Kometa" width="150" height="142" style="margin:0 auto 22px" loading="lazy">Tu próximo video <em>empieza aquí</em></h2></div>
   <div id="comprar" style="scroll-margin-top:90px">
    <p style="font-weight:700;font-size:18px">Un solo pago. Tuyo para siempre.</p>
    <div class="am">14,90 €</div>
    <div id="cdw"><p style="margin-top:26px;font-weight:700">El precio de lanzamiento termina en</p><div class="cd"><div><b data-d>–</b><span>días</span></div><div><b data-h>–</b><span>horas</span></div><div><b data-m>–</b><span>min</span></div><div><b data-s>–</b><span>seg</span></div></div></div>
-   <a class="b" data-buy="precio">Quiero hacer mi primer reel</a>
+   <a class="b" data-buy="precio">Quiero crear mi video</a>
    <p style="margin-top:14px;font-weight:600">Pago seguro con Hotmart. Acceso en tu correo.</p>
   </div>
-  <div class="hoja gar"><h3>Pruébalo 7 días sin arriesgar</h3><p>Instálalo y haz tu primer reel. Si no te convence, pides la devolución en Hotmart y recuperas tu dinero.</p></div>
-  <div class="hoja" style="margin-top:14px"><h3>Todo lo que te llevas</h3><ul>
+  <div class="hoja" style="margin-top:34px"><h3>Todo lo que te llevas</h3><ul>
     <li>El sistema Kometa, con 8 estilos y 11 mundos animados</li><li>Tus fotos en movimiento, con datos y gráficas</li><li>Instalación para Claude, ChatGPT y cualquier otra IA</li><li>Guía en PDF y video de instalación</li><li>60 ideas de reels listas para copiar</li><li>Videos sin marca de agua</li></ul>
     </div>
+  <div class="hoja gar" style="margin-top:14px"><h3>Pruébalo 7 días sin arriesgar</h3><p>Instálalo y haz tu primer reel. Si no te convence, pides la devolución en Hotmart y recuperas tu dinero.</p></div>
  </div></div>
 </section>
 
@@ -247,12 +303,12 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
 
 <section class="n cierre" style="padding-top:0"><div class="w">
   <h2>Mañana puedes tener otra idea guardada. <em>O un video publicado.</em></h2>
-  <a class="b" data-buy="cierre">Quiero Kometa por 14,90 €</a>
+  <a class="b" data-buy="cierre">Quiero crear mi video</a>
   <p class="sub" style="margin-inline:auto">Pago único. 7 días para devolverlo.</p>
 </div></section>
 </main>
-<footer><div class="w"><span>© Kometa</span><a href="ao/">Archivo Oscuro: historias de terror</a><span>Pagos procesados por Hotmart</span></div></footer>
-<div class="bar" id="bar"><div><b>14,90 €</b><span>Pago único · 7 días de garantía</span></div><a class="b" data-buy="barra">Lo quiero</a></div>
+<footer><div class="w"><span style="display:flex;align-items:center;gap:9px;color:#fff;font:800 16px Montserrat,sans-serif"><img src="img/kometa.svg" alt="" width="30" height="28">KOMETA</span><a href="ao/">Archivo Oscuro: historias de terror</a><span>Pagos procesados por Hotmart</span></div></footer>
+<div class="bar" id="bar"><div><b>14,90 €</b><span>Pago único · 7 días de garantía</span></div><a class="b" data-buy="barra">Crear mi video</a></div>
 
 <script>
 {
@@ -267,7 +323,7 @@ $$('[data-buy]').forEach(a => { a.href = PAGO + '?src=bio-' + a.dataset.buy; });
 const dos = n => String(n).padStart(2, '0');
 const tic = () => {
   const r = Math.floor((FIN - Date.now()) / 1000);
-  if (r <= 0) { $('#top').hidden = true; $('#cdw').hidden = true; clearInterval(reloj); return; }
+  if (r <= 0) { $('#top').classList.add('fuera'); $('[data-lanz]').textContent = 'De tu idea al reel'; $('#cdw').hidden = true; clearInterval(reloj); return; }
   const d = Math.floor(r / 86400), h = Math.floor(r / 3600) % 24, m = Math.floor(r / 60) % 60, s = r % 60;
   const v = { d, h: dos(h), m: dos(m), s: dos(s) }; for (const k in v) $$('[data-' + k + ']').forEach(e => { if (e.textContent !== String(v[k])) e.textContent = v[k]; });
   $('#top').style.setProperty('--queda', lim((FIN - Date.now()) / (FIN - INI)));
@@ -298,7 +354,7 @@ class Sec {
   cerca(i, s) { for (let k = i; k >= 0 && k < this.n; k += s) if (this.dame(k)) return k; return -1; }
   mueve(q, inercia) { // al parar se queda en un fotograma exacto: imagen limpia, sin mezclas
     const meta = q * (this.n - 1), quieta = Math.abs(meta - (this.m ?? meta)) < .01; this.m = meta;
-    this.f += ((quieta ? Math.round(meta) : meta) - this.f) * inercia; if (Math.abs(this.f - Math.round(this.f)) < .012) this.f = Math.round(this.f); this.q = this.f / (this.n - 1); this.fina();
+    this.f += ((quieta ? Math.round(meta) : meta) - this.f) * inercia; if (Math.abs(this.f - Math.round(this.f)) < .012) this.f = Math.round(this.f); this.q = this.f / (this.n - 1); if (Math.abs(meta - this.f) < 1.5) this.fina(); // corriendo basta la ligera
   }
   pinta(dx = 0, dy = 0) {
     const f = this.f; let a = this.cerca(Math.floor(f), -1), b = this.cerca(Math.min(this.n - 1, Math.ceil(f)), 1); if (a < 0) a = b; if (b < 0) b = a; if (a < 0) return;
@@ -314,20 +370,25 @@ const s1 = new Sec($('#c1'), 'a', ALT[0]), s2 = new Sec($('#c2'), 'b', ALT[1]); 
 const caida = $('#caida'), actos = $$('.acto').map(e => ({ e, r: e.dataset.a.split(',').map(Number) }));
 const FR = 'Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?', hv = $('#hv');
 const avance = (e, extra = innerHeight) => { const r = e.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - extra)); };
-const suena = (v, si) => { if (si) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); };
+// si el iPhone está en ahorro de batería no deja arrancar solo: se muestra ▶ y al tocar suena
+const suena = (v, si) => { if (si) { if (v.paused && !v.nega) { const j = v.play(); if (j) j.catch(e => { if (e.name === 'NotAllowedError') { v.nega = 1; v.parentNode.classList.add('toca'); } }); } } else if (!v.paused) v.pause(); };
+addEventListener('playing', e => { e.target.nega = 0; e.target.parentNode.classList.remove('toca'); }, true);
+$('.onda').innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--h:${30 + 70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6))}%;--r:${-(i * .17 % 1.1).toFixed(2)}s"></i>`).join('');
+$('.bv').addEventListener('click', () => { hv.paused ? hv.play().catch(() => {}) : hv.pause(); });
 const pintaCaida = p => {
   const ap = 1 - sua(p / .17); s1.pinta(ancho ? .2 * ap : 0, 0);
-  $('.sombra').style.opacity = sua((p - .125) / .04) * (1 - sua((p - .33) / .03)) + sua((p - .47) / .03) * .6 * (1 - sua((p - .67) / .03));
+  $('.sombra').style.opacity = sua((p - .125) / .04) * (1 - sua((p - .33) / .03)) + sua((p - .465) / .03);
   const bj = $('#baja'), vb = p < .33 ? 1 - sua((p - .31) / .02) : 0; bj.style.opacity = vb; bj.style.visibility = vb > .02 ? 'visible' : 'hidden'; bj.firstChild.textContent = p < .12 ? 'Baja y mira cómo funciona' : 'Sigue bajando';
   for (const { e, r: [a, b] } of actos) {
     const m = Math.min(.03, (b - a) / 3), en = a < 0 ? 1 : sua((p - a) / m), sa = b > .95 ? 0 : sua((p - b + m) / m), o = en * (1 - sa);
     e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden';
     e.style.transform = e.classList.contains('tu') ? `scale(${.55 + (p - a) / (b - a) * .85})` : `translateY(${(1 - en) * 60 - sa * 70}px)`;
   }
-  $('#ask').textContent = FR.slice(0, Math.round(lim((p - .505) / .10) * FR.length));
-  const t = sua((p - .755) / .11), d = ancho ? 82 : 34, [po, , te] = $('#trio').children;
-  po.style.transform = `translate(${-d * t}%,${-6 * t}%) rotate(${-9 * t}deg)`; te.style.transform = `translate(${d * .75 * t}%,${8 * t}%) rotate(${5 * t}deg)`; te.style.opacity = t;
-  $('#trio').style.transform = `perspective(1000px) rotateX(${(1 - sua((p - .69) / .07)) * 42}deg) scale(${ancho ? 1 : 1 - .14 * t})`;
+  $('.velo').style.opacity = sua((p - .465) / .03);
+  const n = Math.round(lim((p - .505) / .06) * FR.length), q = $('#ask'); if (q.n !== n) { q.n = n; q.textContent = FR.slice(0, n); q.classList.toggle('ya', n === FR.length); }
+  const k = (p - .575) / .0175; [...$('#pas').children].forEach((l, i) => { l.className = k >= i + 1 ? 'he' : k >= i ? 'va' : ''; });
+  const li = sua((p - .647) / .015), ok = $('#ok'); ok.style.opacity = li; ok.style.transform = `translateY(${(1 - li) * 16}px) scale(${.96 + .04 * li})`; $('#est').textContent = k < 0 ? 'Lista para empezar' : li > .5 ? 'Terminado' : 'Creando…';
+  [...$('#bento').children].forEach((c, i) => { const t = sua((p - .735 - i * .018) / .055), z = [[0, 70], [90, -30], [110, 0], [90, 50]][i]; c.style.transform = `translate(${z[0] * (1 - t)}px,${z[1] * (1 - t)}px) scale(${.86 + .14 * t})`; c.style.opacity = i ? t : 1; });
   suena(hv, p > .68 && p < 1);
 };
 
@@ -339,22 +400,25 @@ $('#baja').addEventListener('click', () => { const p = avance(caida); quieto ? s
 
 /* carrusel 3D */
 const R = [
-  ['agujero', '¿Y si caes en un agujero negro?', 'Una frase. Kometa escribió el guion y dibujó el resto.', '#1c120a'],
-  ['cafe', 'Una cafetería', 'Tres fotos del local, el horario y un botón de reserva.', '#12303b'],
-  ['peso', '¿Cuánto pesas en Júpiter?', 'La Luna, Marte, Júpiter y tu peso cambiando en pantalla.', '#17132a'],
-  ['hotel', 'Un alojamiento', 'Tres fotos de la habitación y a cuánto queda del centro.', '#1d2a45'],
-  ['ahorro', 'El gasto que no ves', 'Finanzas explicadas con un contador y dos barras.', '#0b3524']];
-$('#anillo').innerHTML = R.map(([f, t]) => `<button class="tel" type="button" aria-label="${t}: activar o quitar el sonido"><video data-src="m/${f}.mp4" poster="m/${f}.webp" muted loop playsinline preload="none"></video><span class="son">Activar sonido</span></button>`).join('');
+  ['agujero', '¿Y si caes en un agujero negro?', 'Una frase. Kometa escribió el guion y dibujó el resto.', '#1a1208'],
+  ['cafe', 'Una cafetería', 'Tres fotos del local, el horario y un botón de reserva.', '#0f191c'],
+  ['peso', '¿Cuánto pesas en Júpiter?', 'La Luna, Marte, Júpiter y tu peso cambiando en pantalla.', '#121110'],
+  ['hotel', 'Un alojamiento', 'Tres fotos de la habitación y a cuánto queda del centro.', '#17150f'],
+  ['ahorro', 'El gasto que no ves', 'Finanzas explicadas con un contador y dos barras.', '#0b1a13']];
+$('#anillo').innerHTML = R.map(([f, t]) => `<button class="tel" style="background:#000 url(m/${f}.webp) center/cover" type="button" aria-label="${t}: activar o quitar el sonido"><video data-src="m/${f}.mp4?v=4" poster="m/${f}.webp" muted loop playsinline preload="none"></video><span class="son">Activar sonido</span></button>`).join('');
 const tel = $$('.tel'), reels = $('#reels'); let act = -1, voz = false;
 const sonido = () => tel.forEach((b, i) => { b.firstChild.muted = !(voz && i === act); b.lastChild.textContent = voz ? 'Quitar sonido' : 'Activar sonido'; });
+const trae = i => { const v = tel[i] && tel[i].firstChild; if (v && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } };
+const cola = i => { if (i >= tel.length) return; const v = tel[i].firstChild; let ya = 0; const s = () => { if (!ya) { ya = 1; cola(i + 1); } }; trae(i); v.readyState > 3 ? s() : v.addEventListener('canplaythrough', s, { once: true }); setTimeout(s, 3500); };
+let pre = 0;
 const pintaReels = (p, dentro) => {
   const x = p * (R.length - 1), k = Math.floor(x), a = k + sua((x - k - .2) / .6), n = Math.round(a);
   tel.forEach((b, i) => { const d = i - a, z = Math.abs(d); b.style.transform = `translateX(${d * 86}%) translateZ(${-z * 190}px) rotateY(${lim(-d * 42, -70, 70)}deg)`; b.style.opacity = lim(2.3 - z); b.style.zIndex = 10 - Math.round(z * 2); b.lastChild.style.opacity = lim(1 - z * 3); b.tabIndex = i === n ? 0 : -1; });
   if (n !== act) { act = n; const q = $('#pie'); q.children[0].textContent = R[n][1]; q.children[1].textContent = R[n][2]; $('#pista').style.setProperty('--c', R[n][3]); sonido(); }
-  tel.forEach((b, i) => { const v = b.firstChild; if (dentro && Math.abs(i - n) < 2 && !v.src) v.src = v.dataset.src; if (v.src) suena(v, dentro && i === n); });
+  tel.forEach((b, i) => { const v = b.firstChild; if (dentro && Math.abs(i - n) < 2) trae(i); if (v.src) suena(v, dentro && i === n); });
   if (!dentro && voz) { voz = false; sonido(); }
 };
-tel.forEach((b, i) => b.addEventListener('click', () => { if (i !== act) { const r = reels.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (R.length - 1), behavior: 'smooth' }); return; } voz = !voz; sonido(); if (voz) b.firstChild.currentTime = 0; }));
+tel.forEach((b, i) => b.addEventListener('click', () => { if (i !== act) { const r = reels.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (R.length - 1), behavior: 'smooth' }); return; } voz = !voz; sonido(); if (voz) b.firstChild.currentTime = 0; if (b.firstChild.paused) b.firstChild.play().catch(() => {}); }));
 
 /* videos */
 $('#yt').innerHTML = [
@@ -364,10 +428,30 @@ $('#yt').innerHTML = [
   ['https://youtu.be/0fFhoqp931Y','presidente','Proteger al presidente','Nivel: imposible'],
   ['https://youtu.be/5V0_byWHNts','bastardos','Bastardos sin gloria','Te mandan solo para que te disparen']
 ].map(([u, i, t, p]) => `<a href="${u}"><div class="th"><img src="img/${i}.jpg?v=2" alt="" width="960" height="540" loading="lazy"><i></i></div><h3>${t}</h3><p>${p}</p></a>`).join('');
-$('#r2').innerHTML = [['jupiter','Si caes en Júpiter','Serie de espacio'],['mercurio','Si caes en Mercurio','Serie de espacio'],['circular','La Circular','Archivo Oscuro, terror']].map(([f, t, p]) => `<div><button class="v" type="button" aria-label="Reproducir ${t}"><video data-src="m/${f}.mp4" poster="m/${f}.webp" preload="none" loop playsinline></video><span class="son">▶ Ver</span></button><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('#r2').innerHTML = [['jupiter','Si caes en Júpiter','Serie de espacio'],['mercurio','Si caes en Mercurio','Serie de espacio'],['circular','La Circular','Archivo Oscuro, terror']].map(([f, t, p]) => `<div><button class="v" type="button" aria-label="Reproducir ${t}"><video data-src="m/${f}.mp4?v=4" poster="m/${f}.webp" preload="none" loop playsinline></video><span class="son">▶ Ver</span></button><h3>${t}</h3><p>${p}</p></div>`).join('');
 const vs = $$('.v'), para = b => { b.firstChild.pause(); b.lastChild.textContent = '▶ Ver'; };
 vs.forEach(b => b.addEventListener('click', () => { const v = b.firstChild; if (!v.src) v.src = v.dataset.src; if (v.paused) { vs.forEach(o => o !== b && para(o)); v.play().catch(() => {}); b.lastChild.textContent = 'Pausar'; } else para(b); }));
 new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) vs.forEach(b => { if (e.target === b && !b.firstChild.paused) para(b); }); })).observe(vs[0]);
+
+/* carrusel que rueda solo: perfiles y videos reales. Reproducciones apuntadas en el panel del canal.
+   RESENAS: solo opiniones reales de compradores, con su permiso. Ejemplo de ficha:
+   { nombre: 'Nombre', foto: 'img/r-nombre.jpg', red: 'instagram', estrellas: 5, texto: 'Lo que escribió', enlace: 'https://…' } */
+const RESENAS = [];
+const PERF = [['logo.jpg?v=2', 'youtube', '¿Y si te tocará a ti?', '@YSiTeTocaraATi', 'https://www.youtube.com/@YSiTeTocaraATi', 'Ver canal'], ['ao.jpg', 'youtube', 'Archivo Oscuro', '@archivooscurolat', 'https://www.youtube.com/@archivooscurolat', 'Ver canal'], ['ao.jpg', 'instagram', 'Archivo Oscuro', '@archivo.oscuro.lat', 'https://www.instagram.com/archivo.oscuro.lat/', 'Ver perfil']];
+const VIST = [['ep01_s4', '2.620', 'El secreto del presidente'], ['ep01_s1', '2.532', 'El torpedo de tu propio bando'], ['ep01_s5', '2.252', 'Los camareros eran espías'], ['ep03_s1', '2.120', 'El Día D no se ganó en la playa']];
+{
+  const limpio = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const pf = PERF.map(([a, r, n, u, e, t]) => `<a class="pf" href="${e}" target="_blank" rel="noopener"><div class="av"><img src="img/${a}" alt=""><img src="img/red-${r}.svg" alt="${r}"></div><b>${n}</b><span>${u}</span><i>${t}</i></a>`);
+  const vi = VIST.map(([f, n, t]) => `<div class="vi"><img src="img/v-${f}.jpg" alt=""><div><div class="n1"><img src="img/red-instagram.svg" alt="Instagram">${n}</div><p>reproducciones<br>${t}</p></div></div>`);
+  const re = RESENAS.map(o => `<div class="re"><div class="rt"><img src="${o.foto}" alt=""><b>${limpio(o.nombre)}</b><img src="img/red-${o.red}.svg" alt="${o.red}"></div><div class="es">${'★'.repeat(o.estrellas)}</div><p>${limpio(o.texto)}</p></div>`);
+  const L = []; for (let i = 0; i < Math.max(pf.length, vi.length, re.length); i++) L.push(re[i] || '', pf[i] || '', vi[i] || '');
+  const c = $('#cin'); c.innerHTML = L.join('') + L.join('').replaceAll('<a ', '<a tabindex="-1" aria-hidden="true" ').replaceAll('<div class="vi"', '<div aria-hidden="true" class="vi"') + (innerWidth > 1700 ? L.join('') : '');
+  let x = 0, v = 0, mano = 0, ux = 0, t0 = 0, mov = 0, ve = false; new IntersectionObserver(l => { ve = l[0].isIntersecting; }).observe(c);
+  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  c.addEventListener('pointerdown', e => { mano = 1; ux = e.clientX; mov = 0; v = 0; }); addEventListener('pointermove', e => { if (mano) { const d = e.clientX - ux; ux = e.clientX; x += d; v = d; mov += Math.abs(d); } });
+  ['pointerup', 'pointercancel'].forEach(k => addEventListener(k, () => { mano = 0; })); c.addEventListener('click', e => { if (mov > 8) e.preventDefault(); }, true); c.addEventListener('dragstart', e => e.preventDefault());
+  const rueda = t => { const d = Math.min(50, t - t0); t0 = t; if (ve) { if (!mano) { x += v - (calma ? 0 : d * .042); v *= .94; } const m = c.children.length ? c.children[L.filter(Boolean).length].offsetLeft - c.children[0].offsetLeft : 1; if (x <= -m) x += m; if (x > 0) x -= m; c.style.transform = `translate3d(${x}px,0,0)`; } requestAnimationFrame(rueda); }; requestAnimationFrame(rueda);
+}
 
 /* mensajes por negocio */
 const N = {
@@ -394,10 +478,10 @@ let pc = -1;
 const vuelta = () => {
   const H = innerHeight, en = e => { const r = e.getBoundingClientRect(); return r.top < H && r.bottom > 0; };
   if (en(caida)) { const p = avance(caida); if (pc < 0) pc = p; pc += (p - pc) * (quieto ? 1 : .16); if (Math.abs(p - pc) < .0002) pc = p; s1.mueve(lim(pc / .97), quieto ? 1 : .35); pintaCaida(pc); } else { suena(hv, false); pc = -1; }
-  const rr = reels.getBoundingClientRect(); if (rr.top < H * 1.4 && rr.bottom > -H * .4) pintaReels(avance(reels), rr.top < H * .5 && rr.bottom > H * .5); else if (act >= 0) tel.forEach(b => suena(b.firstChild, false));
+  const rr = reels.getBoundingClientRect(); if (!pre && rr.top < H * 5) { pre = 1; cola(0); } if (rr.top < H * 1.4 && rr.bottom > -H * .4) pintaReels(avance(reels), rr.top < H * .5 && rr.bottom > H * .5); else if (act >= 0) tel.forEach(b => suena(b.firstChild, false));
   const pr = precio.getBoundingClientRect(); if (pr.top < H * 4) s2.carga(); if (en(precio)) { const p = lim((H - pr.top) / (pr.height + H)); s2.mueve(p, quieto ? 1 : .14); s2.pinta(); }
   cartas.forEach((c, i) => { const s = cartas[i + 1]; if (s) { const d = lim(1 - (s.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight); c.style.transform = `scale(${1 - d * .07})`; } });
-  const c = $('#comprar').getBoundingClientRect(); $('#bar').classList.toggle('on', caida.getBoundingClientRect().bottom < H * .9 && !(rr.top < H * .3 && rr.bottom > H * .7) && !(c.top < H && c.bottom > 90) && $('.cierre .b').getBoundingClientRect().top > H);
+  const c = $('#comprar').getBoundingClientRect(); $('#bar').classList.toggle('on', caida.getBoundingClientRect().bottom < H * .9 && !(rr.top < H * .3 && rr.bottom > H * .7) && !(c.top < H && c.bottom > 90) && !($('.pc').getBoundingClientRect().top < H && $('.pc').getBoundingClientRect().bottom > 60) && $('.cierre .b').getBoundingClientRect().top > H);
   requestAnimationFrame(vuelta);
 };
 addEventListener('resize', () => { s1.mide(); s2.mide(); });
