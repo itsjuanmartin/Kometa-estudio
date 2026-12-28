@@ -175,6 +175,7 @@ def fila(t, cual):
         if cual == 'f_fila':
             val = G.SCORE[k][3]; col = G.MALO.get(val, ORO)
             pon(x, texto(val, A, 40, col), px, py + 158, 1, 'mt')
+    pon(x, texto('TAMAÑOS Y DISTANCIAS NO ESTÁN A ESCALA', CS, 28, (215, 215, 225), 5), 66, 968, .9 if cual != 'i_fila' else .9 * sm(1.5, 2.2, u))
     if cual == 'f_fila':
         k = 1; b = .5 + .5 * math.sin(u * 6); px = xs[k]
         cv2.circle(x, (int(px), cy), 78, (1., .78, .36), 4, cv2.LINE_AA); x[:] = x  # anillo sobre Venus
@@ -211,6 +212,17 @@ def capitulo(x, t):
             pon(x, texto(sub, CS, 30, (230, 230, 240), 8), 110 + dx, 112, al)
             pon(x, texto(nom, A, 150, BL, 14, ((255, 190, 90), 22, .35), 0), 104 + dx, 150, al)
             y = 330; w = 260 * eo((t - a - .2) / .7); caja(x, 110, y, 110 + max(2, w), y + 5, ORO, al, 2)
+    # nombre fijo y pequeño durante todo el capítulo (para que nunca haya dudas de dónde estamos)
+    c = cap_de(t)
+    if c and t < G.FINAL:
+        k = [q[0] for q in G.CAPS].index(c); nom = G.CAPS[k][1]; a = MARCA[c]
+        sig = [MARCA[q[0]] for q in G.CAPS[k + 1:] if q[0] in MARCA] + [G.FINAL]
+        b = min(sig[0], G.FINAL); al = sm(a, a + .4, t) * (1 - sm(b - .4, b, t)) * (1 - .85 * sm(a + .25, a + .6, t) * (1 - sm(a + 4.2, a + 4.65, t)))
+        ic = next((q[1] for q in G.SCORE if q[0] == c), None)
+        ts = texto(nom, A, 46, BL, 8); tw = ts[0].shape[1] - 2 * ts[1]
+        caja(x, 40, 34, 40 + tw + (78 if ic else 30), 94, (0, 0, 0), .45 * al, 12)
+        if ic: pon(x, icono(ic, 38), 70, 64, al, 'mm')
+        pon(x, ts, 96 if ic else 55, 38, al)
 def tarjetas(x, t):
     L = []
     for sub, tag, big, small in G.CARDS:
@@ -221,9 +233,9 @@ def tarjetas(x, t):
         if a <= t < b:
             u = t - a; al = sm(0, .3, u) * (1 - sm(b - a - .35, b - a, u)); dx = (1 - eo(u / .45)) * -80
             y = 640; c = TAGCOL[tag]
-            ts = texto(tag, CH, 24, c, 4); tw = ts[0].shape[1] - 2 * ts[1]
-            caja(x, 104 + dx, y - 6, 104 + dx + tw + 28, y + 34, (0, 0, 0), .55 * al, 8); caja(x, 104 + dx, y - 6, 104 + dx + 5, y + 34, c, al, 2)
-            pon(x, ts, 120 + dx, y, al)
+            ts = texto(tag, CH, 32, c, 5); tw = ts[0].shape[1] - 2 * ts[1]
+            caja(x, 104 + dx, y - 14, 104 + dx + tw + 30, y + 34, (0, 0, 0), .62 * al, 8); caja(x, 104 + dx, y - 14, 104 + dx + 6, y + 34, c, al, 2)
+            pon(x, ts, 120 + dx, y - 9, al)
             pul = .55 + .45 * math.cos(min(u, 1.6) / 1.6 * math.pi * 4) if u < 1.6 else 1.   # parpadeo al aparecer
             fs = 112 if len(big) <= 10 else 84
             pon(x, texto(big, A, fs, ORO, 12, ((255, 160, 50), 26, .9)), 100 + dx, y + 46, al * (.65 + .35 * pul))
