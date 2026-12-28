@@ -86,7 +86,7 @@ def punto(t,P,k=None):   # punto absoluto (km) -> pantalla
     c,o=camara(t,k); return proy(c,np.array(P)-np.array(o['pos']))
 class R:
     def __init__(s,h=1440,threads=4,spp=3):
-        s.h=h; s.w=h*9//16; s.spp=spp; s.pool=ThreadPoolExecutor(threads); s.A=np.load(HERE+'/../espacio-jupiter/build/tex.npz')['A']
+        s.h=h; s.w=int(h*float(os.environ.get('ASPECTO','0.5625')))//2*2; s.spp=spp; s.pool=ThreadPoolExecutor(threads); s.A=np.load(HERE+'/../espacio-jupiter/build/tex.npz')['A']
     def run(s,fn,*a):
         out=np.zeros((s.h,s.w,3),np.float32); f=getattr(L,fn); f.restype=None; c=[ct.byref(x) if isinstance(x,ct.Structure) else fp(x) if isinstance(x,np.ndarray) else ct.c_float(x) if isinstance(x,float) else ct.c_int(x) for x in a]
         list(s.pool.map(lambda y:f(s.w,s.h,y,min(s.h,y+16),*c,fp(out)),range(0,s.h,16))); return out

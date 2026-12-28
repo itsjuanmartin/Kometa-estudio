@@ -12,7 +12,7 @@ from scipy.interpolate import PchipInterpolator as Pch
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); os.makedirs('build', exist_ok=True)
 P = HERE + '/..'
 W, H, FPS, DUR = 1080, 1920, 24, 58.0
-RH = int(os.environ.get('RH', 1280)); RW = RH * 9 // 16
+RH = int(os.environ.get('RH', 1280)); RW = int(RH * float(os.environ.get('ASPECTO', '0.5625'))) // 2 * 2
 FD = P + '/../assets/fonts/'; TEX = '/tmp/claude-0/s/074450258894/scratchpad/tex/'
 def sm(a, b, x): x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
 eo = lambda k: 1 - (1 - min(1, max(0, k))) ** 3
@@ -24,7 +24,7 @@ LS = ct.CDLL(P + '/espacio-giro/build/motor.so'); fp = lambda a: a.ctypes.data_a
 class JR(JE.R):
     def __init__(s, h, threads=4):
         from concurrent.futures import ThreadPoolExecutor
-        s.h = h; s.w = h * 9 // 16; s.L = ct.CDLL(P + '/espacio-venus/j/build/motor.so'); s.A, s.B = JE.noise_tex(); s.n = threads; s.pool = ThreadPoolExecutor(threads)
+        s.h = h; s.w = int(h * float(os.environ.get('ASPECTO', '0.5625'))) // 2 * 2; s.L = ct.CDLL(P + '/espacio-venus/j/build/motor.so'); s.A, s.B = JE.noise_tex(); s.n = threads; s.pool = ThreadPoolExecutor(threads)
 _J = None
 def J():
     global _J

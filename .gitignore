@@ -10,3 +10,5 @@ assets/music/*/
 __pycache__/
 *.pyc
 projects/espacio-tierra/tex/
+projects/video-largo/largo/musica/
+projects/video-largo/voz/*.wav

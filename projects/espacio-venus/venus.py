@@ -47,7 +47,7 @@ def atm(z):
 # ---------------- render 3D
 class JR(JE.R):
     def __init__(s, h, threads=4):
-        s.h = h; s.w = h * 9 // 16; s.L = ct.CDLL(HERE + '/j/build/motor.so'); s.A, s.B = JE.noise_tex(); s.n = threads
+        s.h = h; s.w = int(h * float(os.environ.get('ASPECTO', '0.5625'))) // 2 * 2; s.L = ct.CDLL(HERE + '/j/build/motor.so'); s.A, s.B = JE.noise_tex(); s.n = threads
         from concurrent.futures import ThreadPoolExecutor; s.pool = ThreadPoolExecutor(threads)
         m = cv2.imread(HERE + '/build/venus.jpg')[:, :, ::-1].astype(np.float32) / 255
         g = m.mean(2, keepdims=True); g2 = m.mean(2, keepdims=True); m = g2 + (m - g2) * .45; m = np.clip(g.mean() + (m - g.mean()) * 2.0, 0, 1); m = np.clip(m + (m - cv2.GaussianBlur(m, (0, 0), 3)) * .9, 0, 1)

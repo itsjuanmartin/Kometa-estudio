@@ -62,7 +62,7 @@ def mancha(T,x=0.,y=0.):
     P=71.492*np.array([math.sin(lon)*math.cos(lat),math.sin(lat)*.935,-math.cos(lon)*math.cos(lat)])-pos; z=P@f; return .5+(P@r)/z/c.t/2*16/9,.5-(P@u)/z/c.t/2
 class R:
     def __init__(s,h=1280,threads=4):
-        s.h=h; s.w=h*9//16; s.L=ct.CDLL(HERE+'/build/motor.so'); s.A,s.B=noise_tex(); m=cv2.imread(HERE+'/build/jupiter.jpg')[:,:,::-1]; s.n=threads; s.pool=ThreadPoolExecutor(threads)
+        s.h=h; s.w=int(h*float(os.environ.get('ASPECTO','0.5625')))//2*2; s.L=ct.CDLL(HERE+'/build/motor.so'); s.A,s.B=noise_tex(); m=cv2.imread(HERE+'/build/jupiter.jpg')[:,:,::-1]; s.n=threads; s.pool=ThreadPoolExecutor(threads)
         m=m[:, :].astype(np.float32)/255; m=np.clip(m+(m-cv2.GaussianBlur(m,(0,0),2.5))*.9,0,1); s.M=np.ascontiguousarray((m**2.5*.80*np.array([1.08,.98,.86],np.float32)))
     def run(s,fn,ch,*a):
         out=np.zeros((s.h,s.w,ch),np.float32); fp=lambda x:x.ctypes.data_as(ct.c_void_p)

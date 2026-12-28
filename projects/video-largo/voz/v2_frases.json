@@ -1,0 +1,410 @@
+[
+{
+"bloque": "N1",
+"texto": "Imagina que tenemos que irnos de la Tierra.",
+"a": 0.0,
+"b": 1.86
+},
+{
+"bloque": "N1",
+"texto": "No importa por qué.",
+"a": 2.08,
+"b": 2.88
+},
+{
+"bloque": "N1",
+"texto": "Hay que elegir un sitio nuevo… y llevar todo lo necesario para vivir allí.",
+"a": 3.12,
+"b": 6.38
+},
+{
+"bloque": "N1",
+"texto": "Vamos a ir mundo por mundo, viendo qué meteríamos en la mochila, y qué nota le damos.",
+"a": 6.68,
+"b": 10.52
+},
+{
+"bloque": "N1",
+"texto": "Y te adelanto algo: el mejor sitio para vivir fuera de la Tierra no es Marte.",
+"a": 10.62,
+"b": 13.8
+},
+{
+"bloque": "N1",
+"texto": "Ni siquiera es un planeta.",
+"a": 13.92,
+"b": 14.92
+},
+{
+"bloque": "N2",
+"texto": "Empezamos por el favorito de todos.",
+"a": 15.12,
+"b": 16.56
+},
+{
+"bloque": "N2",
+"texto": "Marte tiene algo increíble: su día dura casi lo mismo que el nuestro.",
+"a": 17.06,
+"b": 20.42
+},
+{
+"bloque": "N2",
+"texto": "Veinticuatro horas y cuarenta minutos.",
+"a": 20.42,
+"b": 22.26
+},
+{
+"bloque": "N2",
+"texto": "Y tiene agua, congelada en los polos y bajo el suelo.",
+"a": 22.5,
+"b": 25.1
+},
+{
+"bloque": "N2",
+"texto": "Pero el aire es tan fino que sin traje no duras ni un minuto.",
+"a": 25.52,
+"b": 28.28
+},
+{
+"bloque": "N2",
+"texto": "Y no tiene escudo magnético, así que recibe muchísima más radiación que aquí.",
+"a": 28.28,
+"b": 31.9
+},
+{
+"bloque": "N3",
+"texto": "Así que viviríamos bajo tierra, en túneles de lava antiguos.",
+"a": 32.54,
+"b": 35.36
+},
+{
+"bloque": "N3",
+"texto": "Y para cultivar, hay que lavar el suelo, porque tiene sales tóxicas.",
+"a": 35.54,
+"b": 38.74
+},
+{
+"bloque": "N3",
+"texto": "Nota: seis sobre diez.",
+"a": 39.22,
+"b": 41.26
+},
+{
+"bloque": "N3",
+"texto": "Bien… pero no es el mejor.",
+"a": 41.26,
+"b": 42.86
+},
+{
+"bloque": "N4",
+"texto": "La Luna está a solo tres días de viaje.",
+"a": 43.26,
+"b": 44.84
+},
+{
+"bloque": "N4",
+"texto": "Si algo sale mal, puedes volver.",
+"a": 45.28,
+"b": 46.68
+},
+{
+"bloque": "N4",
+"texto": "El problema: su noche dura dos semanas.",
+"a": 47.1,
+"b": 49.28
+},
+{
+"bloque": "N4",
+"texto": "Dos semanas a oscuras, a menos ciento setenta grados.",
+"a": 49.56,
+"b": 52.28
+},
+{
+"bloque": "N4",
+"texto": "Eso sí, en los cráteres de sus polos hay hielo.",
+"a": 52.48,
+"b": 54.9
+},
+{
+"bloque": "N4",
+"texto": "Agua para beber… y para fabricar oxígeno.",
+"a": 55.12,
+"b": 57.5
+},
+{
+"bloque": "N4",
+"texto": "Nota: cuatro.",
+"a": 58.32,
+"b": 59.32
+},
+{
+"bloque": "N4",
+"texto": "Buena para empezar, mala para quedarse.",
+"a": 59.32,
+"b": 61.18
+},
+{
+"bloque": "N5",
+"texto": "Si viste nuestro vídeo de caer en cada planeta, ya sabes que el suelo de Venus te mata en segundos.",
+"a": 61.8,
+"b": 65.82
+},
+{
+"bloque": "N5",
+"texto": "Pero a cincuenta kilómetros de altura, la presión es como la de la Tierra, y la temperatura, la de un día normal.",
+"a": 66.0,
+"b": 70.98
+},
+{
+"bloque": "N5",
+"texto": "Y aquí viene lo bonito: el aire que respiramos flota en la atmósfera de Venus.",
+"a": 71.12,
+"b": 74.3
+},
+{
+"bloque": "N5",
+"texto": "Un globo lleno de aire normal… se queda flotando.",
+"a": 74.48,
+"b": 76.74
+},
+{
+"bloque": "N5",
+"texto": "O sea, nuestra propia ciudad sería el globo.",
+"a": 76.9,
+"b": 78.9
+},
+{
+"bloque": "N6",
+"texto": "Nota: cinco.",
+"a": 79.18,
+"b": 80.36
+},
+{
+"bloque": "N6",
+"texto": "Precioso… pero si algo falla, caes.",
+"a": 80.36,
+"b": 82.22
+},
+{
+"bloque": "N7",
+"texto": "Si te está gustando el viaje, suscríbete.",
+"a": 82.3,
+"b": 84.16
+},
+{
+"bloque": "N7",
+"texto": "Es gratis, y me ayuda muchísimo a seguir haciendo estos vídeos.",
+"a": 84.72,
+"b": 87.82
+},
+{
+"bloque": "N8",
+"texto": "Europa, una luna de Júpiter.",
+"a": 88.06,
+"b": 89.84
+},
+{
+"bloque": "N8",
+"texto": "Bajo su hielo hay un océano con más agua que todos los océanos de la Tierra juntos.",
+"a": 90.1,
+"b": 93.52
+},
+{
+"bloque": "N8",
+"texto": "Agua de sobra.",
+"a": 93.82,
+"b": 94.52
+},
+{
+"bloque": "N8",
+"texto": "Y quizá… vida.",
+"a": 94.72,
+"b": 95.86
+},
+{
+"bloque": "N8",
+"texto": "Pero Júpiter la baña en radiación.",
+"a": 96.64,
+"b": 98.14
+},
+{
+"bloque": "N8",
+"texto": "En la superficie, recibirías una dosis mortal en un solo día.",
+"a": 98.4,
+"b": 100.94
+},
+{
+"bloque": "N9",
+"texto": "Así que tendríamos que vivir dentro del hielo… o en el propio océano.",
+"a": 101.26,
+"b": 104.56
+},
+{
+"bloque": "N9",
+"texto": "Nota: tres.",
+"a": 104.86,
+"b": 106.14
+},
+{
+"bloque": "N10",
+"texto": "¿Mercurio?",
+"a": 106.14,
+"b": 106.58
+},
+{
+"bloque": "N10",
+"texto": "¿El planeta más cercano al Sol?",
+"a": 107.0,
+"b": 108.22
+},
+{
+"bloque": "N10",
+"texto": "Pues guarda una sorpresa: en sus polos hay cráteres donde el Sol nunca entra… y dentro hay hielo.",
+"a": 108.94,
+"b": 114.66
+},
+{
+"bloque": "N10",
+"texto": "Pero salir de ahí es asarte a cuatrocientos treinta grados.",
+"a": 114.66,
+"b": 117.74
+},
+{
+"bloque": "N10",
+"texto": "Nota: dos.",
+"a": 117.9,
+"b": 118.92
+},
+{
+"bloque": "N11",
+"texto": "Titán, la luna más grande de Saturno.",
+"a": 118.92,
+"b": 120.7
+},
+{
+"bloque": "N11",
+"texto": "Y aquí todo cambia.",
+"a": 120.8,
+"b": 121.76
+},
+{
+"bloque": "N11",
+"texto": "Su aire es más denso que el nuestro.",
+"a": 121.94,
+"b": 123.34
+},
+{
+"bloque": "N11",
+"texto": "La presión, casi igual que en la Tierra.",
+"a": 123.64,
+"b": 125.48
+},
+{
+"bloque": "N11",
+"texto": "Eso significa que no necesitas traje presurizado.",
+"a": 125.9,
+"b": 127.94
+},
+{
+"bloque": "N11",
+"texto": "Solo ropa muy abrigada, y una mascarilla de oxígeno.",
+"a": 128.42,
+"b": 131.26
+},
+{
+"bloque": "N12",
+"texto": "Hay ríos, lagos y lluvia.",
+"a": 131.56,
+"b": 133.36
+},
+{
+"bloque": "N12",
+"texto": "Pero no de agua: de metano.",
+"a": 133.82,
+"b": 135.22
+},
+{
+"bloque": "N12",
+"texto": "Y ahora lo mejor.",
+"a": 135.46,
+"b": 136.28
+},
+{
+"bloque": "N12",
+"texto": "Con tan poca gravedad y un aire tan espeso… si te atas unas alas a los brazos, podrías volar.",
+"a": 136.6,
+"b": 141.48
+},
+{
+"bloque": "N13",
+"texto": "La NASA ya tiene preparada una misión para mandar un dron volador aquí: Dragonfly.",
+"a": 141.48,
+"b": 145.9
+},
+{
+"bloque": "N13",
+"texto": "Por eso hay científicos que dicen que, si algún día vivimos lejos de casa… podría ser aquí.",
+"a": 146.56,
+"b": 150.72
+},
+{
+"bloque": "N13",
+"texto": "Nota: siete.",
+"a": 150.96,
+"b": 151.86
+},
+{
+"bloque": "N13",
+"texto": "El primer puesto.",
+"a": 151.86,
+"b": 152.52
+},
+{
+"bloque": "N14",
+"texto": "Y ahora mira la mochila.",
+"a": 152.7,
+"b": 153.64
+},
+{
+"bloque": "N14",
+"texto": "Traje, oxígeno, refugio, escudo contra la radiación, calefacción, granjas, agua…",
+"a": 153.86,
+"b": 158.48
+},
+{
+"bloque": "N14",
+"texto": "Todo eso para sobrevivir en el mejor sitio que conocemos fuera de casa.",
+"a": 158.78,
+"b": 161.52
+},
+{
+"bloque": "N14",
+"texto": "Y aquí… lo tenemos gratis.",
+"a": 161.84,
+"b": 163.24
+},
+{
+"bloque": "N15",
+"texto": "No hay planeta B.",
+"a": 163.28,
+"b": 164.04
+},
+{
+"bloque": "N15",
+"texto": "Cuídalo.",
+"a": 164.24,
+"b": 164.54
+},
+{
+"bloque": "N15",
+"texto": "Si te ha gustado, suscríbete, y dime en comentarios: ¿tú a cuál te irías?",
+"a": 164.8,
+"b": 167.92
+},
+{
+"bloque": "N15",
+"texto": "Yo, con esas alas… a Titán.",
+"a": 168.02,
+"b": 169.46
+}
+]

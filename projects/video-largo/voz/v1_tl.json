@@ -1,0 +1,990 @@
+{
+"frases": [
+{
+"bloque": "BLOQUE 1",
+"texto": "Tienes un traje espacial, oxígeno para unas horas… y vas a caer en cada planeta del sistema solar.",
+"a": 6.5,
+"b": 11.945458333333333,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "Uno detrás de otro.",
+"a": 12.499549242424242,
+"b": 13.558645833333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "En uno de ellos no duras ni lo que tardas en parpadear.",
+"a": 15.112736742424243,
+"b": 17.6945625,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "En otro podrías aguantar horas.",
+"a": 18.24865340909091,
+"b": 19.785041666666665,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "Y hay uno… donde existe un sitio en el que casi podrías quitarte el casco.",
+"a": 20.339132575757578,
+"b": 24.375520833333333,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "No es Marte.",
+"a": 24.929611742424246,
+"b": 25.806916666666666,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "Quédate hasta el final, porque te va a sorprender cuál es.",
+"a": 26.96100757575758,
+"b": 29.70191666666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "Y vamos a llevar la cuenta: cuánto aguantarías en cada uno.",
+"a": 30.25600757575758,
+"b": 33.474187500000006,
+"ws": []
+},
+{
+"bloque": "BLOQUE 1",
+"texto": "Empezamos por el más cercano al Sol.",
+"a": 34.028278409090916,
+"b": 35.928312500000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Mercurio.",
+"a": 46.21240340909091,
+"b": 46.7033125,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Lo primero que notas es… nada.",
+"a": 47.25740340909092,
+"b": 49.498312500000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "No hay aire, así que no hay viento ni sonido.",
+"a": 50.05240340909092,
+"b": 52.475145833333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Solo tu respiración.",
+"a": 53.01787310606061,
+"b": 54.71333333333334,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Has caído en el lado de noche: menos ciento ochenta grados.",
+"a": 55.26742424242425,
+"b": 58.917416666666675,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Pero mira el horizonte.",
+"a": 59.47150757575759,
+"b": 60.826083333333344,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Ahí está amaneciendo… y del otro lado hace cuatrocientos treinta grados.",
+"a": 61.38017424242426,
+"b": 66.07562500000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Suficiente para derretir plomo.",
+"a": 66.62971590909092,
+"b": 68.30243750000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "En el mismo planeta, la diferencia entre congelarte y cocerte es caminar hacia el Sol.",
+"a": 68.85652840909091,
+"b": 73.21108333333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Y algo que casi nadie sabe: desde aquí, a veces el Sol sale… se para… da marcha atrás… y vuelve a salir.",
+"a": 73.76517424242425,
+"b": 80.73333333333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "De noche, aguantarías unas horas.",
+"a": 81.28742424242425,
+"b": 83.02833333333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Si te pilla el amanecer, minutos.",
+"a": 83.58242424242425,
+"b": 85.43697916666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 2",
+"texto": "Y si piensas que eso es lo peor que te puede pasar… espera a ver el siguiente.",
+"a": 85.99107007575759,
+"b": 89.98197916666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Venus.",
+"a": 100.7660700757576,
+"b": 101.21152083333337,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Desde lejos parece el planeta más bonito.",
+"a": 101.76561174242427,
+"b": 103.77925000000003,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Por eso lo llamaron como la diosa del amor.",
+"a": 104.33334090909094,
+"b": 106.43789583333337,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Mientras bajas, te llueve encima… ácido sulfúrico.",
+"a": 106.99198674242427,
+"b": 110.07381250000005,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Pero no llega a tocar el suelo, porque abajo hace tanto calor que se evapora antes.",
+"a": 110.62790340909095,
+"b": 114.77789583333337,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Una hora de caída.",
+"a": 115.33198674242428,
+"b": 116.45925000000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Y entonces lo ves: suelo naranja, cielo naranja… cuatrocientos sesenta y cinco grados.",
+"a": 117.01334090909094,
+"b": 123.2769791666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Y la presión es noventa y dos veces la de la Tierra.",
+"a": 123.83107007575761,
+"b": 126.6401666666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Es como estar a casi un kilómetro bajo el mar.",
+"a": 127.1942575757576,
+"b": 129.3442916666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Tu traje dura segundos.",
+"a": 129.8983825757576,
+"b": 131.0484166666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "La nave más dura que hemos mandado nunca, la soviética Venera trece, aguantó ciento veintisiete minutos antes de morir.",
+"a": 132.8025075757576,
+"b": 138.90706250000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Y nos mandó fotos.",
+"a": 139.46115340909094,
+"b": 140.31570833333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Aquí aguantarías segundos.",
+"a": 140.86979924242428,
+"b": 142.11070833333338,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "El peor puesto, de momento.",
+"a": 142.66479924242427,
+"b": 144.0193541666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 3",
+"texto": "Guárdate Venus en la cabeza… porque vamos a volver aquí al final.",
+"a": 144.5734450757576,
+"b": 147.65527083333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "La Tierra.",
+"a": 156.43936174242427,
+"b": 157.13481250000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "El único planeta donde el marcador… no se pone en marcha.",
+"a": 157.68890340909093,
+"b": 161.2025416666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "Aquí puedes quitarte el casco.",
+"a": 161.7566325757576,
+"b": 163.20208333333338,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "Fíjate en lo raro que es esto.",
+"a": 166.75617424242427,
+"b": 168.08800000000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "Hasta ahora, en dos planetas, nada te ha dejado respirar.",
+"a": 168.64209090909094,
+"b": 171.86027083333337,
+"ws": []
+},
+{
+"bloque": "BLOQUE 4",
+"texto": "Y te quedan seis.",
+"a": 172.41436174242426,
+"b": 173.35981250000003,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Marte.",
+"a": 178.84390340909093,
+"b": 179.33481250000003,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "El planeta al que todo el mundo quiere ir.",
+"a": 179.88890340909091,
+"b": 181.78889583333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "¿Será aquí donde te quitas el casco?",
+"a": 182.34298674242424,
+"b": 183.94754166666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "No.",
+"a": 184.50163257575758,
+"b": 184.83345833333334,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "El aire es tan fino, un cero coma seis por ciento del de la Tierra, que sin traje la saliva de tu boca empezaría a hervir.",
+"a": 185.38754924242426,
+"b": 191.74210416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Y no por calor: por falta de presión.",
+"a": 192.2961950757576,
+"b": 194.12802083333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Pero con el traje… aquí sí.",
+"a": 194.68211174242427,
+"b": 196.55937500000005,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Pesas un treinta y ocho por ciento de lo normal.",
+"a": 197.11346590909093,
+"b": 199.2407291666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Das saltos de casi tres metros.",
+"a": 199.7948200757576,
+"b": 201.42208333333338,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Y si esperas a que se ponga el Sol, pasa algo precioso: en Marte, los atardeceres son azules.",
+"a": 208.97617424242426,
+"b": 214.10343750000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Aquí aguantarías horas, lo que dure tu oxígeno.",
+"a": 214.65752840909093,
+"b": 217.1711666666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Primer puesto.",
+"a": 217.7252575757576,
+"b": 218.30708333333337,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Pero que no te engañe.",
+"a": 218.86117424242428,
+"b": 219.94300000000004,
+"ws": []
+},
+{
+"bloque": "BLOQUE 5",
+"texto": "Ahora viene un planeta donde caer es lo de menos… porque no hay dónde caer.",
+"a": 220.49709090909096,
+"b": 224.51072916666672,
+"ws": []
+},
+{
+"bloque": "BLOQUE 6",
+"texto": "Por cierto: si estás aprendiendo algo nuevo, suscríbete.",
+"a": 225.59482007575764,
+"b": 228.19937500000006,
+"ws": []
+},
+{
+"bloque": "BLOQUE 6",
+"texto": "Es gratis, y así me ayudas a hacer el siguiente viaje.",
+"a": 228.75346590909098,
+"b": 231.51710416666674,
+"ws": []
+},
+{
+"bloque": "BLOQUE 6",
+"texto": "Seguimos.",
+"a": 232.07119507575766,
+"b": 232.5621250000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Sí, Júpiter tiene anillos.",
+"a": 240.146215909091,
+"b": 242.2734791666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Casi invisibles… pero están llenos de piedras.",
+"a": 242.82757007575768,
+"b": 245.27302083333345,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Y una acaba de rajarte el casco.",
+"a": 245.82711174242434,
+"b": 247.5907500000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Debajo hay un planeta tan grande que cabrían mil trescientas Tierras dentro.",
+"a": 249.14484090909102,
+"b": 252.88575000000012,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Caes.",
+"a": 253.439840909091,
+"b": 253.97620833333343,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Nubes de amoniaco, vientos de seiscientos kilómetros por hora, y rayos más potentes que cualquiera de la Tierra.",
+"a": 254.53029924242435,
+"b": 260.6803333333334,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Y aquí viene lo que nadie te cuenta: en Júpiter no hay suelo.",
+"a": 261.2344242424244,
+"b": 265.0889791666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "El gas se va volviendo líquido… y más abajo, metal.",
+"a": 265.6430700757577,
+"b": 269.33854166666674,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Hidrógeno metálico.",
+"a": 269.8926325757577,
+"b": 270.9290000000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "La sonda Galileo se lanzó aquí en mil novecientos noventa y cinco.",
+"a": 271.48309090909106,
+"b": 275.1785416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Aguantó cincuenta y ocho minutos antes de que la presión la aplastara.",
+"a": 275.7212689393941,
+"b": 278.8485416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Aquí aguantarías menos de una hora.",
+"a": 279.40263257575776,
+"b": 280.8253541666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Igual que Galileo.",
+"a": 281.36808143939413,
+"b": 282.8135416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "¿Y si el siguiente es igual?",
+"a": 283.3562689393941,
+"b": 284.82445833333344,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Pues no.",
+"a": 285.3785492424244,
+"b": 286.0058125000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 7",
+"texto": "Tiene algo que ningún otro planeta tiene.",
+"a": 286.5599034090911,
+"b": 288.5280833333334,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Saturno.",
+"a": 294.0121742424244,
+"b": 294.5485416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Primero, un dato absurdo: si existiera una bañera lo bastante grande… Saturno flotaría.",
+"a": 295.10263257575775,
+"b": 300.29808333333347,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Pesa menos que el agua.",
+"a": 300.85217424242444,
+"b": 302.04762500000015,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Bajas hacia su polo norte y lo ves: una tormenta con forma de hexágono perfecto.",
+"a": 302.6017159090911,
+"b": 307.4335416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Cada lado es más ancho que la Tierra entera.",
+"a": 307.9876325757578,
+"b": 310.04672916666686,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Y nadie sabe del todo por qué tiene esa forma.",
+"a": 310.6008200757578,
+"b": 312.88718750000015,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Igual que Júpiter, no hay suelo.",
+"a": 319.9412784090911,
+"b": 321.5231041666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "La sonda Cassini se lanzó dentro en dos mil diecisiete, a propósito, y nos mandó datos hasta el último segundo.",
+"a": 322.0658314393942,
+"b": 328.10222916666686,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "Aquí, menos de una hora.",
+"a": 328.6563200757578,
+"b": 329.8745000000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 8",
+"texto": "El siguiente planeta es el más frío… y huele fatal.",
+"a": 330.4285909090911,
+"b": 333.46495833333347,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Urano.",
+"a": 338.9490492424244,
+"b": 339.3945000000001,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Es el planeta más frío que hemos medido: menos doscientos veinticuatro grados.",
+"a": 339.9485909090911,
+"b": 343.8940416666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Y está tumbado: gira de lado.",
+"a": 344.43676893939414,
+"b": 345.90495833333347,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Así que en sus polos hay cuarenta y dos años de día… y luego cuarenta y dos años de noche.",
+"a": 346.45904924242444,
+"b": 350.7454166666668,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Si nacieras allí de noche, serías un adulto antes de ver el Sol.",
+"a": 351.2995075757578,
+"b": 354.3131458333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "¿Y lo del olor?",
+"a": 354.86723674242444,
+"b": 355.6081458333335,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Sus nubes tienen sulfuro de hidrógeno.",
+"a": 356.16223674242445,
+"b": 358.31222916666684,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Si pudieras olerlo… olería a huevo podrido.",
+"a": 358.8663200757578,
+"b": 362.0163125000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Menos de una hora.",
+"a": 362.57040340909117,
+"b": 363.40222916666687,
+"ws": []
+},
+{
+"bloque": "BLOQUE 9",
+"texto": "Aquí tampoco hay suelo.",
+"a": 363.9449564393942,
+"b": 365.6858958333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Neptuno tiene los vientos más rápidos del sistema solar: más de dos mil kilómetros por hora.",
+"a": 373.1699867424245,
+"b": 377.6154375000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Y dentro, según los experimentos, la presión podría convertir el carbono en diamante.",
+"a": 378.1695284090912,
+"b": 382.0467916666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "En Neptuno podría llover diamantes.",
+"a": 382.60088257575785,
+"b": 384.43270833333355,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Un año aquí dura ciento sesenta y cinco años.",
+"a": 384.9867992424245,
+"b": 387.43225000000024,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Lo descubrimos en mil ochocientos cuarenta y seis… y hasta dos mil once no completó su primera vuelta desde entonces.",
+"a": 387.9863409090912,
+"b": 393.90906250000023,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Menos de una hora.",
+"a": 394.4631534090912,
+"b": 395.3631458333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Nos queda uno.",
+"a": 395.91723674242456,
+"b": 396.70360416666693,
+"ws": []
+},
+{
+"bloque": "BLOQUE 10",
+"texto": "Ya no es oficialmente un planeta… pero desde allí vas a ver algo que no se te va a olvidar.",
+"a": 397.2576950757579,
+"b": 402.49860416666695,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Plutón.",
+"a": 409.9826950757578,
+"b": 410.51906250000025,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Has caído en su corazón: un glaciar de hielo de nitrógeno a menos doscientos treinta grados.",
+"a": 411.0731534090912,
+"b": 416.1322708333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Aquí pesas cuatro kilos.",
+"a": 416.6863617424245,
+"b": 417.9045416666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Si saltas, subes cinco metros… y te quedas ocho segundos en el aire.",
+"a": 418.45863257575786,
+"b": 422.1540833333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Caminas al otro lado, y aparece Caronte, su luna: quieta en el cielo, siempre en el mismo sitio, y siete veces más grande que nuestra Luna.",
+"a": 429.7081742424245,
+"b": 437.15362500000026,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Y el Sol… ya es solo una estrella.",
+"a": 437.7077159090912,
+"b": 440.47133333333363,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Su luz tarda cinco horas y media en llegar hasta ti.",
+"a": 442.02542424242455,
+"b": 444.6527291666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 11",
+"texto": "Aquí aguantarías unas horas, si tu traje aguanta el frío.",
+"a": 445.20682007575783,
+"b": 448.0840833333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Entonces… ¿dónde estaba ese sitio en el que casi podías quitarte el casco?",
+"a": 450.3681742424246,
+"b": 454.29091666666693,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Vuelve a Venus.",
+"a": 454.8450075757579,
+"b": 455.6086666666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "El infierno.",
+"a": 456.1627575757579,
+"b": 456.74460416666693,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Ácido, cuatrocientos sesenta y cinco grados, presión aplastante…",
+"a": 457.2873314393942,
+"b": 461.2100625000003,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Pero sube cincuenta kilómetros por encima del suelo.",
+"a": 461.76415340909125,
+"b": 464.277791666667,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Ahí, entre las nubes, la presión es como la de la Tierra, y la temperatura, parecida a la de un día normal.",
+"a": 464.83188257575785,
+"b": 470.09552083333364,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Te bastaría una mascarilla de oxígeno y ropa contra el ácido.",
+"a": 470.6496117424245,
+"b": 473.77687500000025,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "El planeta más mortal esconde el lugar más parecido a casa de todo el sistema solar.",
+"a": 474.3309659090912,
+"b": 478.68554166666695,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "La NASA ha estudiado mandar allí naves que floten.",
+"a": 479.23963257575787,
+"b": 481.6623750000002,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Nueve mundos.",
+"a": 483.81646590909116,
+"b": 484.5573541666669,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Y solo en uno puedes quitarte el casco sin más.",
+"a": 485.1114450757579,
+"b": 487.46602083333363,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Este.",
+"a": 488.00874810606086,
+"b": 488.47693750000025,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Eres afortunado de estar vivo.",
+"a": 490.2310284090912,
+"b": 491.58560416666694,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "Si te ha gustado, suscríbete, y dime en comentarios: ¿en cuál aguantarías tú más?",
+"a": 493.93969507575787,
+"b": 497.9760833333336,
+"ws": []
+},
+{
+"bloque": "BLOQUE 12",
+"texto": "¿Y a qué planeta te lanzo en el próximo vídeo?",
+"a": 498.51881060606087,
+"b": 501.00972916666694,
+"ws": []
+}
+],
+"aria": [],
+"marcas": {
+"mercurio": 38.178312500000004,
+"venus": 91.73197916666669,
+"tierra": 149.40527083333336,
+"marte": 174.80981250000002,
+"cta": 225.56072916666673,
+"jupiter": 233.6121250000001,
+"saturno": 289.9780833333335,
+"urano": 334.91495833333346,
+"neptuno": 367.13589583333356,
+"pluton": 403.94860416666694,
+"final": 450.33408333333364
+},
+"sv": [
+{
+"id": "intro",
+"a": 0.0,
+"b": 6.5
+},
+{
+"id": "flashes",
+"a": 13.658645833333335,
+"b": 14.658645833333335
+},
+{
+"id": "cae_mercurio",
+"a": 38.178312500000004,
+"b": 46.178312500000004
+},
+{
+"id": "cae_venus",
+"a": 91.73197916666669,
+"b": 100.73197916666669
+},
+{
+"id": "cae_tierra",
+"a": 149.40527083333336,
+"b": 156.40527083333336
+},
+{
+"id": "visor_tierra",
+"a": 163.30208333333337,
+"b": 166.30208333333337
+},
+{
+"id": "cae_marte",
+"a": 174.80981250000002,
+"b": 178.80981250000002
+},
+{
+"id": "salto_marte",
+"a": 201.52208333333337,
+"b": 208.52208333333337
+},
+{
+"id": "golpe_jupiter",
+"a": 233.6121250000001,
+"b": 240.1121250000001
+},
+{
+"id": "cae_saturno",
+"a": 289.9780833333335,
+"b": 293.9780833333335
+},
+{
+"id": "anillos_saturno",
+"a": 312.9871875000002,
+"b": 319.4871875000002
+},
+{
+"id": "cae_urano",
+"a": 334.91495833333346,
+"b": 338.91495833333346
+},
+{
+"id": "viento_neptuno",
+"a": 367.13589583333356,
+"b": 373.13589583333356
+},
+{
+"id": "cae_pluton",
+"a": 403.94860416666694,
+"b": 409.94860416666694
+},
+{
+"id": "salto_pluton",
+"a": 422.2540833333336,
+"b": 429.2540833333336
+},
+{
+"id": "pantalla_final",
+"a": 501.25972916666694,
+"b": 515.259729166667
+}
+],
+"dur": 515.259729166667
+}

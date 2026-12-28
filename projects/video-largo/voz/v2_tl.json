@@ -1,0 +1,590 @@
+{
+"frases": [
+{
+"bloque": "N1",
+"texto": "Imagina que tenemos que irnos de la Tierra.",
+"a": 9.296258503401361,
+"b": 11.446258503401362,
+"ws": []
+},
+{
+"bloque": "N1",
+"texto": "No importa por qué.",
+"a": 12.000349412492271,
+"b": 12.945821003401361,
+"ws": []
+},
+{
+"bloque": "N1",
+"texto": "Hay que elegir un sitio nuevo… y llevar todo lo necesario para vivir allí.",
+"a": 13.899911912492271,
+"b": 17.64082100340136,
+"ws": []
+},
+{
+"bloque": "N1",
+"texto": "Vamos a ir mundo por mundo, viendo qué meteríamos en la mochila, y qué nota le damos.",
+"a": 18.19491191249227,
+"b": 22.57215433673469,
+"ws": []
+},
+{
+"bloque": "N1",
+"texto": "Y te adelanto algo: el mejor sitio para vivir fuera de la Tierra no es Marte.",
+"a": 23.126245245825604,
+"b": 26.776237670068028,
+"ws": []
+},
+{
+"bloque": "N1",
+"texto": "Ni siquiera es un planeta.",
+"a": 27.330328579158937,
+"b": 28.503050170068025,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Empezamos por el favorito de todos.",
+"a": 37.287141079158935,
+"b": 38.95986267006803,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Marte tiene algo increíble: su día dura casi lo mismo que el nuestro.",
+"a": 39.51395357915894,
+"b": 43.232133503401364,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Veinticuatro horas y cuarenta minutos.",
+"a": 43.77486077612864,
+"b": 45.902133503401366,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Y tiene agua, congelada en los polos y bajo el suelo.",
+"a": 46.45622441249228,
+"b": 49.44713350340137,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Pero el aire es tan fino que sin traje no duras ni un minuto.",
+"a": 50.00122441249228,
+"b": 53.037591836734705,
+"ws": []
+},
+{
+"bloque": "N2",
+"texto": "Y no tiene escudo magnético, así que recibe muchísima más radiación que aquí.",
+"a": 53.580319109461975,
+"b": 57.730300170068034,
+"ws": []
+},
+{
+"bloque": "N3",
+"texto": "Así que viviríamos bajo tierra, en túneles de lava antiguos.",
+"a": 61.970422825190695,
+"b": 65.21131108276646,
+"ws": []
+},
+{
+"bloque": "N3",
+"texto": "Y para cultivar, hay que lavar el suelo, porque tiene sales tóxicas.",
+"a": 65.76540199185736,
+"b": 69.43812358276647,
+"ws": []
+},
+{
+"bloque": "N3",
+"texto": "Nota: seis sobre diez.",
+"a": 69.99221449185735,
+"b": 72.21039441609979,
+"ws": []
+},
+{
+"bloque": "N3",
+"texto": "Bien… pero no es el mejor.",
+"a": 72.75312168882706,
+"b": 74.60766524943313,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "La Luna está a solo tres días de viaje.",
+"a": 81.09175615852402,
+"b": 82.92360274943312,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Si algo sale mal, puedes volver.",
+"a": 83.47769365852402,
+"b": 85.10495691609978,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "El problema: su noche dura dos semanas.",
+"a": 85.65904782519068,
+"b": 88.17268608276645,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Dos semanas a oscuras, a menos ciento setenta grados.",
+"a": 88.72677699185735,
+"b": 91.85404024943311,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Eso sí, en los cráteres de sus polos hay hielo.",
+"a": 92.40813115852401,
+"b": 95.19449858276644,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Agua para beber… y para fabricar oxígeno.",
+"a": 95.74858949185735,
+"b": 98.48949858276644,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Nota: cuatro.",
+"a": 99.04358949185735,
+"b": 100.07995691609977,
+"ws": []
+},
+{
+"bloque": "N4",
+"texto": "Buena para empezar, mala para quedarse.",
+"a": 100.62268418882705,
+"b": 102.77268608276644,
+"ws": []
+},
+{
+"bloque": "N5",
+"texto": "Si viste nuestro vídeo de caer en cada planeta, ya sabes que el suelo de Venus te mata en segundos.",
+"a": 109.25677699185735,
+"b": 113.86133191609979,
+"ws": []
+},
+{
+"bloque": "N5",
+"texto": "Pero a cincuenta kilómetros de altura, la presión es como la de la Tierra, y la temperatura, la de un día normal.",
+"a": 114.41542282519069,
+"b": 120.11087358276646,
+"ws": []
+},
+{
+"bloque": "N5",
+"texto": "Y aquí viene lo bonito: el aire que respiramos flota en la atmósfera de Venus.",
+"a": 120.66496449185736,
+"b": 124.31495691609979,
+"ws": []
+},
+{
+"bloque": "N5",
+"texto": "Un globo lleno de aire normal… se queda flotando.",
+"a": 124.86904782519069,
+"b": 127.47360274943313,
+"ws": []
+},
+{
+"bloque": "N5",
+"texto": "O sea, nuestra propia ciudad sería el globo.",
+"a": 128.02769365852404,
+"b": 130.33679024943314,
+"ws": []
+},
+{
+"bloque": "N6",
+"texto": "Nota: cinco.",
+"a": 144.0840330859617,
+"b": 145.3249421768708,
+"ws": []
+},
+{
+"bloque": "N6",
+"texto": "Precioso… pero si algo falla, caes.",
+"a": 145.86766944959805,
+"b": 147.97221301020411,
+"ws": []
+},
+{
+"bloque": "N7",
+"texto": "Si te está gustando el viaje, suscríbete.",
+"a": 149.05630391929503,
+"b": 151.20629634353747,
+"ws": []
+},
+{
+"bloque": "N7",
+"texto": "Es gratis, y me ayuda muchísimo a seguir haciendo estos vídeos.",
+"a": 151.76038725262836,
+"b": 155.31948384353745,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "Europa, una luna de Júpiter.",
+"a": 162.40357475262837,
+"b": 164.46267134353747,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "Bajo su hielo hay un océano con más agua que todos los océanos de la Tierra juntos.",
+"a": 165.01676225262838,
+"b": 168.9394838435375,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "Agua de sobra.",
+"a": 169.49357475262838,
+"b": 170.32540051020413,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "Y quizá… vida.",
+"a": 170.87949141929505,
+"b": 172.2113171768708,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "Pero Júpiter la baña en radiación.",
+"a": 173.5654080859617,
+"b": 175.3063171768708,
+"ws": []
+},
+{
+"bloque": "N8",
+"texto": "En la superficie, recibirías una dosis mortal en un solo día.",
+"a": 175.8604080859617,
+"b": 178.7831296768708,
+"ws": []
+},
+{
+"bloque": "N9",
+"texto": "Así que tendríamos que vivir dentro del hielo… o en el propio océano.",
+"a": 189.0534564136261,
+"b": 192.83982383786852,
+"ws": []
+},
+{
+"bloque": "N9",
+"texto": "Nota: tres.",
+"a": 193.39391474695944,
+"b": 194.74846967120186,
+"ws": []
+},
+{
+"bloque": "N10",
+"texto": "¿Mercurio?",
+"a": 200.22119694392913,
+"b": 200.7575530045352,
+"ws": []
+},
+{
+"bloque": "N10",
+"texto": "¿El planeta más cercano al Sol?",
+"a": 201.31164391362609,
+"b": 202.7343655045352,
+"ws": []
+},
+{
+"bloque": "N10",
+"texto": "Pues guarda una sorpresa: en sus polos hay cráteres donde el Sol nunca entra… y dentro hay hielo.",
+"a": 203.28845641362608,
+"b": 209.68844883786852,
+"ws": []
+},
+{
+"bloque": "N10",
+"texto": "Pero salir de ahí es asarte a cuatrocientos treinta grados.",
+"a": 210.23117611059578,
+"b": 213.76753217120185,
+"ws": []
+},
+{
+"bloque": "N10",
+"texto": "Nota: dos.",
+"a": 214.32162308029274,
+"b": 215.38071967120183,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "Titán, la luna más grande de Saturno.",
+"a": 227.1534469439291,
+"b": 229.18980300453518,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "Y aquí todo cambia.",
+"a": 229.74389391362607,
+"b": 230.87115717120184,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "Su aire es más denso que el nuestro.",
+"a": 232.22524808029274,
+"b": 233.85251133786852,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "La presión, casi igual que en la Tierra.",
+"a": 234.4066022469594,
+"b": 236.53386550453519,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "Eso significa que no necesitas traje presurizado.",
+"a": 237.08795641362607,
+"b": 239.4425113378685,
+"ws": []
+},
+{
+"bloque": "N11",
+"texto": "Solo ropa muy abrigada, y una mascarilla de oxígeno.",
+"a": 239.9966022469594,
+"b": 243.2602613378685,
+"ws": []
+},
+{
+"bloque": "N12",
+"texto": "Hay ríos, lagos y lluvia.",
+"a": 249.802243403422,
+"b": 251.88406916099777,
+"ws": []
+},
+{
+"bloque": "N12",
+"texto": "Pero no de agua: de metano.",
+"a": 252.43816007008868,
+"b": 254.06542332766446,
+"ws": []
+},
+{
+"bloque": "N12",
+"texto": "Y ahora lo mejor.",
+"a": 254.61951423675535,
+"b": 255.58769416099778,
+"ws": []
+},
+{
+"bloque": "N12",
+"texto": "Con tan poca gravedad y un aire tan espeso… si te atas unas alas a los brazos, podrías volar.",
+"a": 256.1417850700887,
+"b": 261.5872149943311,
+"ws": []
+},
+{
+"bloque": "N13",
+"texto": "La NASA ya tiene preparada una misión para mandar un dron volador aquí: Dragonfly.",
+"a": 275.8599422670584,
+"b": 280.91904832766437,
+"ws": []
+},
+{
+"bloque": "N13",
+"texto": "Por eso hay científicos que dicen que, si algún día vivimos lejos de casa… podría ser aquí.",
+"a": 281.47313923675534,
+"b": 286.2367774943311,
+"ws": []
+},
+{
+"bloque": "N13",
+"texto": "Nota: siete.",
+"a": 286.790868403422,
+"b": 287.713589994331,
+"ws": []
+},
+{
+"bloque": "N13",
+"texto": "El primer puesto.",
+"a": 288.25631726705836,
+"b": 289.0426733276644,
+"ws": []
+},
+{
+"bloque": "N14",
+"texto": "Y ahora mira la mochila.",
+"a": 290.8267642367553,
+"b": 291.93133999433104,
+"ws": []
+},
+{
+"bloque": "N14",
+"texto": "Traje, oxígeno, refugio, escudo contra la radiación, calefacción, granjas, agua…",
+"a": 292.48543090342196,
+"b": 297.7717983276643,
+"ws": []
+},
+{
+"bloque": "N14",
+"texto": "Todo eso para sobrevivir en el mejor sitio que conocemos fuera de casa.",
+"a": 298.3258892367553,
+"b": 301.4758816609977,
+"ws": []
+},
+{
+"bloque": "N14",
+"texto": "Y aquí… lo tenemos gratis.",
+"a": 302.02997257008866,
+"b": 303.56633999433103,
+"ws": []
+},
+{
+"bloque": "N15",
+"texto": "No hay planeta B.",
+"a": 310.32607406977945,
+"b": 311.2260759637188,
+"ws": []
+},
+{
+"bloque": "N15",
+"texto": "Cuídalo.",
+"a": 312.38016687280975,
+"b": 312.75743013038544,
+"ws": []
+},
+{
+"bloque": "N15",
+"texto": "Si te ha gustado, suscríbete, y dime en comentarios: ¿tú a cuál te irías?",
+"a": 313.3115210394764,
+"b": 316.8706176303855,
+"ws": []
+},
+{
+"bloque": "N15",
+"texto": "Yo, con esas alas… a Titán.",
+"a": 317.4247085394764,
+"b": 319.0974301303854,
+"ws": []
+}
+],
+"aria": [
+{
+"n": 1,
+"a": 4.35,
+"b": 7.996258503401361
+},
+{
+"n": 2,
+"a": 58.330300170068035,
+"b": 61.43633191609978
+},
+{
+"n": 3,
+"a": 140.53679024943312,
+"b": 143.54994217687076
+},
+{
+"n": 4,
+"a": 179.3831296768708,
+"b": 181.5193655045352
+},
+{
+"n": 5,
+"a": 243.8602613378685,
+"b": 247.2681524943311
+},
+{
+"n": 6,
+"a": 307.16633999433105,
+"b": 308.80334679705214
+}
+],
+"marcas": {
+"marte": 30.25305017006803,
+"luna": 76.05766524943311,
+"venus": 104.22268608276644,
+"cta": 149.02221301020413,
+"europa": 156.36948384353747,
+"mercurio": 196.19846967120185,
+"titan": 217.13071967120183,
+"final": 290.7926733276644
+},
+"sv": [
+{
+"id": "alarma",
+"a": 0.0,
+"b": 4.0
+},
+{
+"id": "cae_marte",
+"a": 30.25305017006803,
+"b": 37.25305017006803
+},
+{
+"id": "cae_luna",
+"a": 76.05766524943311,
+"b": 81.05766524943311
+},
+{
+"id": "cae_venus",
+"a": 104.22268608276644,
+"b": 109.22268608276644
+},
+{
+"id": "ciudad_venus",
+"a": 131.18679024943313,
+"b": 140.18679024943313
+},
+{
+"id": "cae_europa",
+"a": 156.36948384353747,
+"b": 162.36948384353747
+},
+{
+"id": "tunel_europa",
+"a": 182.0193655045352,
+"b": 189.0193655045352
+},
+{
+"id": "cae_mercurio",
+"a": 196.19846967120185,
+"b": 200.19846967120185
+},
+{
+"id": "cae_titan",
+"a": 217.13071967120183,
+"b": 227.13071967120183
+},
+{
+"id": "valvula",
+"a": 247.7681524943311,
+"b": 249.7681524943311
+},
+{
+"id": "vuelo_titan",
+"a": 261.8372149943311,
+"b": 275.8372149943311
+},
+{
+"id": "tierra_vuelve",
+"a": 304.81633999433103,
+"b": 306.81633999433103
+},
+{
+"id": "pantalla_final",
+"a": 319.3474301303855,
+"b": 333.3474301303855
+}
+],
+"dur": 333.3474301303855
+}
