@@ -43,3 +43,9 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 ## Entrega (regla nueva)
 - NO subir a Home hasta que el usuario vea los vídeos y dé el visto bueno: primero le envío los MP4 para revisar.
 - Tras las correcciones: borrar lo que sobre (frames, pruebas, builds) para no cargar el disco.
+
+## Peso de los archivos (regla)
+- Calidad visual máxima, pero archivos ligeros para descargar en el móvil.
+- Final: H.264 High, preset slow, CRF ~19-20 con tope (maxrate 8M largos 1080p / 6M Shorts), AAC 192k, +faststart.
+- Comprobar con capturas que no hay bloques/banding en cielos, nubes y estrellas antes de entregar; si los hay, subir calidad solo en ese caso.
+- Siempre decir el peso de cada archivo al entregar.
