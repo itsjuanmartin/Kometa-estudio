@@ -405,10 +405,10 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const U = new Proxy({}, { get: (o, k) => o[k] ??= gl.getUniformLocation(pr, k) }), an = gl.getExtension('EXT_texture_filter_anisotropic');
     const tex = (src, ok) => { const im = new Image(), t = gl.createTexture(); im.src = src; im.decode().then(() => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); ok(im.width); }, () => {}); return t; };
-    let anillo = null;
+    let anillo = null, nivel = 0;
     const L = $$('.pl').map(e => ({ e, c: e.firstChild, x: e.firstChild.getContext('2d'), k: e.dataset.p, d: P[e.dataset.p], ve: 0, w: 0, t: null }));
     const pinta = (o, t) => {
-      const d = o.d, D = o.e.clientWidth, dp = Math.min(devicePixelRatio || 1, 2), R = Math.min(D * dp / 2, 1000), E = d.ani ? 2.4 : 1.32, X = d.ani ? 2.6 : 1.5, tam = Math.round(R * 2 * X), g = Math.round(R * 2 * E);
+      const d = o.d, D = o.e.clientWidth, dp = Math.min(devicePixelRatio || 1, 2) * (nivel ? .6 : 1), R = Math.min(D * dp / 2, 1000), E = d.ani ? 2.4 : 1.32, X = d.ani ? 2.6 : 1.5, tam = Math.round(R * 2 * X), g = Math.round(R * 2 * E);
       if (o.c.width !== tam) { o.c.width = o.c.height = tam; o.c.style.cssText = `width:${X * 100}%;height:${X * 100}%;left:${(1 - X) * 50}%;top:${(1 - X) * 50}%`; }
       if (cg.width !== g) cg.width = cg.height = g;
       gl.viewport(0, 0, g, g); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -421,9 +421,9 @@ void main(){
         const c = at(th); if ((c[2] > 0) === del) { const r = R * .1, g = x.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); g.addColorStop(0, '#fff'); g.addColorStop(.16, `rgba(${col},1)`); g.addColorStop(.3, `rgba(${col},.28)`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(c[0] - r, c[1] - r, 2 * r, 2 * r); } x.globalCompositeOperation = 'source-over'; };
       estela(false); x.drawImage(cg, m - g / 2, m - g / 2); estela(true);
     };
-    let ant = 0; const T0 = performance.now();
-    const bucle = n => { if (L.some(o => o.ve)) { if (n - ant > 30) { ant = n; for (const o of L) if (o.ve && o.w && (!calmo || !o.ya)) { pinta(o, (n - T0) / 1000 + 6); if (!o.ya) { o.ya = 1; o.e.classList.add('ya'); } } } } requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
-    const carga = new IntersectionObserver(l => l.forEach(e => { const o = L.find(o => o.e === e.target); if (e.isIntersecting && !o.t) { if (o.d.ani && !anillo) anillo = tex('m/p/anillo.png', () => {}); o.t = tex(`m/p/${o.k}.webp`, w => { o.w = w; }); } else if (!e.isIntersecting && o.w) { gl.deleteTexture(o.t); o.t = null; o.w = 0; } }), { rootMargin: '1500px 0px' });
+    let ant = 0, antes = 0, suma = 0, cuenta = 0; const T0 = performance.now(); // si el aparato va justo: primero menos resolución y después planeta quieto
+    const bucle = n => { if (L.some(o => o.ve && o.w)) { const dt = n - antes; if (dt < 1000 && nivel < 2 && ++cuenta > 6) { suma += dt; if (cuenta === 30) { if (suma / 24 > 38) { nivel++; L.forEach(o => { o.ya = 0; }); } cuenta = suma = 0; } } if (n - ant > 30) { ant = n; for (const o of L) if (o.ve && o.w && (!(calmo || nivel > 1) || !o.ya)) { pinta(o, (n - T0) / 1000 + 6); if (!o.ya) { o.ya = 1; o.e.classList.add('ya'); } } } } antes = n; requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
+    const carga = new IntersectionObserver(l => l.forEach(e => { const o = L.find(o => o.e === e.target); if (e.isIntersecting && !o.t) { if (o.d.ani && !anillo) anillo = tex('m/p/anillo.png', () => {}); o.t = tex(`m/p/${o.k}.webp`, w => { o.w = w; o.ya = 0; }); } else if (!e.isIntersecting && o.w) { gl.deleteTexture(o.t); o.t = null; o.w = 0; } }), { rootMargin: '1500px 0px' });
     const mira = new IntersectionObserver(l => l.forEach(e => { L.find(o => o.e === e.target).ve = e.isIntersecting; })); L.forEach(o => { carga.observe(o.e); mira.observe(o.e); });
   }
 }
