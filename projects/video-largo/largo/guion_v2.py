@@ -36,7 +36,7 @@ CARDS = [('Marte tiene algo increíble', 'DATO MEDIDO', '24 h 40 min', 'dura un 
          ('Hay ríos, lagos y lluvia', 'DATO MEDIDO', 'METANO', 'mares de metano líquido (Cassini)'),
          ('Con tan poca gravedad', 'MODELO', '14 %', 'de tu peso en la Tierra'),
          ('La NASA ya tiene preparada', 'DATO MEDIDO', 'DRAGONFLY', 'dron de la NASA · lanzamiento 2028')]
-RESALTES = [(124.9, 128.0, [(124.9, .40, .44, .17), (128.0, .40, .44, .19)], 'NUESTRA CIUDAD-GLOBO'),
+RESALTES = [(131.6, 136.0, [(131.6, .40, .43, .29), (136.0, .40, .43, .30)], 'NUESTRA CIUDAD-GLOBO'),
             (165.0, 169.5, [(165.0, .48, .50, .14), (169.5, .50, .50, .20)], 'OCÉANO BAJO EL HIELO'),
             (92.4, 95.7, [(92.4, .58, .56, .12), (95.7, .58, .56, .14)], 'HIELO EN LA SOMBRA'),
             (256.1, 261.5, [(256.1, .50, .82, .30), (261.5, .50, .80, .32)], 'ALAS')]
