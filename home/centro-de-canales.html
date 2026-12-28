@@ -1084,7 +1084,7 @@ function calKey(){
 /* vista previa de un día de la grilla (aunque el vídeo no esté creado) */
 function dayPreview(d,sel){
   const PIL={aterrizaje:['🛬','Caída','💬 Interacción'],dentro:['🕳️','Viaje al interior','➕ Seguidores'],loop:['🔁','Loop','📤 Compartir'],especial:['📤','Especial','📤 Compartir'],largo:['🎬','Vídeo largo','➕ Seguidores']};
-  const gs=grouped(events().filter(e=>e.d===d)).sort((a,b)=>a.t.localeCompare(b.t));
+  const gs=grouped(events().filter(e=>e.d===d&&!e.p.archived&&(FOCUS==='all'||e.p.ch===FOCUS))).sort((a,b)=>a.t.localeCompare(b.t));
   const card=g=>{const p=g.p,k=p.kind==='largo'?'largo':(p.pillar||(/loop/i.test(p.name||'')?'loop':'aterrizaje')),[ic,lab,goal]=PIL[k]||PIL.aterrizaje,done=g.pls.every(e=>e.st==='subido'),ready=done||!!p.dl,c=p.copy||{};
     return `<article class="dpc ${ready?'ok':'no'} ${p.id===sel?'sel':''}">
       <div class="dph"><b class="dpt">${esc(g.t)}</b><span class="dps">${done?'✓ Subido':ready?'🟢 Listo para subir':'🔴 Falta crear'}</span></div>
