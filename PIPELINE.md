@@ -126,7 +126,15 @@ Cada copy que se escriba para el Home (título de YouTube, descripción, texto d
 - YouTube Shorts: título de 40–60 caracteres, la promesa al principio, palabra clave buscable, máximo 1 emoji.
 - TikTok: primera línea = gancho; corto y conversacional; invita a comentar; «la parte siguiente está en mi perfil».
 - Instagram: la primera frase (~125 caracteres, antes de «más») funciona sola; luego 1–2 frases de contexto; hashtags según las reglas de la casa.
-- Comentario fijado: pregunta directa y natural a la gente («¿Tú lo sabías? Te leo 👇»).
+- Comentario fijado: ver «Comentario fijado: interacción real» abajo.
+
+## Comentario fijado: interacción real (regla fija desde 28 dic 2026, petición del creador)
+Todos los comentarios fijados tienen que hacer que la gente responda de verdad y estar atados a ESE vídeo:
+- Nombrar un momento, dato o decisión concreta que sale en el vídeo y preguntar algo personal sobre eso: ¿en cuál te rindes tú?, ¿qué habrías hecho en su lugar?, ¿a quién crees tú?, ¿qué le dirías?
+- Que se conteste en una línea pero deje opinar o elegir. Nada de preguntas de sí/no.
+- El creador da su propia respuesta corta al final para romper el hielo.
+- Prohibido lo genérico que valdría para cualquier vídeo: «¿te gustó?», «¿qué opinas?», «suscríbete».
+- Ejemplo (Júpiter): «Las nubes que huelen a huevo podrido, los rayos o la presión que te aplasta… ¿en cuál te rindes tú? Yo no paso de los rayos ⚡😅»
 
 ## Tono de los copys: contárselo a un amigo (regla fija desde 28 dic 2026, petición del creador)
 El creador dijo que los copys «hablan muy bot». Todos los textos se escriben como alguien que sabe mucho del tema y se lo cuenta a un amigo:
