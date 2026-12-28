@@ -120,3 +120,18 @@ Home: https://claude.ai/artifact/GGoMm6EWXYMFBZvhTfRnWx (colecciones: channels, 
 - **Horario de subida fijo: 13:00 y 20:00 (hora de España)**, 2 piezas al día por canal y red; el vídeo largo a las 20:00. El Home (UPLOAD_H) ya planifica así los proyectos nuevos. Recordatorio automático a las 12:55 y 19:55 (tarea programada con aviso al móvil).
 - **Logos y banners de canales nuevos:** alternar entre el motor propio (gratis) e Higgsfield. A los clientes del kit se les pide instalar Higgsfield. El asistente «Añadir canal» del Home guarda la preferencia en channels/<id>.brief.art.
 - **Montaje:** el creador quiere trabajar solo desde el Home. Cuando un proyecto tenga montaje == "pedido", producirlo siguiendo la sección «Home — producción en directo».
+
+## Copys: la mejor versión, lista para pegar (regla fija desde 28 dic 2026)
+Cada copy que se escriba para el Home (título de YouTube, descripción, texto de TikTok, texto de Instagram, comentario fijado), lo escriba Claude en una sesión o el botón del Home: escribir 5 versiones, puntuarlas (gancho en las primeras palabras, curiosidad, claridad, encaje con la red, reglas de la casa) y guardar solo la mejor, pulida, para que el creador la suba tal cual sin revisarla.
+- YouTube Shorts: título de 40–60 caracteres, la promesa al principio, palabra clave buscable, máximo 1 emoji.
+- TikTok: primera línea = gancho; corto y conversacional; invita a comentar; «la parte siguiente está en mi perfil».
+- Instagram: la primera frase (~125 caracteres, antes de «más») funciona sola; luego 1–2 frases de contexto; hashtags según las reglas de la casa.
+- Comentario fijado: pregunta directa y natural a la gente («¿Tú lo sabías? Te leo 👇»).
+
+## Tono de los copys: contárselo a un amigo (regla fija desde 28 dic 2026, petición del creador)
+El creador dijo que los copys «hablan muy bot». Todos los textos se escriben como alguien que sabe mucho del tema y se lo cuenta a un amigo:
+- Tutear, frases naturales: «Oye, ¿sabías que…?», «Lo que más me vuela la cabeza es…», «Y no es teoría:…».
+- 1 dato concreto y real que demuestre que sabes (fecha, cifra, nombre). Nada inventado.
+- Prohibidas las frases de anuncio o robot: «Descubre», «Te contamos», «Increíble historia», «No te lo pierdas», «Sumérgete».
+- Terminar preguntando a los comentarios si lo sabían o qué habrían hecho: «¿Tú lo sabías? Te leo 👇».
+- Ejemplo (Júpiter, IG): «Oye, ¿sabías que en Júpiter no hay suelo? 🪐 Si cayeras, no te estrellas contra nada… Y no es teoría: en 1995 la NASA mandó la sonda Galileo para allá. Aguantó menos de una hora. ¿Tú lo sabías o te acabo de volar la cabeza? Te leo 👇»
