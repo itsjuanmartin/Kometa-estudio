@@ -39,3 +39,7 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
   (Descartada: «brindas viajando a 107.000 km/h».)
 - Vie 1 ene: Saturno, el favorito de la audiencia: retocarlo a fondo, máxima calidad (lo guardamos para cuando haya más audiencia).
 - Regla: si un vídeo muestra comentarios, nombre y foto de perfil SIEMPRE borrosos.
+
+## Entrega (regla nueva)
+- NO subir a Home hasta que el usuario vea los vídeos y dé el visto bueno: primero le envío los MP4 para revisar.
+- Tras las correcciones: borrar lo que sobre (frames, pruebas, builds) para no cargar el disco.
