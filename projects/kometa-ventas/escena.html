@@ -15,13 +15,14 @@
 #reel{position:absolute;overflow:hidden;background:#000}#reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:.96;text-shadow:0 4px 26px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.7);white-space:nowrap}.t em{font-style:normal;color:#ffc85a}.t s{text-decoration:none;color:#7fe6f2}
 .t small{display:block;font:600 34px/1.25 C;margin-top:22px;color:#f1f0ee}
+.sub{-webkit-text-stroke:12px #0b1016;paint-order:stroke fill}
 .izq{left:72px;right:auto;text-align:left}
 .hud{position:absolute;left:72px;top:226px;font:600 27px C;letter-spacing:2px;text-shadow:0 2px 14px #000c,0 0 4px #0009;border-left:5px solid #7fe6f2;padding-left:20px}.hud b{display:block;font:700 84px/1 C;letter-spacing:0}.hud p{height:9px;width:330px;margin-top:14px;background:#ffffff40;border-radius:5px;overflow:hidden}.hud p i{display:block;height:100%;background:linear-gradient(90deg,#7fe6f2,#fff)}
-</style><img id="bg"><canvas id="fx" width="1080" height="1920"></canvas><div id="vel"></div><div id="esc"></div><div id="cap"></div>
+</style><script src="build/torpedo.js"></script><script src="build/veinte.js"></script><img id="bg"><canvas id="fx" width="1080" height="1920"></canvas><div id="vel"></div><div id="esc"></div><div id="cap"></div>
 <script>
 const $=q=>document.querySelector(q),L=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),S=(a,b,x)=>{x=L((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
 const out=(a,b,x)=>1-Math.pow(1-L((x-a)/(b-a)),3), n4=n=>String(n).padStart(4,'0'), x=$('#fx').getContext('2d');
-const PET='Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?',PAS=['Guion con gancho','Agujero negro animado','Subtítulos y música','Portada y texto'];
+let PET='Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?',DIR='ag',PAS=['Guion con gancho','Agujero negro animado','Subtítulos y música','Portada y texto'];
 const TIC='<svg width="28" viewBox="0 0 24 24" fill="none" stroke="#1b1204" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 async function pon(im,src){if(im.dataset.s===src)return;im.dataset.s=src;im.src=src;await im.decode()}
 /* teléfono: k = letras escritas, p = pasos (0-4 con fracción), ok = 0-1 aviso, ab = 0-1 reel abierto en la pantalla */
@@ -32,7 +33,7 @@ async function tel({k,p,ok,ab,cuadro,cursor}){
  q('.pas').innerHTML=PAS.map((s,i)=>{const a=out(0,1,(p-i)*1.6),z=.4+.6*a+.25*Math.sin(Math.PI*L((p-i)*1.6));return `<div style="opacity:${a};transform:translateX(${(1-a)*-30}px)"><u style="transform:scale(${z})">${TIC}</u>${s}</div>`}).join('');
  const o=q('.ok');o.style.opacity=ok;o.style.transform=`translateY(${(1-ok)*60}px) scale(${1+.03*Math.sin(Math.PI*ok)})`;
  const r=q('#reel');r.style.display=ab>0?'block':'none';const y0=1102-40-206+20;r.style.left=mix(48,0,ab)+'px';r.style.top=mix(y0,0,ab)+'px';r.style.width=mix(94,620,ab)+'px';r.style.height=mix(166,1102,ab)+'px';r.style.borderRadius=mix(16,0,ab)+'px';
- if(ab>0)await pon(q('#reel img'),`build/ag/${n4(cuadro)}.jpg`)}
+ if(ab>0)await pon(q('#reel img'),`build/${DIR}/${n4(cuadro)}.jpg`)}
 const pose=(s,rx,ry,rz,y,x=0)=>{TEL.style.display=s>.004?'block':'none';TEL.style.transform=`translate3d(${x}px,${y}px,0) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`};
 const T=(html,y,sz,a,extra='',cl='')=>a<=0?'':`<div class="t ${cl}" style="top:${y}px;font-size:${sz}px;opacity:${L(a)};${extra}">${html}</div>`;
 const ent=(t,a,b,e=.22,s=.22)=>Math.min(S(a,a+e,t),1-S(b-s,b,t));
@@ -117,5 +118,40 @@ async function urano(t){x.clearRect(0,0,1080,1920);let cap='',ve='';const bg=$('
   if(u>5.1){const z=1+.035*Math.sin((u-5.1)*7);cap+=T(`<span style="display:inline-block;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:#1b1204;border-radius:60px;padding:20px 54px 24px;font-size:66px;text-shadow:none;transform:scale(${z})">ENLACE EN LA BIO</span>`,1510,66,S(5.1,5.4,u))}
  }else pose(0,0,0,0,0);
  $('#vel').innerHTML=ve;$('#cap').innerHTML=cap;}
-window.pinta=async(v,t)=>{await(v=='loop'?loop:urano)(t);await Promise.all([...document.images].filter(i=>i.src&&!i.complete).map(i=>i.decode().catch(()=>{})))};
+/* ---------------- HISTORIAS con voz: torpedo (historia) y veinte (Archivo Oscuro). Fondo = motor de escenas, build/<v>/f/%04d.jpg */
+const HI={torpedo:{fin:37.9,venta:40.7},veinte:{fin:33.1,venta:36.2}};
+function subt(v,t){const S0=(window.SUB||{})[v]||[];for(let i=0;i<S0.length;i++){const l=S0[i],a=l[0][0]-.04,b=Math.min(l.at(-1)[1]+.28,i+1<S0.length?S0[i+1][0][0]-.04:99);if(t<a||t>=b)continue;
+  return `<div class="t sub" style="top:1372px;font-size:84px;transform:scale(${.9+.1*out(a,a+.14,t)})">`+l.map(([x0,x1,w])=>`<span style="color:${t>=x0-.03&&t<Math.max(x1,x0+.12)+.02?'#ffd257':'#fff'}">${w}</span>`).join(' ')+'</div>'}return ''}
+async function venta(u,{h,pie='',dir,c0,pet,pas}){const bg=$('#bg'),fin=S(4.35,4.95,u);let cap='';PET=pet;PAS.splice(0,4,...pas);DIR=dir;q('.ok .m').style.backgroundImage=`url(build/${dir}/${dir=='ag'?'0170':'0030'}.jpg)`;
+ bg.style.display='block';await pon(bg,`build/gal/${n4(1+Math.round(Math.max(0,u)*30))}.jpg`);bg.style.opacity=mix(.55,.20,fin)*S(0,.4,u);bg.style.transform='scale(1.1)';
+ await tel({k:Math.floor(L((u-.35)/.95)*PET.length),p:L((u-1.35)/.75)*4,ok:out(2.05,2.3,u),ab:S(2.45,2.85,u),cuadro:Math.round(c0+Math.max(0,u-2.45)*30),cursor:u<1.35});
+ const i=out(0,.6,u);q('.pan').style.borderRadius='60px';pose(mix(mix(.7,1.02,i),.60,fin),5,-14+4*u*(1-.5*fin),1,mix(mix(700,215,i),-150,fin));TEL.style.opacity=S(0,.25,u);
+ cap+=T(h,222,122,ent(u,.05,4.5,.2,.25),pop(u,.05));if(pie)cap+=T(`<small style="margin:0;font-size:36px">${pie}</small>`,472,40,ent(u,.6,4.5));
+ cap+=T('<div style="display:flex;justify-content:center;align-items:center;gap:26px"><img src="fuentes/kometa.svg" height="118"><span>KOMETA</span></div>',222,134,S(4.5,4.9,u));
+ cap+=T('TÚ PONES LA IDEA.<br><em>TU IA HACE EL VIDEO.</em>',1215,106,S(4.7,5.1,u));cap+=T('<small style="margin:0;font-size:36px">un solo pago · sin suscripción</small>',1432,40,S(5.0,5.4,u));
+ if(u>5.1){const z=1+.035*Math.sin((u-5.1)*7);cap+=T(`<span style="display:inline-block;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:#1b1204;border-radius:60px;padding:20px 54px 24px;font-size:66px;text-shadow:none;transform:scale(${z})">ENLACE EN LA BIO</span>`,1510,66,S(5.1,5.4,u))}
+ return cap}
+const tag=(s,a)=>a>0?`<div class="t" style="top:186px;opacity:${a}"><span style="display:inline-block;font:600 31px C;letter-spacing:2px;background:rgba(6,12,20,.62);padding:12px 26px;border-radius:12px;text-shadow:none">${s}</span></div>`:'';
+const BOR='-webkit-text-stroke:14px #0b1016;paint-order:stroke fill';
+async function historia(v,t){x.clearRect(0,0,1080,1920);const{fin,venta:tv}=HI[v],bg=$('#bg');let cap='';$('#vel').innerHTML='';
+ if(t<0){bg.style.display='block';bg.style.opacity=1;bg.style.transform='none';pose(0,0,0,0,0);await pon(bg,`build/${v}_f/${v=='torpedo'?'0040':'0385'}.jpg`);
+  $('#cap').innerHTML=v=='torpedo'?T('<span style="font-size:92px;color:#fff">EL TORPEDO</span>',300,92,1,BOR)+T('¿QUIÉN LO<br><em>DISPARÓ?</em>',1130,220,1,BOR):T('SIN UNA SOLA<br>PISTOLA',330,130,1,BOR)+T('¿CÓMO LO<br><em>HICIERON?</em>',1090,220,1,BOR);return}
+ if(t<fin){bg.style.display='block';bg.style.opacity=1;bg.style.transform='none';await pon(bg,`build/${v}_f/${n4(1+Math.min(Math.round(fin*30)-1,Math.round(t*30)))}.jpg`);pose(0,0,0,0,0);cap+=subt(v,t)}
+ else if(t<tv){bg.style.display='none';pose(0,0,0,0,0)}
+ if(v=='torpedo'){
+  cap+=T('¡TORPEDO!',250,230,1-S(1.15,1.3,t),BOR+`;transform:scale(${1+.12*(1-out(0,.3,t))}) rotate(-3deg);color:#ffd257`);
+  cap+=tag('NOVIEMBRE DE 1943 · HISTORIA REAL',ent(t,1.35,37.85));
+  cap+=T('¿QUIÉN LO DISPARÓ?',1010,118,ent(t,17.1,18.7,.1,.05),BOR+';'+pop(t,17.1));
+  cap+=T('¿QUIÉN<br><em>DISPARÓ?</em>',720,250,ent(t,30.38,31.68,.08,.06),`transform:scale(${1+.12*(t-30.4)/1.3})`);
+  cap+=T('¡DE TU PROPIO BANDO!',330,112,ent(t,33.6,35.08,.06,.04),BOR+';color:#ffd257;'+pop(t,33.6));
+  const c=Math.floor(38*out(fin+.05,fin+1.0,t));cap+=T(`LLEVAS AQUÍ<br><em style="font-size:300px;line-height:1">${c}</em><br><em>SEGUNDOS</em><br>POR UNA PREGUNTA`,560,130,ent(t,fin,tv,.1,.12));
+  if(t>=tv)cap+=await venta(t-tv,{h:'KOMETA LE PONE<br><em>GANCHO A TUS REELS</em>',dir:'ag',c0:119,pet:'Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?',pas:['Guion con gancho','Agujero negro animado','Subtítulos y música','Portada y texto']});
+ }else{
+  cap+=tag('EXPEDIENTE REAL · 29 OCT 2026',ent(t,.02,17.4));
+  cap+=T('<small style="display:inline-block;margin:0;font-size:32px;background:rgba(12,2,3,.8);padding:10px 24px;border-radius:12px">datos: Binance y TRM Labs</small>',1010,34,ent(t,8.2,12.9));
+  cap+=T('¿Y TÚ QUÉ HACES<br>EN <em>20 MINUTOS?</em>',800,146,ent(t,fin,tv,.1,.12),`transform:scale(${1+.05*(t-fin)/3})`);
+  if(t>=tv)cap+=await venta(t-tv,{h:'TU IA CON KOMETA:<br><em>UN REEL ENTERO</em>',pie:'normalmente, en unos minutos',dir:'ah',c0:1,pet:'Kometa, un reel de finanzas: el gasto que no ves',pas:['Guion con gancho','Contador animado','Subtítulos y música','Portada y texto']});
+ }
+ $('#cap').innerHTML=cap}
+window.pinta=async(v,t)=>{await(v=='loop'?loop(t):v=='urano'?urano(t):historia(v,t));await Promise.all([...document.images].filter(i=>i.src&&!i.complete).map(i=>i.decode().catch(()=>{})))};
 </script>
