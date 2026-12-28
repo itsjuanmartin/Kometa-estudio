@@ -30,6 +30,12 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 
 ## Calendario próximo (Shorts)
 - Mié 30 dic: Marte.
-- Jue 31 dic: edición Año Nuevo (qué pasa en el espacio / en la Tierra en Nochevieja y cosas así).
+- Jue 31 dic: edición Año Nuevo, MÁXIMA CALIDAD. Tres piezas:
+  1. LOOP ~50 s (sin música, ritmo que calce, no acelerado): Tierra 3D desde fuera girando; la noche avanza y en cada país
+     que llega a medianoche el cielo se llena de fuegos artificiales. Banderas en los referentes: Kiribati/Nueva Zelanda
+     (primeros), Australia, Japón, ... España, Reino Unido, Brasil, EE. UU. ... hasta el último (Samoa Americana / islas Baker-Howland).
+  2. Cuenta atrás: la medianoche pasando por el planeta en 24 husos.
+  3. ¿Cuánto dura un año en cada planeta? (Mercurio 88 días ... Neptuno 165 años).
+  (Descartada: «brindas viajando a 107.000 km/h».)
 - Vie 1 ene: Saturno, el favorito de la audiencia: retocarlo a fondo, máxima calidad (lo guardamos para cuando haya más audiencia).
 - Regla: si un vídeo muestra comentarios, nombre y foto de perfil SIEMPRE borrosos.
