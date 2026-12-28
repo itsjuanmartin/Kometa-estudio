@@ -28,8 +28,8 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - CTA y animación de suscripción vistosos; momentos clave con dramatismo (imagen + sonido).
 - Revisar el vídeo final completo a trozos (hoja de contacto cada pocos segundos) antes de subirlo.
 
-## Siguiente (después de los dos largos)
-- Short «¿Por qué pasa eso en Mercurio?» respondiendo a los comentarios del reel de Mercurio.
-  Estilo comunidad: comentario real en pantalla con NOMBRE Y FOTO DE PERFIL BORROSOS (siempre, en cualquier vídeo que muestre comentarios), flechas/círculos/notas a mano,
-  como si el creador lo hubiera montado él. Que se vea cool (3D del motor de Mercurio ya hecho).
-  Falta: las capturas de esos comentarios (no están en esta sesión).
+## Calendario próximo (Shorts)
+- Mié 30 dic: Marte.
+- Jue 31 dic: edición Año Nuevo (qué pasa en el espacio / en la Tierra en Nochevieja y cosas así).
+- Vie 1 ene: Saturno, el favorito de la audiencia: retocarlo a fondo, máxima calidad (lo guardamos para cuando haya más audiencia).
+- Regla: si un vídeo muestra comentarios, nombre y foto de perfil SIEMPRE borrosos.
