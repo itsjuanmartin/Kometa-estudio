@@ -27,3 +27,9 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - Audio: voz clara por encima de todo, música que baja con la voz, efectos sincronizados con la imagen, sin picos ni cortes; −14 LUFS.
 - CTA y animación de suscripción vistosos; momentos clave con dramatismo (imagen + sonido).
 - Revisar el vídeo final completo a trozos (hoja de contacto cada pocos segundos) antes de subirlo.
+
+## Siguiente (después de los dos largos)
+- Short «¿Por qué pasa eso en Mercurio?» respondiendo a los comentarios del reel de Mercurio.
+  Estilo comunidad: comentario real en pantalla (nombre tapado), flechas/círculos/notas a mano,
+  como si el creador lo hubiera montado él. Que se vea cool (3D del motor de Mercurio ya hecho).
+  Falta: las capturas de esos comentarios (no están en esta sesión).
