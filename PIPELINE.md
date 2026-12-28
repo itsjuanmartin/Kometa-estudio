@@ -154,3 +154,8 @@ El creador dijo que los copys «hablan muy bot». Todos los textos se escriben c
 - Texturas de planetas: Solar System Scope (CC BY 4.0) → crédito obligatorio en la descripción.
 - Exportar para Home ≤ 32 MB: 2 pasadas a ~3.300 kbps con `hqdn3d` suave (el grano por fotograma dispara el peso).
 - Inspiración para próximos loops (cuenta planet.flyover, grabación del 28 dic): rejilla del espacio-tiempo que se hunde con cada astro (Tierra → Sol → gigante roja → agujero negro), contador abajo («velocidad de escape 11 km/s», «km recorridos desde que empezaste a ver»), choque Vía Láctea–Andrómeda con «años desde hoy», estrella destrozada por un agujero negro, Laniakea / Gran Atractor, campos magnéticos. Pregunta-gancho arriba, cifra viva abajo, fondo negro limpio.
+
+### Lo que dicen las estadísticas (28 dic 2026)
+- Instagram premia las caídas POV inmersivas (respiración en el casco, marcador, resolver dudas): Mercurio 4.122 vistas y 54 seguidores; Júpiter 2.739 y 33. El loop del Sol, solo 3 seguidores.
+- YouTube premia los loops bonitos porque se vuelven a ver: Sol 112 % de vista media; Júpiter 81 %; Mercurio 57 %.
+- Regla: caídas POV para IG/TikTok, loops 3D bonitos (no simples) para Shorts. Siempre con gancho de respiración en los primeros 2 s.
