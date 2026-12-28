@@ -1,16 +1,19 @@
-import json,glob,os,cv2
-from concurrent.futures import ThreadPoolExecutor
+"""Monta la página: tpl.html + fotogramas de web.py.  B=carpeta build de espacio-sol, G=worktree de gh-pages"""
+import glob,os
+from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-S=os.environ['TRABAJO'].rstrip('/'); G=os.environ['SITIO']
-A=json.load(open(S+'/sq2/alt.json')); open(G+'/index.html','w').write(open(os.path.dirname(os.path.abspath(__file__))+'/plantilla.html').read().replace('__ALT__',json.dumps(A,separators=(',',':'))))
-def c(f):
-    o=f.replace(S+'/sq2/',G+'/f/').replace('.png','.webp'); o2=os.path.join(os.path.dirname(o),'s',os.path.basename(o)); z=[]
-    for p,(q,e) in ((o,(88,1)),(o2,(66,.5))):
+S=os.environ.get('SC','/tmp/claude-0/s/961481182568/scratchpad'); G=S+'/gh'; B='/home/user/Kometa-estudio/projects/espacio-sol/build'
+def c(a):
+    m,f=a; n=os.path.basename(f)[:-4]+'.webp'; z=[]
+    for d,q,e in (('',74,1),('s/',50,2/3)):
+        p=f'{G}/f/{m}/{d}{n}'
         if not os.path.exists(p) or os.path.getmtime(p)<os.path.getmtime(f):
-            os.makedirs(os.path.dirname(p),exist_ok=True); im=Image.open(f); im=im if e==1 else im.resize((im.width//2,im.height//2),Image.LANCZOS); im.save(p,quality=q,method=4,use_sharp_yuv=True)
+            os.makedirs(os.path.dirname(p),exist_ok=True); im=Image.open(f).convert('RGB'); im=im if e==1 else im.resize((round(im.width*e),round(im.height*e)),Image.LANCZOS); im.save(p,quality=q,method=4,use_sharp_yuv=True)
         z.append(os.path.getsize(p))
     return z
-for m in('movil','ancho'):
-    F=sorted(glob.glob(f'{S}/sq2/{m}/*.png'))
-    with ThreadPoolExecutor(4) as p: z=list(p.map(c,F))
-    if z: print(m,len(F),[sum(k)//1024 for k in zip(*z)],'KB', 'primero',[k//1024 for k in z[0]],'max',max(k[0] for k in z)//1024)
+if __name__=='__main__':
+    open(G+'/index.html','w').write(open(S+'/tpl.html').read().replace('__ALT__','[168,40]'))
+    for m in('movil','ancho'):
+        F=sorted(x for x in glob.glob(f'{B}/w_{m}/*.png') if '.t.' not in x)
+        with ProcessPoolExecutor(2) as p: z=list(p.map(c,[(m,f) for f in F]))
+        print(m,len(F),[sum(k)//1024 for k in zip(*z)],'KB max',[max(k)//1024 for k in zip(*z)])

@@ -10,3 +10,9 @@ Vive en la rama `gh-pages` (`index.html`, `m/` clips, `f/movil` y `f/ancho` foto
 - Logo dorado: `../branding/kometa/*.svg`, sacado de la hoja de marca con `logo_vector.py`.
 - Carrusel «canales de verdad»: listas `PERF` y `VIST` (datos reales). `RESENAS` está vacía: solo opiniones reales de compradores con permiso, nunca las ficticias del zip.
 - Videos de `m/`: 720p, crf 25, faststart. Si el iPhone está en ahorro de batería sale ▶ y se tocan.
+
+## Versión del Sol (la actual)
+- Fondo propio: `../espacio-sol/web.py render` (MODO=movil|ancho) → 168 fotogramas de presentación + 40 de la galaxia tras el precio. `mete.py` los pasa a WebP y monta la página. Sustituye a los clips de Júpiter y a `compon.py`.
+- `VIA` en el JS decide cuándo viaja la cámara: entre textos se mueve, mientras se lee casi se para. No se mezclan fotogramas (evita el efecto borroso).
+- Orden: qué es → tres pasos → la IA trabajando → resultado → paquete y compra → ejemplos → comparación → negocios → IA → canales → precio → dudas.
+- El crédito de texturas del pie es obligatorio (CC BY 4.0).
