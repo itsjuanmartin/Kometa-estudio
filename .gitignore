@@ -12,3 +12,4 @@ __pycache__/
 projects/espacio-tierra/tex/
 projects/video-largo/largo/musica/
 projects/video-largo/voz/*.wav
+projects/video-largo/voz/tr.log
