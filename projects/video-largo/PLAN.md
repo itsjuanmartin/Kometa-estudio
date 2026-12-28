@@ -18,3 +18,12 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - Cuando se diga que Venus es un infierno: **dramatismo** (grado rojo, temblor, golpe grave, sello «EL INFIERNO», fuego).
 - No volver a editar vídeos ya subidos: las mejoras van a los siguientes.
 - Pie: «Recreación 3D con Kometa Sym». Créditos: Solar System Scope (CC BY 4.0), NASA/JPL, NASA/JHUAPL/SwRI, NASA/JPL/SSI, Kevin MacLeod (incompetech.com) CC BY 4.0.
+
+## Control de calidad antes de entregar (siempre, cada vídeo)
+- Cada resalte cae sobre el objeto real del plano (posición, tamaño y momento exactos), con su slow.
+- Ningún plano negro, quemado, con banda rara o con salto de luz entre planos; transiciones limpias.
+- Rótulos y subtítulos legibles en móvil, sin tapar lo importante ni solaparse entre sí.
+- Datos y etiquetas (DATO MEDIDO / MODELO / HIPÓTESIS) coinciden con lo que dice la voz.
+- Audio: voz clara por encima de todo, música que baja con la voz, efectos sincronizados con la imagen, sin picos ni cortes; −14 LUFS.
+- CTA y animación de suscripción vistosos; momentos clave con dramatismo (imagen + sonido).
+- Revisar el vídeo final completo a trozos (hoja de contacto cada pocos segundos) antes de subirlo.
