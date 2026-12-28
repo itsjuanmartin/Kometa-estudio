@@ -1,7 +1,9 @@
 # Landing de Kometa (enlace de la bio)
-Vive en la rama `gh-pages` (`index.html`, `m/` clips, `f/movil` y `f/ancho` fotogramas). `/ao/` es la página de Archivo Oscuro: no se toca.
-- El scroll mueve la cámara del motor de `espacio-jupiter`: `a###` (espacio → tormentas, 120) y `b###` (interior, 48, detrás del precio).
-- Rehacer fotogramas: `SALIDA=dir python3 fotogramas.py movil|ancho k n` (n procesos, k = cuál) y pasar a WebP calidad 62.
-- Contador: constante `FIN` del `index.html`. Al llegar la fecha se oculta solo; ese día hay que subir el precio en Hotmart.
-- Enlace de pago: constante `PAGO`; añade `?src=bio-hero|bio-precio|bio-barra` para saber qué botón vende.
+Vive en la rama `gh-pages` (`index.html`, `m/` clips, `f/movil` y `f/ancho` fotogramas, `s/` versión ligera). `/ao/` y `/ytt/` no se tocan.
+- Fuente: `plantilla.html`. No editar `index.html` a mano.
+- El scroll mueve dos videos en 2K que pasó el dueño: Júpiter (IMG_5914, arriba) y agujero negro (IMG_5922, precio).
+- Rehacer: carpeta `$TRABAJO` con `v14/%04d.png` (500) y `v22/%04d.png` (480) extraídos con ffmpeg a 2560x1440 y carpetas `sq2/movil`, `sq2/ancho`; `TRABAJO=… python3 compon.py`; `TRABAJO=… SITIO=<copia de gh-pages> python3 mete.py`. Si cambian los fotogramas, subir el número `?v=` de la plantilla.
+- Letra: Barlow Condensed (la de los videos) + Figtree. Oro = marca y botones; azul = mensaje que escribe el cliente.
+- Contador: constantes `INI` y `FIN`. Al llegar la fecha se oculta solo; ese día hay que subir el precio en Hotmart.
+- Pago: constante `PAGO`; añade `?src=bio-hero|antes|precio|cierre|barra` para saber qué botón vende.
 - Los archivos del producto NO van en este repositorio, porque es público.

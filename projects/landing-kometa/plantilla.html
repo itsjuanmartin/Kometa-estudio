@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kometa · Haz videos como los nuestros</title>
+<meta name="description" content="Escribe una idea y recibe el reel terminado: guion, animación, subtítulos, música y portada. Funciona con tu cuenta gratuita de IA. Pago único de 14,90 €.">
+<meta name="theme-color" content="#07070a">
+<meta property="og:title" content="¿Te gustó el video? Haz el tuyo hoy">
+<meta property="og:description" content="Escribe una idea y recibe el reel terminado. Pago único.">
+<meta property="og:image" content="https://itsjuanmartin.github.io/Kometa-estudio/m/og.jpg">
+<link rel="icon" href="img/logo.jpg?v=2">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--s:#131318;--s2:#1d1d25;--t:#f6f5f3;--m:#b9b8c3;--a:#ffc24a;--ink:#1b1204;--msg:#2f6bff;--gold:#ffc85a;--d:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--t);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+h1,h2,h3{font-family:var(--d);line-height:.93;letter-spacing:-.005em;text-wrap:balance}h1,h2{text-transform:uppercase}em{font-style:normal;color:var(--gold)}
+h1{font-size:clamp(56px,17vw,132px);font-weight:800}
+h2{font-size:clamp(46px,13.2vw,100px);font-weight:800}
+h3{font-size:25px;font-weight:800;line-height:1.05}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}
+.sub{color:var(--m);font-size:17.5px;margin-top:14px;max-width:54ch}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:16px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:var(--ink);font:800 19px/1.1 Figtree,sans-serif;text-decoration:none;border:0;box-shadow:0 10px 34px rgba(255,180,50,.28),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer;transition:transform .15s;pointer-events:auto}
+.b:active{transform:scale(.97)}.b.g{background:rgba(255,255,255,.16)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:40;display:block;text-decoration:none;color:#fff;background:rgba(7,7,10,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
+.top .of{font-size:13px;line-height:1.25;color:#cfcdd6;font-weight:500}.top .of b{display:block;color:#fff;font-size:15px;font-weight:800}
+.rel{display:flex;gap:5px;font-variant-numeric:tabular-nums}
+.rel span{display:flex;align-items:baseline;gap:2px;font-size:12px;font-weight:600;color:#a9a7b3}.rel b{font:800 25px/1 var(--d);color:var(--gold);min-width:1.02em;text-align:right}
+.rel span+span{padding-left:5px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff7a2e,var(--gold));transform-origin:0 50%;transform:scaleX(var(--queda,1))}
+
+/* LA CAÍDA: el scroll mueve la cámara */
+#caida{height:880vh;margin-top:-54px;position:relative}
+.esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.esc canvas,.fondo canvas{position:absolute;inset:0;width:100%;height:100%}
+.sombra{position:absolute;inset:auto 0 0;height:62%;opacity:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.34) 34%,rgba(0,0,0,.80) 78%,rgba(0,0,0,.88))}
+.acto{position:absolute;inset:54px 0 0;opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;pointer-events:none}
+.acto .w{width:100%;display:flex;flex-direction:column}
+.fin .w{justify-content:flex-end;padding-bottom:112px}
+.acto h1{font-size:clamp(50px,min(17vw,9.6svh),132px)}.acto h2{font-size:clamp(44px,min(14vw,8.2svh),112px)}
+.cta .b{flex:1 1 100%;max-width:440px}
+/* invitación a bajar */
+.baja{position:absolute;z-index:4;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:76px;padding:8px 22px;border:0;background:none;color:#fff;font:700 17px/1.2 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
+.baja i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:cae 1.5s cubic-bezier(.5,0,.3,1) infinite}
+.baja i::after{content:"";width:11px;height:11px;margin-top:-5px;border:solid #17171b;border-width:0 3px 3px 0;transform:rotate(45deg)}
+@keyframes cae{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.baja i{animation:none}}
+.acto .sub{color:#fff;font-weight:500}
+.who{position:absolute;top:18px;display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.3}
+.who img{width:44px;height:44px;border-radius:50%;border:2px solid #f6c531}.who b{display:block;font-size:15.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.peq{font-size:13.5px;margin-top:14px;color:#e6e5ea}
+.tu{align-items:center;text-align:center}.tu h2{font-size:clamp(90px,31vw,300px);letter-spacing:-.015em;line-height:.84}
+.ask{background:var(--msg);color:#fff;border-radius:26px 26px 8px 26px;padding:20px 22px;font:700 clamp(21px,5.6vw,32px)/1.3 Figtree,sans-serif;align-self:flex-end;max-width:min(92%,620px);min-height:5.6em}
+.ask::after{content:"";display:inline-block;width:3px;height:1em;background:#fff;margin-left:3px;vertical-align:-.12em}
+.sal{align-items:center}.sal .w{align-items:center;justify-content:center;gap:18px;text-align:center}
+.trio{position:relative;height:min(62svh,600px);aspect-ratio:9/16}
+.trio>*{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);will-change:transform}
+.trio video{inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.trio .po{width:56%;top:7%;left:-4%;z-index:1}.trio .te{width:58%;bottom:9%;right:-4%;z-index:3;background:#fff;color:#17171b;padding:14px;text-align:left;font-size:13.5px;line-height:1.4;border-radius:18px}.te b{display:block;margin-bottom:3px}
+
+/* carrusel 3D */
+#reels{height:520vh;position:relative}
+.pista{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:54px;gap:clamp(12px,2.4vh,26px)}
+.pista::before{content:"";position:absolute;inset:0;background:var(--c,#1c120a);transition:background 1s}
+.pista>*{position:relative}
+.pista h2{font-size:clamp(36px,min(10.4vw,5.8svh),72px);text-align:center;padding-inline:20px}
+.anillo{height:min(54svh,560px);aspect-ratio:9/16;perspective:1100px;transform-style:preserve-3d}
+.tel{position:absolute;inset:0;border:0;padding:0;border-radius:26px;overflow:hidden;background:#000;cursor:pointer;will-change:transform;box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.tel video{width:100%;height:100%;object-fit:cover}
+.son{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.74);color:#fff;border-radius:11px;padding:8px 13px;font-weight:700;font-size:13.5px}
+.pie{text-align:center;padding-inline:20px;min-height:92px;max-width:620px}.pie b{font:800 27px/1.05 var(--d);display:block;margin-bottom:6px}.pie p{color:#dddce3;font-size:15.5px}
+
+section.n{padding-block:clamp(84px,13vw,150px)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 18px}
+.chips button{min-height:46px;padding:0 17px;border-radius:13px;border:0;background:var(--s2);color:var(--t);font-weight:600;cursor:pointer}
+.chips [aria-pressed=true]{background:#fff;color:#111}
+.pr{background:var(--msg);color:#fff;border-radius:28px 28px 8px 28px;padding:26px 24px;display:grid;gap:18px;max-width:820px}
+.pr p{font:600 clamp(19px,5vw,27px)/1.38 Figtree,sans-serif;min-height:9.4em}
+.pr button{justify-self:start;min-height:48px;padding:0 20px;border:0;border-radius:13px;background:#fff;color:#1746c4;font-weight:800;cursor:pointer}
+
+.vs{margin-top:34px;border-top:1px solid #2b2b34}
+.vs>div{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid #2b2b34;font-size:16.5px;line-height:1.3}
+.vs s{color:#8f8d9a;text-decoration:none;background:linear-gradient(#ff7a5c,#ff7a5c) 0 56%/var(--t,0%) 2px no-repeat;transition:background-size .5s .15s;justify-self:start}
+.vs b{font-weight:700;display:grid;grid-template-columns:24px 1fr;gap:9px;opacity:.15;transform:translateX(12px);transition:.45s .45s}
+.vs b::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1204' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/15px no-repeat}
+.vs .ya s{--t:100%}.vs .ya b{opacity:1;transform:none}
+.si{display:grid;gap:14px;margin-top:30px}.si>div{background:var(--s);border-radius:26px;padding:26px 22px}.si h3{font-size:36px;text-transform:uppercase;color:var(--gold)}.si .no h3{color:#fff}
+.si ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:13px;font-weight:500;font-size:16.5px}.si .no li{color:var(--m)}
+.cierre{text-align:center}.cierre h2{margin-bottom:30px}.cierre .b{width:100%;max-width:520px;min-height:66px;font-size:20px}
+
+/* tarjetas que se apilan */
+.pila{margin-top:38px;display:grid;gap:18px}
+.pila article{position:sticky;border-radius:30px;padding:28px 24px 30px;min-height:min(430px,62svh);display:flex;flex-direction:column;box-shadow:0 -18px 50px rgba(0,0,0,.45);transform-origin:50% 0}
+.pila h3{font-size:clamp(50px,14vw,88px);font-weight:800;text-transform:uppercase;line-height:.9}
+.pila ol{padding:0;list-style:none;margin-top:auto;padding-top:26px;counter-reset:k;display:grid;gap:13px;font-weight:600;font-size:17px}
+.pila li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:10px}.pila li::before{content:counter(k);font:800 21px/1.25 var(--d)}
+.pila p{margin-top:12px;font-weight:500;max-width:46ch}
+.pila article:nth-child(1){top:72px;background:#ffc24a;color:var(--ink)}.pila article:nth-child(2){top:90px;background:#f4f2ee;color:#17171b}.pila article:nth-child(3){top:108px;background:#1d2f6b}
+
+/* precio sobre el interior del planeta */
+#precio{position:relative}
+.fondo{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#1a0a04}
+.fondo::after{content:"";position:absolute;inset:0;background:rgba(10,5,2,.42)}
+.enc{position:relative;margin-top:-100vh;margin-top:-100lvh;padding-bottom:16vh;text-align:center}
+.lema{min-height:100svh;display:grid;place-items:center}.lema h2{font-size:clamp(68px,20.5vw,180px);line-height:.86}
+.am{font:800 clamp(100px,34vw,320px)/.86 var(--d);letter-spacing:-.02em;white-space:nowrap}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px auto 24px;max-width:520px}
+.cd div{background:rgba(0,0,0,.62);border-radius:16px;padding:15px 4px 11px}
+.cd b{display:block;color:var(--gold);font:800 clamp(46px,13.5vw,76px)/.95 var(--d);font-variant-numeric:tabular-nums}.cd span{font-size:13.5px;font-weight:600}
+.enc .b{width:100%;max-width:520px;min-height:66px;font-size:21px;}
+.hoja{background:rgba(9,6,6,.84);border-radius:28px;padding:28px 22px;margin:64px auto 0;max-width:620px;text-align:left}
+.hoja ul{list-style:none;padding:0;display:grid;gap:15px;margin-top:18px;font-weight:600;font-size:16.5px}
+.hoja h3{font-size:34px;text-transform:uppercase}.gar{border:1.5px solid rgba(255,200,90,.6)}.gar p{margin-top:12px;font-size:16.5px;color:#e6e4ea}
+.hoja li{display:grid;grid-template-columns:26px 1fr;gap:11px}
+.hoja li::before{content:"";width:23px;height:23px;margin-top:1px;border-radius:50%;background:var(--a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1204' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/15px no-repeat}
+
+.yt{display:grid;gap:30px;margin-top:34px}
+.yt a{text-decoration:none;display:block}
+.yt .th{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden}.yt img{width:100%;height:100%;object-fit:cover}
+.yt i{position:absolute;right:14px;bottom:14px;width:64px;height:45px;border-radius:13px;background:#f03;display:grid;place-items:center}.yt i::before{content:"";border-left:17px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.yt h3{font-size:30px;margin-top:14px;font-weight:800}.yt p,.rail p{color:var(--m);margin-top:3px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:26px -20px 0;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 min(66vw,250px);scroll-snap-align:center}.rail h3{margin-top:12px}
+.v{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:0;padding:0;width:100%;cursor:pointer;display:block}.v video{width:100%;height:100%;object-fit:cover}
+details{border-bottom:1px solid #2b2b34}
+summary{cursor:pointer;list-style:none;font:700 18px/1.35 Figtree,sans-serif;padding:19px 0;display:flex;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:25px;line-height:.9}details[open] summary::after{content:"–"}details p{color:var(--m);padding-bottom:19px}
+footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:10px 24px}
+.bar{position:fixed;inset:auto 10px max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#131316;border-radius:18px;padding:9px 9px 9px 16px;box-shadow:0 14px 44px rgba(0,0,0,.55);transform:translateY(160%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.on{transform:none;visibility:visible}.bar b{font:800 26px/1 var(--d);display:block}.bar span{font-size:12.5px;color:#55545e}.bar .b{min-height:50px;padding:0 24px;white-space:nowrap}
+@media(min-width:860px){
+ .fin .w{padding-bottom:9vh}.acto.fin h1{max-width:9ch}.acto.fin h2{max-width:13ch}
+ .trio .po{left:0}.trio .te{right:0}.pr p{min-height:5.6em}
+ .pila article{padding:46px 48px;min-height:440px}
+ .yt{grid-template-columns:repeat(6,1fr)}.yt a{grid-column:span 2}.yt a:nth-child(-n+2){grid-column:span 3}
+ .vs>div{font-size:20px;padding:21px 0}.si{grid-template-columns:1fr 1fr}.si>div{padding:38px}.cierre h2{max-width:16ch;margin-inline:auto}
+ .baja{left:auto;right:max(34px,calc(50vw - 540px));transform:none}.bar{left:auto;width:430px;right:20px;bottom:20px}.rail{margin-inline:0;padding-inline:0}
+}
+</style>
+</head>
+<body>
+<!-- CONTADOR: la fecha está al final, en FIN. Cuando se cumple, la barra y el contador desaparecen solos. -->
+<a class="top" id="top" href="#comprar"><div class="w"><div class="of"><b>Kometa a 14,90 €</b>Precio de lanzamiento</div><div class="rel" aria-label="Tiempo que queda"><span><b data-d>–</b>d</span><span><b data-h>–</b>h</span><span><b data-m>–</b>m</span><span><b data-s>–</b>s</span></div></div></a>
+
+<main>
+<section id="caida" aria-label="Presentación">
+ <div class="esc"><canvas id="c1" aria-hidden="true"></canvas><div class="sombra"></div>
+  <div class="acto fin" data-a="-1,.095"><div class="w">
+    <div class="who"><img src="img/logo.jpg?v=2" alt="" width="44" height="44"><span><b>¿Y si te tocará a ti?</b><a href="#videos" style="pointer-events:auto;display:inline-block;padding:4px 0 8px">Ver nuestros videos</a></span></div>
+    <h1>¿Te gustó el video? <em>Haz el tuyo hoy.</em></h1>
+    <p class="sub">Sin cámara, sin editar y sin salir tú. Escribes la idea y Kometa te devuelve el reel terminado.</p>
+    <div class="cta"><a class="b" data-buy="hero">Quiero el mío por 14,90 €</a></div>
+  </div></div>
+  <div class="acto fin" data-a=".145,.33"><div class="w"><h2>¿Cuántas ideas tienes <em>guardadas en notas?</em></h2><p class="sub">Grabar da pereza, editar te quita la tarde y al final no publicas. Hasta que ves tu idea en la cuenta de otro.</p></div></div>
+  <button class="baja" id="baja" type="button"><span>Baja y mira cómo funciona</span><i></i></button>
+  <div class="acto tu" data-a=".365,.455"><div class="w"><h2>Sácala <em>hoy</em></h2></div></div>
+  <div class="acto fin" data-a=".49,.67" data-escribe><div class="w"><p class="sub" style="margin:0 0 14px;align-self:flex-end;font-weight:700">Se lo cuentas así, como a un amigo:</p><div class="ask" id="ask" aria-label="Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?"></div></div></div>
+  <div class="acto sal" data-a=".70,.97"><div class="w"><h2 style="font-size:clamp(38px,min(11.4vw,6.6svh),78px)">Y te devuelve <em>todo esto</em></h2><div class="trio" id="trio"><img class="po" src="m/portada.webp" alt="La portada que entrega Kometa"><video id="hv" src="m/agujero.mp4" poster="m/agujero.webp" muted loop playsinline preload="metadata"></video><div class="te"><b>Texto para publicar</b>Tus pies caen más rápido que tu cabeza… ¿Tú saltarías?</div></div><p class="sub" style="margin:0">El video, la portada y el texto. Solo te queda publicar.</p></div></div>
+ </div>
+</section>
+
+<section id="reels" aria-label="Reels hechos con Kometa"><div class="pista" id="pista">
+  <h2>Cada uno salió de <em>un solo mensaje</em></h2>
+  <div class="anillo" id="anillo"></div>
+  <div class="pie" id="pie" aria-live="polite"><b></b><p></p></div>
+</div></section>
+
+<section class="n" id="antes"><div class="w">
+  <h2>Un reel te cuesta <em>una tarde.</em> Esto, un mensaje.</h2>
+  <div class="vs" id="vs">
+   <div><s>Pensar cómo empezar</s><b>Escribe el gancho y el guion</b></div>
+   <div><s>Grabar y repetir tomas</s><b>Anima la escena o tus fotos</b></div>
+   <div><s>Subtitular a mano</s><b>Salen puestos y a tiempo</b></div>
+   <div><s>Buscar música</s><b>Va incluida en el video</b></div>
+   <div><s>Diseñar portada y texto</s><b>Te llegan con el reel</b></div>
+   <div><s>Otra cuota cada mes</s><b>Pagas Kometa una vez</b></div>
+  </div>
+  <a class="b" data-buy="antes" style="margin-top:34px">Quiero dejar de editar</a>
+</div></section>
+
+<section class="n" style="padding-top:0"><div class="w">
+  <h2>Úsalo para <em>vender lo tuyo</em></h2>
+  <p class="sub">Toca tu negocio, copia el mensaje y pon tu usuario. También puedes hacerlos para tus clientes.</p>
+  <div class="chips" id="ch"></div>
+  <div class="pr"><p id="pt"></p><button type="button" id="cp">Copiar mensaje</button></div>
+</div></section>
+
+<section class="n" id="ia" style="padding-top:0"><div class="w">
+  <h2>Usa la IA que <em>ya tienes</em></h2>
+  <p class="sub">También con cuenta gratuita. Eliges la tuya y un video de minuto y medio te enseña a instalarlo.</p>
+  <div class="pila">
+    <article><h3>Claude</h3><p>La opción más cómoda. Se instala una vez y queda guardado, también en la cuenta gratuita.</p><ol><li>Subes kometa.zip a tus Skills</li><li>Escribes «Kometa, hazme un reel…»</li><li>Descargas y publicas</li></ol></article>
+    <article><h3>ChatGPT</h3><p>Sin instalar. Tu cuenta debe poder ejecutar código; la gratuita limita los archivos que subes al día.</p><ol><li>Adjuntas kometa.zip en el chat</li><li>Pegas el mensaje de la guía</li><li>Descargas y publicas</li></ol></article>
+    <article><h3>Gemini, Copilot y el resto</h3><p>Tu IA escribe el guion y Google Colab fabrica el video, gratis con una cuenta de Google.</p><ol><li>Le das SKILL.md a tu IA</li><li>Pegas su guion en el cuaderno</li><li>Pulsas ▶ y descargas</li></ol></article>
+  </div>
+</div></section>
+
+<section id="precio"><div class="fondo"><canvas id="c2" aria-hidden="true"></canvas></div>
+ <div class="enc"><div class="w">
+  <div class="lema"><h2>Tu próximo video <em>empieza aquí</em></h2></div>
+  <div id="comprar" style="scroll-margin-top:90px">
+   <p style="font-weight:700;font-size:18px">Un solo pago. Tuyo para siempre.</p>
+   <div class="am">14,90 €</div>
+   <div id="cdw"><p style="margin-top:26px;font-weight:700">El precio de lanzamiento termina en</p><div class="cd"><div><b data-d>–</b><span>días</span></div><div><b data-h>–</b><span>horas</span></div><div><b data-m>–</b><span>min</span></div><div><b data-s>–</b><span>seg</span></div></div></div>
+   <a class="b" data-buy="precio">Quiero hacer mi primer reel</a>
+   <p style="margin-top:14px;font-weight:600">Pago seguro con Hotmart. Acceso en tu correo.</p>
+  </div>
+  <div class="hoja gar"><h3>Pruébalo 7 días sin arriesgar</h3><p>Instálalo y haz tu primer reel. Si no te convence, pides la devolución en Hotmart y recuperas tu dinero.</p></div>
+  <div class="hoja" style="margin-top:14px"><h3>Todo lo que te llevas</h3><ul>
+    <li>El sistema Kometa, con 8 estilos y 11 mundos animados</li><li>Tus fotos en movimiento, con datos y gráficas</li><li>Instalación para Claude, ChatGPT y cualquier otra IA</li><li>Guía en PDF y video de instalación</li><li>60 ideas de reels listas para copiar</li><li>Videos sin marca de agua</li></ul>
+    </div>
+ </div></div>
+</section>
+
+<section class="n" id="videos"><div class="w">
+  <h2>¿Venías por <em>los videos?</em></h2>
+  <p class="sub">Aquí están las historias completas. Toca una y se abre en YouTube.</p>
+  <div class="yt" id="yt"></div>
+  <h2 style="margin-top:84px;font-size:clamp(40px,11vw,72px)">Los que viste en Instagram</h2>
+  <p class="sub">Los hace nuestro estudio con un motor 3D propio. No vienen incluidos en Kometa.</p>
+  <div class="rail" id="r2"></div>
+</div></section>
+<section class="n" style="padding-top:0"><div class="w">
+  <h2>¿Es <em>para ti?</em></h2>
+  <div class="si"><div><h3>Sí, si…</h3><ul><li>Quieres publicar seguido y no te da el tiempo</li><li>No quieres salir en cámara</li><li>Tienes fotos de tu negocio sin usar</li><li>Llevas las redes de otros</li></ul></div>
+  <div class="no"><h3>No, si…</h3><ul><li>Buscas que alguien te prometa hacerte viral</li><li>Necesitas grabaciones reales o personas hablando</li><li>No quieres usar una IA</li></ul></div></div>
+</div></section>
+<section class="n" style="padding-top:0"><div class="w" style="max-width:760px">
+  <h2 style="margin-bottom:20px">Lo que <em>te estás preguntando</em></h2>
+  <details open><summary>¿Sirve con una cuenta gratuita?</summary><p>Sí. Con la gratuita de Claude puedes instalarlo y hacer reels hasta llegar al límite de uso que te da Claude cada día. Si publicas mucho, un plan de pago te da más margen. Con Google Colab también puedes usarlo gratis.</p></details>
+  <details><summary>¿Tengo que saber editar o programar?</summary><p>No. Escribes lo que quieres como se lo dirías a una persona. Si algo no te gusta, le pides el cambio.</p></details>
+  <details><summary>¿Me saldrán videos como los de Júpiter o Mercurio?</summary><p>Kometa hace reels de espacio con 11 mundos animados, como el del agujero negro. El planeta del principio de esta página y los recorridos de Júpiter y Mercurio son de nuestro canal y no vienen incluidos.</p></details>
+  <details><summary>¿Y la voz?</summary><p>Puedes subir tu voz, una hecha en ElevenLabs o dejar el reel con texto y música. La guía explica las tres.</p></details>
+  <details><summary>¿Cuánto tarda un reel?</summary><p>Normalmente, unos minutos. Depende de la duración y de lo ocupada que esté tu IA.</p></details>
+  <details><summary>¿Me haré viral?</summary><p>Nadie puede prometerte eso. Kometa te ayuda con lo que sí depende de ti: publicar seguido, enganchar al principio y que todo se lea bien.</p></details>
+  <details><summary>¿Los videos son míos?</summary><p>Sí, sin marca de agua. Cada red decide sus normas para monetizar y para etiquetar contenido hecho con IA.</p></details>
+</div></section>
+
+<section class="n cierre" style="padding-top:0"><div class="w">
+  <h2>Mañana puedes tener otra idea guardada. <em>O un video publicado.</em></h2>
+  <a class="b" data-buy="cierre">Quiero Kometa por 14,90 €</a>
+  <p class="sub" style="margin-inline:auto">Pago único. 7 días para devolverlo.</p>
+</div></section>
+</main>
+<footer><div class="w"><span>© Kometa</span><a href="ao/">Archivo Oscuro: historias de terror</a><span>Pagos procesados por Hotmart</span></div></footer>
+<div class="bar" id="bar"><div><b>14,90 €</b><span>Pago único · 7 días de garantía</span></div><a class="b" data-buy="barra">Lo quiero</a></div>
+
+<script>
+{
+const FIN = Date.parse('2027-01-06T22:59:59Z'); // 6 de enero, 23:59 en España
+const INI = Date.parse('2026-12-27T00:00:00Z'); // la línea dorada se acorta desde aquí
+const PAGO = 'https://pay.hotmart.com/T102137613C';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sua = x => { x = lim(x); return x * x * (3 - 2 * x); };
+$$('[data-buy]').forEach(a => { a.href = PAGO + '?src=bio-' + a.dataset.buy; });
+
+/* contador */
+const dos = n => String(n).padStart(2, '0');
+const tic = () => {
+  const r = Math.floor((FIN - Date.now()) / 1000);
+  if (r <= 0) { $('#top').hidden = true; $('#cdw').hidden = true; clearInterval(reloj); return; }
+  const d = Math.floor(r / 86400), h = Math.floor(r / 3600) % 24, m = Math.floor(r / 60) % 60, s = r % 60;
+  const v = { d, h: dos(h), m: dos(m), s: dos(s) }; for (const k in v) $$('[data-' + k + ']').forEach(e => { if (e.textContent !== String(v[k])) e.textContent = v[k]; });
+  $('#top').style.setProperty('--queda', lim((FIN - Date.now()) / (FIN - INI)));
+};
+const reloj = setInterval(tic, 1000); tic();
+
+/* secuencias: fotogramas de video en 2K movidos por el scroll */
+const ALT = __ALT__;
+const ancho = innerWidth > innerHeight, dir = 'f/' + (ancho ? 'ancho' : 'movil') + '/';
+// dos calidades: una ligera que llega enseguida y otra a resolución completa alrededor de donde estás
+class Sec {
+  constructor(cv, letra, n) { this.cv = cv; this.x = cv.getContext('2d', { alpha: false }); this.l = letra; this.n = n; this.im = Array(n); this.hd = new Map(); this.pide = new Set(); this.q = 0; this.f = 0; this.ult = ''; this.mide(); }
+  mide() { const d = Math.min(devicePixelRatio || 1, 3), w = Math.round(this.cv.clientWidth * d), h = Math.round(this.cv.clientHeight * d); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; this.x.imageSmoothingQuality = 'high'; this.ult = ''; } }
+  url(i, c) { return dir + c + this.l + String(i).padStart(3, '0') + '.webp?v=3'; }
+  trae(i, c, ok) { const m = new Image(); m.decoding = 'async'; m.src = this.url(i, c); (m.decode ? m.decode() : new Promise((y, n) => { m.onload = y; m.onerror = n; })).then(() => ok(m), () => ok(null)); }
+  carga() {
+    if (this.ini) return; this.ini = 1; const o = [], v = new Set();
+    for (const p of [16, 8, 4, 2, 1]) for (let i = 0; i < this.n; i += p) if (!v.has(i)) { v.add(i); o.push(i); }
+    const sig = () => { const i = o.shift(); if (i == null) return; this.trae(i, 's/', m => { if (m) { this.im[i] = m; this.ult = ''; } sig(); }); };
+    this.fina(); for (let k = 0; k < 5; k++) sig();
+  }
+  fina() { // ventana de fotogramas a resolución completa
+    const c = Math.round(this.f), R = 9;
+    for (const k of this.hd.keys()) if (Math.abs(k - c) > R + 5) this.hd.delete(k);
+    for (let d = 0; d <= R && this.pide.size < 4; d++) for (const i of d ? [c + d, c - d] : [c]) if (i >= 0 && i < this.n && this.pide.size < 4 && !this.hd.has(i) && !this.pide.has(i)) { this.pide.add(i); this.trae(i, '', m => { this.pide.delete(i); if (m && Math.abs(i - this.f) <= R + 5) { this.hd.set(i, m); this.ult = ''; } }); }
+  }
+  dame(i) { return this.hd.get(i) || this.im[i]; }
+  cerca(i, s) { for (let k = i; k >= 0 && k < this.n; k += s) if (this.dame(k)) return k; return -1; }
+  mueve(q, inercia) { // al parar se queda en un fotograma exacto: imagen limpia, sin mezclas
+    const meta = q * (this.n - 1), quieta = Math.abs(meta - (this.m ?? meta)) < .01; this.m = meta;
+    this.f += ((quieta ? Math.round(meta) : meta) - this.f) * inercia; if (Math.abs(this.f - Math.round(this.f)) < .012) this.f = Math.round(this.f); this.q = this.f / (this.n - 1); this.fina();
+  }
+  pinta(dx = 0, dy = 0) {
+    const f = this.f; let a = this.cerca(Math.floor(f), -1), b = this.cerca(Math.min(this.n - 1, Math.ceil(f)), 1); if (a < 0) a = b; if (b < 0) b = a; if (a < 0) return;
+    const A = this.dame(a), B = this.dame(b), m = a === b ? 0 : lim((f - a) / (b - a)), c = A.src + B.src + m.toFixed(2) + dx.toFixed(3) + dy.toFixed(3); if (c === this.ult) return; this.ult = c;
+    const W = this.cv.width, H = this.cv.height, g = this.x, pon = I => { const e = Math.max(W / I.width, H / I.height), w = I.width * e, h = I.height * e; g.drawImage(I, (W - w) / 2 + dx * W, (H - h) / 2 + dy * H, w, h); };
+    if (dx || dy) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }
+    g.globalAlpha = 1; pon(A); if (m > .02) { g.globalAlpha = m; pon(B); g.globalAlpha = 1; }
+  }
+}
+const s1 = new Sec($('#c1'), 'a', ALT[0]), s2 = new Sec($('#c2'), 'b', ALT[1]); s1.carga();
+
+/* actos de la caída */
+const caida = $('#caida'), actos = $$('.acto').map(e => ({ e, r: e.dataset.a.split(',').map(Number) }));
+const FR = 'Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?', hv = $('#hv');
+const avance = (e, extra = innerHeight) => { const r = e.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - extra)); };
+const suena = (v, si) => { if (si) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); };
+const pintaCaida = p => {
+  const ap = 1 - sua(p / .17); s1.pinta(ancho ? .2 * ap : 0, 0);
+  $('.sombra').style.opacity = sua((p - .125) / .04) * (1 - sua((p - .33) / .03)) + sua((p - .47) / .03) * .6 * (1 - sua((p - .67) / .03));
+  const bj = $('#baja'), vb = p < .33 ? 1 - sua((p - .31) / .02) : 0; bj.style.opacity = vb; bj.style.visibility = vb > .02 ? 'visible' : 'hidden'; bj.firstChild.textContent = p < .12 ? 'Baja y mira cómo funciona' : 'Sigue bajando';
+  for (const { e, r: [a, b] } of actos) {
+    const m = Math.min(.03, (b - a) / 3), en = a < 0 ? 1 : sua((p - a) / m), sa = b > .95 ? 0 : sua((p - b + m) / m), o = en * (1 - sa);
+    e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden';
+    e.style.transform = e.classList.contains('tu') ? `scale(${.55 + (p - a) / (b - a) * .85})` : `translateY(${(1 - en) * 60 - sa * 70}px)`;
+  }
+  $('#ask').textContent = FR.slice(0, Math.round(lim((p - .505) / .10) * FR.length));
+  const t = sua((p - .755) / .11), d = ancho ? 82 : 34, [po, , te] = $('#trio').children;
+  po.style.transform = `translate(${-d * t}%,${-6 * t}%) rotate(${-9 * t}deg)`; te.style.transform = `translate(${d * .75 * t}%,${8 * t}%) rotate(${5 * t}deg)`; te.style.opacity = t;
+  $('#trio').style.transform = `perspective(1000px) rotateX(${(1 - sua((p - .69) / .07)) * 42}deg) scale(${ancho ? 1 : 1 - .14 * t})`;
+  suena(hv, p > .68 && p < 1);
+};
+
+/* tocar la flecha: baja sola hasta la siguiente escena; se detiene si tocas la pantalla */
+let auto = 0;
+const baja = (hasta, ms) => { const y0 = scrollY, y1 = caida.offsetTop + (caida.offsetHeight - innerHeight) * hasta, t0 = performance.now(), id = ++auto; const paso = t => { if (id !== auto) return; const k = lim((t - t0) / ms); scrollTo(0, y0 + (y1 - y0) * (k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k))); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
+$('#baja').addEventListener('click', () => { const p = avance(caida); quieto ? scrollTo(0, caida.offsetTop + (caida.offsetHeight - innerHeight) * (p < .12 ? .25 : .62)) : p < .15 ? baja(.26, 2600) : baja(.63, 4200); });
+['touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, () => { auto++; }, { passive: true }));
+
+/* carrusel 3D */
+const R = [
+  ['agujero', '¿Y si caes en un agujero negro?', 'Una frase. Kometa escribió el guion y dibujó el resto.', '#1c120a'],
+  ['cafe', 'Una cafetería', 'Tres fotos del local, el horario y un botón de reserva.', '#12303b'],
+  ['peso', '¿Cuánto pesas en Júpiter?', 'La Luna, Marte, Júpiter y tu peso cambiando en pantalla.', '#17132a'],
+  ['hotel', 'Un alojamiento', 'Tres fotos de la habitación y a cuánto queda del centro.', '#1d2a45'],
+  ['ahorro', 'El gasto que no ves', 'Finanzas explicadas con un contador y dos barras.', '#0b3524']];
+$('#anillo').innerHTML = R.map(([f, t]) => `<button class="tel" type="button" aria-label="${t}: activar o quitar el sonido"><video data-src="m/${f}.mp4" poster="m/${f}.webp" muted loop playsinline preload="none"></video><span class="son">Activar sonido</span></button>`).join('');
+const tel = $$('.tel'), reels = $('#reels'); let act = -1, voz = false;
+const sonido = () => tel.forEach((b, i) => { b.firstChild.muted = !(voz && i === act); b.lastChild.textContent = voz ? 'Quitar sonido' : 'Activar sonido'; });
+const pintaReels = (p, dentro) => {
+  const x = p * (R.length - 1), k = Math.floor(x), a = k + sua((x - k - .2) / .6), n = Math.round(a);
+  tel.forEach((b, i) => { const d = i - a, z = Math.abs(d); b.style.transform = `translateX(${d * 86}%) translateZ(${-z * 190}px) rotateY(${lim(-d * 42, -70, 70)}deg)`; b.style.opacity = lim(2.3 - z); b.style.zIndex = 10 - Math.round(z * 2); b.lastChild.style.opacity = lim(1 - z * 3); b.tabIndex = i === n ? 0 : -1; });
+  if (n !== act) { act = n; const q = $('#pie'); q.children[0].textContent = R[n][1]; q.children[1].textContent = R[n][2]; $('#pista').style.setProperty('--c', R[n][3]); sonido(); }
+  tel.forEach((b, i) => { const v = b.firstChild; if (dentro && Math.abs(i - n) < 2 && !v.src) v.src = v.dataset.src; if (v.src) suena(v, dentro && i === n); });
+  if (!dentro && voz) { voz = false; sonido(); }
+};
+tel.forEach((b, i) => b.addEventListener('click', () => { if (i !== act) { const r = reels.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (R.length - 1), behavior: 'smooth' }); return; } voz = !voz; sonido(); if (voz) b.firstChild.currentTime = 0; }));
+
+/* videos */
+$('#yt').innerHTML = [
+  ['https://youtu.be/KOWtrJVqX9U','sudamerica','Sudamérica, un solo país','¿Y si fuera una superpotencia?'],
+  ['https://youtu.be/9pcpnhYYkz8','bolivar','El peor trabajo de la historia','Cuidar a Simón Bolívar'],
+  ['https://youtu.be/oBwxI_vvPiU','engano','El día del engaño','Eran de goma y engañaron a Hitler'],
+  ['https://youtu.be/0fFhoqp931Y','presidente','Proteger al presidente','Nivel: imposible'],
+  ['https://youtu.be/5V0_byWHNts','bastardos','Bastardos sin gloria','Te mandan solo para que te disparen']
+].map(([u, i, t, p]) => `<a href="${u}"><div class="th"><img src="img/${i}.jpg?v=2" alt="" width="960" height="540" loading="lazy"><i></i></div><h3>${t}</h3><p>${p}</p></a>`).join('');
+$('#r2').innerHTML = [['jupiter','Si caes en Júpiter','Serie de espacio'],['mercurio','Si caes en Mercurio','Serie de espacio'],['circular','La Circular','Archivo Oscuro, terror']].map(([f, t, p]) => `<div><button class="v" type="button" aria-label="Reproducir ${t}"><video data-src="m/${f}.mp4" poster="m/${f}.webp" preload="none" loop playsinline></video><span class="son">▶ Ver</span></button><h3>${t}</h3><p>${p}</p></div>`).join('');
+const vs = $$('.v'), para = b => { b.firstChild.pause(); b.lastChild.textContent = '▶ Ver'; };
+vs.forEach(b => b.addEventListener('click', () => { const v = b.firstChild; if (!v.src) v.src = v.dataset.src; if (v.paused) { vs.forEach(o => o !== b && para(o)); v.play().catch(() => {}); b.lastChild.textContent = 'Pausar'; } else para(b); }));
+new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) vs.forEach(b => { if (e.target === b && !b.firstChild.paused) para(b); }); })).observe(vs[0]);
+
+/* mensajes por negocio */
+const N = {
+  'Restaurante': 'Kometa, reel de 20 segundos para mi restaurante. Te subo 3 fotos de los platos. Empieza con «¿Qué cenas hoy?» y termina con el botón RESERVA. Usuario: @mirestaurante',
+  'Tienda online': 'Kometa, reel de 20 segundos de mi producto. Te subo 4 fotos. Primero el problema que resuelve, luego el producto y el precio. Botón: PIDE EL TUYO. Usuario: @mitienda',
+  'Inmobiliaria': 'Kometa, reel de este piso con las 4 fotos que te subo. Muestra metros, habitaciones y zona como datos animados. Botón: AGENDA TU VISITA. Usuario: @miinmobiliaria',
+  'Gimnasio': 'Kometa, reel de motivación de 25 segundos para quien lleva meses diciendo «el lunes empiezo». Usa mis fotos del gimnasio. Botón: PRUEBA UN DÍA. Usuario: @migym',
+  'Estética': 'Kometa, reel de 20 segundos que explique cómo es la primera visita a mi centro, paso a paso y sin prometer resultados. Te subo 3 fotos. Botón: PIDE CITA. Usuario: @micentro',
+  'Clases y cursos': 'Kometa, 3 reels de 25 segundos con los errores más comunes de quien empieza a aprender inglés. Botón: SÍGUEME. Usuario: @miacademia',
+  'Creador': 'Kometa, serie de 3 partes de espacio: ¿cuánto durarías en cada planeta? Cada parte termina con una duda que resuelve la siguiente. Usuario: @micuenta'
+};
+let esc;
+const pon = (k, ya) => { const t = N[k], q = $('#pt'); clearInterval(esc); $('#cp').textContent = 'Copiar mensaje'; q.dataset.t = t; $$('#ch button').forEach(b => b.setAttribute('aria-pressed', b.textContent === k)); if (ya || matchMedia('(prefers-reduced-motion:reduce)').matches) { q.textContent = t; return; } let i = 0; esc = setInterval(() => { q.textContent = t.slice(0, i += 4); if (i >= t.length) clearInterval(esc); }, 16); };
+$('#ch').innerHTML = Object.keys(N).map(k => `<button type="button">${k}</button>`).join('');
+$('#ch').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') pon(e.target.textContent); }); pon('Restaurante', 1);
+$('#cp').addEventListener('click', async () => { const q = $('#pt'); clearInterval(esc); q.textContent = q.dataset.t; try { await navigator.clipboard.writeText(q.dataset.t); $('#cp').textContent = 'Copiado'; } catch { const r = document.createRange(); r.selectNodeContents(q); getSelection().removeAllRanges(); getSelection().addRange(r); $('#cp').textContent = 'Mantén pulsado para copiar'; } });
+
+/* comparación: cada fila se tacha al verla */
+const tacha = new IntersectionObserver((l, o) => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' }); $$('#vs>div').forEach(d => tacha.observe(d));
+
+/* bucle: todo sigue al dedo con un poco de inercia */
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, precio = $('#precio'), cartas = $$('.pila article');
+let pc = -1;
+const vuelta = () => {
+  const H = innerHeight, en = e => { const r = e.getBoundingClientRect(); return r.top < H && r.bottom > 0; };
+  if (en(caida)) { const p = avance(caida); if (pc < 0) pc = p; pc += (p - pc) * (quieto ? 1 : .16); if (Math.abs(p - pc) < .0002) pc = p; s1.mueve(lim(pc / .97), quieto ? 1 : .35); pintaCaida(pc); } else { suena(hv, false); pc = -1; }
+  const rr = reels.getBoundingClientRect(); if (rr.top < H * 1.4 && rr.bottom > -H * .4) pintaReels(avance(reels), rr.top < H * .5 && rr.bottom > H * .5); else if (act >= 0) tel.forEach(b => suena(b.firstChild, false));
+  const pr = precio.getBoundingClientRect(); if (pr.top < H * 4) s2.carga(); if (en(precio)) { const p = lim((H - pr.top) / (pr.height + H)); s2.mueve(p, quieto ? 1 : .14); s2.pinta(); }
+  cartas.forEach((c, i) => { const s = cartas[i + 1]; if (s) { const d = lim(1 - (s.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight); c.style.transform = `scale(${1 - d * .07})`; } });
+  const c = $('#comprar').getBoundingClientRect(); $('#bar').classList.toggle('on', caida.getBoundingClientRect().bottom < H * .9 && !(rr.top < H * .3 && rr.bottom > H * .7) && !(c.top < H && c.bottom > 90) && $('.cierre .b').getBoundingClientRect().top > H);
+  requestAnimationFrame(vuelta);
+};
+addEventListener('resize', () => { s1.mide(); s2.mide(); });
+requestAnimationFrame(vuelta);
+}
+</script>
+</body>
+</html>
