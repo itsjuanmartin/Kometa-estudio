@@ -191,7 +191,7 @@ def suerte(): return capa([('Eres', B, A, 130), ('AFORTUNADO', GO, A, 178), ('de
 @lru_cache(None)
 def cta(): return capa([('SÍGUENOS', GO, A, 170), ('para más vídeos así', B, N, 90)], 1210)
 @lru_cache(None)
-def pie(): return capa([('Recreación 3D · tamaños y distancias no a escala', (210, 210, 220), CS, 24)], 1560)
+def pie(): return capa([('Recreación 3D con Kometa Sym · tamaños y distancias no a escala', (210, 210, 220), CS, 24)], 1560)
 @lru_cache(None)
 def etiqueta(s, c, z=46):
     fn = Fo(A, z); l = int(fn.getlength(s)); im = Image.new('RGBA', (l + 40, z + 30), (0, 0, 0, 0)); m = Image.new('L', im.size, 0)
