@@ -98,3 +98,24 @@ Home: https://claude.ai/artifact/GGoMm6EWXYMFBZvhTfRnWx (colecciones: channels, 
 - Archivo Oscuro: https://itsjuanmartin.github.io/Kometa-estudio/ao/
 - Copia de las fuentes en `ytt/` y `ao/` de la rama de trabajo. Para añadir un vídeo largo: portada 960×540 en `img/`, nuevo bloque arriba con el sticker NUEVO y la clase `hot` (quitar ambos del anterior: solo el más reciente lleva sticker) y push a `gh-pages`.
 - El Home muestra estos links en «Hoy → Links de la bio» (constante LINKPAGE o campo `linkPage` del canal).
+
+## Cómo escribir los copys (reglas de Juan)
+
+Cada copy se revisa 4 veces antes de guardarlo en el Home. Tiene que parecer escrito por Juan.
+
+- **Tono:** natural, como se lo contarías a un amigo, pero sin pasarse. Nada robótico.
+- **Frases prohibidas:** «Te leo 👇», «¿Sabías que…?», «Oye,», «Lo que más me vuela la cabeza», «Piénsalo un segundo», «Cuéntame 👇» como muletilla.
+- **Emojis:** 1 o 2 por copy. Hashtags: 3 o 4.
+- **La pregunta final** tiene que ser personal pero abierta: que cualquiera pueda contestar algo distinto y que se respondan entre ellos. Nada de preguntas de sí o no, ni de «¿lo sabías?».
+  - Bien: «¿Qué cosa pequeña de la Tierra no cambiarías por nada?», «¿A quién mandarías a este viaje?», «¿Cuál es la estafa más rara que te han intentado hacer?».
+  - Mal: «¿Tú lo sabías?», «¿Cuál de las 6 no sabías?».
+- **El link va al final** («Las historias largas, en el link de mi bio»), no delante del gancho.
+- **Comentario fijado:** distinto del copy. Puede empezar respondiendo Juan («Empiezo yo: …») para que otros se animen. Nada de anécdotas inventadas.
+
+## Encuestas de Instagram
+
+Van en el Home, en la ficha de cada video (`copy.poll` = pregunta + opciones + por qué; `copy.noPoll` = por qué no lleva).
+
+- Más o menos 1 de cada 3 videos, y nunca dos seguidos en el mismo canal y día.
+- Solo cuando hay un dilema natural de sí/no o de elegir (ej.: «¿Plutón sigue siendo un planeta?»).
+- Si lleva encuesta, el copy pide comentar **otra cosa**, para que la encuesta no se coma los comentarios.
