@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#07070a">
 <meta property="og:title" content="Kometa: tú escribes la idea, tu IA te da el video">
 <meta property="og:description" content="Escribe una idea y recibe el reel terminado. Pago único.">
-<meta property="og:image" content="https://itsjuanmartin.github.io/Kometa-estudio/m/og.jpg?v=5">
+<meta property="og:image" content="https://itsjuanmartin.github.io/Kometa-estudio/m/og.jpg?v=6">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml"><link rel="icon" href="img/icono.png" sizes="512x512"><link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Montserrat:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,36 +31,26 @@ h3{font-size:25px;font-weight:800;line-height:1.05}
 
 .top{position:sticky;top:0;z-index:40;display:block;text-decoration:none;color:#fff;background:rgba(7,7,10,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
-.top .of{font-size:13px;line-height:1.25;color:#cfcdd6;font-weight:500}.top .of b{display:block;color:#fff;font:800 16px/1.15 Montserrat,sans-serif;letter-spacing:.03em}.mk{display:flex;align-items:center;gap:9px}.mk img{width:36px;height:34px}.top.fuera::after,.top.fuera .rel{display:none}
+.top .of span{white-space:nowrap}.top .of{font-size:13px;line-height:1.25;color:#cfcdd6;font-weight:500}.top .of b{display:block;color:#fff;font:800 16px/1.15 Montserrat,sans-serif;letter-spacing:.03em}.mk{display:flex;align-items:center;gap:9px}.mk img{width:36px;height:34px}.top.fuera::after,.top.fuera .rel{display:none}
 .rel{display:flex;gap:5px;font-variant-numeric:tabular-nums}
 .rel span{display:flex;align-items:baseline;gap:2px;font-size:12px;font-weight:600;color:#a9a7b3}.rel b{font:800 25px/1 var(--d);color:var(--gold);min-width:1.02em;text-align:right}
 .rel span+span{padding-left:5px}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff7a2e,var(--gold));transform-origin:0 50%;transform:scaleX(var(--queda,1))}
 
-/* LA CAÍDA: el scroll mueve la cámara */
-#caida{height:760vh;margin-top:-54px;position:relative}
-.esc{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
-.esc canvas,.fondo canvas{position:absolute;inset:0;width:100%;height:100%}
-.velo{position:absolute;inset:0;background:rgba(3,2,5,.66);opacity:0}.sombra{position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(4,3,5,.80) 54%,rgba(4,3,5,.94) 70%,#040305)}
+/* portada: quieta y completa; detrás, la galaxia se mueve sola */
+#hero{position:relative;margin-top:-54px;height:100vh;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:#040305}
+.gal{position:absolute;left:0;right:0;top:min(-46vw,calc(21.5svh - 97vw));aspect-ratio:9/16;-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
+.gal>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gal video{opacity:0;transition:opacity .8s}.gal video.ya{opacity:1}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(4,3,5,.74) 47%,rgba(4,3,5,.93) 64%,#07070a)}
+#hero>.w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px;width:100%}
+#hero h1{font-size:clamp(42px,min(15.2vw,8.2svh),112px);text-shadow:0 2px 24px rgba(0,0,0,.6)}#hero .sub{color:#fff;font-weight:500;margin-top:12px}#hero .b{margin-top:20px;max-width:440px}
+.baja{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;padding:4px 20px;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.baja i{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center}.baja i::after{content:"";width:10px;height:10px;margin-top:-5px;border:solid #17171b;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.peq{font-size:14.5px;margin-top:12px;color:#dddbe2;font-weight:500}
+.duo{display:grid;gap:34px}.duo+.duo{margin-top:clamp(76px,12vw,140px)}.duo h2{font-size:clamp(46px,13.2vw,88px)}
 .pq{list-style:none;padding:0;margin-top:clamp(14px,2.4svh,26px);display:grid;gap:clamp(12px,2svh,20px);counter-reset:q;max-width:560px}.pq li{counter-increment:q;position:relative;padding-left:62px;min-height:46px}.pq li::before{content:counter(q);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:15px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:var(--ink);font:800 28px/46px var(--d);text-align:center}
 .pq b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.2}.pq li>span{display:block;color:#d5d3db;font-size:16px;line-height:1.35;margin-top:3px}.pq .lgs{display:flex;gap:8px;margin-top:9px}.lgs i{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}.lgs img{width:24px;height:24px}
-.acto{position:absolute;inset:54px 0 auto;height:calc(100vh - 54px);height:calc(100svh - 54px);opacity:0;visibility:hidden;will-change:transform,opacity;display:flex;pointer-events:none}
-.acto .w{width:100%;display:flex;flex-direction:column}
-.fin .w{justify-content:flex-end;padding-bottom:104px}.tres .w{padding-bottom:48px}
-.acto h1{font-size:clamp(44px,min(15.2vw,8.3svh),118px)}.acto h2{font-size:clamp(44px,min(14vw,8.2svh),112px)}
-.cta .b{flex:1 1 100%;max-width:440px}
-/* invitación a bajar */
-.baja{position:absolute;z-index:4;left:50%;bottom:16px;bottom:calc(100lvh - 100svh + 14px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:76px;padding:8px 22px;border:0;background:none;color:#fff;font:700 17px/1.2 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
-.baja i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:cae 1.5s cubic-bezier(.5,0,.3,1) infinite}
-.baja i::after{content:"";width:11px;height:11px;margin-top:-5px;border:solid #17171b;border-width:0 3px 3px 0;transform:rotate(45deg)}
-@keyframes cae{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
-@media(prefers-reduced-motion:reduce){.baja i{animation:none}}
-.acto .sub{color:#fff;font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.peq{font-size:14.5px;margin-top:13px;color:#dddbe2;font-weight:500}
-.sal{align-items:center}.sal .w{align-items:center;justify-content:center;gap:18px;text-align:center}
-.chat{align-items:center}.chat .w{max-width:600px}.chat h2,.sal h2{font-size:clamp(40px,min(12vw,7svh),84px)}
-.ven{margin-top:clamp(14px,2.6svh,26px);border-radius:26px;background:rgba(16,15,17,.94);border:1px solid rgba(255,214,130,.28);box-shadow:0 40px 90px rgba(0,0,0,.65);overflow:hidden}
+.ven{width:100%;max-width:560px;justify-self:center;border-radius:26px;background:rgba(16,15,17,.94);border:1px solid rgba(255,214,130,.28);box-shadow:0 40px 90px rgba(0,0,0,.65);overflow:hidden}
 .vt{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--ln);font-size:14px}.vt b{font:800 15px Montserrat,sans-serif}.vt span{margin-left:auto;color:#b7b5bf}
 .vt img{width:30px;height:28px}
 .msg{margin:16px 16px 0 44px;background:linear-gradient(180deg,#ffd77a,#ffb42e);color:var(--ink);border-radius:20px 20px 6px 20px;padding:14px 17px;font:700 clamp(17px,4.6vw,22px)/1.32 Figtree,sans-serif;min-height:calc(3.96em + 28px)}
@@ -70,8 +60,8 @@ h3{font-size:25px;font-weight:800;line-height:1.05}
 .pas .va{opacity:1}.pas .va::before{border-color:var(--gold) rgba(255,255,255,.16) rgba(255,255,255,.16);animation:gira .8s linear infinite}
 .pas .he{opacity:1}.pas .he::before{border:0;background:var(--gold) var(--tick) center/14px no-repeat}@keyframes gira{to{transform:rotate(1turn)}}
 .ok{display:flex;align-items:center;gap:13px;margin:12px 14px 14px;padding:9px;border-radius:17px;background:rgba(255,200,90,.13);opacity:0}.ok img{width:46px;height:62px;object-fit:cover;border-radius:10px}.ok b{display:block;font-size:16.5px}.ok span{font-size:13.5px;color:#d2d0d8;line-height:1.35;display:block}
-.bento{display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:1.12fr .56fr 1.18fr;gap:10px;width:min(100%,64svh,560px);text-align:left}
-.bento>*{position:relative;border-radius:22px;overflow:hidden;background:#121114;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.55);will-change:transform}
+.bento{display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:1.12fr .56fr 1.18fr;gap:10px;width:100%;max-width:520px;justify-self:center;text-align:left}
+.bento>*{position:relative;border-radius:22px;overflow:hidden;background:#121114;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .bv{grid-row:1/4;aspect-ratio:9/16;padding:0;color:#fff;cursor:pointer;pointer-events:auto;font:inherit}.bv video,.bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bp{background:linear-gradient(140deg,#2a1d08,#121114 70%)!important}.bp img{inset:12px 12px auto auto;width:52%;height:auto;aspect-ratio:9/16;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
 .et{position:absolute;left:10px;top:10px;z-index:2;background:rgba(0,0,0,.72);color:#fff;font:700 13px/1 Figtree,sans-serif;padding:7px 10px;border-radius:9px}
 .onda{position:absolute;inset:auto 14px 8px;height:34%;display:flex;align-items:center;gap:3px}.onda i{flex:1;border-radius:3px;background:var(--gold);height:var(--h);animation:late 1.1s ease-in-out var(--r) infinite alternate}@keyframes late{to{height:calc(var(--h)*.35)}}
@@ -79,18 +69,18 @@ h3{font-size:25px;font-weight:800;line-height:1.05}
 .toca::after{content:"";position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% center/34px no-repeat;z-index:3}
 
 /* carrusel 3D */
-#reels{height:430vh;position:relative}
-.pista{position:sticky;top:0;height:100vh;height:100lvh;box-sizing:border-box;padding-bottom:calc(100lvh - 100svh);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:54px;gap:clamp(12px,2.4vh,26px)}
+#reels{position:relative}.pista{position:relative;box-sizing:border-box;padding:clamp(64px,9vw,110px) 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:22px;touch-action:pan-y}
 .pista::before{content:"";position:absolute;inset:0;background:var(--c,#1c120a);transition:background 1s}
 .pista>*{position:relative}
 .pista h2{font-size:clamp(36px,min(10.4vw,5.8svh),72px);text-align:center;padding-inline:20px}
-.anillo{height:min(54svh,560px);aspect-ratio:9/16;perspective:1100px;transform-style:preserve-3d}
-.tel{position:absolute;inset:0;border:0;padding:0;border-radius:26px;overflow:hidden;background:#000;cursor:pointer;will-change:transform;box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.pts{display:flex;gap:2px}.pts button{border:0;background:none;padding:10px 4px;cursor:pointer}.pts button::before{content:"";display:block;width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.35);transition:.3s}.pts [aria-current=true]::before{width:28px;background:var(--gold)}
+.anillo{height:min(118vw,64svh,560px);aspect-ratio:9/16;perspective:1100px;transform-style:preserve-3d}
+.tel{position:absolute;inset:0;border:0;padding:0;border-radius:26px;overflow:hidden;background:#000;cursor:pointer;transition:transform .7s cubic-bezier(.3,.8,.25,1),opacity .7s;box-shadow:0 34px 80px rgba(0,0,0,.6)}
 .tel video{width:100%;height:100%;object-fit:cover}
 .son{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.74);color:#fff;border-radius:11px;padding:8px 13px;font-weight:700;font-size:13.5px}
 .pie{text-align:center;padding-inline:20px;min-height:92px;max-width:620px}.pie b{font:800 27px/1.05 var(--d);display:block;margin-bottom:6px}.pie p{color:#dddce3;font-size:15.5px}
 
-section.n{padding-block:clamp(84px,13vw,150px)}
+section.n{padding-block:clamp(62px,12vw,140px)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 18px}
 .chips button{min-height:46px;padding:0 17px;border-radius:13px;border:0;background:var(--s2);color:var(--t);font-weight:600;cursor:pointer}
 .chips [aria-pressed=true]{background:#fff;color:#111}
@@ -127,12 +117,12 @@ section.n{padding-block:clamp(84px,13vw,150px)}
 
 /* tarjetas que se apilan */
 .pila{margin-top:38px;display:grid;gap:18px}
-.pila article{position:sticky;border-radius:30px;padding:28px 24px 30px;min-height:0;display:flex;flex-direction:column;box-shadow:0 -18px 50px rgba(0,0,0,.45);transform-origin:50% 0}
-.pila h3{font-size:clamp(44px,12vw,80px);font-weight:800;text-transform:uppercase;line-height:.9}
+.pila article{border-radius:30px;padding:28px 24px 30px;min-height:0;display:flex;flex-direction:column;}
+.pila h3{font-size:clamp(40px,10.5vw,50px);font-weight:800;text-transform:uppercase;line-height:.9}
 .pila ol{padding:0;list-style:none;padding-top:24px;counter-reset:k;display:grid;gap:13px;font-weight:600;font-size:17px}
 .pila li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:10px}.pila li::before{content:counter(k);font:800 21px/1.25 var(--d)}
 .pila p{margin-top:12px;font-weight:500;max-width:46ch}
-.pila article{border:1px solid var(--ln)}.pila article:nth-child(1){top:72px;background:#17161a}.pila article:nth-child(2){top:86px;background:#1e1d22}.pila article:nth-child(3){top:100px;background:#26252b}
+.pila article{border:1px solid var(--ln)}.pila article{background:#17161a}
 .il{display:flex;align-items:center;gap:9px;margin-bottom:20px}.il i{width:66px;height:66px;border-radius:19px;background:#fff;display:grid;place-items:center}.il img{width:38px;height:38px}.il span{margin-left:auto;font-weight:700;font-size:14px;color:var(--gold)}.pila li::before{color:var(--gold)}
 
 /* precio sobre la galaxia */
@@ -140,7 +130,7 @@ section.n{padding-block:clamp(84px,13vw,150px)}
 .fondo{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
 .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.5))}
 .enc{position:relative;margin-top:-100vh;margin-top:-100lvh;padding-bottom:16vh;text-align:center}
-.lema{min-height:100svh;display:grid;place-items:end center;padding-bottom:11svh}.lema h2{font-size:clamp(58px,min(17.5vw,11svh),150px);text-shadow:0 2px 30px #000;line-height:.86}
+.lema{padding:min(72vw,46svh) 0 44px}.lema h2{font-size:clamp(58px,min(17.5vw,11svh),150px);text-shadow:0 2px 30px #000;line-height:.86}
 .am{font:800 clamp(100px,34vw,320px)/.86 var(--d);letter-spacing:-.02em;white-space:nowrap}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px auto 24px;max-width:520px}
 .cd div{background:rgba(0,0,0,.62);border-radius:16px;padding:15px 4px 11px}
@@ -166,14 +156,18 @@ summary::after{content:"+";color:var(--gold);font-size:25px;line-height:.9}detai
 footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:10px 24px}
 .bar{position:fixed;inset:auto 10px max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#17161a;color:#fff;border:1px solid rgba(255,214,130,.3);border-radius:20px;padding:9px 9px 9px 16px;box-shadow:0 14px 44px rgba(0,0,0,.55);transform:translateY(160%);visibility:hidden;transition:transform .25s,visibility .25s}
 .bar.on{transform:none;visibility:visible}.bar b{font:800 26px/1 var(--d);display:block}.bar span{font-size:12.5px;color:#bdbbc6}.bar .b{min-height:50px;padding:0 18px;white-space:nowrap;box-shadow:none;font-size:17px}
-@media(max-width:859px) and (max-height:760px){#c1{inset:-9% 0 auto!important;height:109%!important}.sombra{background:linear-gradient(180deg,transparent 22%,rgba(4,3,5,.72) 42%,rgba(4,3,5,.94) 62%,#040305)}.acto h1{font-size:min(14vw,7.8svh)}}
+@media(max-width:859px){
+ .pila,.yt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scrollbar-width:none}.pila::-webkit-scrollbar,.yt::-webkit-scrollbar{display:none}
+ .pila>*,.yt>*{flex:0 0 84%;scroll-snap-align:center}.pila article{padding:22px 20px 24px}
+}
 @media(min-width:860px){
- .sombra{background:linear-gradient(90deg,rgba(4,3,5,.95) 20%,rgba(4,3,5,.8) 40%,transparent 60%)}.fin .w{padding-bottom:9vh}.acto.fin h1{max-width:10ch}.acto.fin .sub{max-width:38ch}.acto.fin h2{max-width:13ch}
+ .gal{left:auto;right:max(0px,calc(50vw - 860px));width:min(64vw,1100px);top:50%;transform:translateY(-53%);-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+ #hero::after{background:linear-gradient(90deg,rgba(4,3,5,.7) 20%,transparent 60%),linear-gradient(transparent 82%,#07070a)}#hero>.w{justify-content:center;padding-top:54px}#hero h1{max-width:10ch}#hero .sub{max-width:44ch}.baja{align-self:flex-start;flex-direction:row;padding-left:0;margin-top:26px}
+ .duo{grid-template-columns:1fr 1fr;gap:70px;align-items:center}.inv>div:first-child{order:2}.pila{grid-template-columns:repeat(3,1fr)}.fondo .gal{right:0;left:0;margin:auto;width:min(78vw,1100px);-webkit-mask:linear-gradient(90deg,transparent,#000 25% 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}.lema{padding-top:22vh}
  .trio .po{left:0}.trio .te{right:0}.pr p{min-height:5.6em}
- .pila article{padding:46px 48px}
  .yt{grid-template-columns:repeat(6,1fr)}.yt a{grid-column:span 2}.yt a:nth-child(-n+2){grid-column:span 3}
  .vs>div{font-size:20px;padding:21px 0}.si{grid-template-columns:1fr 1fr}.si>div{padding:38px}.cierre h2{max-width:16ch;margin-inline:auto}
- .baja{left:auto;right:max(34px,calc(50vw - 540px));transform:none}.bar{left:auto;width:430px;right:20px;bottom:20px}.rail{margin-inline:0;padding-inline:0}
+ .bar{left:auto;width:430px;right:20px;bottom:20px}.rail{margin-inline:0;padding-inline:0}
 }
 </style>
 </head>
@@ -182,30 +176,28 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
 <a class="top" id="top" href="#comprar"><div class="w"><div class="mk"><img src="img/kometa.svg" alt="" width="36" height="34"><div class="of"><b>KOMETA</b><span data-lanz>Lanzamiento a 14,90 €</span></div></div><div class="rel" aria-label="Tiempo que queda"><span><b data-d>–</b>d</span><span><b data-h>–</b>h</span><span><b data-m>–</b>m</span><span><b data-s>–</b>s</span></div></div></a>
 
 <main>
-<section id="caida" aria-label="Presentación">
- <div class="esc"><canvas id="c1" aria-hidden="true"></canvas><div class="sombra"></div><div class="velo"></div>
-  <div class="acto fin" data-a="-1,.135"><div class="w">
-    <h1>Tú pones la idea. <em>Tu IA hace el video.</em></h1>
-    <p class="sub">Kometa le enseña a tu IA a hacer reels completos: guion, animación, subtítulos, música y portada. Sin grabar ni editar.</p>
-    <div class="cta"><a class="b" data-buy="hero">Quiero crear mi video</a></div>
-    <p class="peq">14,90 € una sola vez. 7 días de garantía.</p>
-  </div></div>
-  <button class="baja" id="baja" type="button" aria-label="Baja y mira cómo funciona"><span>Mira cómo funciona</span><i></i></button>
-  <div class="acto fin tres" data-a=".235,.415"><div class="w"><h2>Tu video en <em>tres pasos</em></h2>
-    <ol class="pq"><li><b>Se lo das a tu IA</b><span class="lgs"><i><img src="img/ia-claude.svg" alt="Claude"></i><i><img src="img/ia-chatgpt.svg" alt="ChatGPT"></i><i><img src="img/ia-gemini.svg" alt="Gemini"></i><i><img src="img/ia-copilot.svg" alt="Copilot"></i></span></li><li><b>Le escribes tu idea</b><span>En una frase, como se lo dirías a un amigo.</span></li><li><b>Descargas tu video</b><span>Terminado, vertical y sin marca de agua.</span></li></ol></div></div>
-  <div class="acto chat" data-a=".485,.725"><div class="w"><h2>Mírala <em>trabajar</em></h2>
+<section id="hero" aria-label="Presentación"><div class="gal"><img src="m/galaxia.webp" alt="" fetchpriority="high"><canvas hidden></canvas><video muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="m/galaxia-h.mp4" type='video/mp4; codecs="hvc1"'><source src="m/galaxia.mp4" type="video/mp4"></video></div>
+ <div class="w"><h1>Tú pones la idea. <em>Tu IA hace el video.</em></h1>
+  <p class="sub">Kometa le enseña a tu IA a hacer reels completos: guion, animación, subtítulos, música y portada. Sin grabar ni editar.</p>
+  <a class="b" data-buy="hero">Quiero crear mi video</a>
+  <p class="peq">14,90 € una sola vez. 7 días de garantía.</p>
+  <a class="baja" href="#como"><span>Mira cómo funciona</span><i></i></a></div>
+</section>
+
+<section class="n" id="como"><div class="w">
+ <div class="duo"><div><h2>Tu video en <em>tres pasos</em></h2>
+  <ol class="pq"><li><b>Se lo das a tu IA</b><span class="lgs"><i><img src="img/ia-claude.svg" alt="Claude"></i><i><img src="img/ia-chatgpt.svg" alt="ChatGPT"></i><i><img src="img/ia-gemini.svg" alt="Gemini"></i><i><img src="img/ia-copilot.svg" alt="Copilot"></i></span></li><li><b>Le escribes tu idea</b><span>En una frase, como se lo dirías a un amigo.</span></li><li><b>Descargas tu video</b><span>Terminado, vertical y sin marca de agua.</span></li></ol></div>
    <div class="ven" id="ven"><div class="vt"><img src="img/kometa.svg" alt="" width="30" height="28"><b>Kometa</b><span id="est">Lista para empezar</span></div>
     <div class="msg" id="ask" aria-label="Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?"></div>
     <ul class="pas" id="pas"><li>Guion con gancho</li><li>Agujero negro animado</li><li>Subtítulos y música</li><li>Portada y texto</li></ul>
-    <div class="ok" id="ok"><img src="m/agujero.webp" alt="" width="46" height="62"><div><b>Tu video está listo</b><span>20 segundos, vertical, sin marca de agua</span></div></div></div></div></div>
-  <div class="acto sal" data-a=".80,.995"><div class="w"><h2>Te llega <em>listo para publicar</em></h2>
+    <div class="ok" id="ok"><img src="m/agujero.webp" alt="" width="46" height="62"><div><b>Tu video está listo</b><span>20 segundos, vertical, sin marca de agua</span></div></div></div></div>
+ <div class="duo inv"><div><h2>Te llega <em>listo para publicar</em></h2><p class="sub">El video, su portada, la música y el texto para pegar. Descargas, subes y ya.</p></div>
    <div class="bento" id="bento"><button class="bv" type="button" aria-label="Reproducir el video"><video id="hv" src="m/agujero.mp4?v=4" poster="m/agujero.webp" muted loop playsinline preload="auto"></video><span class="et">Video</span></button>
     <div class="bp"><img src="m/portada.webp" alt="Portada que entrega Kometa"><span class="et">Portada</span></div>
     <div class="bm"><span class="et">Música</span><div class="onda" aria-hidden="true"></div></div>
     <div class="bt"><span class="et">Texto</span><p>Tus pies caen más rápido que tu cabeza… ¿Tú saltarías?</p></div></div>
-   <p class="sub">Descargas, subes y ya.</p></div></div>
  </div>
-</section>
+</div></section>
 
 <section class="n" id="pack"><div class="w">
   <h2>Todo esto <em>es tuyo</em></h2>
@@ -223,6 +215,7 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
 <section id="reels" aria-label="Reels hechos con Kometa"><div class="pista" id="pista">
   <h2>Cada uno salió de <em>un solo mensaje</em></h2>
   <div class="anillo" id="anillo"></div>
+  <div class="pts" id="pts"></div>
   <div class="pie" id="pie" aria-live="polite"><b></b><p></p></div>
 </div></section>
 
@@ -260,7 +253,7 @@ footer{padding:26px 0 120px;color:var(--m);font-size:14px}footer .w{display:flex
 <section class="n" id="casa" style="padding-top:0"><div class="w"><h2>Detrás hay <em>canales de verdad</em></h2><p class="sub">Kometa lo hacemos quienes publicamos estos videos. Más de 26.000 reproducciones entre Instagram, TikTok y YouTube. Toca un perfil y compruébalo.</p></div>
  <div class="cin" id="cin"></div></section>
 
-<section id="precio"><div class="fondo"><canvas id="c2" aria-hidden="true"></canvas></div>
+<section id="precio"><div class="fondo"><div class="gal" data-g="142,172"><img src="m/giro.webp" alt="" fetchpriority="low"><canvas hidden></canvas><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"><source src="m/giro.mp4" type="video/mp4"></video></div></div>
  <div class="enc"><div class="w">
   <div class="lema"><h2><img src="img/kometa.svg" alt="Kometa" width="92" height="87" style="margin:0 auto 18px" loading="lazy">Tu próximo video <em>empieza aquí</em></h2></div>
   <div id="comprar" style="scroll-margin-top:90px">
@@ -331,75 +324,37 @@ const tic = () => {
 };
 const reloj = setInterval(tic, 1000); tic();
 
-/* secuencias: fotogramas hechos a medida (projects/espacio-sol/web.py) movidos por el scroll */
-const ALT = [168,40];
-const ancho = innerWidth > innerHeight, dir = 'f/' + (ancho ? 'ancho' : 'movil') + '/';
-// dos calidades: una ligera que llega enseguida y otra a resolución completa alrededor de donde estás
-class Sec {
-  constructor(cv, letra, n) { this.cv = cv; this.x = cv.getContext('2d', { alpha: false }); this.l = letra; this.n = n; this.im = Array(n); this.hd = new Map(); this.pide = new Set(); this.q = 0; this.f = 0; this.ult = ''; this.mide(); }
-  mide() { const d = Math.min(devicePixelRatio || 1, 3), w = Math.round(this.cv.clientWidth * d), h = Math.round(this.cv.clientHeight * d); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; this.x.imageSmoothingQuality = 'high'; this.ult = ''; } }
-  url(i, c) { return dir + c + this.l + String(i).padStart(3, '0') + '.webp?v=5'; }
-  trae(i, c, ok) { const m = new Image(); m.decoding = 'async'; m.src = this.url(i, c); (m.decode ? m.decode() : new Promise((y, n) => { m.onload = y; m.onerror = n; })).then(() => ok(m), () => ok(null)); }
-  carga() {
-    if (this.ini) return; this.ini = 1; const o = [], v = new Set();
-    for (const p of [16, 8, 4, 2, 1]) for (let i = 0; i < this.n; i += p) if (!v.has(i)) { v.add(i); o.push(i); }
-    const sig = () => { const i = o.shift(); if (i == null) return; this.trae(i, 's/', m => { if (m) { this.im[i] = m; this.ult = ''; } sig(); }); };
-    this.fina(); for (let k = 0; k < 5; k++) sig();
-  }
-  fina() { // ventana de fotogramas a resolución completa
-    const c = Math.round(this.f), R = 12;
-    for (const k of this.hd.keys()) if (Math.abs(k - c) > R + 5) this.hd.delete(k);
-    for (let d = 0; d <= R && this.pide.size < 4; d++) for (const i of d ? [c + d, c - d] : [c]) if (i >= 0 && i < this.n && this.pide.size < 4 && !this.hd.has(i) && !this.pide.has(i)) { this.pide.add(i); this.trae(i, '', m => { this.pide.delete(i); if (m && Math.abs(i - this.f) <= R + 5) { this.hd.set(i, m); this.ult = ''; } }); }
-  }
-  dame(i) { return this.hd.get(i) || this.im[i]; }
-  cerca(i, s) { for (let k = i; k >= 0 && k < this.n; k += s) if (this.dame(k)) return k; return -1; }
-  mueve(q, inercia) { // al parar se queda en un fotograma exacto: imagen limpia, sin mezclas
-    const meta = q * (this.n - 1), quieta = Math.abs(meta - (this.m ?? meta)) < .01; this.m = meta;
-    this.f += ((quieta ? Math.round(meta) : meta) - this.f) * inercia; if (Math.abs(this.f - Math.round(this.f)) < .012) this.f = Math.round(this.f); this.q = this.f / (this.n - 1); if (Math.abs(meta - this.f) < 1.5) this.fina(); // corriendo basta la ligera
-  }
-  pinta() {
-    const f = Math.round(this.f); let a = this.cerca(f, -1), b = this.cerca(f, 1); if (a < 0 && b < 0) return; if (a < 0 || (b >= 0 && b - f < f - a)) a = b;
-    const A = this.dame(a), c = A.src; if (c === this.ult) return; this.ult = c;
-    const W = this.cv.width, H = this.cv.height, e = Math.max(W / A.width, H / A.height), w = A.width * e, h = A.height * e; this.x.drawImage(A, (W - w) / 2, (H - h) / 2, w, h);
-  }
-}
-const s1 = new Sec($('#c1'), 'a', ALT[0]), s2 = new Sec($('#c2'), 'b', ALT[1]); s1.carga();
-
-/* la cámara viaja entre textos y casi se para mientras se lee: [avance de la página, fotograma] */
-const VIA = [[0, 0], [.10, 16], [.245, 58], [.40, 72], [.50, 92], [.70, 104], [.815, 158], [1, 167]];
-const viaje = p => { let i = 0; while (i < VIA.length - 2 && p > VIA[i + 1][0]) i++; const [a, x] = VIA[i], [b, y] = VIA[i + 1]; return (x + (y - x) * lim((p - a) / (b - a))) / 167; };
-
-/* actos de la presentación */
-const caida = $('#caida'), actos = $$('.acto').map(e => ({ e, r: e.dataset.a.split(',').map(Number) }));
-const FR = 'Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?', hv = $('#hv');
-const avance = (e, extra = innerHeight) => { const r = e.getBoundingClientRect(); return lim(-r.top / Math.max(1, r.height - extra)); };
-// si el iPhone está en ahorro de batería no deja arrancar solo: se muestra ▶ y al tocar suena
+/* galaxia de fondo: video en bucle. Si el iPhone está en ahorro de batería no deja arrancar videos:
+   entonces se anima con imágenes (m/g/000-224) y arranca el video en cuanto se toca la pantalla */
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const suena = (v, si) => { if (si) { if (v.paused && !v.nega) { const j = v.play(); if (j) j.catch(e => { if (e.name === 'NotAllowedError') { v.nega = 1; v.parentNode.classList.add('toca'); } }); } } else if (!v.paused) v.pause(); };
 addEventListener('playing', e => { e.target.nega = 0; e.target.parentNode.classList.remove('toca'); }, true);
+const GI = [], pideG = i => { if (!GI[i]) { const m = GI[i] = new Image(); m.src = 'm/g/' + String(i).padStart(3, '0') + '.webp'; m.decode().then(() => { m.ok = 1; }, () => {}); } return GI[i]; };
+$$('.gal').forEach(g => {
+  const v = g.querySelector('video'), c = g.querySelector('canvas'), x = c.getContext('2d'), [g0, g1] = (g.dataset.g || '0,225').split(',').map(Number); let ve = 0, plan = 0, k = g0, ant = 0;
+  const anima = t => {
+    if (!plan || !v.paused) { c.hidden = true; plan = 0; return; }
+    if (ve) { const d = Math.min(60, t - ant), L = g1 - g0, en = n => g0 + (n - g0) % L, i = Math.floor(k); for (let n = 0; n < 14; n++) pideG(en(i + n)); const A = pideG(i), B = pideG(en(i + 1));
+      if (A.ok && B.ok) { c.hidden = false; x.globalAlpha = 1; x.drawImage(A, 0, 0); x.globalAlpha = k % 1; x.drawImage(B, 0, 0); k = g0 + (k - g0 + d * .0075) % L; } }
+    ant = t; requestAnimationFrame(anima); };
+  const va = () => { if (calmo || !ve) return; const j = v.play(); if (j) j.catch(e => { if (e.name === 'NotAllowedError' && !plan) { plan = 1; c.width = 540; c.height = 960; requestAnimationFrame(anima); } }); };
+  v.addEventListener('playing', () => v.classList.add('ya'));
+  new IntersectionObserver(l => { ve = l[0].isIntersecting; ve ? va() : v.pause(); }).observe(g);
+  addEventListener('click', () => { if (v.paused) va(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) va(); });
+});
+
+/* la IA trabajando: se reproduce sola al verla y se repite */
+const FR = 'Kometa, un reel de espacio: ¿qué pasa si caes en un agujero negro?', hv = $('#hv');
 $('.onda').innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--h:${30 + 70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6))}%;--r:${-(i * .17 % 1.1).toFixed(2)}s"></i>`).join('');
 $('.bv').addEventListener('click', () => { hv.paused ? hv.play().catch(() => {}) : hv.pause(); });
-const pintaCaida = p => {
-  s1.pinta(); $('.sombra').style.opacity = p < .7 ? 1 - .75 * (sua((p - .15) / .03) - sua((p - .205) / .03)) : 1 - sua((p - .74) / .04);
-  const bj = $('#baja'), vb = 1 - sua((p - .10) / .03); bj.style.opacity = vb; bj.style.visibility = vb > .02 ? 'visible' : 'hidden';
-  for (const { e, r: [a, b] } of actos) {
-    const m = Math.min(.03, (b - a) / 3), en = a < 0 ? 1 : sua((p - a) / m), sa = b > .95 ? 0 : sua((p - b + m) / m), o = en * (1 - sa);
-    e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden';
-    e.style.transform = `translateY(${(1 - en) * 60 - sa * 70}px)`;
-  }
-  $('.velo').style.opacity = Math.max(sua((p - .46) / .03) * (1 - sua((p - .72) / .03)), .8 * sua((p - .80) / .03));
-  [...$('.pq').children].forEach((l, i) => { const t = quieto ? 1 : sua((p - .245 - i * .022) / .03); l.style.opacity = t; l.style.transform = `translateX(${(1 - t) * -26}px)`; });
-  const n = Math.round(lim((p - .505) / .06) * FR.length), q = $('#ask'); if (q.n !== n) { q.n = n; q.textContent = FR.slice(0, n); q.classList.toggle('ya', n === FR.length); }
-  const k = (p - .575) / .0175; [...$('#pas').children].forEach((l, i) => { l.className = k >= i + 1 ? 'he' : k >= i ? 'va' : ''; });
-  const li = sua((p - .647) / .015), ok = $('#ok'); ok.style.opacity = li; ok.style.transform = `translateY(${(1 - li) * 16}px) scale(${.96 + .04 * li})`; $('#est').textContent = k < 0 ? 'Lista para empezar' : li > .5 ? 'Terminado' : 'Creando…';
-  [...$('#bento').children].forEach((c, i) => { const t = sua((p - .805 - i * .012) / .045), z = [[0, 70], [90, -30], [110, 0], [90, 50]][i]; c.style.transform = `translate(${z[0] * (1 - t)}px,${z[1] * (1 - t)}px) scale(${.86 + .14 * t})`; c.style.opacity = i ? t : 1; });
-  suena(hv, p > .76 && p < 1);
+const chat = t => { // t en segundos
+  const n = Math.round(lim(t / 2.2) * FR.length), q = $('#ask'); if (q.n !== n) { q.n = n; q.textContent = FR.slice(0, n); q.classList.toggle('ya', n === FR.length); }
+  const k = (t - 2.7) / .85; [...$('#pas').children].forEach((l, i) => { const c = k >= i + 1 ? 'he' : k >= i ? 'va' : ''; if (l.className !== c) l.className = c; });
+  const li = sua((t - 6.3) / .5), ok = $('#ok'); ok.style.opacity = li; ok.style.transform = `translateY(${(1 - li) * 16}px)`; const e = k < 0 ? 'Lista para empezar' : li > .5 ? 'Terminado' : 'Creando…'; if ($('#est').textContent !== e) $('#est').textContent = e;
 };
-
-/* tocar la flecha: baja sola hasta la siguiente escena; se detiene si tocas la pantalla */
-let auto = 0;
-const baja = (hasta, ms) => { const y0 = scrollY, y1 = caida.offsetTop + (caida.offsetHeight - innerHeight) * hasta, t0 = performance.now(), id = ++auto; const paso = t => { if (id !== auto) return; const k = lim((t - t0) / ms); scrollTo(0, y0 + (y1 - y0) * (k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k))); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
-$('#baja').addEventListener('click', () => { quieto ? scrollTo(0, caida.offsetTop + (caida.offsetHeight - innerHeight) * .32) : baja(.32, 3200); });
-['touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, () => { auto++; }, { passive: true }));
+{ let ve = 0, t = 0, a = 0; const paso = n => { if (!ve) return; t += Math.min(.1, (n - a) / 1000); a = n; if (t > 12) t = 0; chat(t); requestAnimationFrame(paso); };
+  if (calmo) chat(9); else { chat(0); new IntersectionObserver(l => { const v = l[0].isIntersecting; if (v && !ve) { ve = 1; a = performance.now(); requestAnimationFrame(paso); } ve = v; }, { threshold: .25 }).observe($('#ven')); } }
+new IntersectionObserver(l => suena(hv, l[0].isIntersecting && !calmo), { threshold: .2 }).observe(hv);
 
 /* carrusel 3D */
 const R = [
@@ -413,15 +368,25 @@ const tel = $$('.tel'), reels = $('#reels'); let act = -1, voz = false;
 const sonido = () => tel.forEach((b, i) => { b.firstChild.muted = !(voz && i === act); b.lastChild.textContent = voz ? 'Quitar sonido' : 'Activar sonido'; });
 const trae = i => { const v = tel[i] && tel[i].firstChild; if (v && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } };
 const cola = i => { if (i >= tel.length) return; const v = tel[i].firstChild; let ya = 0; const s = () => { if (!ya) { ya = 1; cola(i + 1); } }; trae(i); v.readyState > 3 ? s() : v.addEventListener('canplaythrough', s, { once: true }); setTimeout(s, 3500); };
-let pre = 0;
-const pintaReels = (p, dentro) => {
-  const x = p * (R.length - 1), k = Math.floor(x), a = k + sua((x - k - .2) / .6), n = Math.round(a);
-  tel.forEach((b, i) => { const d = i - a, z = Math.abs(d); b.style.transform = `translateX(${d * 86}%) translateZ(${-z * 190}px) rotateY(${lim(-d * 42, -70, 70)}deg)`; b.style.opacity = lim(2.3 - z); b.style.zIndex = 10 - Math.round(z * 2); b.lastChild.style.opacity = lim(1 - z * 3); b.tabIndex = i === n ? 0 : -1; });
-  if (n !== act) { act = n; const q = $('#pie'); q.children[0].textContent = R[n][1]; q.children[1].textContent = R[n][2]; $('#pista').style.setProperty('--c', R[n][3]); sonido(); }
-  tel.forEach((b, i) => { const v = b.firstChild; if (dentro && Math.abs(i - n) < 2) trae(i); if (v.src) suena(v, dentro && i === n); });
-  if (!dentro && voz) { voz = false; sonido(); }
+let cerca = 0, ver = 0, toque = 0, mano = 0, ux = 0;
+$('#pts').innerHTML = R.map(([, t]) => `<button type="button" aria-label="${t}"></button>`).join('');
+const pts = [...$('#pts').children];
+const va = n => { // coloca el carrusel en el reel n
+  n = (n + R.length) % R.length; const nuevo = n !== act; act = n; toque = performance.now();
+  tel.forEach((b, i) => { let d = i - n; if (d > R.length / 2) d -= R.length; if (d < -R.length / 2) d += R.length; const z = Math.abs(d); b.style.transform = `translateX(${d * 86}%) translateZ(${-z * 190}px) rotateY(${lim(-d * 42, -70, 70)}deg)`; b.style.opacity = z > 1 ? 0 : 1; b.style.zIndex = 10 - z; b.lastChild.style.opacity = z ? 0 : 1; b.tabIndex = z ? -1 : 0; b.style.pointerEvents = z > 1 ? 'none' : ''; });
+  pts.forEach((b, i) => b.setAttribute('aria-current', i === n));
+  if (nuevo) { const q = $('#pie'); q.children[0].textContent = R[n][1]; q.children[1].textContent = R[n][2]; $('#pista').style.setProperty('--c', R[n][3]); const v = tel[n].firstChild; if (v.src && v.readyState) v.currentTime = 0; }
+  sonido(); toca();
 };
-tel.forEach((b, i) => b.addEventListener('click', () => { if (i !== act) { const r = reels.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * i / (R.length - 1), behavior: 'smooth' }); return; } voz = !voz; sonido(); if (voz) b.firstChild.currentTime = 0; if (b.firstChild.paused) b.firstChild.play().catch(() => {}); }));
+const toca = () => tel.forEach((b, i) => { const v = b.firstChild; if (ver && i === act) trae(i); if (v.src) suena(v, !!ver && i === act); });
+va(0);
+new IntersectionObserver(l => { if (l[0].isIntersecting && !cerca) { cerca = 1; cola(0); } }, { rootMargin: '1800px' }).observe(reels);
+new IntersectionObserver(l => { ver = l[0].isIntersecting; toque = performance.now(); if (!ver && voz) { voz = false; sonido(); } toca(); }, { threshold: .3 }).observe($('#anillo'));
+setInterval(() => { if (ver && !voz && !mano && !calmo && !document.hidden && performance.now() - toque > 5500) va(act + 1); }, 400);
+pts.forEach((b, i) => b.addEventListener('click', () => { voz = false; va(i); }));
+const pis = $('#anillo'); let mov = 0; pis.addEventListener('pointerdown', e => { mano = 1; ux = e.clientX; mov = 0; });
+addEventListener('pointerup', e => { if (mano) { mano = 0; const d = e.clientX - ux; mov = Math.abs(d); if (mov > 36) { voz = false; va(act + (d < 0 ? 1 : -1)); } } }); addEventListener('pointercancel', () => { mano = 0; });
+tel.forEach((b, i) => b.addEventListener('click', () => { if (mov > 36) { mov = 0; return; } if (i !== act) { voz = false; va(i); return; } voz = !voz; sonido(); toque = performance.now(); if (voz) b.firstChild.currentTime = 0; if (b.firstChild.paused) b.firstChild.play().catch(() => {}); }));
 
 /* videos */
 $('#yt').innerHTML = [
@@ -475,20 +440,9 @@ $('#cp').addEventListener('click', async () => { const q = $('#pt'); clearInterv
 /* comparación: cada fila se tacha al verla */
 const tacha = new IntersectionObserver((l, o) => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' }); $$('#vs>div').forEach(d => tacha.observe(d));
 
-/* bucle: todo sigue al dedo con un poco de inercia */
-const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, precio = $('#precio'), cartas = $$('.pila article');
-let pc = -1;
-const vuelta = () => {
-  const H = innerHeight, en = e => { const r = e.getBoundingClientRect(); return r.top < H && r.bottom > 0; };
-  if (en(caida)) { const p = avance(caida); if (pc < 0) pc = p; pc += (p - pc) * (quieto ? 1 : .16); if (Math.abs(p - pc) < .0002) pc = p; s1.mueve(viaje(pc), quieto ? 1 : .22); pintaCaida(pc); } else { suena(hv, false); pc = -1; }
-  const rr = reels.getBoundingClientRect(); if (!pre && rr.top < H * 5) { pre = 1; cola(0); } if (rr.top < H * 1.4 && rr.bottom > -H * .4) pintaReels(avance(reels), rr.top < H * .5 && rr.bottom > H * .5); else if (act >= 0) tel.forEach(b => suena(b.firstChild, false));
-  const pr = precio.getBoundingClientRect(); if (pr.top < H * 4) s2.carga(); if (en(precio)) { const p = lim((H - pr.top) / (pr.height + H)); s2.mueve(p, quieto ? 1 : .14); s2.pinta(); }
-  cartas.forEach((c, i) => { const s = cartas[i + 1]; if (s) { const d = lim(1 - (s.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight); c.style.transform = `scale(${1 - d * .07})`; } });
-  const c = $('#comprar').getBoundingClientRect(); $('#bar').classList.toggle('on', caida.getBoundingClientRect().bottom < H * .9 && !(rr.top < H * .3 && rr.bottom > H * .7) && !(c.top < H && c.bottom > 90) && !($('.pc').getBoundingClientRect().top < H && $('.pc').getBoundingClientRect().bottom > 60) && $('.cierre .b').getBoundingClientRect().top > H);
-  requestAnimationFrame(vuelta);
-};
-addEventListener('resize', () => { s1.mide(); s2.mide(); });
-requestAnimationFrame(vuelta);
+/* barra de compra: aparece cuando no hay otro botón a la vista */
+const tapa = new Set(), barra = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? tapa.add(e.target) : tapa.delete(e.target)); $('#bar').classList.toggle('on', !tapa.size); });
+[...$$('[data-buy]').filter(b => b.dataset.buy !== 'barra'), $('#hero'), $('#comprar'), $('#anillo')].forEach(e => barra.observe(e));
 }
 </script>
 </body>
