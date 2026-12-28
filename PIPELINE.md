@@ -104,3 +104,24 @@ Según las estadísticas: en YouTube el 48 % del público es de España; en Inst
 - **13:00** (comida en España) · **18:00** (tarde en España, mediodía en Latinoamérica) · **21:30** (pico de Instagram).
 - **Vídeo largo: 19:30, viernes o domingo.**
 Toda pieza que se añada al Home lleva ya su `plan` con estas horas exactas (el Home las usa al aceptar un proyecto: UPLOAD_SLOTS / LONG_SLOT).
+
+## Aprendizajes de las estadísticas (28 dic 2026) — OBLIGATORIO para Shorts, largos y copys de YSTT
+**Qué funciona:** el espacio en formato «¿Y si te tocara caer en…?» (Sol 25 K en 48 h, Mercurio 8,4 K en IG). La historia ahora casi no tira (Bolívar: 41 vistas).
+**Público:** 25–54 años, ~90 % hombres. YouTube: 48 % España. Instagram: Argentina, México, Colombia (activos 15:00–24:00 hora España). Tono: curiosidad científica seria, no infantil.
+**Problemas a corregir:**
+- 99,7 % son espectadores nuevos y casi nadie se suscribe → todo va en serie («Sistema Solar · N/10») con cierre que pide seguir.
+- El link de la bio no funciona (130 visitas al perfil → 2 toques) → en Instagram NO poner «historia completa / link en bio»; poner «Sígueme: el próximo viaje es…».
+- Las horas de Shorts no cuentan para monetizar → hacen falta largos de 10–12 min; cada Short enlaza al largo con «Vídeo relacionado» en YouTube.
+- No subir reels-aviso («¡Atentos hoy!», «Mañana saldrá…»): solo historias. No subir el mismo vídeo dos veces.
+- Casi nada viene de búsqueda → títulos con la frase que se busca: «Qué pasaría si caes en Marte», promesa primero, ≤60 caracteres.
+- El público comparte por WhatsApp → cierre «Mándaselo a quien…».
+
+**3 pilares, cada uno con un objetivo (campo `pillar` y `goal` en el Home):**
+| Pilar | Objetivo | Cierre | Encuesta IG |
+|---|---|---|---|
+| 🛬 Aterrizaje («Si caes en…») | 💬 interacción | pregunta de sí/no + «¿qué planeta sigue? el que más se repita, va» | SÍ («¿Sobrevivirías?») |
+| 🕳️ Meterse dentro («Viaje al centro de…», el mar) | ➕ seguidores | «Sígueme: el próximo viaje es…» | opcional («¿Qué viaje hacemos después?») |
+| 🔁 Loop (visual hipnótico + dato) | 📤 compartir | «Mándaselo a quien…» | NO (que lo vean 2 veces) |
+Cada día: un aterrizaje, un viaje al interior y un loop, a las 13:00 / 18:00 / 21:30. Largo: viernes o domingo a las 19:30.
+
+**Vídeo largo prioritario:** «¿Y si te tocara caer en cada planeta del Sistema Solar?» (10–12 min), montado con los Shorts de planetas + nuevos. Está pensado para TV (20 % del público ve en TV).
