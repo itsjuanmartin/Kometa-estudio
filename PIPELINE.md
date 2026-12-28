@@ -159,3 +159,14 @@ El creador dijo que los copys «hablan muy bot». Todos los textos se escriben c
 - Instagram premia las caídas POV inmersivas (respiración en el casco, marcador, resolver dudas): Mercurio 4.122 vistas y 54 seguidores; Júpiter 2.739 y 33. El loop del Sol, solo 3 seguidores.
 - YouTube premia los loops bonitos porque se vuelven a ver: Sol 112 % de vista media; Júpiter 81 %; Mercurio 57 %.
 - Regla: caídas POV para IG/TikTok, loops 3D bonitos (no simples) para Shorts. Siempre con gancho de respiración en los primeros 2 s.
+
+## Referencia para la próxima tanda: «Entrando a Neptuno» (vídeo viral que pasó el usuario, 74 s)
+- **Gancho (0–3 s):** empieza POR EL FINAL, con lo más espectacular: diamantes naranjas cayendo en primer plano, con destellos, y el texto
+  grande «DENTRO DE NEPTUNO PODRÍAN LLOVER DIAMANTES». Luego un destello blanco y empieza la caída desde 24.000 km.
+  → Abrir con la escena más bonita y el dato más loco, y después contar cómo se llega.
+- **HUD fijo arriba a la izquierda:** altitud (pasa a PROFUNDIDAD), temperatura, presión y gravedad, más una etiqueta de rigor
+  (DATOS MEDIDOS → MODELO → HIPÓTESIS). Arriba a la derecha, un planeta en corte; arriba del todo, «RECREACIÓN 3D · SONIDO RECREADO».
+- **Rótulos:** blancos y pequeños abajo (título de 2 líneas + subtítulo con la fuente: «Voyager 2 · 25 de agosto de 1989», «European XFEL, 2024»).
+- **Secuencia:** planeta azul → entrada a 84.600 km/h con plasma rosa → cirros de metano → nubes con vientos de 2.100 km/h → tormenta
+  con rayos y lluvia → «NO HAY SUELO» → calor naranja → lluvia de diamantes → hielo superiónico negro y ardiente → núcleo → centro, donde no pesas nada.
+- Un dato nuevo cada 3–4 s, cada uno con su propio mundo visual.
