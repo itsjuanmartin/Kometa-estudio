@@ -616,6 +616,16 @@ details[open]>.clist,details[open]>.sec,details.cmore[open]>input{animation:.32s
 #askdlg{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .5);display:grid;place-items:center;padding:16px;animation:.2s ease both fadeIn}
 #askdlg .askc{background:var(--panel);color:var(--ink);border-radius:20px;padding:18px;width:min(380px,100%);display:grid;gap:14px;box-shadow:0 20px 60px rgb(0 0 0 / .35)} #askdlg p{margin:0;white-space:pre-line;font-size:15px}
 @media (max-width:520px){#sync span{display:none} .focussel{max-width:52vw}}
+
+.upnext{display:grid;gap:8px;padding:14px;border-radius:22px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 8px 28px color-mix(in srgb,var(--acc) 12%,transparent)}
+.upnext .unh{display:flex;justify-content:space-between;align-items:baseline;gap:8px} .upnext h2{margin:0;font-size:19px}
+.upnext.empty1 p{margin:0;color:var(--muted)} .upnext.empty1 .btn{justify-self:start}
+.und{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:4px} .und.td{color:var(--acc)}
+.unc{display:grid;grid-template-columns:48px 52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--sunk);border-left:4px solid var(--c);cursor:pointer}
+.unc.ytt{--c:var(--ytt)} .unc.ao{--c:var(--ao)} .unc.first{background:color-mix(in srgb,var(--acc) 12%,var(--sunk));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 40%,transparent)}
+.unt{font-family:var(--f-mono);font-weight:800;font-size:15px} .unc img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--panel)}
+.unb{display:grid;gap:4px;min-width:0} .unb b{font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .unb .stks{display:flex;gap:4px;flex-wrap:wrap}
+.unp{font-size:18px;opacity:.7}
 </style>
 
 <header class="top pad">
@@ -812,6 +822,20 @@ function goalsBox(){
    <div class="ggrid">${groups.map(ch=>`<div class="panel gcard ${ch}"><div class="chead">${ch==='all'?'<span class="uico">🧭</span>':logo(ch,'clogo sm')}<h2 style="margin:0;font-size:16px">${ch==='all'?'Estrategia':esc(chName(ch))}</h2></div>${items.filter(g=>(g.ch||'all')===ch).map(item).join('')}</div>`).join('')}</div></section>`;
 }
 
+function upNext(){
+  const td=today(), now=nowSpainHour(); const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+  const ev=events().filter(e=>e.st!=='subido'&&e.d>=td);
+  const gs=grouped(ev).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,6);
+  const lab=d=>d===td?'Hoy':d===addDays(td,1)?'Mañana':dlong(d);
+  if(!gs.length) return `<section class="upnext empty1"><div class="unh"><h2>📌 Próximas publicaciones</h2></div><p>No hay nada programado para subir.</p><a class="btn pri" href="#contenido">✨ Crear el siguiente vídeo</a></section>`;
+  const first=gs[0], soon=first.d===td;
+  let last='';
+  return `<section class="upnext"><div class="unh"><h2>📌 Próximas publicaciones</h2><a href="#calendario" class="lab" style="color:var(--link)">Ver calendario ›</a></div>
+   ${gs.map((g,i)=>{const p=g.p,head=g.d!==last?`<div class="und ${g.d===td?'td':''}">${esc(lab(g.d))}</div>`:'';last=g.d;
+     return head+`<div class="unc ${p.ch} ${i===0?'first':''}" data-card="${p.id}"><span class="unt">${esc(g.t)}</span><img src="${esc(p.img)}" alt="" loading="lazy"><span class="unb"><b>${esc(p.kind==='largo'?(p.copy?.title||p.epTitle):p.name)}</b><span class="stks">${g.pls.map(e=>`<span class="stk ${e.pl}">${PL[e.pl]}</span>`).join('')}</span></span>${p.dl?`<button class="btn sm pri" data-dl="${p.id}" aria-label="Descargar vídeo">⬇</button>`:'<span class="unp">🛠️</span>'}</div>`}).join('')}
+   ${soon&&g0late(first,now)?'':''}</section>`;
+}
+const g0late=()=>false;
 function viewHoy(){
   const td=today(), ev=events();
   const late=grouped(ev.filter(e=>e.d<td && e.st!=='subido'));
@@ -835,7 +859,7 @@ function viewHoy(){
   const lv=S.live.find(x=>x.id==='now'); const lvShow=lv&&lv.updated&&lv.seenFor!==lv.updated&&!liveHidden.has(lv.updated)&&(Date.now()-Date.parse(lv.updated)<(lv.pct>=100?24:12)*36e5);
   /* finished: shown until you tap OK, or 1 min after you first see it. The dismissal is saved in the database (seenFor), not in the browser, so it doesn't come back in the phone app */
   if(lvShow&&lv.pct>=100&&!viewHoy._t){const u=lv.updated;viewHoy._t=setTimeout(()=>{viewHoy._t=null;dismissLive(u)},60e3)}
-  return alert+alert2+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+spaceBox('hoy')+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
+  return alert+alert2+upNext()+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+spaceBox('hoy')+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
     ${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
     ${totN?`<section class="sec">${dayBlock(td,true)}</section>`:''}
     ${nextDay?`<section class="sec"><details class="more" ${totN?'':'open'}><summary>${dlong(nextDay)} · ${grouped(ev.filter(e=>e.d===nextDay)).length} piezas</summary><div class="sec" style="margin-top:10px">${dayBlock(nextDay)}</div></details></section>`:''}
