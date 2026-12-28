@@ -797,7 +797,7 @@ function dayBlock(d,split){
 }
 function monet(ch){const r=S.stats.filter(s=>s.ch===ch&&s.pl==='yt'&&s.f!=null).sort((a,b)=>a.date<b.date?-1:1).at(-1);const f=r?.f||0,p=Math.min(100,f/10);
   return `<a class="monet" href="#meta" data-metach="${ch}" style="text-decoration:none;color:inherit"><div class="row" style="justify-content:space-between"><span class="lab">💰 Monetización YouTube ›</span><b>${fmt(f)} / 1.000</b></div><i><b style="width:${Math.max(1.5,p)}%"></b></i><small>Toca para ver tu línea de tiempo y ponerte un objetivo.</small></a>`}
-function seriesIssues(){const out=[];const by={};for(const p of S.posts)if(p.kind==='short'&&p.ep)(by[p.ep]||=[]).push(p);
+function seriesIssues(){const out=[];const by={};for(const p of S.posts)if(p.kind==='short'&&p.ep&&p.ep!=='SS'&&!p.recrear)(by[p.ep]||=[]).push(p);
   for(const [ep,ps] of Object.entries(by)){ps.sort((a,b)=>a.n-b.n);for(const pl of ['yt','tt','ig'])for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i];const wa=a.plan?.[pl],wb=b.plan?.[pl];if(!wa||!wb)continue;if(a.st?.[pl]==='subido'&&b.st?.[pl]==='subido')continue;if(wb<wa)out.push({ep,pl,a,b})}}return out}
 const liveHidden=new Set();
 async function dismissLive(u){if(!u)return;liveHidden.add(u);if(route()==='hoy')render();try{await db?.collection('live').doc('now').update({seenFor:u})}catch(e){}}
