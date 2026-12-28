@@ -143,3 +143,14 @@ El creador dijo que los copys «hablan muy bot». Todos los textos se escriben c
 - Prohibidas las frases de anuncio o robot: «Descubre», «Te contamos», «Increíble historia», «No te lo pierdas», «Sumérgete».
 - Terminar preguntando a los comentarios si lo sabían o qué habrían hecho: «¿Tú lo sabías? Te leo 👇».
 - Ejemplo (Júpiter, IG): «Oye, ¿sabías que en Júpiter no hay suelo? 🪐 Si cayeras, no te estrellas contra nada… Y no es teoría: en 1995 la NASA mandó la sonda Galileo para allá. Aguantó menos de una hora. ¿Tú lo sabías o te acabo de volar la cabeza? Te leo 👇»
+
+## Línea espacial (desde 28 dic 2026, petición del creador)
+- 3 pilares diarios, FULL ASMR, sin voz: **13:00 loop** · **17:30 descenso** (centro de la Tierra, fondo del mar, pozo de Kola…) · **21:30 «caer en un planeta»**.
+- Referencia de calidad: el vídeo de **Mercurio** (el que más seguidores trajo, sobre todo en IG).
+- **Resolver las dudas de la gente** en los rótulos: «¿podrías quitarte el casco?», «¿cuánto aguantarías?», «¿te quemas o te aplasta?».
+- Gancho en forma de pregunta en los primeros 4 s · marcador fijo arriba a la izquierda (altitud/profundidad, temperatura, presión) con sombra suave detrás · un dato cada 3–4 s · comparaciones (Titanic, Everest, Marianas…) · giro final · CTA «SÍGUENOS para más vídeos así» + pregunta a comentarios. Menos de 75 s.
+- Rótulos dentro de la zona segura de Reels: a la izquierda (x 72–868), por encima de y≈1550, nada en los 140 px de la derecha en la mitad de abajo.
+- **Loops: siempre SIN MÚSICA** (la pone el creador) y con empalme perfecto (vueltas enteras).
+- Texturas de planetas: Solar System Scope (CC BY 4.0) → crédito obligatorio en la descripción.
+- Exportar para Home ≤ 32 MB: 2 pasadas a ~3.300 kbps con `hqdn3d` suave (el grano por fotograma dispara el peso).
+- Inspiración para próximos loops (cuenta planet.flyover, grabación del 28 dic): rejilla del espacio-tiempo que se hunde con cada astro (Tierra → Sol → gigante roja → agujero negro), contador abajo («velocidad de escape 11 km/s», «km recorridos desde que empezaste a ver»), choque Vía Láctea–Andrómeda con «años desde hoy», estrella destrozada por un agujero negro, Laniakea / Gran Atractor, campos magnéticos. Pregunta-gancho arriba, cifra viva abajo, fondo negro limpio.
