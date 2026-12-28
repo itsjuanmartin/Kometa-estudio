@@ -1,4 +1,5 @@
 # Y Si Te Tocara — reglas de entrega
+- **Antes de cada guion o animación, leer `AUDIENCIA.md`**: ideas, dudas y errores sacados de los comentarios. Añadir ahí lo nuevo.
 - Vídeo largo: entregar SIEMPRE la versión de `tools/deliver.sh` (1080p, CRF 29, -tune animation, AAC 128k, faststart). Objetivo ≈ 4–5 MB por minuto (EP01: 57 MB). Así se puede descargar en iPhone.
 - Shorts: `tools/make_short.py` (ya pesan 10–25 MB).
 - Guion: un solo bloque de ~14.000 caracteres (ElevenLabs de pago, administrar créditos).
