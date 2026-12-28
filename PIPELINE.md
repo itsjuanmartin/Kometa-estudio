@@ -125,3 +125,13 @@ Toda pieza que se añada al Home lleva ya su `plan` con estas horas exactas (el 
 Cada día: un aterrizaje, un viaje al interior y un loop, a las 13:00 / 18:00 / 21:30. Largo: viernes o domingo a las 19:30.
 
 **Vídeo largo prioritario:** «¿Y si te tocara caer en cada planeta del Sistema Solar?» (10–12 min), montado con los Shorts de planetas + nuevos. Está pensado para TV (20 % del público ve en TV).
+
+## Estilo de los loops (referencia del 29 dic 2026: reel «Galactic Odyssey», 20 K likes, 2,2 K compartidos, 2,4 K guardados en 11 s)
+Todos los loops 🔁 de YSTT siguen este estilo salvo que se pida otra cosa:
+- 9:16, **10–12 s**, **un solo movimiento de cámara lento** (travelling en diagonal o rodeando), sin cortes.
+- **Fotorrealista y bello**: colores cálidos contra fríos, bloom suave, profundidad de campo, polvo de estrellas. Que den ganas de ponerlo de fondo de pantalla.
+- **Sin voz.** Solo **una línea de texto pequeña** los 2 primeros segundos (la pregunta o el dato). Nada más en pantalla.
+- **Último fotograma = primero**, para que el bucle no se note y lo vean varias veces.
+- **Sin música horneada**: la música se pone dentro de Instagram/TikTok desde su biblioteca (evita problemas de derechos; la referencia usa Hans Zimmer).
+- Copy: dato curioso corto + cierre «Mándaselo a quien…». Sin encuesta.
+Primer loop con este estilo: «Así hunde el espacio cada planeta» (gravedad), miércoles 30 a las 13:00.
