@@ -170,3 +170,9 @@ El creador dijo que los copys «hablan muy bot». Todos los textos se escriben c
 - **Secuencia:** planeta azul → entrada a 84.600 km/h con plasma rosa → cirros de metano → nubes con vientos de 2.100 km/h → tormenta
   con rayos y lluvia → «NO HAY SUELO» → calor naranja → lluvia de diamantes → hielo superiónico negro y ardiente → núcleo → centro, donde no pesas nada.
 - Un dato nuevo cada 3–4 s, cada uno con su propio mundo visual.
+
+## Cierres (CTA): varían según el formato (pedido del usuario)
+- **Loops:** «SÍGUENOS / para más vídeos así».
+- **Entrar en un planeta / caer al centro (POV de cámara):** «SÍGUENOS / y guarda este vídeo / si te gustó» + campanita (`casco.campana`).
+- **Caer en un planeta como persona (astronauta):** «SÍGUENOS / y escribe en comentarios / cuál será el siguiente planeta» + campanita.
+- Dato que rompe la norma (Venus gira al revés…): resaltarlo con un brillo que titila.
