@@ -63,3 +63,9 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - Mandar a la sesión «Copy de mercurio para Instagram» (session_01H5FxRWbgnX8WZ9UcXdkwAa) un resumen con lo producido
   (V1, V2, Viaje al centro del Sol, Año Nuevo): rutas, rama, copys, créditos y estado (pendiente de revisión del usuario, NO en Home aún),
   para que lo tenga todo ordenado allí. Incluir la inspiración del reel viral del Sol (Sol gigante a un lado, borde en llamas, erupción lenta).
+
+## Sonido que cuenta la historia (preferencia del creador, 29 dic 2026 — para Marte, Saturno y siguientes)
+- Golpe «bouuum» al inicio que haga sentir algo gigante: `metalbajo(41.2, 3.6)` de `espacio-mercurio/sonido.py` en t=0 (ganancia .10, reverb .4); repetirlo en los cambios de escena y el más fuerte en el clímax (~.24).
+- Barrido + pitidos cuando aparece un dato; latido en la tensión; silencio antes del momento grande.
+- Respiración: SOLO un instante antes del momento grande, nunca de fondo continuo (el creador la rechazó en los largos).
+- No rehacer vídeos ya terminados.
