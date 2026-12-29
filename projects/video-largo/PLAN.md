@@ -69,3 +69,4 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - Barrido + pitidos cuando aparece un dato; latido en la tensión; silencio antes del momento grande.
 - Respiración: SOLO un instante antes del momento grande, nunca de fondo continuo (el creador la rechazó en los largos).
 - No rehacer vídeos ya terminados.
+- (29 dic) Largos V1/V2: SÍ van a Home cuando terminen. Serie con voz (Luna, Júpiter): NO a Home; se entregan en chat para revisión.
