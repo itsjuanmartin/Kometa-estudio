@@ -121,16 +121,33 @@ def e_balanza(img, t):
 rot('×2,5', T('dos veces') - .1, T('es tan pesado') - .05, 1600, 220, ORO)
 rot('MÁS QUE TODOS\nLOS DEMÁS', T('y pesa') + .4, T('dos veces') - .15, 1600, 110, BL)
 def e_baricentro(img, t):
-    t0 = T('es tan pesado'); u = t - t0; img[:] = M.fondo(t, 'espacio', 13, 1.02)
-    bx, by = 470, 1000; R = 230; a = u * 1.4
-    sx, sy = bx + math.cos(a) * R * 1.07, by + math.sin(a) * R * 1.07 * .35
-    jx, jy = bx - math.cos(a) * 520, by - math.sin(a) * 520 * .35
-    g = np.zeros((H, W, 3), np.float32); cv2.ellipse(g, (bx, by), (int(R * 1.07), int(R * 1.07 * .35)), 0, 0, 360, (1, .8, .4), 2, cv2.LINE_AA); img += g * .6
-    if math.sin(a) < 0: jupiter(img, jx, jy, 70, t)
+    """vista 3D inclinada: Sol y Júpiter giran alrededor de un punto que queda FUERA del Sol"""
+    t0 = T('es tan pesado'); u = t - t0; img[:] = M.fondo(t, 'espacio', 13, 1.02 + u * .01)
+    cam = ease(u / 1.5); inc = lerp(.85, .42, cam)             # la cámara baja hacia el plano orbital
+    bx, by = 560, 960; R = 175; rs = R * 1.07                   # el centro de giro está a 1,07 radios solares
+    a = .6 + u * 1.25                                           # una vuelta cada ~5 s
+    sx, sy = bx + math.cos(a) * rs, by + math.sin(a) * rs * inc
+    rj = 470; jx, jy = bx - math.cos(a) * rj, by - math.sin(a) * rj * inc
+    g = np.zeros((H, W, 3), np.float32)
+    cv2.ellipse(g, (bx, by), (rj, int(rj * inc)), 0, 0, 360, (.35, .45, .7), 2, cv2.LINE_AA)
+    img += g * .55; g[:] = 0
+    # rastro del centro del Sol: un círculo pequeño alrededor del punto
+    ks = ss(t0 + .8, t0 + 1.6, t)
+    cv2.ellipse(g, (bx, by), (int(rs), int(rs * inc)), 0, 0, 360, (1.0, .78, .35), 3, cv2.LINE_AA)
+    img += (g + cv2.GaussianBlur(g, (0, 0), 6)) * .8 * ks
+    jup_front = math.sin(a) < 0                                 # Júpiter delante cuando está abajo
+    def J_(): jupiter(img, jx, jy, 62, t, luz=(math.cos(a) * .9, .2 * inc, .5))
+    if not jup_front: J_()
     sol(img, sx, sy, R, t)
-    if math.sin(a) >= 0: jupiter(img, jx, jy, 70, t)
-    k = ss(T('los dos'), T('los dos') + .5, t); g = np.zeros((H, W, 3), np.float32)
-    cv2.drawMarker(g, (bx, by), (1, 1, 1), cv2.MARKER_CROSS, 50, 5, cv2.LINE_AA); img += (g + cv2.GaussianBlur(g, (0, 0), 8)) * k
+    # el punto: cruz blanca con halo, siempre encima
+    g = np.zeros((H, W, 3), np.float32); kp = ss(T('los dos') - .3, T('los dos') + .3, t)
+    cv2.drawMarker(g, (bx, by), (1, 1, 1), cv2.MARKER_CROSS, 46, 5, cv2.LINE_AA); cv2.circle(g, (bx, by), 9, (1, 1, 1), -1, cv2.LINE_AA)
+    cv2.line(g, (int(sx), int(sy)), (int(jx), int(jy)), (1, .9, .6), 1, cv2.LINE_AA)
+    img += (g + cv2.GaussianBlur(g, (0, 0), 10) * 1.5) * kp
+    g = np.zeros((H, W, 3), np.float32); cv2.line(g, (bx, by + 14), (bx, by + 300), (1, 1, 1), 2, cv2.LINE_AA); img += g * .7 * kp
+    Pz.texto(img, 'CENTRO DE GIRO', bx, by + 330, 40, (1, 1, 1), kp)
+    if jup_front: J_()
+    Pz.texto(img, 'JÚPITER', jx, jy - 95, 34, (1, .9, .7), ss(t0, t0 + .5, t))
 rot('FUERA DEL SOL', T('fuera del sol') - .2, T('y tercero') - .05, 1600, 140, ORO)
 def e_calor(img, t):
     t0 = T('y tercero'); u = t - t0; img[:] = M.fondo(t, 'espacio', 15, 1.02)
@@ -206,7 +223,7 @@ def e_tack(img, t):
         if i == 3 and t > T('por eso marte') - .2: M.onda(img, cx + math.cos(a) * r * S, cy + math.sin(a) * r * S, 20, 4, (1.4, .6, .3), ss(T('por eso marte') - .2, T('por eso marte') + .3, t) * (1 - ss(T('y por eso') - .3, T('y por eso'), t)))
     a = t * .6 / rj ** 1.5 + 3
     jupiter(img, cx + math.cos(a) * rj * S * (.85 if rj > 4 else 1), cy + math.sin(a) * rj * S * (.85 if rj > 4 else 1), 26, t)
-    Pz.texto(img, 'HIPÓTESIS', 900, 470, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
+    Pz.texto(img, 'HIPÓTESIS', 500, 520, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
 rot('EL PRIMERO\nEN FORMARSE', T('fue el primero') + .1, T('se acercó') - .3, 1650, 120, ORO)
 rot('HASTA MARTE', T('casi hasta') - .1, T('y luego') + .3, 1650, 150, ROJO)
 rot('MARTE PEQUEÑO', T('por eso marte') + .3, T('y por eso') - .05, 1650, 130, ROJO)
@@ -257,13 +274,17 @@ SC = [(0, e_comentario), (T('hoy vamos'), e_intro), (T('primero'), e_compo), (T(
 SC = [(max(0, a - .12) if i else 0, f) for i, (a, f) in enumerate(SC)]
 CORTES = [a for a, _ in SC[1:]]
 
+SIN_ENC = {e_dos_soles}
 def cuadro(t):
     i = max(k for k, (a, _) in enumerate(SC) if a <= t)
-    img = np.zeros((H, W, 3), np.float32); SC[i][1](img, t)
+    img = np.zeros((H, W, 3), np.float32)
+    enc = SC[i][1] not in SIN_ENC; M.ENC['on'] = enc; M.ENC['last'] = None
+    SC[i][1](img, t); M.ENC['on'] = False
+    if enc: img = M.encuadre(img)
     img = M.acabado(img, t)
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
-    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, y, t, a, b, s, c2)
+    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, M.enc_y(y), t, a, b, int(s * .92), c2)
     M.subtitulo(img, V.G, t, 300); M.pie(img)
     return M.grano(img, t)
 

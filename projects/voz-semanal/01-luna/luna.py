@@ -105,10 +105,10 @@ def e_no_azul(img, t):
     t0 = T('pero no'); u = t - t0; img[:] = M.fondo(t, 'espacio', 11, 1.05)
     k = ss(T('era una bola') - .3, T('era una bola') + .6, t)
     tierra(img, 540, 1130, 400, t, 1 - k, 1 - k)
-    if 0 < u < .1: img += .3
+    if 0 < u < .1: M.atenua(img, 1.0); img += .3; M.ENC['last'] = None if M.ENC['last'] is None else M.ENC['last'] + .3
 def e_magma(img, t):
     t0 = T('océanos de magma'); u = t - t0
-    img[:] = M.fondo(t, 'fuego', 13, 1.2, deriva=(0, 0)) * .6
+    img[:] = M.fondo(t, 'fuego', 13, 1.2, deriva=(0, 0), k=.6)
     tierra(img, 540, 2650 - u * 25, 1850, t * .3, luz=(-.2, .8, .5), giro=.05, pitch=-.35, emis_k=1.3)
     Pz.burbujas(img, t, 40, 6, 0, W, 1500, 700, 90, (3, 9), (1.4, .6, .15), .8)
 rot('NO ERA AZUL', T('pero no') + .1, T('era una bola') + .4, 1500, 150, AZ)
@@ -123,7 +123,7 @@ def e_theia(img, t):
         k = ss(tv, T('el impacto'), t)
         theia(img, lerp(330, 470, k), lerp(620, 900, k), lerp(150, 330, k ** 1.6), t)
         if t > tv:
-            hb = abs(math.sin((t - tv) * 7.5)) ** 8; img *= 1 + .12 * hb
+            hb = abs(math.sin((t - tv) * 7.5)) ** 8; M.atenua(img, 1 + .12 * hb)
     else:
         k = ease((t - tm + .1) / .5)
         theia(img, 320, 1050, 210, t); M.esfera(img, 780, 1050, 205 * k, MARS, rotm(t * .1, .1), (-.55, .4, .7), atm=((1.0, .5, .3), .5))
@@ -227,7 +227,7 @@ def e_enfria(img, t):
 rot('CORTEZA', T('corteza') - .1, T('el vapor') - .05, 1600, 170, (210, 200, 190))
 def e_lluvia(img, t):
     t0 = T('el vapor'); u = (t - t0) / (T('llenar') - t0); hz = 1250
-    M.foto_full(img, 'tormenta.jpg', u, zoom=(1.1, 1.3), oscurece=.3); img *= .8
+    M.foto_full(img, 'tormenta.jpg', u, zoom=(1.1, 1.3), oscurece=.3); M.atenua(img, .8)
     r = np.random.default_rng(3); n = 380
     x = r.random(n) * W; ph = r.random(n); sp = 1600 + r.random(n) * 900
     yy = (ph * (H + 200) + t * sp) % (H + 200) - 100
@@ -272,7 +272,7 @@ def e_ciano(img, t):
     img[:] = np.array([.0, .12, .1]) * (1 - y) + np.array([.0, .03, .03]) * y
     sol_k = ss(T('comer luz') - .3, T('comer luz') + .5, t)
     img += np.exp(-((np.arange(W)[None, :, None] - 700) ** 2 / 9e4 + (np.arange(H)[:, None, None] / 900) ** 2)) * np.array([.9, 1.0, .5]) * .5 * sol_k
-    M.foto_full(img, 'bloom.jpg', .5 + u / 8, zoom=(1.0, 1.5), foco=(.45, .55)); img *= .85; M.etiqueta(img, 'CIANOBACTERIAS VISTAS DESDE LA ISS · NASA')
+    M.foto_full(img, 'bloom.jpg', .5 + u / 8, zoom=(1.0, 1.5), foco=(.45, .55)); M.atenua(img, .85); M.etiqueta(img, 'CIANOBACTERIAS VISTAS DESDE LA ISS · NASA')
     ko = ss(T('oxígeno') - .6, T('oxígeno'), t)
     Pz.burbujas(img, t, int(10 + 70 * ko), 8, 0, W, H, 0, 220, (8, 26), (.8, 1.0, 1.1), .4 + ko)
 rot('CIANOBACTERIAS', T('cianobacterias'), T('comer luz') + .4, 1400, 120, VERDE)
@@ -312,7 +312,7 @@ def e_musgo(img, t):
     r = np.random.default_rng(5); n = 260; px = r.random(n) * W; py = r.random(n) * H
     vis = cv2.resize(m[..., 0], (W, H))[py.astype(int).clip(0, H - 1), px.astype(int).clip(0, W - 1)] > .8
     M.glow_pts(img, np.stack([px, py], 1)[vis], 2.2, (.9, 1.0, .4), .7)
-    img *= .8 + .2 * min(1, u / 1)
+    M.atenua(img, .8 + .2 * min(1, u / 1))
 rot('470', T('hace 470') + .1, T('musgo') - .4, 1560, 210, VERDE)
 rot('MILLONES DE AÑOS', T('hace 470') + .3, T('musgo') - .4, 1730, 76, VERDE)
 rot('PLANTAS', T('musgo') - .3, T('tierra firme') - .1, 1560, 180, VERDE)
@@ -336,7 +336,7 @@ def e_asteroide(img, t):
 rot('66', T('hace 66') + .1, T('asteroide') + .2, 1000, 230, ROJO)
 rot('MILLONES DE AÑOS', T('hace 66') + .3, T('asteroide') + .2, 1180, 76, ROJO)
 def e_especies(img, t):
-    t0 = T('3 de cada'); u = t - t0; img[:] = M.fondo(t, 'calido', 51, 1.03) * .7
+    t0 = T('3 de cada'); u = t - t0; img[:] = M.fondo(t, 'calido', 51, 1.03, k=.7)
     for i in range(4):
         cx, cy = 300 + (i % 2) * 480, 760 + (i // 2) * 480; muere = i != 3; kd = ss(.5 + i * .3, .9 + i * .3, u) if muere else 0
         col = np.array([.4, 1.0, .5]) * (1 - kd) + np.array([.25, .2, .2]) * kd
@@ -426,7 +426,7 @@ rot('COMO TUS UÑAS', T('uñas') - .6, T('dentro de') - .05, 1600, 130, (255, 19
 
 def e_eclipse(img, t):
     t0 = T('dentro de'); u = t - t0; te = T('eclipses')
-    img[:] = M.fondo(t, 'noche', 63, 1.02) * .6
+    img[:] = M.fondo(t, 'noche', 63, 1.02, k=.6)
     if t < te - .9:
         M.tarjeta(img, 'eclipse.jpg', 540, 1000, 900, 760, min(1, u / 5), crop=(.2, 0, .8, 1), borde=(1, .9, .6))
     else:
@@ -481,13 +481,17 @@ SC = [(0, e_gancho), (T('y que sin'), e_sin_golpe), (T('hace 4.540'), e_disco), 
 SC = [(max(0, a - .12) if i else 0, f) for i, (a, f) in enumerate(SC)]     # el plano cambia un pelín antes de la palabra
 CORTES = [a for a, _ in SC[1:]]
 
+SIN_ENC = {e_gigante, e_aves, e_microbios, e_ciano, e_hierro, e_aire, e_musgo}
 def cuadro(t):
     i = max(k for k, (a, _) in enumerate(SC) if a <= t)
-    img = np.zeros((H, W, 3), np.float32); SC[i][1](img, t)
+    img = np.zeros((H, W, 3), np.float32)
+    enc = SC[i][1] not in SIN_ENC; M.ENC['on'] = enc; M.ENC['last'] = None
+    SC[i][1](img, t); M.ENC['on'] = False
+    if enc: img = M.encuadre(img)
     img = M.acabado(img, t)
     d = min([abs(t - c) for c in CORTES] + [9]);
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
-    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, y, t, a, b, s, c2)
+    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, M.enc_y(y), t, a, b, int(s * .92), c2)
     M.subtitulo(img, V.G, t, 300); M.pie(img)
     return M.grano(img, t)
 

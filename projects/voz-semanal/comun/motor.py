@@ -129,8 +129,10 @@ def cielo(seed=3, ang=.62, banda=1.):
     clouds = band * (.35 + n1 * .9) ** 2.2
     rift = ss(.55, .8, 1 - np.abs(n2 - .5) * 2) * np.exp(-(d * 1.4) ** 2) * .85
     glow = clouds * (1 - rift)
-    col = glow[..., None] * (np.array([.62, .52, .42], np.float32) * (1 - np.abs(d)[..., None] * .5) + np.array([.12, .16, .26], np.float32) * np.abs(d)[..., None]) * .42
-    col += np.array([.004, .006, .013], np.float32) + (n3[..., None] * np.array([.006, .008, .016], np.float32))
+    ad = np.clip(np.abs(d), 0, 1.5)[..., None]
+    glow = cv2.GaussianBlur(glow.astype(np.float32), (0, 0), 3) * .6 + band * .25          # nubes suaves, sin manchas
+    col = glow[..., None] * (np.array([.70, .60, .50], np.float32) * np.clip(1 - ad * 1.2, 0, 1) + np.array([.24, .36, .62], np.float32) * np.clip(ad * 1.2, 0, 1)) * .62
+    col += np.array([.010, .016, .032], np.float32) + (n3[..., None] * np.array([.012, .020, .040], np.float32)) * (1 + band[..., None])
     col = cv2.resize(col.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
     G = cv2.resize(glow.astype(np.float32), (w, h))
     st = np.zeros((h, w, 3), np.float32)
@@ -186,8 +188,11 @@ def fondo(t, pal='espacio', seed=3, zoom=1.0, dx=0., dy=0., deriva=(6, -10), k=1
     N = nebulosa(pal, seed); h, w = N.shape[:2]
     s = 1.0 / zoom; cx = w / 2 + dx + deriva[0] * t; cy = h / 2 + dy + deriva[1] * t
     M = np.float32([[s, 0, cx - s * W / 2], [0, s, cy - s * H / 2]])
-    out = cv2.warpAffine(N, M, (W, H), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    return out * k
+    out = cv2.warpAffine(N, M, (W, H), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * k
+    if ENC['on']:       # cielo para una escena que luego se reduce: se amplía al revés para que encaje
+        ENC['last'] = out
+        return cv2.warpAffine(out, _enc_M(), (W, H), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return out
 
 # ---------------------------------------------------------------- partículas y brillos
 def glow_pts(img, pts, rad, col, k=1., blur=(1.0, 4.0), lineas=None):
@@ -232,8 +237,9 @@ def disco(img, cx, cy, R, col, k=1., suave=1.5):
 def fuente(n, s): return ImageFont.truetype(FD + n, s)
 F_BIG = 'Nunito-Black.ttf'; F_SUB = 'Nunito-Black.ttf'
 
+SEG_X, SEG_Y0, SEG_Y1 = 500, 290, 1400   # centro horizontal seguro y franja vertical (evita botones laterales y textos de la app)
 @lru_cache(128)
-def rotulo(txt, size=150, c1=(255, 255, 255), c2=(255, 200, 90), borde=(20, 10, 40), fuente_n=F_BIG, ancho_max=980):
+def rotulo(txt, size=150, c1=(255, 255, 255), c2=(255, 200, 90), borde=(20, 10, 40), fuente_n=F_BIG, ancho_max=800):
     """RGBA float (H,W,4) de un rótulo grande con degradado, relieve, borde y halo"""
     lines = txt.split('\n'); s = size
     while True:
@@ -290,7 +296,10 @@ def rotulo_anim(img, txt, cx, cy, t, t0, t1, size=150, c2=(255, 200, 90), c1=(25
     u = t - t0; e = pop(u * 1.0) if u < 1.5 else 1.
     sal = ss(t1, t1 + .22, t); esc = e * (1 + sal * .25); al = min(1, u / .08) * (1 - sal)
     dy = math.sin(t * 2.2) * 6 if flota else 0
-    pega(img, rotulo(txt, size, c1, c2), cx, cy + dy - sal * 30, esc, al)
+    r = rotulo(txt, size, c1, c2); h = r.shape[0]
+    if cx == 540: cx = SEG_X
+    cy = min(cy, SEG_Y1 - h / 2 + 10)
+    pega(img, r, cx, cy + dy - sal * 30, esc, al)
 
 # ---------------------------------------------------------------- subtítulos
 def grupos(W_, maxw=4, maxc=24):
@@ -314,7 +323,7 @@ def subtitulo(img, G, t, y=330, size=60, hl=(255, 205, 70)):
     ws = [w['w'] for w in g]; widths = [f.getbbox(x)[2] - f.getbbox(x)[0] for x in ws]
     tot = sum(widths) + sp * (len(ws) - 1)
     lines = [list(range(len(ws)))]
-    if tot > 960:
+    if tot > 800:
         acc = 0; cut = len(ws)
         for i, wd in enumerate(widths):
             acc += wd + sp
@@ -323,7 +332,7 @@ def subtitulo(img, G, t, y=330, size=60, hl=(255, 205, 70)):
     hh = int(size * 1.25) * len(lines) + 30
     im = Image.new('RGBA', (W, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for li, L in enumerate(lines):
-        lw = sum(widths[i] for i in L) + sp * (len(L) - 1); x = (W - lw) / 2; yy = 10 + li * int(size * 1.25)
+        lw = sum(widths[i] for i in L) + sp * (len(L) - 1); x = (W - lw) / 2 - (540 - SEG_X); yy = 10 + li * int(size * 1.25)
         for i in L:
             act = g[i]['a'] - .04 <= t
             cur = act and (t < g[i]['b'] + .05 or i == len(g) - 1 and t < g[i]['b'] + .3)
@@ -335,10 +344,10 @@ def subtitulo(img, G, t, y=330, size=60, hl=(255, 205, 70)):
     reg = img[y:y + hh]; reg *= (1 - sh[..., None]); reg[:] = reg * (1 - a[..., 3:4]) + a[..., :3] * a[..., 3:4]
 
 def pie(img, txt='Video creado con KometaSym.com'):
-    a = pie_cache(txt) * .42; reg = img[1838:1888]; reg[:] = reg * (1 - a[..., None]) + a[..., None] * .95
+    a = pie_cache(txt) * .42; reg = img[1412:1462]; reg[:] = reg * (1 - a[..., None]) + a[..., None] * .95
 @lru_cache(4)
 def pie_cache(txt):
-    im = Image.new('L', (W, 50)); ImageDraw.Draw(im).text((W / 2, 25), txt, font=fuente('Nunito-Black.ttf', 25), fill=255, anchor='mm')
+    im = Image.new('L', (W, 50)); ImageDraw.Draw(im).text((SEG_X, 25), txt, font=fuente('Nunito-Black.ttf', 25), fill=255, anchor='mm')
     return np.asarray(im, np.float32) / 255
 
 # ---------------------------------------------------------------- foto en tarjeta
@@ -375,7 +384,9 @@ def acabado(img, t, bloom=.5, vig=.55):
     img += cv2.resize(bl, (W, H)) * bloom
     img[:] = np.where(img < .8, img, .8 + .2 * (1 - np.exp(-(img - .8) / .2)))   # rodilla suave: nada quemado
     v = vig_mask(); img *= (1 - vig * v)[..., None]
+    img *= CALIDO; img += CALIDO_SOMBRA
     return np.clip(img, 0, 1)
+CALIDO = np.array([1.035, 1.0, .95], np.float32); CALIDO_SOMBRA = np.array([.010, .006, .0], np.float32)
 def grano(img, t, grano=.018, seed=0):
     if grano: img += (np.random.default_rng(int(t * 1000) + seed).standard_normal((H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)) * grano
     return np.clip(img, 0, 1)
@@ -422,13 +433,42 @@ def foto_full(img, n, u, zoom=(1.04, 1.18), pan=(0., 0.), foco=(.5, .5), k=1., o
     ph = cv2.warpAffine(F, Mx, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     ph = ph * (1 - oscurece * ss(.55, 1., y)) * (1 - .35 * ss(.25, 0, y))
+    if ENC['on']:       # la foto llena la pantalla también después de reducir la escena
+        full = (ENC['last'] if ENC['last'] is not None else img) * (1 - k) + ph * k; ENC['last'] = full
+        ph = cv2.warpAffine(ph, _enc_M(), (W, H), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     img[:] = img * (1 - k) + ph * k
 
 def etiqueta(img, txt, k=1.):
     if k <= 0: return
-    a = etq(txt); pega(img, a, 40 + a.shape[1] / 2, 1790, 1., k * .9)
+    if ENC['on']: ENC.setdefault('etq', []).append((txt, k)); return
+    a = etq(txt); pega(img, a, 70 + a.shape[1] / 2, 505, 1., k * .9)
 @lru_cache(16)
 def etq(txt):
     f = fuente('Nunito-Black.ttf', 26); w = f.getbbox(txt)[2] + 40
     im = Image.new('RGBA', (w, 50)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 4, w - 1, 46), 21, fill=(0, 0, 0, 140), outline=(255, 255, 255, 90), width=2)
     d.text((20, 25), txt, font=f, fill=(255, 255, 255, 230), anchor='lm'); return np.asarray(im, np.float32) / 255
+
+
+# ---------------------------------------------------------------- encuadre seguro (Reels/Shorts/TikTok)
+ENC_S, ENC_C = .86, (505, 830)      # la escena se reduce y sube: lo importante queda entre los botones y los textos de la app
+def enc_y(y): return ENC_C[1] + ENC_S * (y - 1000)
+@lru_cache(1)
+def _enc_mask():
+    m = np.ones((H, W), np.float32); m = cv2.warpAffine(m, _enc_M(), (W, H)); m = cv2.erode(m, np.ones((7, 7), np.uint8))
+    return cv2.GaussianBlur(m, (0, 0), 2)[..., None]
+def _enc_M(): return np.float32([[ENC_S, 0, ENC_C[0] - ENC_S * 540], [0, ENC_S, ENC_C[1] - ENC_S * 1000]])
+ENC = {'on': False, 'last': None}
+def encuadre(img, relleno=None):
+    """reduce la escena hacia la zona segura; el cielo de la escena se pintó ya «pre-ampliado» (ver fondo),
+    así que al reducir coincide exactamente con el cielo de relleno: sin costuras"""
+    w = cv2.warpAffine(img, _enc_M(), (W, H), flags=cv2.INTER_AREA)
+    fill = ENC['last'] if relleno is None else relleno
+    if fill is None:
+        for txt, k in ENC.pop('etq', []): etiqueta(w, txt, k)
+        return w
+    m = _enc_mask(); out = w * m + fill * (1 - m)
+    for txt, k in ENC.pop('etq', []): etiqueta(out, txt, k)
+    return out
+def atenua(img, f):
+    img *= f
+    if ENC['on'] and ENC['last'] is not None: ENC['last'] = ENC['last'] * f
