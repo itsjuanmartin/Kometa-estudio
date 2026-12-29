@@ -148,3 +148,4 @@ Estrategia aparte de los reels: las historias son para quien ya nos sigue (pregu
 - 22:30 Rotación semanal: lun preguntas · mar encuesta «Tú eliges» · mié deslizador · jue preguntas · vie resultado · sáb respuestas · dom lo mejor de la semana.
 - Nunca compartir los reels con el interruptor «Tu historia»; solo a mano el que mejor vaya, con encuesta encima.
 Cada pieza nueva debe llevar su quiz (p.story.quiz).
+- Tono de las historias: serio y cinematográfico, nada infantil. Fotos reales de la NASA, tipografía limpia (Inter Display + JetBrains Mono), sin emojis decorativos en encuestas ni textos. Fondos en home/stories/.
