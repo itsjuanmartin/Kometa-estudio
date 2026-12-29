@@ -38,8 +38,8 @@ Y cada año se aleja casi cuatro centímetros: más o menos lo que te crecen las
 Dentro de unos seiscientos millones de años estará tan lejos que ya no habrá eclipses totales de Sol.
 
 Así que esta noche, cuando la mires, recuerda: no es solo nuestra vecina. Es la cicatriz del día en que chocaron dos planetas.
-¿Tú crees que existiríamos si ese choque nunca hubiera pasado? Te leo en los comentarios.
-Y sígueme: la semana que viene, Júpiter… la estrella que no llegó a encenderse.
+¿Tú crees que existiríamos si ese choque nunca hubiera pasado?
+Y dime en los comentarios qué quieres que exploremos… el más votado será el próximo video.
 
 ## Ajustes de ElevenLabs recomendados
 - Modelo: Multilingual v2 (o v3 si tu cuenta lo tiene) · idioma español.
