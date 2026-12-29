@@ -129,7 +129,7 @@ def cielo(seed=3, ang=.62, banda=1.):
     clouds = band * (.35 + n1 * .9) ** 2.2
     rift = ss(.55, .8, 1 - np.abs(n2 - .5) * 2) * np.exp(-(d * 1.4) ** 2) * .85
     glow = clouds * (1 - rift)
-    col = glow[..., None] * (np.array([.62, .52, .42], np.float32) * (1 - np.abs(d)[..., None] * .5) + np.array([.12, .16, .26], np.float32) * np.abs(d)[..., None]) * .62
+    col = glow[..., None] * (np.array([.62, .52, .42], np.float32) * (1 - np.abs(d)[..., None] * .5) + np.array([.12, .16, .26], np.float32) * np.abs(d)[..., None]) * .42
     col += np.array([.004, .006, .013], np.float32) + (n3[..., None] * np.array([.006, .008, .016], np.float32))
     col = cv2.resize(col.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
     G = cv2.resize(glow.astype(np.float32), (w, h))

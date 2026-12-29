@@ -1,3 +1,4 @@
+import os
 """Mezcla de la serie con voz: voz natural (sin estirar) + música apartada bajo la voz + efectos que cuentan la historia
 («bouuum» de Mercurio, barridos en los cortes, pitido en cada cifra, truenos, golpes). Salida a −14 LUFS.
 uso: from sonido import mezcla; mezcla(voz_wav, musica_mp3, eventos, D, salida)"""
@@ -57,8 +58,11 @@ def mezcla(voz, musica, eventos, D, out, mus_off=0., mus_g=.30, seg_mus=None):
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
     # voz: limpia y presente
     v = sosfilt(butter(2, 80, 'high', fs=SR, output='sos'), v)
-    env = np.sqrt(np.convolve(v ** 2, np.ones(int(.05 * SR)) / int(.05 * SR), 'same')); du = np.clip(env / (env.max() * .12), 0, 1)
-    du = np.convolve(du, np.ones(int(.25 * SR)) / int(.25 * SR), 'same')
+    def media(x, n):
+        c = np.concatenate([[0], np.cumsum(x, dtype=np.float64)]); h = n // 2
+        i = np.arange(len(x)); a = np.clip(i - h, 0, len(x)); b = np.clip(i + n - h, 0, len(x)); return ((c[b] - c[a]) / n).astype(np.float32)
+    env = np.sqrt(media(v ** 2, int(.05 * SR))); du = np.clip(env / (env.max() * .12), 0, 1)
+    du = media(du, int(.25 * SR))
     mu = np.zeros((N, 2), np.float32)
     for (a, b, f, off) in (seg_mus or [(0, D, musica, mus_off)]):
         x = lee_mp3(f, off, b - a + 2.5); i = int(a * SR); L = min(len(x), N - i)
@@ -80,4 +84,10 @@ def mezcla(voz, musica, eventos, D, out, mus_off=0., mus_g=.30, seg_mus=None):
     o = np.tanh(o * .9) / .9
     wf.write('/tmp/_mix.wav', SR, (np.clip(o, -1, 1) * 32767).astype(np.int16))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_mix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false', '-ar', str(SR), out], check=True)
+    import re as _re
+    for _ in range(2):
+        r = subprocess.run(['ffmpeg', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        I = float(_re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+        if abs(I + 14) < .4: break
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={-14 - I:.2f}dB,alimiter=limit=0.89:level=false', '-ar', str(SR), '/tmp/_mix2.wav'], check=True); os.replace('/tmp/_mix2.wav', out)
     print('mezcla', out, round(D, 1), 's', flush=True)
