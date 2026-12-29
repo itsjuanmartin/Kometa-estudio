@@ -253,6 +253,10 @@ def marcador(x, t):
     al = sm(t0, t0 + .6, t) * (1 - sm(G.FINAL - 1.0, G.FINAL - .5, t))
     for a, b in [c for c in G.CTAS if isinstance(c[0], float)]:
         al *= 1 - .7 * sm(a, a + .4, t) * (1 - sm(b - .4, b, t))
+    for r_ in getattr(G, 'RESALTES', []):   # en un resalte, el marcador se aparta para que se vea lo importante
+        al *= 1 - sm(r_[0] - .3, r_[0], t) * (1 - sm(r_[1], r_[1] + .4, t))
+    for lab, sub, d in G.ESPECIALES:   # los rótulos grandes mandan: el marcador se aparta
+        a = frase(sub)['a']; al *= 1 - sm(a - .3, a, t) * (1 - sm(a + d, a + d + .4, t))
     X0, Y0, RW, RHh = 1500, 54, 360, 36
     NS = len(G.SCORE)
     caja(x, X0, Y0, X0 + RW, Y0 + 58 + RHh * NS + 34, (0, 0, 0), .46 * al, 16)
@@ -296,9 +300,10 @@ def resaltes(x, t):
             pul = .75 + .25 * math.sin(u * 7)
             glow = cv2.GaussianBlur(g, (0, 0), 7) * 1.6 + g
             x[:] = x * (1 - np.clip(g * al, 0, 1)[..., None] * .2) + (glow * al * pul)[..., None] * np.array([1., .80, .40], np.float32)
-            lx, ly = cx + r * .72 + 26, cy - r * .72 - 20
-            cv2.line(x, (int(cx + r * .707), int(cy - r * .707)), (int(lx - 6), int(ly + 26)), (al, al * .8, al * .4), 2, cv2.LINE_AA)
-            pon(x, texto(lab, A, 54, ORO, 9, ((255, 160, 50), 16, .6)), lx, ly - 24, al)
+            tl = texto(lab, A, 54, ORO, 9, ((255, 160, 50), 16, .6)); tw = (tl[0] if isinstance(tl, tuple) else tl).shape[1]; izq = cx + r + 26 + tw > W - 40   # si no cabe a la derecha, a la izquierda
+            sx = -1 if izq else 1; lx, ly = cx + sx * (r * .72 + 26), cy - r * .72 - 20
+            cv2.line(x, (int(cx + sx * r * .707), int(cy - r * .707)), (int(lx - 6 * sx), int(ly + 26)), (al, al * .8, al * .4), 2, cv2.LINE_AA)
+            pon(x, tl, lx - (tw if izq else 0), ly - 24, al)
         else:
             pon(x, texto(lab, A, 64, ORO, 10, ((255, 160, 50), 18, .6)), W / 2, 150, al, 'mt')
 def zoom_resalte(x, t):

@@ -38,7 +38,7 @@ CARDS = [('Marte tiene algo increíble', 'DATO MEDIDO', '24 h 40 min', 'dura un 
          ('La NASA ya tiene preparada', 'DATO MEDIDO', 'DRAGONFLY', 'dron de la NASA · lanzamiento 2028')]
 RESALTES = [(131.6, 136.0, [(131.6, .40, .43, .29), (136.0, .40, .43, .30)], 'NUESTRA CIUDAD-GLOBO'),
             (165.0, 169.5, [(165.0, .48, .50, .14), (169.5, .50, .50, .20)], 'OCÉANO BAJO EL HIELO'),
-            (93.4, 98.2, [(93.4, .80, .22, .13), (95.8, .78, .21, .15), (98.2, .74, .19, .16)], 'HIELO EN LA SOMBRA'),
+            (93.8, 97.8, [(93.8, .86, .42, .12), (95.2, .86, .45, .13), (96.6, .89, .48, .14), (97.8, .92, .52, .14)], 'HIELO EN LA SOMBRA'),
             (256.1, 261.5, [(256.1, .50, .82, .30), (261.5, .50, .80, .32)], 'ALAS')]
 CTAS = [(149.1, 156.4), ('Si te ha gustado, suscríbete', 319.3)]
 FIN_CAPS = 290.8   # a partir de aquí no hay capítulo: se oculta el nombre fijo
