@@ -58,3 +58,8 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - LO HACE LA OTRA SESIÓN (después de que terminen los largos; avisar al usuario cuando acaben). Reel viral: el Sol enorme muy de cerca ocupando un lado, borde en llamas, una erupción que sale despacio y los planetas en
   fila sobre un disco de polvo con sombras. ~10 s, cámara lenta, sin texto. Hacer nuestra versión (datos reales, loop perfecto).
 - Ya aplicado: arranque del «Viaje al centro del Sol» con Sol gigante a un lado, espículas y erupción.
+
+## Al terminar todo: traspaso
+- Mandar a la sesión «Copy de mercurio para Instagram» (session_01H5FxRWbgnX8WZ9UcXdkwAa) un resumen con lo producido
+  (V1, V2, Viaje al centro del Sol, Año Nuevo): rutas, rama, copys, créditos y estado (pendiente de revisión del usuario, NO en Home aún),
+  para que lo tenga todo ordenado allí. Incluir la inspiración del reel viral del Sol (Sol gigante a un lado, borde en llamas, erupción lenta).
