@@ -79,11 +79,19 @@ def mezcla(voz, musica, eventos, D, out, mus_off=0., mus_g=.30, seg_mus=None):
     # reverb corta para los efectos
     ir = np.random.default_rng(1).normal(size=int(1.2 * SR)) * np.exp(-np.arange(int(1.2 * SR)) / SR / .35) * .03
     fx = fx + np.stack([fftconvolve(fx[:, c], ir)[:N] for c in range(2)], 1)
-    fx *= (1 - .45 * du)[:, None] * .5
-    o = v[:, None] * 1.0 + mu + fx
-    o = np.tanh(o * .9) / .9
+    du2 = media(np.clip(env / (env.max() * .06), 0, 1), int(.12 * SR))     # ducking rápido y profundo: los golpes nunca tapan la voz
+    fx *= (1 - .72 * du2)[:, None] * .5
+    cama = mu + fx
+    cama = np.tanh(cama * 1.2) / 1.2                                       # solo la música y los efectos se saturan; la voz queda limpia
+    vr = np.sqrt(media(v ** 2, int(.3 * SR))); cr = np.sqrt(media((cama ** 2).mean(1), int(.3 * SR)))
+    mal = (vr > env.max() * .05) & (cr > vr * .7)                           # zonas con voz donde la cama queda a menos de 3 dB de ella
+    if mal.any():
+        k = np.clip(vr * .7 / np.maximum(cr, 1e-6), .25, 1); k = np.where(mal, k, 1.); k = media(k.astype(np.float32), int(.2 * SR))
+        cama *= k[:, None]; print('  cama bajada en', round(mal.mean() * D, 1), 's con voz', flush=True)
+    o = v[:, None] * 1.0 + cama
+    o = o / max(1., np.abs(o).max() / .95)                                  # sin recortes: escala, no clip
     wf.write('/tmp/_mix.wav', SR, (np.clip(o, -1, 1) * 32767).astype(np.int16))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_mix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false', '-ar', str(SR), out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_mix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false:attack=5:release=80', '-ar', str(SR), out], check=True)
     import re as _re
     for _ in range(2):
         r = subprocess.run(['ffmpeg', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
