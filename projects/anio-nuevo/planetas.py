@@ -21,8 +21,18 @@ G.HERO = [('CADA 88 DÍAS', (255, 200, 92), 'brindarías 4 veces', 'en un solo a
 G.titulo.cache_clear(); G.ficha.cache_clear(); G.chip.cache_clear(); G.brillo.cache_clear()
 G.titulo = lambda: _c('t', lambda: G.capa([('¿CADA CUÁNTO', B, A, 124), ('ES AÑO NUEVO', GO, A, 146), ('en cada planeta?', B, N, 72)], 300))
 G.cta = lambda: _c('c', lambda: G.capa([('¡FELIZ 2027!', GO, A, 170), ('SÍGUENOS', B, A, 120), ('¿cuántos años tendrías en Marte?', B, N, 60)], 1120))
-G.pie = lambda: _c('p', lambda: G.capa([('Recreación 3D con Kometa Sym · órbitas aceleradas · tamaños no a escala', (210, 210, 220), G.CS, 24)], 1560))
+G.pie = lambda: _c('p', lambda: G.capa([('Recreación 3D con Kometa Sym · órbitas aceleradas · tamaños no a escala', (210, 210, 220), G.CS, 24)], 1872))
 _K = {}
+# ---------------- cámara distinta al vídeo de giros: cenital, por fuera de la órbita, mirando hacia el Sol
+_pose0 = G.pose
+def _pose(k, t):
+    if not isinstance(k, int): return _pose0(k, t)
+    i = k; P = G.ppos(i, t); u = P / np.linalg.norm(P); tg = np.array([-u[1], u[0], 0.]); R = G.PL[i][3] * (2.25 if i == 5 else 1.0)
+    d = R * 6.5; c = P + u * d * .55 + tg * d * .25 + np.array([0, 0, d * 1.05])
+    look = P - u * R * 1.6 + np.array([0, 0, -R * .2])
+    return c, look, R
+G.pose = _pose
+G.ficha = lambda i: _c('f%d' % i, lambda: G.capa([(G.PL[i][0], B, A, 84), (G.HERO[i][0], G.HERO[i][1], A, min(150, int(150 * 860 / G.Fo(A, 150).getlength(G.HERO[i][0])))), ('', B, N, 10), (G.HERO[i][2], B, N, 62), (G.HERO[i][3], B, N, 62)], 1440))
 def _c(k, fn):
     if k not in _K: _K[k] = fn()
     return _K[k]
@@ -32,11 +42,35 @@ PAL = [(1.0, .75, .25), (1.0, .3, .25), (.4, 1.0, .5), (.4, .65, 1.0), (.9, .45,
 def eventos():
     r = np.random.default_rng(31); ev = []
     for i, c in enumerate(G.CEN):
-        for j in range(12): ev.append((i, c - 1.4 + j * .27 + r.uniform(-.08, .08), r.uniform(0, 2 * math.pi), r.uniform(1.5, 2.6), int(r.integers(0, 8)), r.uniform(.8, 1.2), int(r.integers(1e9))))
+        for j in range(12): ev.append((i, c - .15 + j * .2 + r.uniform(-.08, .08), r.uniform(0, 2 * math.pi), r.uniform(1.5, 2.6), int(r.integers(0, 8)), r.uniform(.8, 1.2), int(r.integers(1e9))))
     return ev
 EV = eventos()
+def orbita(ov, u):
+    """una vuelta = un año: la estela dorada recorre la órbita entera y se cierra sobre el planeta"""
+    cam = G.camara(u)
+    for i, c in enumerate(G.CEN):
+        k = float(G.ss(c - 2.0, c - .1, u)); al = float(G.ss(c - 2.3, c - 1.8, u) * (1 - G.ss(c + 1.6, c + 2.3, u)))
+        if al <= 0: continue
+        a1 = G.ang(i, u); r = G.PL[i][2]; pts = []
+        px, py, pz = G.proy(cam, G.S0 + G.ppos(i, u) * G.K); rho = G.PL[i][3] * G.K * cam[12] / max(pz, 1e-6) * (2.0 if i == 5 else 1.0)
+        for q in np.linspace(0, 1, 360):
+            th = a1 - TAU * (1 - q)
+            P = G.S0 + np.array([r * math.cos(th), r * math.sin(th), 0.]) * G.K; x, y, z = G.proy(cam, P)
+            pts.append((x, y, z, q))
+        for (x0, y0, z0, q0), (x1, y1, z1, q1) in zip(pts, pts[1:]):
+            if z0 <= 0 or z1 <= 0 or max(abs(x0), abs(x1)) > 5 * W or max(abs(y0), abs(y1)) > 5 * H: continue
+            if math.hypot(x1 - px, y1 - py) < rho * 1.02: continue
+            on = q1 >= 1 - k; base = .10 * al
+            g = (.25 + 1.5 * (q1 - (1 - k)) / max(k, 1e-3)) * al if on else base
+            col = (1.0 * g, .70 * g, .25 * g) if on else (.45 * g, .55 * g, .75 * g)
+            cv2.line(ov, (int(x0 * 4), int(y0 * 4)), (int(x1 * 4), int(y1 * 4)), col, 3 if on else 2, cv2.LINE_AA, 2)
+        # destello cuando la vuelta se cierra
+        fl = max(0., 1 - abs(u - c + .1) / .35) * al
+        if fl > 0:
+            if pz > 0: cv2.circle(ov, (int(px * 4), int(py * 4)), int((rho * 1.15 + 120 * (1 - fl)) * 4), (1.6 * fl, 1.2 * fl, .6 * fl), 5, cv2.LINE_AA, 2)
+TAU = 2 * math.pi
 def fuegos(u):
-    ov = np.zeros((H, W, 3), np.float32)
+    ov = np.zeros((H, W, 3), np.float32); orbita(ov, u)
     for i, t0, th, dr, ci, sz, sd in EV:
         tq = u - t0
         if not 0 <= tq < 2.2: continue

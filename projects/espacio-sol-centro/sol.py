@@ -92,10 +92,10 @@ def corona(T, X, Y, R, r2):
     glow = np.exp(-np.clip(rr - 1, 0, None) * 14) * .5 * (r2 >= 1)
     c = ((out + glow) * float(1 - .8 * sm(4, 14, R)))[..., None] * np.array([1.0, .82, .58], np.float32)
     if R < 4:   # borde en llamas (espículas) y una erupción que crece despacio
-        k = float(1 - sm(2.5, 4, R)); fr = (rr - 1) * R * 14
-        n = samp(fbm(1024, 1.3, 13), th / (2 * math.pi) * 70, (rr - 1) * 5 - T * .12)
-        fringe = np.clip(1 - fr / (.25 + 1.5 * n ** 2), 0, 1) ** 2 * (r2 >= 1)
-        da = np.angle(np.exp(1j * (th + .22))); hh = .06 + .55 * float(sm(.3, 8, T)); dr = np.clip(rr - 1, 0, None)
+        k = float(1 - sm(2.5, 4, R)); fr = np.clip(rr - 1, 0, None) * R * 14
+        n = samp(fbm(1024, 1.5, 13), th / (2 * math.pi) * 9, (rr - 1) * 3 - T * .06); n2 = samp(fbm(1024, 1.2, 16), th / (2 * math.pi) * 40, (rr - 1) * 9 - T * .2)
+        fringe = np.exp(-fr * 2 / (.35 + 1.4 * n ** 2)) * (.45 + .9 * n2 ** 2) * .22 * (r2 >= 1)
+        da = np.angle(np.exp(1j * (th + .22))); hh = .06 + .55 * float(sm(.3, 8, T)) if T < 30 else .10 + .12 * float(sm(33, 36.6, T)); dr = np.clip(rr - 1, 0, None)
         wa = samp(fbm(1024, 2.0, 15), da * 2 + T * .01, dr * 3 - T * .05) - .5
         msk = np.exp(-((da + wa * .12 + .25 * dr) / (.035 + .45 * dr)) ** 2) * sm(hh, hh * .4, dr) * (r2 >= 1)
         tx = samp(fbm(1024, 1.7, 14), da * 4 + wa * .4, dr * 5 - T * .09)
@@ -122,7 +122,7 @@ def estelas(T, X, Y, rr, th, amp, sp=1.0, col=(1., .85, .6)):
 def exterior(T):
     X, Y, rr, th = rejilla(); R = R_disco(T)
     col, ins, r2 = superficie(T, X, Y, R)
-    im = col + corona(T, X, Y, R, r2)
+    im = col + corona(T, X, Y, R, r2) + llamarada(T, R, cx_disco(T), cy_disco(T), -.22, 2.2) + llamarada(T, R, cx_disco(T), cy_disco(T), .55, 6.4) * .8
     im += estrellas_img() * (1 - ins[..., None]) * float(1 - sm(6, 9.5, T))
     im += estelas(T, X, Y, rr, th, float(sm(6, 9, T) * (1 - sm(12.5, 14.5, T))) * .30, .5)
     # plasma tenue de la cromosfera entre la cámara y la superficie (parallax)
@@ -193,14 +193,35 @@ def nucleo(T):
     f = f + cv2.GaussianBlur(f, (0, 0), 6) * 1.3 + cv2.GaussianBlur(f, (0, 0), 22) * 1.0
     return im + o[..., None] * np.array([.8, 1.2, 2.2], np.float32) + f[..., None] * np.array([2.6, 3.0, 4.2], np.float32)
 # ---------------- 7. la luz sale: túnel inverso y el Sol de lejos
+def tunel_fuera(q):
+    X, Y, rr, th = rejilla(); z = .32 / rr; u = th / (2 * math.pi) * 3; v = z * .35 + q * 2.6
+    wa = samp(fbm(1024, 2.0, 51), u, v * .4) - .5; a = samp(fbm(1024, 1.7, 52), u + wa * .35, v + wa * .5)
+    blanco = float(1 - sm(0, 1.1, q)); val = np.clip(a * 1.1 - .15 + blanco * .5, 0, 1.4)
+    im = cmap(val, [(0, (.10, .02, 0)), (.35, (.7, .16, .02)), (.65, (1.6, .55, .08)), (.9, (2.6, 1.4, .4)), (1.4, (3.4, 2.6, 1.6))])
+    st = samp(fbm(1024, 1.2, 81), th / (2 * math.pi) * 12, z * .02 - q * 3.0) ** 5 * 6
+    return im + (st * np.clip(rr * 2, 0, 1) ** 2)[..., None] * np.array([2.5, 2.0, 1.4], np.float32) + np.exp(-rr * 3)[..., None] * np.array([3, 2.2, 1.2], np.float32) * blanco
+def R_salida(q): return math.exp(np.interp(q, [1.0, 1.6, 2.2, 2.8, 3.4, 4.6, 6.6], np.log([20000, 700, 30, 4, 1.3, .6, .48])))
 def salida(T):
     X, Y, rr, th = rejilla(); q = T - T_OUT
-    if q < 1.4:
-        z = .25 / rr; s = samp(fbm(1024, 1.2, 81), th / (2 * math.pi) * 12, z * .02 + q * 3.0) ** 5 * 6
-        im = np.ones((RH, RW, 3), np.float32) * np.array([1.0, .8, .55], np.float32) * float(1 - sm(.2, 1.3, q)) + (s * np.clip(rr * 2, 0, 1) ** 2)[..., None] * np.array([2.5, 2.2, 1.8], np.float32)
-        return im
-    Rr = ip(q, [1.4, 6.6], [.55, .30]); col, ins, r2 = superficie(30 + q, X, Y * 1.0 + .08, Rr)
-    return col + corona(30 + q, X, Y + .08, Rr, r2) * 1.1 + estrellas_img() * (1 - ins[..., None])
+    if q < 1.0: return tunel_fuera(q)
+    R = R_salida(q); col, ins, r2 = superficie(30 + q, X, Y, R)
+    im = col + corona(30 + q, X, Y, R, r2) + estrellas_img() * (1 - ins[..., None]) * float(sm(2.6, 3.6, q))
+    im = im + llamarada(T, R, 0., 0., -.22, T_OUT + 3.6)
+    if q < 1.7:   # el túnel se abre desde el centro hacia fuera: la superficie aparece debajo, sin corte
+        k = float(sm(1.0, 1.65, q)); m = sm(-.1, .25, k * 1.9 - rr)[..., None]; im = tunel_fuera(q) * (1 - m) + im * m
+    return im
+def llamarada(T, R, cx, cy, ang, t0):
+    """erupción en el borde: destello, onda de choque y plasma eyectado (en coordenadas de rejilla)"""
+    q = T - t0
+    if not -.05 < q < 4.5 or R > 4: return 0
+    X, Y, rr, th = rejilla(); px, py = cx + R * math.cos(ang), cy + R * math.sin(ang)
+    dx, dy = X - px, Y - py; d = np.hypot(dx, dy) + 1e-4; a_ = np.arctan2(dy, dx); fu = np.cos(a_ - ang)   # hacia fuera del Sol
+    e = math.exp(-q / .35); fuera = np.clip(fu + .35, 0, 1.35)
+    nucleo_ = np.exp(-d / (.012 + .02 * R * e)) * 5 * e
+    onda = np.exp(-((d - q * R * .9) / (.02 + .05 * R * q)) ** 2) * 1.6 * math.exp(-q / 1.4) * fuera ** 2
+    n = samp(fbm(1024, 1.8, 91), a_ / (2 * math.pi) * 6, d * 2 - q * .5)
+    pluma = np.exp(-d / (.08 + .5 * R * max(q, 0) ** .7)) * np.clip(fu, 0, 1) ** 3 * (n ** 2) * 6 * math.exp(-q / 2.0) * float(sm(0, .3, q))
+    return (nucleo_[..., None] * np.array([3.0, 2.0, 1.0], np.float32) + onda[..., None] * np.array([2.6, 1.5, .6], np.float32) + pluma[..., None] * np.array([3.2, 1.1, .2], np.float32)) * float(sm(-.05, .05, q))
 
 def escena(T):
     def capa(T):
@@ -213,16 +234,17 @@ def escena(T):
     for b, d in ((T_CONV, .5), (T_RAD, .6), (T_NUC, .6), (T_OUT, .4)):
         if b - d < T < b: a = float(sm(b - d, b, T)); im = im * (1 - a) + capa(b + .001) * a
     return im
-FLASH = [(T_CONV, 1.0), (T_RAD, .7), (T_NUC, 1.2), (T_OUT, .8)]
+FLASH = [(T_CONV, 1.0), (T_RAD, .7), (T_NUC, 1.2)]
 def grade(im, T):
     h, w = im.shape[:2]
-    ex = ip(T, [0, 8, T_SUP - 2.6, T_CONV - .5, T_CONV, T_RAD, T_RAD + 1, T_NUC, T_NUC + 1, T_OUT, T_OUT + 1.5, DUR], [1.0, .8, .62, .62, .9, .9, .8, .8, .7, .7, .9, 1.0])
+    ex = ip(T, [0, 8, T_SUP - 2.6, T_CONV - .5, T_CONV, T_RAD, T_RAD + 1, T_NUC, T_NUC + 1, T_OUT, T_OUT + 1.2, T_OUT + 2.4, T_OUT + 3.6, DUR], [1.0, .8, .62, .62, .9, .9, .8, .8, .7, .7, .42, .5, .9, 1.0])
     im = np.maximum(im, 0) * ex
     for a, p in FLASH:
         q = T - a
         if -.1 < q < 1.2: im = im + (math.exp(-max(q, 0) / .12) * 3 * p) * np.array([1.0, .9, .8], np.float32) * (q > 0)
     s4 = cv2.resize(im, (w // 4, h // 4), interpolation=cv2.INTER_AREA); b = np.minimum(np.maximum(s4 - .8, 0), 5)
     bl = sum(cv2.GaussianBlur(b, (0, 0), h / 4 * q) * g for q, g in ((.006, .30), (.025, .20), (.08, .14))); im = im + cv2.resize(bl, (w, h), interpolation=cv2.INTER_CUBIC)
+    hb = np.minimum(np.maximum(s4 - 2.2, 0), 6); an = cv2.blur(cv2.blur(hb, (w // 5 | 1, 1)), (w // 9 | 1, 3)) * .9; im = im + cv2.resize(an, (w, h), interpolation=cv2.INTER_CUBIC) * np.array([.55, .75, 1.3], np.float32)
     # calor: el aire del casco tiembla
     hz = float(sm(5, 9, T) * (1 - sm(T_OUT + 1.4, T_OUT + 2, T)))
     if hz > 0:
@@ -415,10 +437,14 @@ def audio():
         L = int(3.0 * sr); k = np.arange(L) / sr; e = np.exp(-k / .5)
         put((np.sin(2 * np.pi * (30 + 70 * np.exp(-k / .06)) * k) * 2.0 + lp(r.normal(size=L), 300) * 5 + bp(r.normal(size=L), 1500, 8000) * np.exp(-k / .05) * 1.5) * e * p, a)
         Lw = int(1.2 * sr); kw = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 300, 4000) * (kw / 1.2) ** 3 * 1.4, a - 1.2, 500)
+    for a, p in ((2.2, 1.0), (6.4, .8), (T_OUT + 3.6, .7)):   # erupciones: estallido grave + crepitar de plasma
+        L = int(4.0 * sr); k = np.arange(L) / sr
+        put((np.sin(2 * np.pi * (28 + 60 * np.exp(-k / .08)) * k) * 2.2 + lp(r.normal(size=L), 400) * 6 * np.exp(-k / .9) + bp(r.normal(size=L), 2000, 9000) * np.exp(-k / .6) * (1 + np.sin(2 * np.pi * 13 * k)) * .8) * np.exp(-k / 1.1) * p, a, 700)
+    Lw = int(2.4 * sr); kw = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 200, 5000) * np.sin(np.pi * kw / 2.4) ** 2 * 2.2, T_OUT - .2, 400)   # subida hacia fuera
     # salida: whoosh de luz y calma
     pd = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t) + .3 * np.sin(2 * np.pi * 110 * t)) * env([(T_OUT + 1.2, 0), (T_OUT + 2.5, .12), (DUR, .06)]); out += pd[:, None]
     sys.path.insert(0, HERE + '/../comun'); from casco import Casco, campana; sys.path.pop(0)
-    C = Casco(DUR, sr); C.respira([(.2, 1.0, 1.3), (3.4, .8, 1.1), (6.0, .6, .8), (7.6, .5, .6), (8.8, .5, .6), (10.0, .5, .6), (11.3, .6, .7), (14.6, 1.0, 1.4), (18.8, 1.0, 1.4), (23.6, 1.0, 1.4), (27.9, 1.0, 1.5), (32.2, 1.1, 1.6), (36.4, 1.0, 1.4), (39.0, .7, .8), (40.8, .7, .8), (42.6, .7, .8), (46.6, 1.2, 1.8)], lambda a: float(np.interp(a, [0, 8, 12, 20, 38, 45, 52], [1.0, 1.2, 1.3, 1.0, .9, 1.1, .9])))
+    C = Casco(DUR, sr); C.respira([(.2, 1.0, 1.3), (8.8, .5, .6), (10.0, .5, .6), (11.3, .6, .7), (46.8, 1.2, 1.8)], lambda a: float(np.interp(a, [0, 8, 12, 20, 38, 45, 52], [1.0, 1.2, 1.3, 1.0, .9, 1.1, .9])))
     C.zumbido(lambda tt: np.interp(tt, [0, 12, 14, DUR], [1, 1, .6, .6]))
     C.latido(7.0, 13.0, .30, .25, .78); C.latido(T_NUC, T_OUT, .20, .30, .80)
     du = np.abs(C.mix).mean(1); du = np.convolve(du, np.ones(4800) / 4800, 'same'); du = np.clip(du / (np.percentile(du, 99) + 1e-9), 0, 1)

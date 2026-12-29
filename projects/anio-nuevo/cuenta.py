@@ -10,11 +10,11 @@ W, H, FPS, DUR = 1080, 1920, 24, 50.0
 RH, RW = L.RH, L.RW; sm, eo, F32 = L.sm, L.eo, L.F32
 
 # ---------------- guion: (t, hora UTC, lon cámara, lat cámara, zoom)
-CAMK = [(0, 9.0, 150, 10, .78), (3.6, 9.6, -170, 5, .78), (5.0, 10.0, -157, 2, 1.25), (9.6, 10.6, -165, -8, 1.25),
-        (11.0, 11.0, -172, -14, 1.35), (15.6, 11.6, -172, -14, 1.35), (17.4, 16.0, 110, 30, .9), (22.0, 16.6, 104, 32, .95),
-        (23.6, 18.25, 85, 28, 1.25), (27.6, 18.6, 85, 28, 1.25), (29.4, 23.0, 5, 40, 1.0), (33.6, 23.4, 2, 42, 1.0),
-        (35.0, 24.0, -20, 25, .78), (39.4, 24.4, -25, 25, .78), (40.8, 35.0, -172, -14, 1.35), (44.2, 35.3, -171, -14, 1.35),
-        (45.4, 35.6, -171, 10, .85), (50.0, 36.0, -175, 10, .85)]
+CAMK = [(0, 11.0, -171.3, -14, 2.3), (4.8, 11.05, -171.2, -14, 2.45),
+        (6.0, 9.0, 150, 10, .78), (9.4, 9.6, -170, 5, .78), (10.6, 10.0, -157, 2, 1.25), (14.8, 10.6, -165, -8, 1.25),
+        (16.0, 11.0, -172, -14, 1.35), (20.4, 11.6, -172, -14, 1.35), (21.8, 16.0, 110, 30, .9), (25.6, 16.6, 104, 32, .95),
+        (26.8, 18.25, 85, 28, 1.25), (30.6, 18.6, 85, 28, 1.25), (31.8, 24.0, -20, 25, .78), (35.8, 24.4, -25, 25, .78),
+        (37.0, 30.0, -150, -68, .95), (41.2, 30.4, -165, -70, .95), (42.4, 35.6, -171, 10, .85), (50.0, 36.0, -175, 10, .85)]
 def _k(t, j): return float(np.interp(t, [k[0] for k in CAMK], [k[j] for k in CAMK]))
 def camara(t):
     # interpolación suave (smoothstep entre llaves) para que la cámara no vaya a tirones
@@ -42,11 +42,11 @@ def linea_medianoche(u, o):
 
 PAL = L.PAL
 def iss(u, t):
-    o = np.zeros((RH, RW, 3), np.float32); al = float(sm(34.8, 35.6, t) * (1 - sm(40.0, 40.6, t)))
+    o = np.zeros((RH, RW, 3), np.float32); al = float(sm(31.4, 32.2, t) * (1 - sm(36.0, 36.6, t)))
     if al <= 0: return o
     inc = math.radians(51.6); prev = None
     for k in np.linspace(0, 1, 90):
-        ph = (t - 35) * 1.3 - k * 1.6; v = np.array([math.cos(ph), math.sin(ph) * math.cos(inc), math.sin(ph) * math.sin(inc)])
+        ph = (t - 31.6) * 1.3 - k * 1.6; v = np.array([math.cos(ph), math.sin(ph) * math.cos(inc), math.sin(ph) * math.sin(inc)])
         la = math.degrees(math.asin(v[2])); lo = math.degrees(math.atan2(v[1], v[0])) - 20
         x, y, z = L.proyecta(u, la, lo, .11)
         vis = z > -.25 and (z > 0 or math.hypot(x - RW / 2, y - geometria(u)[2]) > geometria(u)[0])
@@ -65,10 +65,12 @@ def burst(o, x, y, s, tq, ci, sd, LW):
 def eventos():
     r = np.random.default_rng(5); ev = []
     # en cada lugar del guion, cuando le llega la medianoche
-    for t0, la, lo, nb in [(5.6, 1.87, -157.4, 7), (11.6, -13.83, -171.76, 6), (18.0, 31.2, 121.5, 8), (18.4, 39.9, 116.4, 5), (24.2, 27.7, 85.3, 6), (30.0, 48.86, 2.35, 7), (30.2, 40.4, -3.7, 5), (41.4, -14.28, -170.7, 6)]:
-        for j in range(nb): ev.append((t0 + j * .3 + r.uniform(-.1, .1), la + r.normal(0, 1.3), lo + r.normal(0, 1.3), int(r.integers(0, 8)), r.uniform(.7, 1.1), int(r.integers(1e9))))
-    for j in range(60):   # final: todo el planeta a la vez
-        ev.append((46.0 + r.uniform(0, 3.4), r.uniform(-50, 60), -175 + r.normal(0, 40), int(r.integers(0, 8)), r.uniform(.6, 1.2), int(r.integers(1e9))))
+    for t0, la, lo, nb in [(.9, -13.83, -171.76, 7), (3.3, -14.28, -170.7, 7), (10.8, 1.87, -157.4, 7), (16.4, -13.83, -171.76, 6), (22.4, 39.9, 116.4, 3), (27.0, 27.7, 85.3, 6)]:
+        sd = .15 if t0 < 17 else 1.0
+        for j in range(nb): ev.append((t0 + j * .3 + r.uniform(-.1, .1), la + r.normal(0, sd), lo + r.normal(0, sd), int(r.integers(0, 8)), r.uniform(.7, 1.1), int(r.integers(1e9))))
+    for j in range(60):   # final: todo el planeta a la vez (solo sobre tierra)
+        la, lo = r.uniform(-45, 60), -175 + r.normal(0, 40)
+        if L.en_tierra(la, lo) or r.random() < .1: ev.append((44.9 + r.uniform(0, 3.4), la, lo, int(r.integers(0, 8)), r.uniform(.6, 1.2), int(r.integers(1e9))))
     return ev
 def fuegos(u, t):
     o = np.zeros((RH, RW, 3), np.float32); R = geometria(u)[0]; LW = 2 if RH >= 1000 else 1
@@ -82,15 +84,44 @@ def fuegos(u, t):
 
 # ---------------- textos (arriba, grandes pero limpios) — (ini, fin, líneas [(texto, color, tamaño)])
 GO, B, RJ, AZ = (255, 200, 92), (255, 255, 255), (255, 110, 80), (140, 210, 255)
-CAP = [(0.3, 4.6, [('El Año Nuevo tarda', B, 76), ('26 HORAS', GO, 150), ('en dar la vuelta al mundo', B, 64)]),
-       (5.2, 10.6, [('Kiribati', B, 76), ('LOS PRIMEROS', GO, 132), ('en 1995 movieron la línea', B, 60), ('de cambio de fecha para serlo', B, 60)]),
-       (11.2, 16.8, [('Samoa se saltó', B, 76), ('UN DÍA ENTERO', GO, 132), ('el 30 de diciembre de 2011', B, 60), ('nunca existió allí', B, 60)]),
-       (17.6, 23.0, [('China es tan ancha', B, 76), ('como 5 husos', GO, 132), ('y usa UNA sola hora', B, 64)]),
-       (23.8, 28.8, [('Nepal va', B, 76), ('+5 h 45 min', GO, 132), ('respecto a Londres:', B, 60), ('ni hora exacta, ni media', B, 60)]),
-       (29.6, 34.6, [('Francia, con sus territorios,', B, 66), ('tiene 12 HUSOS', GO, 124), ('el país con más del mundo', B, 60)]),
-       (35.2, 40.4, [('En la Estación Espacial', B, 70), ('16 AMANECERES', GO, 128), ('al día… y brindan', B, 60), ('con la hora de Londres', B, 60)]),
-       (41.0, 45.0, [('Samoa Americana: a 130 km', B, 66), ('de Samoa…', B, 66), ('¡UN DÍA DESPUÉS!', GO, 124)])]
-CUENTA = [(45.5, '3'), (46.3, '2'), (47.1, '1')]
+CAP = [(0.25, 4.9, [('Aquí puedes celebrar', B, 72), ('EL AÑO NUEVO', GO, 124), ('DOS VECES', GO, 160)]),
+       (5.6, 9.8, [('El Año Nuevo tarda', B, 76), ('26 HORAS', GO, 150), ('en dar la vuelta al mundo', B, 64)]),
+       (10.6, 15.2, [('Kiribati', B, 76), ('LOS PRIMEROS', GO, 132), ('en 1995 movieron la línea', B, 60), ('de cambio de fecha para serlo', B, 60)]),
+       (15.8, 21.0, [('Samoa se saltó', B, 76), ('UN DÍA ENTERO', GO, 132), ('el 30 de diciembre de 2011', B, 60), ('nunca existió allí', B, 60)]),
+       (21.6, 26.2, [('China es tan ancha', B, 76), ('como 5 husos', GO, 132), ('y usa UNA sola hora', B, 64)]),
+       (26.8, 31.2, [('Nepal va', B, 76), ('+5 h 45 min', GO, 132), ('respecto a Londres:', B, 60), ('ni hora exacta, ni media', B, 60)]),
+       (31.8, 36.4, [('En la Estación Espacial', B, 70), ('16 AMANECERES', GO, 128), ('al día… y brindan', B, 60), ('con la hora de Londres', B, 60)]),
+       (37.0, 41.8, [('En el Polo Sur se juntan', B, 70), ('LOS 24 HUSOS', GO, 132), ('das la vuelta a todas', B, 60), ('las horas en unos pasos', B, 60)])]
+CUENTA = [(42.6, '3'), (43.4, '2'), (44.2, '1')]
+FZ = 45.0
+GANCHO = [(.8, -13.83, -171.76, '🇼🇸', 'Samoa', '00:00'), (3.2, -14.28, -170.70, '🇦🇸', 'Samoa Americana', '00:00… 24 h después')]
+def avion(o, u, t):
+    if not 1.3 < t < 3.6: return
+    k = float(sm(1.4, 3.1, t)); al = float(sm(1.3, 1.6, t) * (1 - sm(3.3, 3.6, t))); prev = None
+    for q in np.linspace(0, k, 60):
+        la = -13.83 + (-14.28 + 13.83) * q; lo = -171.76 + (-170.70 + 171.76) * q
+        x, y, z = L.proyecta(u, la, lo, .004 + .02 * math.sin(math.pi * q))
+        if prev: cv2.line(o, (int(prev[0] * 4), int(prev[1] * 4)), (int(x * 4), int(y * 4)), (2.2 * al, 2.0 * al, 1.6 * al), max(2, RH // 400), cv2.LINE_AA, 2)
+        prev = (x, y)
+    if prev: cv2.circle(o, (int(prev[0] * 4), int(prev[1] * 4)), max(4, RH // 200) * 4, (4 * al, 4 * al, 3.6 * al), -1, cv2.LINE_AA, 2)
+def franjas(u):
+    R, cx, cy, f, e, nn, S = geometria(u); yy, xx = np.mgrid[0:RH, 0:RW].astype(np.float32)
+    x = (xx - cx) / R; y = -(yy - cy) / R; r2 = x * x + y * y; z = np.sqrt(np.clip(1 - r2, 0, 1)); ins = (r2 < 1).astype(np.float32)
+    P = x[..., None] * e + y[..., None] * nn + z[..., None] * f; lon = np.degrees(np.arctan2(P[..., 1], P[..., 0]))
+    rel = ((lon + 15 * u + 7.5) % 360) / 15; zi = np.floor(rel); fr = rel - zi
+    borde = np.exp(-np.minimum(fr, 1 - fr) * 60) * .05; tinte = (zi % 2 == 0) * .022
+    oro = ((zi == 0) * .05)[..., None] * np.array([1.0, .65, .2], np.float32)
+    return ((borde + tinte)[..., None] * np.array([.5, .7, 1.0], np.float32) + oro) * (ins * (.4 + .6 * z))[..., None]
+def gancho_txt(d, u, t):
+    for t0, la, lo, fl, nom, sub in GANCHO:
+        a = t - t0
+        if not 0 < a < (4.9 - t0): continue
+        al = min(1, eo(a / .3)) * (1 - float(sm(4.5 - t0, 4.9 - t0, a))); x, y, _ = L.proyecta(u, la, lo, .01); sc = W / RW; x *= sc; y *= sc
+        b = L.bandera(fl); bb = b.copy(); bb.putalpha(bb.getchannel('A').point(lambda v: int(v * al)))
+        lx = x + 40 if nom == 'Samoa Americana' else x - 40 - b.width - L.Fo('BarlowCondensed-ExtraBold', 54).getlength(nom) - 12; ly = y + (60 if nom == 'Samoa Americana' else -130)
+        d._image.alpha_composite(bb, (int(lx), int(ly)))
+        d.text((lx + b.width + 12, ly + 52), nom, font=L.Fo('BarlowCondensed-ExtraBold', 54), fill=(255, 255, 255, int(255 * al)), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, 160))
+        d.text((lx + b.width + 12, ly + 96), sub, font=L.Fo('ChakraPetch-Bold', 36), fill=(255, 200, 92, int(255 * al)), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, 160))
 def capa_txt(im, t, u):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
     for a, b, lin in CAP:
@@ -104,14 +135,15 @@ def capa_txt(im, t, u):
         if 0 <= k < .8:
             al = (1 - float(sm(.55, .8, k))); z = int(560 * (1.25 - .25 * eo(k / .25)))
             d.text((W / 2, H * .42), s, font=L.Fo('BarlowCondensed-ExtraBold', z), fill=GO + (int(255 * al),), anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0, int(140 * al)))
-    if t > 47.9:
-        al = min(1, eo((t - 47.9) / .35)) * (1 - float(sm(DUR - .5, DUR, t))); z = int(210 * (1.1 - .1 * eo((t - 47.9) / .4)))
+    if t > FZ:
+        al = min(1, eo((t - FZ) / .35)) * (1 - float(sm(DUR - .5, DUR, t))); z = int(210 * (1.1 - .1 * eo((t - FZ) / .4)))
         d.text((W / 2, H * .30), '¡FELIZ', font=L.Fo('BarlowCondensed-ExtraBold', z), fill=B + (int(255 * al),), anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0, int(150 * al)))
         d.text((W / 2, H * .30 + z * 1.0), '2027!', font=L.Fo('BarlowCondensed-ExtraBold', int(z * 1.35)), fill=GO + (int(255 * al),), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, int(150 * al)))
-        a2 = min(1, eo((t - 48.6) / .35)) * al
+        a2 = min(1, eo((t - FZ - .7) / .35)) * al
         if a2 > 0: d.text((W / 2, H * .78), 'SÍGUEME para más viajes así', font=L.Fo('BarlowCondensed-ExtraBold', 70), fill=B + (int(255 * a2),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(150 * a2)))
+    gancho_txt(d, u, t)
     # reloj UTC pequeño y pie
-    al = float(sm(.3, 1, t) * (1 - sm(45.2, 45.5, t)))
+    al = float(sm(5.4, 6.0, t) * (1 - sm(42.3, 42.6, t)))
     hh = int(u) % 24; mm = int((u % 1) * 60); dia = '31 DIC' if u < 24 else '1 ENE'
     d.text((W - 60, 120), f'{dia} · {hh:02d}:{mm:02d} UTC', font=L.Fo('ChakraPetch-Bold', 38), fill=(255, 255, 255, int(200 * al)), anchor='rs', stroke_width=3, stroke_fill=(0, 0, 0, 150))
     d.text((W / 2, H - 70), 'Recreación 3D con Kometa Sym · línea dorada: medianoche solar', font=L.Fo('ChakraPetch-SemiBold', 22), fill=(220, 220, 225, int(150 * al)), anchor='ms')
@@ -120,10 +152,10 @@ def capa_txt(im, t, u):
 def cuadro(t):
     u, lo, la, z = camara(t); CAM.update(lon=lo, lat=la, z=z)
     col, ins = L.tierra(u, t)
-    ln = linea_medianoche(u, np.zeros((RH, RW, 3), np.float32)) * float(1 - sm(45.0, 45.6, t)); ln += iss(u, t)
+    ln = linea_medianoche(u, np.zeros((RH, RW, 3), np.float32)) * float(sm(5.0, 6.0, t) * (1 - sm(42.1, 42.7, t))) + franjas(u) * float(sm(5.2, 6.4, t) * (1 - sm(42.1, 42.7, t))); ln += iss(u, t); avion(ln, u, t)
     fw = fuegos(u, t)
     x = col + ln + cv2.GaussianBlur(ln, (0, 0), RH / 200) * 1.2 + fw + cv2.GaussianBlur(fw, (0, 0), RH / 300) * .9 + cv2.GaussianBlur(fw, (0, 0), RH / 80) * .45
-    pulse = sum(max(0., 1 - abs(t - a) / .12) for a, s in CUENTA) * .25 + max(0., 1 - abs(t - 47.9) / .25) * .9
+    pulse = sum(max(0., 1 - abs(t - a) / .12) for a, s in CUENTA) * .25 + max(0., 1 - abs(t - FZ) / .25) * .9
     x = x + pulse * np.array([1, .9, .7], np.float32)
     x = np.clip(x * .9 / (1 + x * .9 * .55), 0, 1) ** (1 / 2.2)
     x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4); x = x + (x - cv2.GaussianBlur(x, (0, 0), 1.4)) * .3
@@ -150,12 +182,12 @@ def audio():
         Lb = int(.6 * sr); k = np.arange(Lb) / sr; put((np.sin(2 * np.pi * 880 * k) * .4 + np.sin(2 * np.pi * 55 * k) * 1.2) * np.exp(-k / .15), a)
     for t0, la, lo, ci, sz, sd in eventos():
         Lb = int(1.6 * sr); k = np.arange(Lb) / sr; e = np.exp(-k / .25); pan = r.uniform(-.6, .6)
-        boom = (np.sin(2 * np.pi * (55 + 90 * np.exp(-k / .03)) * k) * 1.2 + lp(r.normal(size=Lb), 600) * 2.5) * e * sz * (.5 if t0 > 46 else .8)
+        boom = (np.sin(2 * np.pi * (55 + 90 * np.exp(-k / .03)) * k) * 1.2 + lp(r.normal(size=Lb), 600) * 2.5) * e * sz * (.5 if t0 > 44.8 else .8)
         cr = np.zeros(Lb)
         for j in range(25):
             a0 = int(r.uniform(.3, 1.5) * sr); Lc = int(r.integers(60, 300)); cr[a0:a0 + Lc] += bp(r.normal(size=Lc), 2500, 9000) * np.exp(-np.arange(Lc) / (Lc / 5)) * r.uniform(.05, .2)
         put(boom + cr, t0, pan)
-    Lc = int(3 * sr); k = np.arange(Lc) / sr; put(bp(r.normal(size=Lc), 300, 2500) * np.sin(np.pi * k / 3) ** 2 * .6 * (1 + .3 * np.sin(2 * np.pi * 3 * k)), 47.9)   # gente celebrando
+    Lc = int(3 * sr); k = np.arange(Lc) / sr; put(bp(r.normal(size=Lc), 300, 2500) * np.sin(np.pi * k / 3) ** 2 * .6 * (1 + .3 * np.sin(2 * np.pi * 3 * k)), FZ)   # gente celebrando
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .3))[:, None]
     with wave.open(HERE + '/build/cu_audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 

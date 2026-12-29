@@ -14,7 +14,7 @@ def sm(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x
 eo = lambda k: 1 - (1 - min(1, max(0, k))) ** 3
 
 # ---------------- reloj: segundos de vídeo -> horas UTC desde el 31 dic 00:00 (despacio en los momentos estrella)
-KT = [(0, 9.85), (2.6, 10.12), (4.0, 10.6), (6.4, 11.15), (8.0, 12.4), (10.4, 13.15), (12.0, 14.6), (14.2, 15.15), (16.0, 18.5), (18.2, 20.15),
+KT = [(0, 9.80), (2.4, 10.0), (4.4, 10.3), (6.4, 11.15), (8.0, 12.4), (10.4, 13.15), (12.0, 14.6), (14.2, 15.15), (16.0, 18.5), (18.2, 20.15),
       (20.0, 22.6), (23.0, 23.2), (25.2, 24.15), (27.0, 26.4), (29.4, 27.2), (31.0, 28.5), (33.6, 29.2), (35.0, 30.2), (37.0, 32.15), (39.0, 34.1),
       (42.0, 35.15), (45.5, 36.15), (50.0, 36.5)]
 def utc(t): return float(np.interp(t, [a for a, b in KT], [b for a, b in KT]))
@@ -23,21 +23,24 @@ SITIOS = [(10.0, 1.87, -157.4, '🇰🇮', 'Kiribati', 'el primer lugar habitado
           (11.0, -36.85, 174.76, '🇳🇿', 'Nueva Zelanda', 'el primer país grande', 1.0),
           (13.0, -33.87, 151.21, '🇦🇺', 'Sídney', '', 1.3),
           (15.0, 35.68, 139.69, '🇯🇵', 'Japón', '108 campanadas', 1.0),
-          (16.0, 31.23, 121.47, '🇨🇳', 'China', '', .8),
           (20.0, 25.20, 55.27, '🇦🇪', 'Dubái', '', 1.2),
           (21.0, 55.75, 37.62, '🇷🇺', 'Moscú', '', .8),
           (23.0, 40.42, -3.70, '🇪🇸', 'España', '12 uvas', 1.0),
           (24.0, 51.50, -0.13, '🇬🇧', 'Londres', '', 1.0),
           (27.0, -22.91, -43.20, '🇧🇷', 'Río de Janeiro', '2 millones de personas de blanco', 1.3),
+          (27.0, -34.60, -58.38, '🇦🇷', 'Argentina', '', 1.1),
+          (28.0, 10.49, -66.88, '🇻🇪', 'Venezuela', '', 1.1),
           (29.0, 40.71, -74.00, '🇺🇸', 'Nueva York', '', 1.2),
+          (29.0, 23.11, -82.37, '🇨🇺', 'Cuba', '', .9),
+          (29.0, 4.71, -74.07, '🇨🇴', 'Colombia', '', 1.0),
           (30.0, 19.43, -99.13, '🇲🇽', 'México', '', .9),
           (32.0, 34.05, -118.24, '🇺🇸', 'Los Ángeles', '', .9),
           (34.0, 21.31, -157.86, '🇺🇸', 'Hawái', '', .8),
           (35.0, -14.28, -170.70, '🇦🇸', 'Samoa Americana', 'el último lugar habitado', 1.1),
           (36.0, .19, -176.48, '🏝️', 'Isla Baker', 'la última de todas… y no vive nadie', .5)]
 EXTRA = [(11.0, -21.14, -175.2), (11.0, -13.83, -171.76), (13.0, -37.81, 144.96), (15.0, 37.57, 126.98), (16.0, 14.6, 120.98), (16.0, 1.35, 103.82),
-         (16.0, 39.90, 116.40), (17.0, 13.75, 100.50), (18.5, 19.08, 72.88), (18.5, 28.61, 77.21), (22.0, 30.04, 31.24), (22.0, 37.98, 23.73),
-         (23.0, 48.86, 2.35), (23.0, 41.90, 12.50), (23.0, 52.52, 13.40), (24.0, 38.72, -9.14), (27.0, -34.60, -58.38), (27.0, -33.05, -71.62),
+         (17.0, 13.75, 100.50), (18.5, 19.08, 72.88), (18.5, 28.61, 77.21), (22.0, 30.04, 31.24), (22.0, 37.98, 23.73),
+         (23.0, 48.86, 2.35), (23.0, 41.90, 12.50), (23.0, 52.52, 13.40), (24.0, 38.72, -9.14), (27.0, -33.05, -71.62),
          (27.0, -23.55, -46.63), (29.0, 4.71, -74.07), (29.0, -12.05, -77.04), (29.0, 43.65, -79.38), (29.0, 25.76, -80.19), (30.0, 41.88, -87.63)]
 PCU = [(10, 0), (11, .07), (12, .09), (13, .35), (14, .6), (15, 3.0), (16, 23.3), (17, 28.6), (18, 31.6), (18.5, 50.0), (19, 53.7), (20, 54.7), (20.5, 55.8),
        (21, 64.5), (22, 70.9), (23, 82.2), (24, 85.4), (27, 88.8), (28, 89.9), (29, 93.7), (30, 97.1), (31, 97.5), (32, 98.33)]   # suma por husos (ONU 2025, aprox.)
@@ -52,8 +55,21 @@ def tex(n, w=4096):
 def samp(t, lon, lat):
     h, w = t.shape[:2]; return cv2.remap(t, F32(((lon / (2 * math.pi) + .5) % 1) * w), F32(np.clip(.5 - lat / math.pi, 0, 1) * (h - 1)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 LAT_C = math.radians(14)
+ZT = {'t': -1.0}
+FOCO = [(1.0, 2.3, 4.6, 5.8, 1.87, -157.4, 2.4), (40.4, 41.5, 44.2, 46.8, -14.28, -170.7, 2.4)]   # (entra, llega, aguanta, sale, lat, lon, zoom)
+def foco(t):
+    for a, b, c, d, la, lo, z in FOCO:
+        if a < t < d: k = float(sm(a, b, t) * (1 - sm(c, d, t))); return k, la, lo, z
+    return 0., 0., 0., 1.
 def geometria(u):
     R = .60 * RW; cx, cy = RW / 2, RH * .57
+    k, fla, flo, fz = foco(ZT['t'])
+    if k > 0:
+        lc = math.radians(-15 * u); f = np.array([math.cos(LAT_C) * math.cos(lc), math.cos(LAT_C) * math.sin(lc), math.sin(LAT_C)])
+        e = np.cross([0, 0, 1], f); e /= np.linalg.norm(e); nn = np.cross(f, e); la, lo = math.radians(fla), math.radians(flo)
+        p = np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)]); px, py = cx + (p @ e) * R, cy - (p @ nn) * R
+        Z = 1 + (fz - 1) * k; tx, ty = px + (RW / 2 - px) * k, py + (RH * .58 - py) * k
+        cx, cy = tx - (px - cx) * Z, ty - (py - cy) * Z; R = R * Z
     lc = math.radians(-15 * u)            # el meridiano de la medianoche UTC mira a la cámara
     s_lon = lc + math.pi; s_lat = math.radians(-23.1)
     S = np.array([math.cos(s_lat) * math.cos(s_lon), math.cos(s_lat) * math.sin(s_lon), math.sin(s_lat)])
@@ -92,18 +108,35 @@ def tierra(u, t):
 
 # ---------------- fuegos artificiales
 PAL = [(1.0, .75, .25), (1.0, .25, .2), (.35, 1.0, .45), (.35, .6, 1.0), (.9, .4, 1.0), (1.0, 1.0, .95), (1.0, .55, .1), (.3, 1.0, 1.0)]
+ISLAS = {'Kiribati', 'Samoa Americana', 'Hawái', 'Isla Baker'}
+@lru_cache(None)
+def _tierra_mask():
+    d = cv2.imread(TEXD + '2k_earth_daymap.jpg').astype(np.float32); b, g, r_ = d[..., 0], d[..., 1], d[..., 2]
+    m = ~((b > r_ * 1.25) & (b > g * .95) & (r_ < 90)); return cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+def en_tierra(la, lo):
+    m = _tierra_mask(); h, w = m.shape; return bool(m[min(h - 1, int((90 - la) / 180 * h)), int(((lo + 180) % 360) / 360 * w) % w])
+def _pon(r, la, lo, sd):
+    for _ in range(12):
+        a, b = la + r.normal(0, sd), lo + r.normal(0, sd)
+        if en_tierra(a, b): return a, b
+    return None
 @lru_cache(None)
 def eventos():
     r = np.random.default_rng(2027); ev = []
     for u0, la, lo, fl, nom, cur, fz in SITIOS:
         nb = int(7 * fz) + 2
-        for j in range(nb): ev.append((u0 + r.uniform(-.06, .30), la + r.normal(0, 1.2), lo + r.normal(0, 1.2), int(r.integers(0, 8)), r.uniform(.8, 1.3) * fz, int(r.integers(1e9))))
+        for j in range(nb):
+            p = (la + r.normal(0, .12), lo + r.normal(0, .12)) if nom in ISLAS else _pon(r, la, lo, 1.0)
+            if p: ev.append((u0 + r.uniform(-.06, .30), p[0], p[1], int(r.integers(0, 8)), r.uniform(.8, 1.3) * fz, int(r.integers(1e9))))
     for u0, la, lo in EXTRA:
-        for j in range(3): ev.append((u0 + r.uniform(-.05, .3), la + r.normal(0, .8), lo + r.normal(0, .8), int(r.integers(0, 8)), r.uniform(.5, .8), int(r.integers(1e9))))
+        for j in range(3):
+            p = _pon(r, la, lo, .7)
+            if p: ev.append((u0 + r.uniform(-.05, .3), p[0], p[1], int(r.integers(0, 8)), r.uniform(.5, .8), int(r.integers(1e9))))
     # ola: chispas pequeñas donde hay luces de ciudad, cuando les llega su medianoche (hora solar)
     ni = cv2.imread(TEXD + '2k_earth_nightmap.jpg', 0).astype(np.float32); p = (ni / ni.sum()).ravel(); idx = r.choice(len(p), 700, p=p)
     for k in idx:
         la = 90 - (k // ni.shape[1] + .5) / ni.shape[0] * 180; lo = (k % ni.shape[1] + .5) / ni.shape[1] * 360 - 180
+        if 73 < lo < 135 and 18 < la < 54 and r.random() < .85: continue
         u0 = (-lo / 15) % 24; u0 = u0 + 24 if u0 < 9.5 else u0
         ev.append((u0 + r.uniform(0, .25), la, lo, int(r.integers(0, 8)), r.uniform(.22, .42), int(r.integers(1e9))))
     return ev
@@ -117,7 +150,7 @@ def fuegos(u, t):
         if not -.7 < tq < 2.4: continue
         x, y, zf = proyecta(u, la, lo, .012)
         if zf < .08: continue
-        fade_edge = float(sm(.08, .3, zf)); s = sz * R * .16 * (.7 + .3 * zf)
+        fade_edge = float(sm(.08, .3, zf)); s = sz * R * .16 * (.7 + .3 * zf) / (R / (.60 * RW)) ** .55
         rg = np.random.default_rng(sd); col = np.array(PAL[ci], np.float32); col2 = np.array(PAL[(ci + 3) % 8], np.float32)
         if tq < 0 and sz < .6: continue
         if tq < 0:   # cohete subiendo
@@ -153,11 +186,11 @@ def sombra_txt(d, xy, s, f, col, anchor='ls'):
 def letreros(im, u, t):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); sc = W / RW
     for u0, la, lo, fl, nom, cur, fz in SITIOS:
-        a = t - t_de(u0); dur = 2.6 if cur else 2.0
+        a = t - t_de(u0) - {'Cuba': .5, 'Colombia': 1.0, 'Argentina': .5}.get(nom, 0); dur = 2.6 if cur else 2.0
         if not -.1 < a < dur: continue
         al = min(1, eo(a / .35)) * (1 - float(sm(dur - .4, dur, a)))
         x, y, zf = proyecta(u, la, lo, .012); x *= sc; y *= sc
-        izq = {'China': True, 'Japón': False}.get(nom, x > W * .55); lx = x - 70 if izq else x + 70; ly = y - 150 + (150 if nom == 'China' else 0)
+        izq = {'Japón': False, 'Argentina': True, 'Río de Janeiro': False, 'Cuba': True, 'Nueva York': False, 'Colombia': False, 'Venezuela': False, 'Kiribati': False, 'Samoa Americana': False}.get(nom, x > W * .55); lx = x - 70 if izq else x + 70; ly = y - 150 + (150 if nom == 'China' else 0)
         d.line([(x, y - 20), (lx, ly + 34)], fill=(255, 255, 255, int(170 * al)), width=2)
         d.ellipse((x - 6, y - 26, x + 6, y - 14), fill=(255, 220, 140, int(230 * al)))
         b = bandera(fl); fn = Fo('BarlowCondensed-ExtraBold', 58); w = fn.getlength(nom)
@@ -167,6 +200,14 @@ def letreros(im, u, t):
         tx = bx + b.width + 14; sombra_txt(d, (tx, ly + 20), nom, fn, (255, 255, 255, int(255 * al)))
         sombra_txt(d, (tx, ly + 66), '00:00', Fo('ChakraPetch-Bold', 40), (255, 200, 92, int(255 * al)))
         if cur: sombra_txt(d, (bx, ly + 112), cur, Fo('BarlowCondensed-Bold', 40), (235, 235, 240, int(240 * al)))
+    # foco: anillo dorado sobre el primero y el último, y un rótulo grande
+    k, fla, flo, fz = foco(t)
+    if k > .05:
+        x, y, _ = proyecta(u, fla, flo, .012); x *= sc; y *= sc; pu = .5 + .5 * math.sin(t * 5); rr_ = 70 + 10 * pu
+        for w_, a_ in ((10, 60), (4, 230)): d.ellipse((x - rr_, y - rr_, x + rr_, y + rr_), outline=(255, 200, 92, int(a_ * k)), width=w_)
+        tx = 'EL PRIMERO' if t < 20 else 'EL ÚLTIMO'; sub = 'en recibir el 2027' if t < 20 else 'en despedir el 2026'
+        sombra_txt(d, (W / 2, 470), tx, Fo('BarlowCondensed-ExtraBold', 130), (255, 200, 92, int(255 * k)), 'ms')
+        sombra_txt(d, (W / 2, 530), sub, Fo('BarlowCondensed-Bold', 50), (255, 255, 255, int(235 * k)), 'ms')
     # contador arriba: humanidad que ya está en 2027
     pc = poblacion(u); al = float(sm(.3, 1.0, t) * (1 - sm(DUR - .5, DUR, t)))
     sombra_txt(d, (W / 2, 170), 'YA ESTÁN EN 2027', Fo('ChakraPetch-Bold', 38), (255, 255, 255, int(220 * al)), 'ms')
@@ -182,7 +223,7 @@ def cuadro(t):
         k = float(sm(0, XL, t)); return (cuadro_(t).astype(np.float32) * k + cuadro_(t + DURV).astype(np.float32) * (1 - k) + .5).astype(np.uint8)
     return cuadro_(t)
 def cuadro_(t):
-    u = utc(t); col, ins = tierra(u, t); fw = fuegos(u, t)
+    ZT['t'] = t; u = utc(t); col, ins = tierra(u, t); fw = fuegos(u, t)
     x = col + fw + cv2.GaussianBlur(fw, (0, 0), RH / 300) * .9 + cv2.GaussianBlur(fw, (0, 0), RH / 80) * .45
     s4 = cv2.resize(x, (RW // 4, RH // 4), interpolation=cv2.INTER_AREA); b = np.maximum(s4 - .9, 0)
     x = x + cv2.resize(cv2.GaussianBlur(b, (0, 0), RH / 120) * .5, (RW, RH), interpolation=cv2.INTER_CUBIC)
