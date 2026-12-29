@@ -48,7 +48,7 @@ CARDS = [('Has caído en el lado de noche', 'DATO MEDIDO', '−180 °C', 'en el 
          ('La NASA ha estudiado', 'DATO MEDIDO', 'HAVOC', 'concepto de la NASA de naves flotantes')]
 # resaltes (cámara lenta + círculo + zoom): (t0, t1, [(t, x, y, r) en fracciones de pantalla], etiqueta)
 RESALTES = [(40.0, 43.8, [(40.0, .55, .52, .14), (43.8, .52, .55, .20)], 'CRÁTERES'),
-            (59.6, 62.2, [(59.6, .50, .46, .10), (62.2, .50, .46, .10)], 'AQUÍ AMANECE'),
+            (61.8, 64.8, [(61.8, .43, .44, .08), (63.0, .42, .41, .09), (64.0, .455, .39, .11), (64.8, .49, .385, .11)], 'AQUÍ AMANECE'),
             (201.9, 206.6, None, 'SALTO EN MARTE'),
             (136.4, 140.0, [(136.4, .50, .65, .11), (137.5, .49, .60, .10), (138.75, .49, .42, .10), (140.0, .49, .39, .10)], 'VENERA 13'),
             (211.0, 214.5, [(211.0, .63, .55, .07), (214.5, .63, .56, .08)], 'ATARDECER AZUL'),
