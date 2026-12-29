@@ -150,3 +150,7 @@ Estrategia aparte de los reels: las historias son para quien ya nos sigue (pregu
 Cada pieza nueva debe llevar su quiz (p.story.quiz).
 - Tono de las historias: serio y cinematográfico, nada infantil. Fotos reales de la NASA, tipografía limpia (Inter Display + JetBrains Mono), sin emojis decorativos en encuestas ni textos. Fondos en home/stories/.
 - Quiz de historias: cada pregunta lleva su propio fondo (home/stories/quiz_<id>.png) con la pregunta ya escrita y la foto NASA del tema (si habla de la Tierra, sale la Tierra). En Instagram solo se añade el sticker «Quiz» con las opciones. Generador: tools/stories/qbg.js + quizzes.json (necesita las fotos NASA en ./nasa/).
+- ESQUEMA FINAL DE HISTORIAS (29 dic 2026, decidido por el usuario): 2 al día y nada más.
+  1) 12:30 Quiz: fondo con la pregunta escrita + sticker «Quiz» solo con opciones (STORY_Q / p.story.quiz).
+  2) 21:00 Caja de preguntas: fondo «Pregúntame» + sticker «Preguntas» con una pregunta de opinión sobre el tema del día (STORY_ASK / p.story.ask).
+  Cada pieza nueva debe traer p.story.quiz y p.story.ask. (Sustituye a la rotación anterior de 3 historias.)

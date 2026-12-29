@@ -1660,26 +1660,42 @@ const STORY_NIGHT={
  6:['💬','Respuestas',SBG('respuestas'),'','Respuesta a pregunta','(Contesta en 1 frase cada pregunta)',['Abre la historia del lunes → «Ver respuestas».','Toca una pregunta → «Compartir respuesta»: sale con la pregunta encima.','Como fondo, pon el fondo «Respuestas» y escribe tu respuesta en 1 frase.','Haz 2 o 3 historias así.'],'Conecta mucho: la gente ve que lees lo que preguntan.'],
  0:['🔁','Lo mejor de la semana',SBG('mejor'),'Lo más visto esta semana.','Encuesta','¿Lo habías visto?\nSí\nNo',['Busca el reel con más visitas de la semana.','Toca el avión de papel ✈️ → «Añadir a tu historia».','Escribe el texto encima y añade el sticker «Encuesta».'],'Quien no lo vio, lo ve ahora. Así se comparte a mano, no con el interruptor.']
 };
+const STORY_ASK={
+ tierra_perfecta:'¿Qué te gustaría saber de la Tierra que nunca te han explicado?',
+ caer_pluton:'¿Plutón debería volver a ser planeta? Defiende tu respuesta.',
+ ss_centro_sol:'¿Qué es lo que más te intriga del Sol?',
+ ss_tamano:'¿Qué planeta te parece más impresionante y por qué?',
+ ss_marte:'¿Te irías a vivir a Marte? ¿Qué echarías de menos?',
+ ss_marianas:'¿Qué crees que hay en el fondo del mar que aún no hemos visto?',
+ ss_2027:'¿Qué pregunta sobre el tiempo te vuela la cabeza?',
+ ss_venus_reves:'¿Por qué crees que Venus gira al revés?',
+ ss_saturno:'¿Qué te gustaría saber de Saturno?',
+ ss_luna_cara:'¿Qué misterio de la Luna te gustaría entender?',
+ ss_lado_oscuro:'¿Qué crees que hay en la cara oculta de la Luna?',
+ ss_luna:'¿Volverías a la Luna o irías directo a Marte?',
+ ss_jupiter_escudo:'¿Qué otra cosa del espacio nos protege sin que lo sepamos?',
+ ss_lunas:'¿Qué luna del sistema solar te gustaría visitar?',
+ ss_agujero_negro:'¿Qué crees que hay dentro de un agujero negro?'
+};
 function storyPlan(d){
   const gs=grouped(events().filter(e=>e.d===d&&!e.p.archived&&(FOCUS==='all'||e.p.ch===FOCUS)&&e.p.kind!=='largo')).sort((a,b)=>a.t.localeCompare(b.t));
-  const first=gs[0], mid=gs.find(g=>g.t>='16:00'&&g.t<'20:00')||gs[1], out=[];
-  const T=p=>p.copy?.title||p.name||'';
+  const first=gs[0], out=[], T=p=>p.copy?.title||p.name||'';
+  /* 1 · Quiz (encuesta) */
   if(first){const p=first.p,q=(p.story&&p.story.quiz)||STORY_Q[p.id]||STORY_Q_EXTRA[p.id];
-    if(q)out.push({t:'11:30',ic:'🧠',lab:'Quiz',bg:QBG.includes(p.id)?{img:'stories/quiz_'+p.id+'.png',k:'pregunta'}:SBG('quiz'),write:'',stk:'Quiz (solo las opciones)',stkTxt:q[1].join('\n'),ok:q[1][q[2]],
-      steps:['Toca «Guardar fondo»: la pregunta ya va escrita en la imagen.','Historia nueva → desliza hacia arriba y elige el fondo.','Sticker «Quiz»: deja la pregunta vacía (si Instagram no te deja, escribe solo «Elige») y pon una opción en cada casilla.','Toca la respuesta correcta para marcarla en verde y coloca el sticker en la zona negra, encima del planeta.'],why:`Calienta el vídeo de las ${first.t} («${T(p)}»): quien acierte o falle querrá verlo.`});
-    else out.push({t:'11:30',ic:'🗳️',lab:'Encuesta',bg:SBG('eliges'),write:'Hoy · '+first.t,stk:'Encuesta',stkTxt:'¿Sabes qué pasaría?\nCreo que sí\nNi idea',
-      steps:['Pon el fondo.','Escribe el texto arriba.','Sticker «Encuesta» debajo.'],why:`Calienta el vídeo de las ${first.t} («${T(p)}»).`});}
-  if(mid){const p=mid.p;out.push({t:'17:30',ic:'🎬',lab:'Adelanto',bg:p.cover?{img:p.cover,k:'portada'}:null,bgTxt:'Una captura del vídeo de las '+mid.t+': ábrelo en el móvil, páusalo en el momento más impactante y haz captura de pantalla. Que no se vea el final.',write:'Hoy · '+mid.t,stk:'Cuenta atrás',stkTxt:T(p),
-      steps:['Pon la captura de fondo.','Escribe el texto arriba.','Sticker «Cuenta atrás»: pega el nombre y pon la hora '+mid.t+' de hoy.'],why:'A quien toque «Recordarme», Instagram le avisa cuando sale el vídeo.'});}
-  const n=STORY_NIGHT[new Date(d+'T12:00').getDay()];
-  out.push({t:'22:30',ic:n[0],lab:n[1],bg:n[2],write:n[3],stk:n[4],stkTxt:n[5],steps:n[6],why:n[7]});
+    if(q)out.push({t:'12:30',ic:'🧠',lab:'Quiz',bg:QBG.includes(p.id)?{img:'stories/quiz_'+p.id+'.png',k:'pregunta'}:SBG('quiz'),write:QBG.includes(p.id)?'':q[0],stk:'Quiz (solo las opciones)',stkTxt:q[1].join('\n'),ok:q[1][q[2]],
+      steps:['Toca «Guardar fondo»'+(QBG.includes(p.id)?': la pregunta ya va escrita en la imagen.':'.'),'Historia nueva → desliza hacia arriba y elige el fondo.','Sticker «Quiz»: deja la pregunta vacía (si Instagram no te deja, escribe solo «Elige») y pon una opción en cada casilla.','Toca la respuesta correcta para marcarla en verde y coloca el sticker en la zona negra, encima del planeta.'],why:`Antes del vídeo de las ${first.t} («${T(p)}»): quien acierte o falle querrá verlo.`});}
+  /* 2 · Caja de preguntas */
+  const ev=gs.filter(g=>g.t>='16:00').pop()||first, ask=(ev&&((ev.p.story&&ev.p.story.ask)||STORY_ASK[ev.p.id]))||'¿Qué quieres saber del universo?';
+  out.push({t:'21:00',ic:'💬',lab:'Caja de preguntas',bg:SBG('preguntas'),write:'',stk:'Preguntas',stkTxt:ask,
+    steps:['Toca «Guardar fondo» y ponlo de fondo.','Sticker «Preguntas»: borra el texto que trae y pega este.','Colócalo en el centro, en la zona negra.','Al día siguiente, comparte 1 o 2 respuestas buenas (Ver respuestas → toca una → Compartir) y apúntalas como ideas de vídeo.'],
+    why:'Es la hora con más gente conectada. Una pregunta con opinión hace que escriban; las mejores respuestas son ideas de vídeo.'});
   return out;
 }
 function storiesCard(d,compact){
   if(d==='2026-12-31')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
   const pl=storyPlan(d), cp=(lab,txt)=>`<div class="field stf"><div class="fl"><span class="lab">${lab}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(txt)}</pre></div>`;
   return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
-   <p class="stsub">Para quien ya te sigue: preguntar y hacer que participen. <b>No compartas los reels con el interruptor «Tu historia».</b></p>
+   <p class="stsub">2 al día: un quiz y una caja de preguntas. <b>No compartas los reels con el interruptor «Tu historia».</b></p>
    ${pl.map(x=>`<div class="sti"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
      <div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>
      ${x.write?cp('✍️ Texto que escribes arriba',x.write):''}
