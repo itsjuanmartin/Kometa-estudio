@@ -91,7 +91,7 @@ def mezcla(V):
     # 1) voz (tratada) — ARIA va aparte en el vídeo 2
     vp = f'{HERE}/build/{V}_voz.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{HERE}/../voz/{V}_pista.wav', '-af',
-                    'highpass=f=85,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=320:t=q:w=1.2:g=-3,equalizer=f=3500:t=q:w=1.0:g=3.5,highshelf=f=9000:g=2.5,deesser=i=0.4,acompressor=threshold=0.05:ratio=4:attack=5:release=120:makeup=2.2,alimiter=limit=0.95:level=false',
+                    'highpass=f=85,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=320:t=q:w=1.2:g=-3,equalizer=f=3500:t=q:w=1.0:g=3.5,highshelf=f=9000:g=2.5,deesser=i=0.4,acompressor=threshold=0.07:ratio=2.5:attack=10:release=180:makeup=1.8,alimiter=limit=0.95:level=false',
                     '-ar', str(SR), '-ac', '2', vp], check=True)
     voz = lee(vp)[:M.N]; voz = np.pad(voz, ((0, M.N - len(voz)), (0, 0))); voz = voz / (np.abs(voz).max() + 1e-9) * .80
     if hasattr(G, 'aria'): voz = voz + G.aria(M, SR)

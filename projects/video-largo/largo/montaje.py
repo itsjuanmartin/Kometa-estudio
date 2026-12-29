@@ -37,7 +37,7 @@ def cap_de(t):
 
 # ---------------- palabras para subtítulos (tiempos de la pista ralentizada)
 def palabras():
-    Fo = json.load(open(VOZ + V + '_frases.json')); Wd = json.load(open(VOZ + V + '_words.json')); TEMPO = .88
+    Fo = json.load(open(VOZ + V + '_frases.json')); Wd = json.load(open(VOZ + V + '_words.json')); TEMPO = 1.0   # voz sin estirar (pista_natural.py)
     usados = set(); out = []
     for f in FR:
         j = next(i for i, x in enumerate(Fo) if x['texto'] == f['texto'] and i not in usados); usados.add(j); fo = Fo[j]
