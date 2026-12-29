@@ -214,10 +214,11 @@ def capitulo(x, t):
             y = 330; w = 260 * eo((t - a - .2) / .7); caja(x, 110, y, 110 + max(2, w), y + 5, ORO, al, 2)
     # nombre fijo y pequeño durante todo el capítulo (para que nunca haya dudas de dónde estamos)
     c = cap_de(t)
-    if c and t < G.FINAL:
+    FC = getattr(G, 'FIN_CAPS', G.FINAL)
+    if c and t < FC:
         k = [q[0] for q in G.CAPS].index(c); nom = G.CAPS[k][1]; a = MARCA[c]
-        sig = [MARCA[q[0]] for q in G.CAPS[k + 1:] if q[0] in MARCA] + [G.FINAL]
-        b = min(sig[0], G.FINAL); al = sm(a, a + .4, t) * (1 - sm(b - .4, b, t)) * (1 - .85 * sm(a + .25, a + .6, t) * (1 - sm(a + 4.2, a + 4.65, t)))
+        sig = [MARCA[q[0]] for q in G.CAPS[k + 1:] if q[0] in MARCA] + [FC]
+        b = min(sig[0], FC); al = sm(a, a + .4, t) * (1 - sm(b - .4, b, t)) * (1 - .85 * sm(a + .25, a + .6, t) * (1 - sm(a + 4.2, a + 4.65, t)))
         ic = next((q[1] for q in G.SCORE if q[0] == c), None)
         ts = texto(nom, A, 46, BL, 8); tw = ts[0].shape[1] - 2 * ts[1]
         caja(x, 40, 34, 40 + tw + (78 if ic else 30), 94, (0, 0, 0), .45 * al, 12)

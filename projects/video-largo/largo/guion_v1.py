@@ -56,6 +56,7 @@ RESALTES = [(40.0, 43.8, [(40.0, .55, .52, .14), (43.8, .52, .55, .20)], 'CRÁTE
             (303.6, 309.6, [(303.6, .50, .42, .17), (309.6, .50, .45, .26)], 'EL HEXÁGONO'),
             (431.0, 436.0, [(431.0, .42, .26, .06), (436.0, .45, .28, .06)], 'CARONTE')]
 CTAS = [(225.6, 233.6), ('Si te ha gustado, suscríbete', 501.3)]
+FIN_CAPS = 450.3   # a partir de aquí no hay capítulo: se oculta el nombre fijo
 FINAL = 501.3
 ESPECIALES = [('NO ES MARTE', 'No es Marte.', 2.0), ('SIN CASCO', 'Aquí puedes quitarte el casco', 4.0)]
 MUSICA = [(0, 93.0, 'Spellbound', 0, .55), (91.7, 236.0, 'Immersed', 0, .55), (233.6, 406.0, 'Mirage', 6, .50), (403.9, 452.0, 'Night_Cave', 0, .55), (450.3, 515.3, 'Floating_Cities', 0, .75)]
