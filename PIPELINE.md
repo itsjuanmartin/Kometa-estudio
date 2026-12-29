@@ -135,3 +135,8 @@ Todos los loops 🔁 de YSTT siguen este estilo salvo que se pida otra cosa:
 - **Sin música horneada**: la música se pone dentro de Instagram/TikTok desde su biblioteca (evita problemas de derechos; la referencia usa Hans Zimmer).
 - Copy: dato curioso corto + cierre «Mándaselo a quien…». Sin encuesta.
 Primer loop con este estilo: «Así hunde el espacio cada planeta» (gravedad), miércoles 30 a las 13:00.
+
+## Reel de prueba de Instagram (29 dic 2026)
+El Home dice en cada ficha si activar «Reel de prueba» (se calcula solo; se puede forzar con copy.trial = {yes, why}):
+- SÍ: loops y especiales (formatos nuevos o arriesgados). Activar «compartir automáticamente con todos si funciona bien». Sin «Tu historia».
+- NO: piezas con encuesta, partes de una serie, pilar «dentro» (busca seguidores) y aterrizajes (formato probado).

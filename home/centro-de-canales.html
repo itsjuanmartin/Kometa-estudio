@@ -1093,6 +1093,7 @@ function dayPreview(d,sel){
       ${p.brief?`<p>${esc(p.brief)}</p>`:''}
       ${c.title?`<div class="dpf"><span class="lab">Título</span>${esc(c.title)}</div>`:''}
       ${c.poll?`<div class="dpf"><span class="lab">Encuesta IG</span>${esc(c.poll.q)} → ${esc((c.poll.opts||[]).join(' / '))}</div>`:c.noPoll?`<div class="dpf"><span class="lab">Encuesta IG</span>No lleva</div>`:''}
+      ${(a=>a?`<div class="dpf"><span class="lab">Reel de prueba IG</span>${a.yes?'🧪 SÍ':'No'}</div>`:'')(trialAdv(p))}
       ${ready?`<button class="btn sm" data-dpopen="${p.id}">Abrir ficha completa ›</button>`:''}
     </article>`};
   let m=document.getElementById('dpov');if(!m){m=document.createElement('div');m.id='dpov';document.body.appendChild(m)}
@@ -1583,12 +1584,30 @@ function openPost(id,keep,only){
     ${copys}
     ${field('Comentario fijado',c.pin)}
     ${c.poll?.q?`<div class="field" style="border:2px solid var(--acc);border-radius:16px;padding:12px"><div class="fl"><span class="lab">📊 Encuesta de Instagram · SÍ lleva</span></div><p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Toca «Encuesta» al escribir el texto del post y pon esto:</p><div class="fl"><span class="lab">Pregunta</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(c.poll.q)}</pre>${(c.poll.opts||[]).map((o,i)=>`<div class="fl"><span class="lab">Opción ${i+1}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(o)}</pre>`).join('')}${c.poll.why?`<p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">💡 ${esc(c.poll.why)}</p>`:''}</div>`:c.noPoll?`<div class="field"><span class="lab">📊 Encuesta de Instagram · NO lleva</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${esc(c.noPoll)}</p></div>`:''}
+    ${trialBox(p)}
     ${imgs.length?`<div class="sec"><span class="lab">${p.kind==='largo'?'Miniaturas de YouTube':'Portada'}</span><div class="thumbs">${imgs.map((m,i)=>`<figure><img src="${esc(m.src)}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}<button class="btn sm" data-img="${esc(m.src)}" data-n="${esc(((p.ep||'pieza')+'_'+(p.kind==='largo'?'miniatura_'+'ABC'[i]:'portada')).replace(/[^\w-]+/g,'_'))}" aria-label="Guardar ${esc(m.cap)}">⬇ Guardar</button></figcaption></figure>`).join('')}</div></div>`:''}
     ${!c.desc&&!c.ig&&!c.pin&&!c.tt?'<p class="empty">Esta pieza ya está publicada y no guardé su copy.</p>':''}
    </div>`;
   if(!$('#dlg').open) $('#dlg').showModal(); $('#dlg').scrollTop=scroll;
 }
 
+
+/* ---------- REEL DE PRUEBA (Instagram) ---------- */
+function trialAdv(p){
+  if(!p||p.kind==='largo')return null;
+  const c=p.copy||{},t=c.trial;
+  if(t&&typeof t==='object')return {yes:!!t.yes,why:t.why||''};
+  if(c.poll&&c.poll.q)return {yes:false,why:'Lleva encuesta: necesitas a tus seguidores votando y comentando, y un reel de prueba no les sale a ellos.'};
+  if(p.ep&&p.ep!=='SS'&&p.n)return {yes:false,why:'Es parte de una serie: tiene que salir en tu perfil para que sigan el orden.'};
+  if(p.pillar==='dentro')return {yes:false,why:'Su objetivo es ganar seguidores («Sígueme…»): tiene que quedarse en tu perfil desde el primer minuto.'};
+  if(p.pillar==='aterrizaje')return {yes:false,why:'Es el formato que ya funciona (Mercurio 8,4K). Súbelo normal, a todos.'};
+  if(p.pillar==='loop'||p.pillar==='especial')return {yes:true,why:'Formato nuevo o arriesgado: pruébalo primero con gente que no te sigue. Si funciona, Instagram lo pasa a todos y no pierdes nada.'};
+  return {yes:false,why:'Súbelo normal.'};
+}
+function trialBox(p){const a=trialAdv(p);if(!a)return '';
+  return a.yes?`<div class="field" style="border:2px solid #a6ff00;border-radius:16px;padding:12px"><span class="lab">🧪 Reel de prueba · SÍ actívalo</span><p style="margin:4px 0 6px;font-size:13px">${esc(a.why)}</p><p style="margin:0;font-size:12.5px;color:var(--muted)">Al compartir en Instagram, activa «Reel de prueba». En «configuración de reels de prueba» elige que se comparta <b>automáticamente con todos si funciona bien</b>. No marques «Tu historia»: con reel de prueba no se puede.</p></div>`
+  :`<div class="field"><span class="lab">🧪 Reel de prueba · NO, déjalo apagado</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${esc(a.why)}</p></div>`;
+}
 /* ---------- DATOS ---------- */
 function chart(rows,color){
   if(rows.length<2) return `<p class="empty" style="font-size:13px;margin:6px 0 0">${rows.length?`${rows[0].f} hoy. La línea aparece con la próxima captura.`:'Sin datos todavía.'}</p>`;
