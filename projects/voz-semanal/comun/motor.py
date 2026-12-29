@@ -454,8 +454,8 @@ ENC_S, ENC_C = .86, (505, 830)      # la escena se reduce y sube: lo importante 
 def enc_y(y): return ENC_C[1] + ENC_S * (y - 1000)
 @lru_cache(1)
 def _enc_mask():
-    m = np.ones((H, W), np.float32); m = cv2.warpAffine(m, _enc_M(), (W, H)); m = cv2.erode(m, np.ones((7, 7), np.uint8))
-    return cv2.GaussianBlur(m, (0, 0), 2)[..., None]
+    m = np.ones((H, W), np.float32); m = cv2.warpAffine(m, _enc_M(), (W, H)); m = cv2.erode(m, np.ones((121, 121), np.uint8))
+    return cv2.GaussianBlur(m, (0, 0), 38)[..., None]       # borde muy suave: el brillo de la escena se funde con el cielo, sin recuadro
 def _enc_M(): return np.float32([[ENC_S, 0, ENC_C[0] - ENC_S * 540], [0, ENC_S, ENC_C[1] - ENC_S * 1000]])
 ENC = {'on': False, 'last': None}
 def encuadre(img, relleno=None):
