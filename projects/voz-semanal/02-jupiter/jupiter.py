@@ -54,7 +54,10 @@ def e_comentario(img, t):
     k = ease(t / 1.2); jupiter(img, 540, lerp(2300, 1250, k), 520, t)
     M.pega(img, comentario('¿Júpiter es una estrella fallida?'), 540, 820, M.pop(t * 1.0) if t < 1.5 else 1., min(1, t / .1) * (1 - ss(T('hoy vamos') - .3, T('hoy vamos'), t)))
 def e_intro(img, t):
-    t0 = T('hoy vamos'); u = t - t0; img[:] = M.fondo(t, 'calido', 3, 1.03 + u * .01)
+    t0 = T('hoy vamos'); u = t - t0; tf = T('una estrella') - .25
+    if t < tf:      # foto real primero: el planeta tal cual
+        M.foto_full(img, 'cassini_jupiter.jpg', (t - t0) / (tf - t0 + 1), zoom=(1.0, 1.12), foco=(.38, .5), oscurece=.35); M.etiqueta(img, 'FOTO REAL · NASA CASSINI'); return
+    img[:] = M.fondo(t, 'calido', 3, 1.03 + u * .01)
     ti = T('la estrella') + .6; fl = math.exp(-((t - ti) / .45) ** 2)
     jupiter(img, 540, 1080, 470 + u * 8, t, emis=1.6 * fl, atm=((1.0, .8 - .2 * fl, .6 - .4 * fl), .45 + 1.2 * fl))
     if fl > .02: M.destello(img, 540, 1080, 480, (1.4, .8, .4), fl * 1.4)
@@ -198,8 +201,8 @@ rot('MÁS MASA…\n¡MÁS PEQUEÑO!', T('no crecería') - .1, T('hay estrellas')
 rot('MISMO TAMAÑO', T('hay estrellas') + .2, T('pero pesan') - .05, 1600, 140, BL)
 rot('80× MÁS PESADA', T('pero pesan') + .1, T('así que no') - .05, 1600, 130, ROJO)
 def e_hermano(img, t):
-    t0 = T('así que no'); u = t - t0; img[:] = M.fondo(t, 'calido', 23, 1.02 + u * .01)
-    jupiter(img, 540, 1050, 520 + u * 10, t)
+    t0 = T('así que no'); t1 = T('fue el primero')
+    M.foto_full(img, 'juno_sur.jpg', (t - t0) / (t1 - t0), zoom=(1.0, 1.15), foco=(.62, .5), oscurece=.35); M.etiqueta(img, 'POLO SUR DE JÚPITER · FOTO REAL NASA JUNO')
 rot('NO ES UNA\nESTRELLA FALLIDA', T('así que no') + .8, T('pero sí') - .05, 1650, 110, BL)
 rot('EL HERMANO\nMAYOR', T('pero sí') + .3, T('fue el primero') - .05, 1650, 130, ORO)
 PLS = [(.39, (.7, .65, .6), 3), (.72, (1, .85, .6), 5), (1.0, (.4, .65, 1.2), 5), (1.52, (1, .45, .25), 4)]
@@ -229,16 +232,9 @@ rot('HASTA MARTE', T('casi hasta') - .1, T('y luego') + .3, 1650, 150, ROJO)
 rot('MARTE PEQUEÑO', T('por eso marte') + .3, T('y por eso') - .05, 1650, 130, ROJO)
 rot('LA TIERRA,\nJUSTO AHÍ', T('y por eso') + .5, T('y si de verdad') - .05, 1650, 120, AZ)
 def e_dos_soles(img, t):
-    t0 = T('y si de verdad'); u = t - t0; y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
-    kd = ss(T('como otra') - .5, T('como otra') + .5, t)
-    sky = (np.array([.25, .45, .85]) * (1 - y * .4)) * (1 - kd * .85) + np.array([.04, .02, .05]) * kd
-    img[:] = sky + M.fondo(t, 'espacio', 27, 1.0) * kd * .8
-    if t < T('como otra') - .3: sol(img, 330, 620, 90, t)
-    k2 = ss(T('tendríamos'), T('tendríamos') + .8, t); sol(img, 760, 520, 36 * k2, t, k=k2, tinte=(1.0, .45, .28))
-    if kd > 0: M.destello(img, 760, 520, 260, (1.0, .45, .3), kd * .5)
-    xs = np.arange(W); hill = (1500 - 60 * np.sin(xs * .005 + 1) - 30 * np.sin(xs * .019)).astype(int)
-    yy = np.arange(H)[:, None]; m = yy >= hill[None]; img[m] = (np.array([.05, .04, .04]) * (1 - kd) + .01 * kd)
-    img[m] += (np.array([.25, .08, .05]) * kd * .3)
+    t0 = T('y si de verdad'); t1 = T('y las órbitas')
+    M.foto_full(img, 'kepler16.jpg', (t - t0) / (t1 - t0), zoom=(1.0, 1.25), foco=(.5, .5), oscurece=.3)
+    M.etiqueta(img, 'KEPLER-16: UN SISTEMA REAL CON DOS SOLES · NASA', ss(T('tendríamos') - .2, T('tendríamos') + .3, t))
 rot('DOS SOLES', T('tendríamos') + .1, T('como otra') - .5, 1650, 160, ORO)
 rot('COMO OTRA LUNA', T('como otra') - .2, T('y las órbitas') - .05, 1650, 130, ROJO)
 def e_caos(img, t):
@@ -274,7 +270,7 @@ SC = [(0, e_comentario), (T('hoy vamos'), e_intro), (T('primero'), e_compo), (T(
 SC = [(max(0, a - .12) if i else 0, f) for i, (a, f) in enumerate(SC)]
 CORTES = [a for a, _ in SC[1:]]
 
-SIN_ENC = {e_dos_soles}
+SIN_ENC = {e_dos_soles, e_hermano, e_intro}
 def cuadro(t):
     i = max(k for k, (a, _) in enumerate(SC) if a <= t)
     img = np.zeros((H, W, 3), np.float32)
