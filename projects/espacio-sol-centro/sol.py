@@ -134,7 +134,7 @@ def exterior(T):
 # ---------------- 4. convección: túnel de plasma que hierve
 def conveccion(T):
     X, Y, rr, th = rejilla(); t = T - T_CONV
-    z = .32 / rr; u = th / (2 * math.pi) * 3 + t * .015; v = z * .35 - t * .55
+    z = .32 / rr; u = th / (2 * math.pi) * 3 + t * .09 + z * .55; v = z * .35 - t * .55   # espiral: el plasma gira hacia el centro
     wa = samp(fbm(1024, 2.0, 51), u, v * .4) - .5
     a = samp(fbm(1024, 1.7, 52), u + wa * .35, v + wa * .5); col_ = samp(fbm(1024, 1.3, 53), u * 2 + wa * .2, v * .06) ** 3
     val = np.clip(a * 1.1 + col_ * .35 - .2, 0, 1.4)
@@ -151,7 +151,7 @@ def camino_foton():
 def radiativa(T):
     X, Y, rr, th = rejilla(); t = T - T_RAD
     z = .3 / rr; sh = np.sin(2 * math.pi * (z * 2.2 - t * .6)) ** 12 * .35
-    n = samp(fbm(1024, 1.5, 61), th / (2 * math.pi) * 4, z * .2 - t * .12)
+    n = samp(fbm(1024, 1.5, 61), th / (2 * math.pi) * 4 + z * .45 + t * .07, z * .2 - t * .12)
     sh = np.sin(2 * math.pi * (z * 2.2 - t * .6)) ** 10 * .9
     im = np.ones((RH, RW, 3), np.float32) * np.array([.95, .55, .20], np.float32) * (.35 + .9 * n ** 1.5 + sh)[..., None]
     im += np.exp(-rr * 2.4)[..., None] * np.array([1.0, .75, .4], np.float32)
@@ -171,7 +171,7 @@ def fusiones():
     r = np.random.default_rng(88); return [(T_NUC + .5 + j * .22 + r.uniform(0, .15), r.uniform(-.45, .45), r.uniform(-.75, .75), r.uniform(0, math.pi)) for j in range(40)]
 def nucleo(T):
     X, Y, rr, th = rejilla(); t = T - T_NUC
-    z = .3 / rr; n = samp(fbm(1024, 1.6, 71), th / (2 * math.pi) * 3 + t * .03, z * .25 - t * .2); m = samp(fbm(1024, 2.2, 72), X * .5 + t * .01, Y * .5)
+    z = .3 / rr; n = samp(fbm(1024, 1.6, 71), th / (2 * math.pi) * 3 + t * .10 + z * .5, z * .25 - t * .2); m = samp(fbm(1024, 2.2, 72), X * .5 + t * .01, Y * .5)
     im = cmap(n * .6 + m * .4, [(0, (.45, .24, .09)), (.5, (1.15, .80, .45)), (1, (1.9, 1.7, 1.45))])
     o = np.zeros((RH, RW), np.float32); rg = np.random.default_rng(int(T * FPS) // 3)
     P = np.random.default_rng(5).random((260, 2)) * [RW, RH]; V = np.random.default_rng(6).normal(size=(260, 2)) * 60
@@ -223,6 +223,42 @@ def llamarada(T, R, cx, cy, ang, t0):
     pluma = np.exp(-d / (.08 + .5 * R * max(q, 0) ** .7)) * np.clip(fu, 0, 1) ** 3 * (n ** 2) * 6 * math.exp(-q / 2.0) * float(sm(0, .3, q))
     return (nucleo_[..., None] * np.array([3.0, 2.0, 1.0], np.float32) + onda[..., None] * np.array([2.6, 1.5, .6], np.float32) + pluma[..., None] * np.array([3.2, 1.1, .2], np.float32)) * float(sm(-.05, .05, q))
 
+# ---------------- efectos «de película»: escombros que pasan rozando la cámara y rayos magnéticos
+def escombros(T, t0, t1, col, n=170, seed=7, vel=1.0):
+    if not t0 - .3 < T < t1 + .3: return None
+    al = float(sm(t0 - .3, t0 + .4, T) * (1 - sm(t1 - .4, t1 + .3, T))); r = np.random.default_rng(seed)
+    o = np.zeros((RH, RW), np.float32); A = r.uniform(0, 2 * math.pi, n); ph = r.random(n); sp = r.uniform(.6, 1.4, n) * vel; sz = r.uniform(.5, 1.6, n)
+    for a, p, v, z in zip(A, ph, sp, sz):
+        q = (p + (T - t0) * v * .55) % 1.0; d = 1.0 - q * .97                         # profundidad: de lejos (1) a la cámara (~0)
+        r0 = .06 / d; r1 = .06 / max(d - .022 * v, .02)                                 # estela con desenfoque de movimiento
+        if r0 > 1.3: continue
+        x0, y0 = RW / 2 + math.cos(a) * r0 * RH / 2, RH / 2 + math.sin(a) * r0 * RH / 2; x1, y1 = RW / 2 + math.cos(a) * min(r1, 1.6) * RH / 2, RH / 2 + math.sin(a) * min(r1, 1.6) * RH / 2
+        b = min(1.0, q * 2.2) * (1.6 - d); w = max(1, int(z * (1 + 5 * (1 - d)) * RH / 640))
+        cv2.line(o, (int(x0), int(y0)), (int(x1), int(y1)), b * .55, w, cv2.LINE_AA)
+    o = o + cv2.GaussianBlur(o, (0, 0), RH / 300) * 1.2
+    return o[..., None] * np.array(col, np.float32) * al
+@lru_cache(None)
+def rayo_pts(seed):
+    r = np.random.default_rng(seed); a = r.uniform(0, 2 * math.pi); b = a + r.uniform(1.2, 2.6)
+    p0 = np.array([math.cos(a), math.sin(a)]) * 1.3; p1 = np.array([math.cos(b), math.sin(b)]) * r.uniform(.2, .8)
+    def parte(p, q, k, out):
+        if k == 0: out.append((p, q)); return
+        m = (p + q) / 2 + np.array([-(q - p)[1], (q - p)[0]]) * r.normal(0, .22); parte(p, m, k - 1, out); parte(m, q, k - 1, out)
+        if k >= 3 and r.random() < .45: parte(m, m + (q - p) * .5 @ np.array([[math.cos(.6), -math.sin(.6)], [math.sin(.6), math.cos(.6)]]) * r.uniform(.4, .8), k - 2, out)
+    out = []; parte(p0, p1, 6, out); return out
+RAYOS = [(T_CONV + 1.6, 11), (T_CONV + 3.3, 12), (T_CONV + 5.1, 13), (T_CONV + 6.6, 14), (T_RAD + 2.0, 15), (T_RAD + 4.6, 16)]
+def rayos(T):
+    o = np.zeros((RH, RW), np.float32); on = False
+    for a, sd in RAYOS:
+        q = T - a
+        if not 0 <= q < .32: continue
+        on = True; fl = (1 if q < .05 else .55 if q < .1 else .9 if q < .14 else .3) * math.exp(-q / .2)
+        for p, qq in rayo_pts(sd):
+            P = lambda v: (int(RW / 2 + v[0] * RH / 2), int(RH / 2 + v[1] * RH / 2))
+            cv2.line(o, P(p), P(qq), 3.0 * fl, max(2, RH // 300), cv2.LINE_AA)
+    if not on: return None
+    o = o + cv2.GaussianBlur(o, (0, 0), RH / 200) * 1.5 + cv2.GaussianBlur(o, (0, 0), RH / 40) * .8
+    return o[..., None] * np.array([1.6, 1.0, 2.6], np.float32)
 def escena(T):
     def capa(T):
         if T < T_CONV: return exterior(T)
@@ -233,6 +269,9 @@ def escena(T):
     im = capa(T)
     for b, d in ((T_CONV, .5), (T_RAD, .6), (T_NUC, .6), (T_OUT, .4)):
         if b - d < T < b: a = float(sm(b - d, b, T)); im = im * (1 - a) + capa(b + .001) * a
+    for e in (escombros(T, T_CONV, T_RAD, (2.6, 1.1, .25), 70, 7), escombros(T, T_RAD, T_NUC, (2.2, 1.9, 1.5), 45, 8, .8),
+              escombros(T, T_NUC, T_OUT, (3.0, 2.8, 2.6), 40, 9, 1.3), rayos(T)):
+        if e is not None: im = im + e
     return im
 FLASH = [(T_CONV, 1.0), (T_RAD, .7), (T_NUC, 1.2)]
 def grade(im, T):
@@ -441,6 +480,9 @@ def audio():
         L = int(4.0 * sr); k = np.arange(L) / sr
         put((np.sin(2 * np.pi * (28 + 60 * np.exp(-k / .08)) * k) * 2.2 + lp(r.normal(size=L), 400) * 6 * np.exp(-k / .9) + bp(r.normal(size=L), 2000, 9000) * np.exp(-k / .6) * (1 + np.sin(2 * np.pi * 13 * k)) * .8) * np.exp(-k / 1.1) * p, a, 700)
     Lw = int(2.4 * sr); kw = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 200, 5000) * np.sin(np.pi * kw / 2.4) ** 2 * 2.2, T_OUT - .2, 400)   # subida hacia fuera
+    for a, sd in RAYOS:   # rayos: chasquido eléctrico + trueno grave
+        Lr = int(2.2 * sr); k = np.arange(Lr) / sr
+        put(bp(r.normal(size=Lr), 2500, 10000) * np.exp(-k / .04) * 1.2 + lp(r.normal(size=Lr), 160) * 7 * np.exp(-k / .7) * np.minimum(1, k / .06), a, int(r.integers(-600, 600)))
     # salida: whoosh de luz y calma
     pd = (np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 82.5 * t) + .3 * np.sin(2 * np.pi * 110 * t)) * env([(T_OUT + 1.2, 0), (T_OUT + 2.5, .12), (DUR, .06)]); out += pd[:, None]
     sys.path.insert(0, HERE + '/../comun'); from casco import Casco, campana; sys.path.pop(0)

@@ -6,9 +6,10 @@ from scipy.signal import butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); P = HERE + '/../..'
 SR = 48000
 sys.path.insert(0, P + '/comun'); from casco import Casco, campana
-MOTOR = {'venus': (P + '/espacio-venus/build/audio_base.wav', [(57.0, 60.5)]), 'centro': (P + '/espacio-jupiter-centro/build/audio.wav', [(61.2, 64.5)]),
-         'pluton': (P + '/espacio-pluton/build/audio.wav', [(65.7, 68.5)]), 'tierra': (P + '/espacio-tierra/build/audio.wav', [(54.6, 57.5)]),
-         'mercurio': (P + '/espacio-mercurio/build/sonido.wav', [])}
+MS = HERE + '/build/motor_sr/'
+MOTOR = {'venus': (MS + 'espacio-venus.wav', [(57.0, 60.5)]), 'centro': (MS + 'espacio-jupiter-centro.wav', [(61.2, 64.5)]),
+         'pluton': (MS + 'espacio-pluton.wav', [(65.7, 68.5)]), 'tierra': (MS + 'espacio-tierra.wav', [(54.6, 57.5)]),
+         'mercurio': (MS + 'espacio-mercurio.wav', [])}
 def lee(f):
     sr, x = wavfile.read(f); x = x.astype(np.float32) / (32768 if x.dtype == np.int16 else 1)
     if x.ndim == 1: x = np.stack([x, x], 1)
@@ -90,7 +91,7 @@ def mezcla(V):
     # 1) voz (tratada) — ARIA va aparte en el vídeo 2
     vp = f'{HERE}/build/{V}_voz.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{HERE}/../voz/{V}_pista.wav', '-af',
-                    'highpass=f=70,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,deesser=i=0.35,acompressor=threshold=0.08:ratio=3:attack=8:release=160:makeup=1.6',
+                    'highpass=f=85,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=320:t=q:w=1.2:g=-3,equalizer=f=3500:t=q:w=1.0:g=3.5,highshelf=f=9000:g=2.5,deesser=i=0.4,acompressor=threshold=0.05:ratio=4:attack=5:release=120:makeup=2.2,alimiter=limit=0.95:level=false',
                     '-ar', str(SR), '-ac', '2', vp], check=True)
     voz = lee(vp)[:M.N]; voz = np.pad(voz, ((0, M.N - len(voz)), (0, 0))); voz = voz / (np.abs(voz).max() + 1e-9) * .80
     if hasattr(G, 'aria'): voz = voz + G.aria(M, SR)
@@ -128,7 +129,7 @@ def mezcla(V):
             if fn == 'neptuno_diamantes': M.viento(a, b + .4, 150, 1800, .12, 62, .4, .3); M.tintineo(a, b, 90, 1.3, 7); respirar(a, b, 3.4)
         elif src == 'fila':
             M.put(lp(ruido(int((b - a) * SR), 77), 70) * .9, a)
-    C = Casco(dur, SR); C.respira(resp, lambda a: .85); M.sfx += C.mix.astype(np.float32)
+    # sin respiración: distraía de la voz
     # 4) efectos de rótulos, resaltes y momentos especiales
     M.boom(.6, .9); M.whoosh(.6, .9, .7)
     for c, *_ in G.CAPS:
@@ -181,9 +182,9 @@ def mezcla(V):
         e = np.minimum(1, k / 2.5) * np.clip((d + 1.2 - k) / 2.4, 0, 1); mus[int(a * SR):int(a * SR) + L] += x * e[:, None] * g
     vv = np.abs(voz).mean(1); k = int(.25 * SR); vv = media(vv, k); du = np.clip(vv / (np.percentile(vv, 95) + 1e-9), 0, 1)
     du = media(du, int(.4 * SR))
-    mus *= ((1 - .62 * du) * (.24 + .12 * sinvoz))[:, None]
-    sfx = M.sfx / (np.percentile(np.abs(M.sfx), 99.9) + 1e-9) * .40 * (1 - .40 * du)[:, None]
+    mus *= ((1 - .80 * du) * (.20 + .14 * sinvoz))[:, None]
+    sfx = M.sfx / (np.percentile(np.abs(M.sfx), 99.9) + 1e-9) * .34 * (1 - .65 * du)[:, None]
     out = voz + sfx + M.ui * .9 + mus
-    out = np.tanh(out * 1.1) / 1.1
+    out = np.tanh(out * .9) / .9
     out *= env(M.t, [(0, 0), (.05, 1), (dur - 1.5, 1), (dur, 0)])[:, None]
     wavfile.write(f'{HERE}/build/{V}_audio.wav', SR, (np.clip(out, -1, 1) * 32767).astype(np.int16)); print('audio', V, round(dur, 1), 's')

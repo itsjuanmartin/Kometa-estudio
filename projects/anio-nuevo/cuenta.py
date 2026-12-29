@@ -142,6 +142,7 @@ def capa_txt(im, t, u):
         a2 = min(1, eo((t - FZ - .7) / .35)) * al
         if a2 > 0: d.text((W / 2, H * .78), 'SÍGUEME para más viajes así', font=L.Fo('BarlowCondensed-ExtraBold', 70), fill=B + (int(255 * a2),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(150 * a2)))
     gancho_txt(d, u, t)
+    pines_txt(d, u, t); polos_txt(d, u, t)
     # reloj UTC pequeño y pie
     al = float(sm(5.4, 6.0, t) * (1 - sm(42.3, 42.6, t)))
     hh = int(u) % 24; mm = int((u % 1) * 60); dia = '31 DIC' if u < 24 else '1 ENE'
@@ -149,9 +150,87 @@ def capa_txt(im, t, u):
     d.text((W / 2, H - 70), 'Recreación 3D con Kometa Sym · línea dorada: medianoche solar', font=L.Fo('ChakraPetch-SemiBold', 22), fill=(220, 220, 225, int(150 * al)), anchor='ms')
     im.alpha_composite(o)
 
+# ---------------- país señalado: silueta dorada que late + el resto del planeta se apaga un poco
+PAISES = [(.3, 4.9, ('WSM', 'ASM'), 6), (10.6, 15.2, ('KIR',), 7), (15.8, 21.0, ('WSM',), 7), (21.6, 26.2, ('CHN',), 0), (26.8, 31.2, ('NPL',), 2), (37.0, 41.8, ('ATA',), 0)]
+PINES = [(10.6, 15.2, '🇰🇮', 'Kiribati', 1.87, -157.4), (15.8, 21.0, '🇼🇸', 'Samoa', -13.8, -171.8), (21.6, 26.2, '🇨🇳', 'China', 34.0, 103.0), (26.8, 31.2, '🇳🇵', 'Nepal', 28.3, 84.0)]
+_MK = {}
+def mascara(isos, dil):
+    k = (isos, dil)
+    if k not in _MK:
+        m = sum(cv2.imread(f'{HERE}/build/paises/{i}.png', 0).astype(np.float32) for i in isos) / 255
+        m = np.clip(m, 0, 1)
+        if dil: m = cv2.dilate(m, np.ones((2 * dil + 1, 2 * dil + 1), np.uint8))
+        ed = np.clip(cv2.dilate(m, np.ones((5, 5), np.uint8)) - cv2.erode(m, np.ones((5, 5), np.uint8)), 0, 1)
+        _MK[k] = (m, ed)
+    return _MK[k]
+def latlon(u):
+    R, cx, cy, f, e, nn, S = geometria(u); yy, xx = np.mgrid[0:RH, 0:RW].astype(np.float32)
+    x = (xx - cx) / R; y = -(yy - cy) / R; r2 = x * x + y * y; z = np.sqrt(np.clip(1 - r2, 0, 1)); ins = (r2 < 1).astype(np.float32)
+    P = x[..., None] * e + y[..., None] * nn + z[..., None] * f
+    return np.degrees(np.arcsin(np.clip(P[..., 2], -1, 1))), np.degrees(np.arctan2(P[..., 1], P[..., 0])), ins, z
+def pais(u, t):
+    act = [(a, b, isos, dl) for a, b, isos, dl in PAISES if a - .3 < t < b + .3]
+    if not act: return None, 0.
+    a, b, isos, dl = act[0]; al = float(sm(a - .3, a + .4, t) * (1 - sm(b - .4, b + .3, t)))
+    m, ed = mascara(isos, dl); la, lo, ins, z = latlon(u); Hm, Wm = m.shape
+    mx = ((lo + 180) / 360 * Wm).astype(np.float32); my = ((90 - la) / 180 * Hm).astype(np.float32)
+    f = cv2.remap(m, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * ins; e_ = cv2.remap(ed, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * ins
+    pu = .75 + .25 * math.sin(t * 5)
+    o = (f * .22 * pu)[..., None] * np.array([1.0, .62, .18], np.float32) + (e_ * 1.3)[..., None] * np.array([1.0, .75, .3], np.float32)
+    foco = cv2.GaussianBlur(f, (0, 0), RH / 60); foco = np.clip(foco / (foco.max() + 1e-6) * 3, 0, 1)
+    return o * al, al * (1 - foco)
+@lru_cache(None)
+def _luna_tex(): return cv2.imread(L.TEXD + '2k_moon.jpg')[..., ::-1].astype(np.float32) / 255
+def luna(col, u, t):
+    """la Luna orbita alrededor (no a escala): pasa por delante y por detrás del planeta"""
+    al = float(sm(6.0, 7.5, t) * (1 - sm(41.6, 42.4, t)))
+    if al <= 0: return col
+    R, cx, cy, f, e, nn, S = geometria(u); a = .26 * (t - 6) + 2.4
+    mx, my, dep = cx + R * 1.42 * math.cos(a), cy - R * (.62 * math.sin(a) - .18), -math.sin(a)
+    r = int(R * .15 * (1 + .12 * dep)); x0, y0 = int(mx) - r, int(my) - r
+    if r < 4 or x0 > RW or y0 > RH or x0 + 2 * r < 0 or y0 + 2 * r < 0: return col
+    yy, xx = np.mgrid[-r:r, -r:r].astype(np.float32) / r; rr = xx * xx + yy * yy; zz = np.sqrt(np.clip(1 - rr, 0, 1)); dk = np.clip((1 - rr) * r * .7, 0, 1)
+    l = np.array([S @ e, S @ nn, S @ f]); l = l / np.linalg.norm(l)
+    sh = np.clip(xx * l[0] + yy * -1 * -l[1] * -1 + zz * l[2], 0, 1) * 1.15 + .025
+    tx = _luna_tex(); th, tw = tx.shape[:2]; lon = np.arctan2(xx, zz) + t * .05; lat = np.arcsin(np.clip(-yy, -1, 1))
+    smp = cv2.remap(tx, ((lon / (2 * math.pi) + .5) % 1 * tw).astype(np.float32), ((.5 - lat / math.pi) * th).astype(np.float32), cv2.INTER_LINEAR)
+    spr = smp * (sh * dk * al)[..., None] * 1.1
+    X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(RW, x0 + 2 * r), min(RH, y0 + 2 * r)
+    sub = spr[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; msk = dk[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None] * al
+    if dep < 0:   # detrás: la tapa el planeta
+        gy, gx = np.mgrid[Y0:Y1, X0:X1].astype(np.float32); msk = msk * (((gx - cx) ** 2 + (gy - cy) ** 2) > R * R * 1.02)[..., None]
+    col = col.copy(); col[Y0:Y1, X0:X1] = col[Y0:Y1, X0:X1] * (1 - msk) + sub * (msk > 0)
+    return col
+def pines_txt(d, u, t):
+    sc = W / RW
+    for a, b, fl, nom, la, lo in PINES:
+        if not a < t < b: continue
+        al = min(1, eo((t - a - .3) / .35)) * (1 - float(sm(b - .4, b, t)))
+        if al <= 0: continue
+        x, y, zf = L.proyecta(u, la, lo, .01); x *= sc; y *= sc
+        if zf < .05: continue
+        bb = L.bandera(fl); bb = bb.resize((int(bb.width * .8), int(bb.height * .8))); bb.putalpha(bb.getchannel('A').point(lambda v: int(v * al)))
+        lx = x + 90; ly = y - 120
+        d.line((x, y, lx - 8, ly + 40), fill=(255, 200, 92, int(230 * al)), width=3); d.ellipse((x - 9, y - 9, x + 9, y + 9), outline=(255, 200, 92, int(255 * al)), width=4)
+        d._image.alpha_composite(bb, (int(lx), int(ly)))
+        d.text((lx + bb.width + 12, ly + 46), nom.upper(), font=L.Fo('BarlowCondensed-ExtraBold', 58), fill=(255, 255, 255, int(255 * al)), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, 170))
+def polos_txt(d, u, t):
+    al = float(sm(5.6, 6.6, t) * (1 - sm(42.1, 42.7, t)))
+    if al <= 0: return
+    sc = W / RW
+    for la, nom in ((90, 'POLO NORTE'), (-90, 'POLO SUR')):
+        x, y, zf = L.proyecta(u, la, 0, .0); x *= sc; y *= sc
+        if zf < .02: continue
+        a2 = al * min(1, zf * 6) * (1.6 if (la < 0 and 37 < t < 42) else 1)
+        A = int(min(255, 255 * a2))
+        d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=(140, 220, 255, A)); d.ellipse((x - 18, y - 18, x + 18, y + 18), outline=(140, 220, 255, int(A * .7)), width=3)
+        d.text((x, y + (48 if la < 0 else -30)), nom, font=L.Fo('ChakraPetch-Bold', 32), fill=(190, 235, 255, A), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 170))
 def cuadro(t):
     u, lo, la, z = camara(t); CAM.update(lon=lo, lat=la, z=z)
     col, ins = L.tierra(u, t)
+    po, apaga = pais(u, t)
+    if po is not None: col = col * (1 - .45 * apaga)[..., None] + po
+    col = luna(col, u, t)
     ln = linea_medianoche(u, np.zeros((RH, RW, 3), np.float32)) * float(sm(5.0, 6.0, t) * (1 - sm(42.1, 42.7, t))) + franjas(u) * float(sm(5.2, 6.4, t) * (1 - sm(42.1, 42.7, t))); ln += iss(u, t); avion(ln, u, t)
     fw = fuegos(u, t)
     x = col + ln + cv2.GaussianBlur(ln, (0, 0), RH / 200) * 1.2 + fw + cv2.GaussianBlur(fw, (0, 0), RH / 300) * .9 + cv2.GaussianBlur(fw, (0, 0), RH / 80) * .45

@@ -1,5 +1,5 @@
 """Diseño sonoro ASMR (100 % sintetizado). python3 sonido.py salida.wav"""
-import numpy as np, sys
+import numpy as np, sys, os
 from scipy.signal import stft, istft, fftconvolve, butter, sosfilt
 from scipy.io import wavfile
 from tiempo import RESP,D,MARCAS,PASOS,SUELO,SALTO,PASO
@@ -36,7 +36,7 @@ def breath(d,inh,seed):
     return y
 def click(f,d,seed): q=np.random.default_rng(seed); n=int(.12*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*f*t)+.6*np.sin(2*np.pi*f*2.71*t)+q.normal(size=n)*.5)*np.exp(-t/d)
 # niveles de respiración: fuerte al llegar, casi nada en el vuelo, protagonista en el silencio
-for k,(a,i,o) in enumerate(RESP):
+for k,(a,i,o) in enumerate([] if os.environ.get("SIN_RESP") else RESP):
     g=I(a,[0,3,9,15,26,30,33,36,54,59,64,72,78,84,90,97],[1.15,1.05,.85,.85,.72,.72,.7,.75,.85,1.1,1.0,.62,.85,.65,.66,.52]); put(breath(i,True,k+1),a,.150*g,-.08); put(breath(o,False,k+40),a+i+.06,.190*g,.08); put(click(900,.006,k),a-.02,.05*g,-.2); put(click(620,.009,k+9),a+i,.055*g,.2)
 mudo=lambda t:I(t,[26.7,27.0,31.0,31.3,89.9,90.0,93.3,93.6],[1,0,0,1,1,.0,.0,1])
 add(shaped(lambda t,f:(bell(f,92,.18)+.5*bell(f,184,.1)+.10*bell(f,5200,.5))*(.25+.75*mudo(t)),1,False),.32)   # zumbido del traje

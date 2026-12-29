@@ -23,19 +23,24 @@ SITIOS = [(10.0, 1.87, -157.4, '🇰🇮', 'Kiribati', 'el primer lugar habitado
           (11.0, -36.85, 174.76, '🇳🇿', 'Nueva Zelanda', 'el primer país grande', 1.0),
           (13.0, -33.87, 151.21, '🇦🇺', 'Sídney', '', 1.3),
           (15.0, 35.68, 139.69, '🇯🇵', 'Japón', '108 campanadas', 1.0),
+          (16.0, 14.60, 120.98, '🇵🇭', 'Filipinas', '', .9),
+          (17.0, 13.75, 100.50, '🇹🇭', 'Tailandia', '', .9),
+          (18.5, 28.61, 77.21, '🇮🇳', 'India', '', 1.0),
           (20.0, 25.20, 55.27, '🇦🇪', 'Dubái', '', 1.2),
+          (22.0, 30.04, 31.24, '🇪🇬', 'Egipto', '', .9),
           (21.0, 55.75, 37.62, '🇷🇺', 'Moscú', '', .8),
           (23.0, 40.42, -3.70, '🇪🇸', 'España', '12 uvas', 1.0),
           (24.0, 51.50, -0.13, '🇬🇧', 'Londres', '', 1.0),
           (27.0, -22.91, -43.20, '🇧🇷', 'Río de Janeiro', '2 millones de personas de blanco', 1.3),
+          (25.0, 14.93, -23.51, '🇨🇻', 'Cabo Verde', '', .8),
           (27.0, -34.60, -58.38, '🇦🇷', 'Argentina', '', 1.1),
           (28.0, 10.49, -66.88, '🇻🇪', 'Venezuela', '', 1.1),
           (29.0, 40.71, -74.00, '🇺🇸', 'Nueva York', '', 1.2),
           (29.0, 23.11, -82.37, '🇨🇺', 'Cuba', '', .9),
           (29.0, 4.71, -74.07, '🇨🇴', 'Colombia', '', 1.0),
           (30.0, 19.43, -99.13, '🇲🇽', 'México', '', .9),
-          (32.0, 34.05, -118.24, '🇺🇸', 'Los Ángeles', '', .9),
-          (34.0, 21.31, -157.86, '🇺🇸', 'Hawái', '', .8),
+          (32.0, 49.28, -123.12, '🇨🇦', 'Canadá', '', .9),
+          (34.0, -17.53, -149.57, '🇵🇫', 'Tahití', '', .8),
           (35.0, -14.28, -170.70, '🇦🇸', 'Samoa Americana', 'el último lugar habitado', 1.1),
           (36.0, .19, -176.48, '🏝️', 'Isla Baker', 'la última de todas… y no vive nadie', .5)]
 EXTRA = [(11.0, -21.14, -175.2), (11.0, -13.83, -171.76), (13.0, -37.81, 144.96), (15.0, 37.57, 126.98), (16.0, 14.6, 120.98), (16.0, 1.35, 103.82),
@@ -108,7 +113,7 @@ def tierra(u, t):
 
 # ---------------- fuegos artificiales
 PAL = [(1.0, .75, .25), (1.0, .25, .2), (.35, 1.0, .45), (.35, .6, 1.0), (.9, .4, 1.0), (1.0, 1.0, .95), (1.0, .55, .1), (.3, 1.0, 1.0)]
-ISLAS = {'Kiribati', 'Samoa Americana', 'Hawái', 'Isla Baker'}
+ISLAS = {'Cabo Verde', 'Kiribati', 'Samoa Americana', 'Tahití', 'Isla Baker'}
 @lru_cache(None)
 def _tierra_mask():
     d = cv2.imread(TEXD + '2k_earth_daymap.jpg').astype(np.float32); b, g, r_ = d[..., 0], d[..., 1], d[..., 2]
@@ -137,6 +142,7 @@ def eventos():
     for k in idx:
         la = 90 - (k // ni.shape[1] + .5) / ni.shape[0] * 180; lo = (k % ni.shape[1] + .5) / ni.shape[1] * 360 - 180
         if 73 < lo < 135 and 18 < la < 54 and r.random() < .85: continue
+        if not en_tierra(la, lo) or ni.ravel()[k] < 40: continue
         u0 = (-lo / 15) % 24; u0 = u0 + 24 if u0 < 9.5 else u0
         ev.append((u0 + r.uniform(0, .25), la, lo, int(r.integers(0, 8)), r.uniform(.22, .42), int(r.integers(1e9))))
     return ev
@@ -186,11 +192,11 @@ def sombra_txt(d, xy, s, f, col, anchor='ls'):
 def letreros(im, u, t):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); sc = W / RW
     for u0, la, lo, fl, nom, cur, fz in SITIOS:
-        a = t - t_de(u0) - {'Cuba': .5, 'Colombia': 1.0, 'Argentina': .5}.get(nom, 0); dur = 2.6 if cur else 2.0
+        a = t - t_de(u0) - {'Cuba': .3, 'Colombia': 1.0, 'Argentina': .5, 'México': .5, 'Egipto': .7}.get(nom, 0); dur = 2.6 if cur else 2.0
         if not -.1 < a < dur: continue
         al = min(1, eo(a / .35)) * (1 - float(sm(dur - .4, dur, a)))
         x, y, zf = proyecta(u, la, lo, .012); x *= sc; y *= sc
-        izq = {'Japón': False, 'Argentina': True, 'Río de Janeiro': False, 'Cuba': True, 'Nueva York': False, 'Colombia': False, 'Venezuela': False, 'Kiribati': False, 'Samoa Americana': False}.get(nom, x > W * .55); lx = x - 70 if izq else x + 70; ly = y - 150 + (150 if nom == 'China' else 0)
+        izq = {'Filipinas': False, 'Tailandia': True, 'India': True, 'Egipto': True, 'Cabo Verde': False, 'Japón': False, 'Argentina': True, 'Río de Janeiro': False, 'Cuba': True, 'Nueva York': False, 'Colombia': False, 'Venezuela': False, 'Kiribati': False, 'Samoa Americana': False}.get(nom, x > W * .55); lx = x - 70 if izq else x + 70; ly = y - 150 + (150 if nom == 'China' else 0)
         d.line([(x, y - 20), (lx, ly + 34)], fill=(255, 255, 255, int(170 * al)), width=2)
         d.ellipse((x - 6, y - 26, x + 6, y - 14), fill=(255, 220, 140, int(230 * al)))
         b = bandera(fl); fn = Fo('BarlowCondensed-ExtraBold', 58); w = fn.getlength(nom)

@@ -24,6 +24,8 @@ class Casco:
         q = np.random.default_rng(seed); n = int(.12 * s.SR); t = np.arange(n) / s.SR
         return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 2.71 * t) + q.normal(size=n) * .5) * np.exp(-t / d)
     def respira(s, RESP, nivel=lambda a: 1.0):
+        import os
+        if os.environ.get('SIN_RESP'): return
         for k, (a, i, o) in enumerate(RESP):
             g = nivel(a)
             s.put(s.breath(i, True, k + 1), a, .150 * g, -.08); s.put(s.breath(o, False, k + 40), a + i + .06, .190 * g, .08)
