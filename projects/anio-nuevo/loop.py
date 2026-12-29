@@ -157,7 +157,7 @@ def letreros(im, u, t):
         if not -.1 < a < dur: continue
         al = min(1, eo(a / .35)) * (1 - float(sm(dur - .4, dur, a)))
         x, y, zf = proyecta(u, la, lo, .012); x *= sc; y *= sc
-        izq = x > W * .55; lx = x - 70 if izq else x + 70; ly = y - 150
+        izq = {'China': True, 'Japón': False}.get(nom, x > W * .55); lx = x - 70 if izq else x + 70; ly = y - 150 + (150 if nom == 'China' else 0)
         d.line([(x, y - 20), (lx, ly + 34)], fill=(255, 255, 255, int(170 * al)), width=2)
         d.ellipse((x - 6, y - 26, x + 6, y - 14), fill=(255, 220, 140, int(230 * al)))
         b = bandera(fl); fn = Fo('BarlowCondensed-ExtraBold', 58); w = fn.getlength(nom)
