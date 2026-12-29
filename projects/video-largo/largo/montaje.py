@@ -405,7 +405,7 @@ if __name__ == '__main__':
     elif modo == 'video':
         a, b, out = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                              '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                              '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for n in range(a, b):
             p.stdin.write(cuadro(n).tobytes())
             if n % 240 == 0: print(V, n, flush=True)
