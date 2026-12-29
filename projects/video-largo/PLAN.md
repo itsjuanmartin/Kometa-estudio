@@ -17,7 +17,7 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - CTA de suscripción / seguir: animado y vistoso (botón que rebota, cursor, «SUSCRITO», campana, chispas), a mitad y al final.
 - Cuando se diga que Venus es un infierno: **dramatismo** (grado rojo, temblor, golpe grave, sello «EL INFIERNO», fuego).
 - No volver a editar vídeos ya subidos: las mejoras van a los siguientes.
-- Pie: «Recreación 3D con Kometa Sym». Créditos: Solar System Scope (CC BY 4.0), NASA/JPL, NASA/JHUAPL/SwRI, NASA/JPL/SSI, Kevin MacLeod (incompetech.com) CC BY 4.0.
+- Pie (desde el 29 dic 2026, todos los vídeos nuevos): solo «Video creado con KometaSym.com», pequeño y sutil (baja opacidad). Nada de «tamaños no a escala», «órbitas aceleradas», «fuegos no a escala» ni «Recreación 3D…». Créditos (solo en la descripción): Solar System Scope (CC BY 4.0), NASA/JPL, NASA/JHUAPL/SwRI, NASA/JPL/SSI, Kevin MacLeod (incompetech.com) CC BY 4.0.
 
 ## Control de calidad antes de entregar (siempre, cada vídeo)
 - Cada resalte cae sobre el objeto real del plano (posición, tamaño y momento exactos), con su slow.
