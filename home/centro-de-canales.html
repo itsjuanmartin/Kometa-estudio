@@ -1691,11 +1691,33 @@ function storyPlan(d){
     why:'Es la hora con más gente conectada. Una pregunta con opinión hace que escriban; las mejores respuestas son ideas de vídeo.'});
   return out;
 }
+
+/* ---------- HISTORIAS KOMETA (venta) ---------- */
+const KOM_CASES=[
+ ['«Si caes en Mercurio»: 8.400 visualizaciones.\nHecho con Kometa.','Captura real de las estadísticas del reel de Mercurio en Y Si Te Tocará (Instagram → reel → Ver estadísticas).'],
+ ['9.178 visualizaciones en 28 días.\nTodos los vídeos, hechos con Kometa.','Captura real del panel de Instagram de Y Si Te Tocará (Panel profesional → Visualizaciones, últimos 28 días).'],
+ ['+92 seguidores en un mes.\nSin editar un solo vídeo a mano.','Captura real de seguidores de Y Si Te Tocará (Panel profesional → Seguidores).'],
+ ['73,7 horas vistas en YouTube.\nCada vídeo, hecho con Kometa.','Captura real de YouTube Studio de Y Si Te Tocará (Estadísticas → Tiempo de visualización).']
+];
+function kometaStoryPlan(d){
+  const all=grouped(events().filter(e=>!e.p.archived&&e.p.ch==='kometa'&&e.p.kind!=='largo')).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  const today=all.filter(g=>g.d===d), last=today[0]||all.filter(g=>g.d<=d).pop(), T=p=>p.copy?.title||p.name||'';
+  const ci=Math.floor(Date.parse(d+'T12:00')/864e5)%KOM_CASES.length, cs=KOM_CASES[ci], t0=today[0]?today[0].t:'20:00';
+  const h=(m)=>{const [a,b]=t0.split(':').map(Number),x=a*60+b+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  return [
+   {t:h(60),ic:'🏆',lab:'Caso de éxito',bg:null,bgTxt:cs[1]+' Recorta y tapa lo que no quieras enseñar. Solo datos reales.',write:cs[0],stk:'Encuesta',stkTxt:'¿Crees que se puede hacer sin saber editar?\nSí\nNo',
+    steps:['Haz la captura y ponla de fondo.','Escribe el texto arriba, en grande.','Añade el sticker «Encuesta» debajo.'],why:'La prueba primero: números reales de tu propio canal. Quien vota «No» es justo a quien le interesa Kometa.'},
+   {t:h(62),ic:'🎬',lab:'Experiencia creando vídeos',bg:null,bgTxt:'Grabación de pantalla de 10–15 s: escribes la frase a tu IA con Kometa y aparece el vídeo terminado'+(last?' («'+T(last.p)+'»).':'.'),write:'Así hice el reel de hoy:\nuna frase → vídeo terminado.',stk:'Preguntas',stkTxt:'¿Qué vídeo harías tú con una sola frase?',
+    steps:['Graba la pantalla (Centro de control → Grabar pantalla).','Súbela como historia y escribe el texto arriba.','Añade el sticker «Preguntas».','Las frases que te manden: haz alguna y enséñala. Es el mejor anuncio.'],why:'Enseña el proceso, no el producto: ver que es una frase quita el miedo a «no sé editar».'},
+   {t:h(64),ic:'🚀',lab:'Venta',bg:null,bgTxt:last?'El reel «'+T(last.p)+'»: toca el avión de papel ✈️ → «Añadir a tu historia».':'Una captura de kometasym.com.',write:'¿Quieres crear vídeos así?\nSin editar. Con una frase.',stk:'Enlace → kometasym.com',stkTxt:'Crea el tuyo',
+    steps:['Pon el reel (o la captura) de fondo.','Escribe el texto arriba.','Sticker «Enlace»: URL kometasym.com y como texto del enlace pega «Crea el tuyo».','Colócalo justo debajo del texto, bien visible.'],why:'Cierre de la secuencia: prueba → proceso → enlace. Siempre en este orden y las 3 seguidas.'}
+  ];
+}
 function storiesCard(d,compact){
-  if(d==='2026-12-31')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
-  const pl=storyPlan(d), cp=(lab,txt)=>`<div class="field stf"><div class="fl"><span class="lab">${lab}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(txt)}</pre></div>`;
+  if(d==='2026-12-31'&&FOCUS!=='kometa')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
+  const KOM=FOCUS==='kometa', pl=KOM?kometaStoryPlan(d):storyPlan(d), cp=(lab,txt)=>`<div class="field stf"><div class="fl"><span class="lab">${lab}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(txt)}</pre></div>`;
   return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
-   <p class="stsub">2 al día: un quiz y una caja de preguntas. <b>No compartas los reels con el interruptor «Tu historia».</b></p>
+   <p class="stsub">${KOM?'Kometa · 3 seguidas, en este orden: caso de éxito → experiencia → venta con enlace.':'2 al día: un quiz y una caja de preguntas.'} <b>No compartas los reels con el interruptor «Tu historia».</b></p>
    ${pl.map(x=>`<div class="sti"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
      <div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>
      ${x.write?cp('✍️ Texto que escribes arriba',x.write):''}

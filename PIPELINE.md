@@ -154,3 +154,10 @@ Cada pieza nueva debe llevar su quiz (p.story.quiz).
   1) 12:30 Quiz: fondo con la pregunta escrita + sticker «Quiz» solo con opciones (STORY_Q / p.story.quiz).
   2) 21:00 Caja de preguntas: fondo «Pregúntame» + sticker «Preguntas» con una pregunta de opinión sobre el tema del día (STORY_ASK / p.story.ask).
   Cada pieza nueva debe traer p.story.quiz y p.story.ask. (Sustituye a la rotación anterior de 3 historias.)
+
+## Historias de la cuenta Kometa (venta) — 29 dic 2026
+Distintas a las de YSTT. 3 seguidas cada día, 1 h después del reel de Kometa, en este orden:
+1) Caso de éxito: captura REAL de estadísticas de YSTT + texto con el dato + encuesta «¿Crees que se puede hacer sin saber editar?». Solo datos reales (KOM_CASES en el Home); nunca testimonios inventados.
+2) Experiencia creando vídeos: grabación de pantalla escribiendo la frase a la IA con Kometa + sticker «Preguntas».
+3) Venta: el reel del día compartido a mano + «¿Quieres crear vídeos así?» + sticker «Enlace» a kometasym.com («Crea el tuyo»). El enlace lo pone el usuario.
+Enlace de Kometa: https://kometasym.com (sustituye a itsjuanmartin.github.io/Kometa-estudio).
