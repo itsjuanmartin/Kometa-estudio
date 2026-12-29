@@ -1,0 +1,6 @@
+{"exp1":{"type":"exp","dur":10,"prompt":"Un reel de espacio: ¿qué pasa si caes en un agujero negro?","statLab":"Mi reel de Mercurio, hecho así:","num":8400,"suf":" vistas"},
+"exp2":{"type":"exp","dur":10,"prompt":"Un reel: por qué Urano huele a huevo podrido.","statLab":"Mi canal de espacio, en 28 días:","num":9178,"suf":" vistas"},
+"exp3":{"type":"exp","dur":10,"prompt":"Un reel de historia: el torpedo que casi alcanza al presidente.","statLab":"Mi canal de espacio, en un mes:","num":92,"pre":"+","suf":" seguidores"},
+"exp4":{"type":"exp","dur":10,"prompt":"Un vídeo largo: qué pasaría si cayeras en cada planeta.","statLab":"Mis vídeos en YouTube:","num":73,"suf":" horas vistas"},
+"venta1":{"type":"venta","dur":8,"lab":"KOMETA","title":"¿Quieres crear<br>vídeos así?","lines":["Sin editar.","Sin programas.","Con una frase."]},
+"venta2":{"type":"venta","dur":8,"lab":"PARA TU NEGOCIO","title":"Tu próximo<br>vídeo, en<br>una frase.","lines":["Reels, TikToks y Shorts.","Guion, animación y voz."]}}

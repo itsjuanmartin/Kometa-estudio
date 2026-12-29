@@ -17,6 +17,10 @@
 .stbg{display:flex;gap:12px;align-items:flex-start;margin:4px 0 8px}.stbg img{width:72px;height:128px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line,#333)}
 .stbg p{margin:2px 0 6px;font-size:13.5px;line-height:1.4}.stf{margin-top:6px}
 .stp{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5}.stok{margin:6px 0 0;font-size:14px}
+
+.stbg video{width:72px;height:128px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line,#333);background:#000}
+.stdone{width:100%;margin-top:10px}.stdone.on{background:rgba(48,209,88,.15);border-color:#30d158;color:#30d158}
+.sti.done{opacity:.7;border-color:#30d158}
 </style></head><body>
 <title>Centro de Canales</title><link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Panel de control para planificar y subir vídeos de canales de YouTube, TikTok e Instagram. Calendario de publicaciones, fichas con copys y descargas, voces, proyectos con guion y métricas de crecimiento. Estilo app con pestañas inferiores.">
@@ -1701,30 +1705,29 @@ const KOM_CASES=[
 ];
 function kometaStoryPlan(d){
   const all=grouped(events().filter(e=>!e.p.archived&&e.p.ch==='kometa'&&e.p.kind!=='largo')).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
-  const today=all.filter(g=>g.d===d), last=today[0]||all.filter(g=>g.d<=d).pop(), T=p=>p.copy?.title||p.name||'';
-  const ci=Math.floor(Date.parse(d+'T12:00')/864e5)%KOM_CASES.length, cs=KOM_CASES[ci], t0=today[0]?today[0].t:'20:00';
+  const today=all.filter(g=>g.d===d), t0=today[0]?today[0].t:'20:00', di=Math.floor(Date.parse(d+'T12:00')/864e5);
   const h=(m)=>{const [a,b]=t0.split(':').map(Number),x=a*60+b+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const e=1+di%4, v=1+di%2;
   return [
-   {t:h(60),ic:'🏆',lab:'Caso de éxito',bg:null,bgTxt:cs[1]+' Recorta y tapa lo que no quieras enseñar. Solo datos reales.',write:cs[0],stk:'Encuesta',stkTxt:'¿Crees que se puede hacer sin saber editar?\nSí\nNo',
-    steps:['Haz la captura y ponla de fondo.','Escribe el texto arriba, en grande.','Añade el sticker «Encuesta» debajo.'],why:'La prueba primero: números reales de tu propio canal. Quien vota «No» es justo a quien le interesa Kometa.'},
-   {t:h(62),ic:'🎬',lab:'Experiencia creando vídeos',bg:null,bgTxt:'Grabación de pantalla de 10–15 s: escribes la frase a tu IA con Kometa y aparece el vídeo terminado'+(last?' («'+T(last.p)+'»).':'.'),write:'Así hice el reel de hoy:\nuna frase → vídeo terminado.',stk:'Preguntas',stkTxt:'¿Qué vídeo harías tú con una sola frase?',
-    steps:['Graba la pantalla (Centro de control → Grabar pantalla).','Súbela como historia y escribe el texto arriba.','Añade el sticker «Preguntas».','Las frases que te manden: haz alguna y enséñala. Es el mejor anuncio.'],why:'Enseña el proceso, no el producto: ver que es una frase quita el miedo a «no sé editar».'},
-   {t:h(64),ic:'🚀',lab:'Venta',bg:null,bgTxt:last?'El reel «'+T(last.p)+'»: toca el avión de papel ✈️ → «Añadir a tu historia».':'Una captura de kometasym.com.',write:'¿Quieres crear vídeos así?\nSin editar. Con una frase.',stk:'Enlace → kometasym.com',stkTxt:'Crea el tuyo',
-    steps:['Pon el reel (o la captura) de fondo.','Escribe el texto arriba.','Sticker «Enlace»: URL kometasym.com y como texto del enlace pega «Crea el tuyo».','Colócalo justo debajo del texto, bien visible.'],why:'Cierre de la secuencia: prueba → proceso → enlace. Siempre en este orden y las 3 seguidas.'}
+   {t:h(60),ic:'🎬',lab:'Experiencia + caso de éxito',vid:'stories/kometa_exp'+e+'.mp4',stk:'Preguntas (opcional)',stkTxt:'¿Qué vídeo harías tú con una sola frase?',
+    steps:['Toca «Guardar vídeo».','Historia nueva → elige el vídeo de tu galería.','Opcional: sticker «Preguntas» con el texto, en la zona de abajo.','Música: algo instrumental y moderno, bajito.'],why:'Enseña el proceso (una frase) y un dato real de tu canal. Quita el miedo a «no sé editar».'},
+   {t:h(62),ic:'🚀',lab:'Venta',vid:'stories/kometa_venta'+v+'.mp4',stk:'Enlace → kometasym.com',stkTxt:'Crea el tuyo',
+    steps:['Toca «Guardar vídeo» y súbelo como historia.','Sticker «Enlace»: URL kometasym.com y como texto del enlace «Crea el tuyo».','Colócalo justo donde apunta la flecha ↓.'],why:'Va justo después de la de experiencia: primero ven que funciona, luego el enlace.'}
   ];
 }
 function storiesCard(d,compact){
   if(d==='2026-12-31'&&FOCUS!=='kometa')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
   const KOM=FOCUS==='kometa', pl=KOM?kometaStoryPlan(d):storyPlan(d), cp=(lab,txt)=>`<div class="field stf"><div class="fl"><span class="lab">${lab}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(txt)}</pre></div>`;
   return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
-   <p class="stsub">${KOM?'Kometa · 3 seguidas, en este orden: caso de éxito → experiencia → venta con enlace.':'2 al día: un quiz y una caja de preguntas.'} <b>No compartas los reels con el interruptor «Tu historia».</b></p>
-   ${pl.map(x=>`<div class="sti"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
-     <div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>
+   <p class="stsub">${KOM?'Kometa · 2 seguidas: experiencia + caso de éxito, y luego la de venta con enlace.':'2 al día: un quiz y una caja de preguntas.'} <b>No compartas los reels con el interruptor «Tu historia».</b></p>
+   ${pl.map((x,i)=>`<div class="sti ${(S.live.find(z=>z.id==='stories')?.done||{})[d+'_'+FOCUS+'_'+i]?'done':''}"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
+     ${x.vid?`<div class="stbg"><video src="${esc(x.vid)}#t=6" muted playsinline loop autoplay preload="metadata"></video><div><span class="lab">🎥 Vídeo listo</span><p>Ya está hecho: solo súbelo${x.stk&&x.stk.startsWith('Enlace')?' y pon el enlace':''}.</p><button class="btn sm pri" data-img="${esc(x.vid)}" data-n="historia_${esc(x.vid.split('/').pop().replace('.mp4',''))}">⬇ Guardar vídeo</button></div></div>`:''}
+     ${x.vid?'':`<div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>`}
      ${x.write?cp('✍️ Texto que escribes arriba',x.write):''}
      ${cp('🔘 Sticker «'+esc(x.stk)+'»',x.stkTxt)}
      ${x.ok?`<p class="stok">✅ Correcta: <b>${esc(x.ok)}</b></p>`:''}
      <ol class="stp">${x.steps.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>
-     <p class="stw">💡 ${esc(x.why)}</p></div>`).join('')}
+     <p class="stw">💡 ${esc(x.why)}</p>${(()=>{const k=d+'_'+FOCUS+'_'+i,on=!!(S.live.find(z=>z.id==='stories')?.done||{})[k];return `<button class="btn ${on?'':'pri'} big stdone ${on?'on':''}" data-stdone="${k}">${on?'✓ Subida':'Marcar como subida'}</button>`})()}</div>`).join('')}
    <p class="stw">⭐ Extra: si un reel del día va muy bien, compártelo <b>a mano</b> en historia con una encuesta encima.</p></section>`;
 }
 
@@ -2037,7 +2040,8 @@ document.addEventListener('click',async e=>{
   const mn=t.closest('[data-mnav]'); if(mn){const td=today();const v=+mn.dataset.mnav;if(!v){calMonth=null;calSel=null}else{const m=calMonth||td.slice(0,7);const d=new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1+v,1));calMonth=d.toISOString().slice(0,7);calSel=null}render();return}
   const f=t.closest('[data-f]'); if(f){S.filter[f.dataset.f]=f.dataset.v;render();return}
   const cp=t.closest('[data-copy]'); if(cp){const pre=cp.closest('.field').querySelector('pre');const sel=()=>{const r=document.createRange();r.selectNodeContents(pre);const g=getSelection();g.removeAllRanges();g.addRange(r);cp.textContent='Seleccionado'};try{navigator.clipboard.writeText(pre.textContent).then(()=>{cp.textContent='Copiado ✓';setTimeout(()=>cp.textContent='Copiar',1500)},sel)}catch(err){sel()}return}
-  const im=t.closest('[data-img]'); if(im){const lab=im.textContent;im.textContent='Guardando…';try{if(dlCap===undefined)dlCap=await claude.use('downloads');const r=await fetch(im.dataset.img);if(!r.ok)throw {code:'fetch'};const b=await r.blob();const ext=({'image/png':'png','image/webp':'webp','image/gif':'gif'})[b.type]||'jpg';const name=(im.dataset.n||'imagen')+'.'+ext;
+  const sd=t.closest('[data-stdone]'); if(sd){const k=sd.dataset.stdone;let doc=S.live.find(z=>z.id==='stories');if(!doc){doc={id:'stories',done:{}};S.live.push(doc)}doc.done=doc.done||{};const v=!doc.done[k];doc.done[k]=v;render();try{const ref=db.collection('live').doc('stories');try{await ref.update({done:{[k]:v}})}catch(e){await ref.set({done:{[k]:v}})}}catch(e){toast('No se pudo guardar')}return}
+  const im=t.closest('[data-img]'); if(im){const lab=im.textContent;im.textContent='Guardando…';try{if(dlCap===undefined)dlCap=await claude.use('downloads');const r=await fetch(im.dataset.img);if(!r.ok)throw {code:'fetch'};const b=await r.blob();const ext=({'image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4'})[b.type]||'jpg';const name=(im.dataset.n||'imagen')+'.'+ext;
     if(dlCap){await dlCap.save({filename:name,data:b});toast('Imagen guardada')}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Imagen guardada')}}
     catch(err){if(err?.code==='declined'||err?.code==='dismissed'){}else toast(err?.code==='fetch'?'No encuentro esa imagen en el Home':'No se pudo guardar. Mantén pulsada la imagen y elige «Guardar».',3500)}finally{im.textContent=lab}}
 });

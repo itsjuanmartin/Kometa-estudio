@@ -161,3 +161,7 @@ Distintas a las de YSTT. 3 seguidas cada día, 1 h después del reel de Kometa, 
 2) Experiencia creando vídeos: grabación de pantalla escribiendo la frase a la IA con Kometa + sticker «Preguntas».
 3) Venta: el reel del día compartido a mano + «¿Quieres crear vídeos así?» + sticker «Enlace» a kometasym.com («Crea el tuyo»). El enlace lo pone el usuario.
 Enlace de Kometa: https://kometasym.com (sustituye a itsjuanmartin.github.io/Kometa-estudio).
+- ACTUALIZADO (29 dic 2026): las historias de Kometa son 2 al día y en VÍDEO ya hecho (home/stories/kometa_exp1-4.mp4 y kometa_venta1-2.mp4, rotan solos por día). El usuario solo añade el sticker de enlace a kometasym.com en la de venta. Generador: tools/stories/story.html + render.js + variants.json (solo datos reales en los números).
+- Cada historia del Home tiene botón «Marcar como subida» (se guarda en live/stories.done).
+- Logo de Kometa: el dorado de la web (gradiente #ff9d2e → #ffc24a → #fff0c2). Foto de perfil: brand/kometa_perfil_borde.png.
+- Feed de Kometa (propuesta del usuario): 1 reel + 1 carrusel al día, alternando en la cuadrícula carrusel · reel · carrusel. Carruseles: IA para crear contenido y para negocios, temas variados.
