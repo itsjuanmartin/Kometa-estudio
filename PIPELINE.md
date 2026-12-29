@@ -149,3 +149,4 @@ Estrategia aparte de los reels: las historias son para quien ya nos sigue (pregu
 - Nunca compartir los reels con el interruptor «Tu historia»; solo a mano el que mejor vaya, con encuesta encima.
 Cada pieza nueva debe llevar su quiz (p.story.quiz).
 - Tono de las historias: serio y cinematográfico, nada infantil. Fotos reales de la NASA, tipografía limpia (Inter Display + JetBrains Mono), sin emojis decorativos en encuestas ni textos. Fondos en home/stories/.
+- Quiz de historias: cada pregunta lleva su propio fondo (home/stories/quiz_<id>.png) con la pregunta ya escrita y la foto NASA del tema (si habla de la Tierra, sale la Tierra). En Instagram solo se añade el sticker «Quiz» con las opciones. Generador: tools/stories/qbg.js + quizzes.json (necesita las fotos NASA en ./nasa/).

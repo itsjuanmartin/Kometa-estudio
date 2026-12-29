@@ -1636,18 +1636,19 @@ const STORY_Q={
  ss_centro_sol:['¿Qué temperatura hay en el núcleo del Sol?',['5.500 °C','1 millón de °C','15 millones de °C'],2],
  ss_tamano:['Si pesas 60 kg en la Tierra, ¿cuánto pesarías en Júpiter?',['25 kg','60 kg','Unos 150 kg'],2],
  ss_marte:['¿Cuánto dura un día en Marte?',['12 horas','24 h y 37 min','3 días'],1],
- ss_marianas:['¿Cuánto de profunda es la fosa de las Marianas?',['2 km','11 km','50 km'],1],
+ ss_marianas:['¿Cuánto mide de profundidad la fosa de las Marianas?',['2 km','11 km','50 km'],1],
  ss_2027:['¿Cuántos años tiene la Tierra?',['6.000 años','4.500 millones','13.800 millones'],1],
  ss_venus_reves:['En Venus, ¿por dónde sale el Sol?',['Por el este','Por el oeste','No sale nunca'],1],
- ss_saturno:['Si metieras Saturno en una bañera gigante…',['Se hundiría','Flotaría','Se disolvería'],1],
+ ss_saturno:['Si metieras Saturno en una bañera gigante, ¿qué pasaría?',['Se hundiría','Flotaría','Se disolvería'],1],
  ss_luna_cara:['¿Cuánto tarda la Luna en girar sobre sí misma?',['24 horas','Unos 27 días','No gira'],1],
- ss_lado_oscuro:['La cara oculta de la Luna…',['Siempre está a oscuras','Recibe luz como la otra','No existe'],1],
+ ss_lado_oscuro:['La cara oculta de la Luna, ¿está siempre a oscuras?',['Siempre está a oscuras','Recibe luz como la otra','No existe'],1],
  ss_luna:['¿A qué distancia está la Luna?',['3.800 km','384.000 km','15 millones de km'],1],
  ss_jupiter_escudo:['¿Cuántas Tierras caben dentro de Júpiter?',['10','Unas 1.300','1 millón'],1],
  ss_lunas:['¿Cuántas lunas tiene Saturno?',['2','27','Más de 200'],2],
  ss_agujero_negro:['¿Qué puede escapar de un agujero negro?',['La luz','Nada, ni la luz','Solo el sonido'],1]
 };
-const STORY_Q_EXTRA={tierra_perfecta:['Si la Tierra fuera una manzana, la atmósfera sería…',['La pulpa','La piel','El hueso'],1]};
+const STORY_Q_EXTRA={tierra_perfecta:['Si la Tierra fuera una manzana, ¿qué sería la atmósfera?',['La pulpa','La piel','El hueso'],1]};
+const QBG=["tierra_perfecta", "caer_pluton", "ss_centro_sol", "ss_tamano", "ss_marte", "ss_marianas", "ss_2027", "ss_venus_reves", "ss_saturno", "ss_luna_cara", "ss_lado_oscuro", "ss_luna", "ss_jupiter_escudo", "ss_lunas", "ss_agujero_negro"];
 const SBG=k=>({img:'stories/story_'+k+'.png',k});
 /* [icono, nombre, fondo, texto a escribir, sticker, contenido del sticker, pasos, por qué] */
 const STORY_NIGHT={
@@ -1664,8 +1665,8 @@ function storyPlan(d){
   const first=gs[0], mid=gs.find(g=>g.t>='16:00'&&g.t<'20:00')||gs[1], out=[];
   const T=p=>p.copy?.title||p.name||'';
   if(first){const p=first.p,q=(p.story&&p.story.quiz)||STORY_Q[p.id]||STORY_Q_EXTRA[p.id];
-    if(q)out.push({t:'11:30',ic:'🧠',lab:'Quiz',bg:SBG('quiz'),bgAlt:p.cover?'o la portada del vídeo de las '+first.t:'',write:'',stk:'Quiz',stkTxt:q[0]+'\n'+q[1].join('\n'),ok:q[1][q[2]],
-      steps:['Toca «Guardar fondo» para tenerlo en tu galería.','Historia nueva → desliza hacia arriba y elige el fondo.','Sticker «Quiz»: pega la pregunta y una opción en cada casilla.','Toca la respuesta correcta para marcarla en verde.'],why:`Calienta el vídeo de las ${first.t} («${T(p)}»): quien acierte o falle querrá verlo.`});
+    if(q)out.push({t:'11:30',ic:'🧠',lab:'Quiz',bg:QBG.includes(p.id)?{img:'stories/quiz_'+p.id+'.png',k:'pregunta'}:SBG('quiz'),write:'',stk:'Quiz (solo las opciones)',stkTxt:q[1].join('\n'),ok:q[1][q[2]],
+      steps:['Toca «Guardar fondo»: la pregunta ya va escrita en la imagen.','Historia nueva → desliza hacia arriba y elige el fondo.','Sticker «Quiz»: deja la pregunta vacía (si Instagram no te deja, escribe solo «Elige») y pon una opción en cada casilla.','Toca la respuesta correcta para marcarla en verde y coloca el sticker en la zona negra, encima del planeta.'],why:`Calienta el vídeo de las ${first.t} («${T(p)}»): quien acierte o falle querrá verlo.`});
     else out.push({t:'11:30',ic:'🗳️',lab:'Encuesta',bg:SBG('eliges'),write:'Hoy · '+first.t,stk:'Encuesta',stkTxt:'¿Sabes qué pasaría?\nCreo que sí\nNi idea',
       steps:['Pon el fondo.','Escribe el texto arriba.','Sticker «Encuesta» debajo.'],why:`Calienta el vídeo de las ${first.t} («${T(p)}»).`});}
   if(mid){const p=mid.p;out.push({t:'17:30',ic:'🎬',lab:'Adelanto',bg:p.cover?{img:p.cover,k:'portada'}:null,bgTxt:'Una captura del vídeo de las '+mid.t+': ábrelo en el móvil, páusalo en el momento más impactante y haz captura de pantalla. Que no se vea el final.',write:'Hoy · '+mid.t,stk:'Cuenta atrás',stkTxt:T(p),
@@ -1680,7 +1681,7 @@ function storiesCard(d,compact){
   return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
    <p class="stsub">Para quien ya te sigue: preguntar y hacer que participen. <b>No compartas los reels con el interruptor «Tu historia».</b></p>
    ${pl.map(x=>`<div class="sti"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
-     <div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>
+     <div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>
      ${x.write?cp('✍️ Texto que escribes arriba',x.write):''}
      ${cp('🔘 Sticker «'+esc(x.stk)+'»',x.stkTxt)}
      ${x.ok?`<p class="stok">✅ Correcta: <b>${esc(x.ok)}</b></p>`:''}
