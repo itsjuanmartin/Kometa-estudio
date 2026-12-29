@@ -99,3 +99,11 @@ Cada copy que se escriba para el Home (título de YouTube, descripción, texto d
 - TikTok: primera línea = gancho; corto y conversacional; invita a comentar; «la parte siguiente está en mi perfil».
 - Instagram: la primera frase (~125 caracteres, antes de «más») funciona sola; luego 1–2 frases de contexto; hashtags según las reglas de la casa.
 - Comentario fijado: votación con 2 emojis que se responde en un toque + adelanto del vídeo completo.
+
+## Sonido que cuenta la historia (regla fija desde 29 dic 2026, pedida por el creador)
+Referencia: Mercurio, `projects/espacio-mercurio/sonido.py` (rama `claude/serene-newton-smxktd`). Se aplica a todos los vídeos de espacio.
+- **Segundo 0: BUUUM grave.** Golpe de cine que hace sentir algo gigante, junto con la primera imagen del planeta. Es `metalbajo(41.2, 3.6)` a ganancia 0.10 con reverberación 0.4.
+- **Cada sonido indica algo:** golpe grave = cambio de escena; barrido y pitidos = sale un dato; pitidos rápidos = peligro; latido = tensión; crujido = el traje sufre; campanitas = hielo. No poner sonidos de adorno.
+- **El golpe se repite solo en los momentos grandes** (en Mercurio, 11 en 100 s), y el más fuerte va en el clímax, no al principio.
+- **Silencio antes del momento grande:** la música se corta y queda la respiración; así el siguiente golpe impacta más.
+- **Que se oiga en el móvil:** un grave de 41 Hz casi no suena en el altavoz. El golpe lleva armónicos más agudos; comprobarlo con un filtro que quite lo que hay por debajo de 200 Hz.
