@@ -140,3 +140,11 @@ Primer loop con este estilo: «Así hunde el espacio cada planeta» (gravedad), 
 El Home dice en cada ficha si activar «Reel de prueba» (se calcula solo; se puede forzar con copy.trial = {yes, why}):
 - SÍ: loops y especiales (formatos nuevos o arriesgados). Activar «compartir automáticamente con todos si funciona bien». Sin «Tu historia».
 - NO: piezas con encuesta, partes de una serie, pilar «dentro» (busca seguidores) y aterrizajes (formato probado).
+
+## Historias de Instagram (29 dic 2026)
+Estrategia aparte de los reels: las historias son para quien ya nos sigue (preguntar, que participen). El Home genera el plan de cada día (pestaña Subir y vista previa del día):
+- 11:30 Quiz sobre el vídeo de las 13:00 (preguntas en STORY_Q del Home, o p.story.quiz = [pregunta, [opciones], índice_correcta]).
+- 17:30 Adelanto del vídeo de las 18:00 con sticker «Cuenta atrás».
+- 22:30 Rotación semanal: lun preguntas · mar encuesta «Tú eliges» · mié deslizador · jue preguntas · vie resultado · sáb respuestas · dom lo mejor de la semana.
+- Nunca compartir los reels con el interruptor «Tu historia»; solo a mano el que mejor vaya, con encuesta encima.
+Cada pieza nueva debe llevar su quiz (p.story.quiz).

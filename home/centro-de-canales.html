@@ -8,6 +8,11 @@
 .dec .dt small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
 .dec .dw{font-size:14px;line-height:1.4;margin-top:4px;opacity:.9}
 .dec ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+
+.stc .stsub{margin:-4px 0 4px;font-size:13.5px;opacity:.85}
+.sti{border:1px solid var(--line,#333);border-radius:16px;padding:12px}
+.sth{display:flex;align-items:center;gap:10px;margin-bottom:6px}.stt{font-size:20px;font-weight:800}.stl{font-weight:700;font-size:14.5px}
+.stw{margin:6px 0 0;font-size:12.5px;opacity:.8}
 </style></head><body>
 <title>Centro de Canales</title><link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Panel de control para planificar y subir vídeos de canales de YouTube, TikTok e Instagram. Calendario de publicaciones, fichas con copys y descargas, voces, proyectos con guion y métricas de crecimiento. Estilo app con pestañas inferiores.">
@@ -929,6 +934,7 @@ function viewHoy(){
    +(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')
    +`${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
     ${totN?`<section class="sec">${dayBlock(td,true)}</section>`:''}
+    ${storiesCard(td)}
     ${upNext(true)}`;
 }
 
@@ -1108,7 +1114,7 @@ function dayPreview(d,sel){
     </article>`};
   let m=document.getElementById('dpov');if(!m){m=document.createElement('div');m.id='dpov';document.body.appendChild(m)}
   m.innerHTML=`<div class="dpbg" data-dpclose></div><section class="dpsheet" role="dialog" aria-label="Vista previa del día"><div class="dph"><h2>${esc(dlong(d))}</h2><button class="btn sm" data-dpclose>Cerrar</button></div>
-    ${gs.length?gs.map(card).join(''):'<p class="empty">Nada programado este día.</p>'}</section>`;
+    ${gs.length?gs.map(card).join(''):'<p class="empty">Nada programado este día.</p>'}${storiesCard(d,true)}</section>`;
   m.hidden=false; m.querySelector('.sel')?.scrollIntoView({block:'nearest'});
 }
 document.addEventListener('click',e=>{
@@ -1618,6 +1624,52 @@ function decBox(on,head,title,why,extra){return `<div class="dec ${on?'on':''}">
 function trialBox(p){const a=trialAdv(p);if(!a)return '';
   return a.yes?decBox(true,'🧪 Reel de prueba (Instagram)','ACTÍVALO',a.why,`<ol><li>Activa «Reel de prueba».</li><li>En «configuración de reels de prueba» elige compartir <b>automáticamente con todos si funciona bien</b>.</li><li>No marques «Tu historia».</li></ol>`)
   :decBox(false,'🧪 Reel de prueba (Instagram)','DÉJALO APAGADO',a.why);
+}
+
+/* ---------- HISTORIAS DE INSTAGRAM (plan diario) ---------- */
+const STORY_Q={
+ caer_pluton:['¿Cuánto tarda la luz del Sol en llegar a Plutón?',['8 minutos','Unas 5 horas','3 días'],1],
+ ss_centro_sol:['¿Qué temperatura hay en el núcleo del Sol?',['5.500 °C','1 millón de °C','15 millones de °C'],2],
+ ss_tamano:['Si pesas 60 kg en la Tierra, ¿cuánto pesarías en Júpiter?',['25 kg','60 kg','Unos 150 kg'],2],
+ ss_marte:['¿Cuánto dura un día en Marte?',['12 horas','24 h y 37 min','3 días'],1],
+ ss_marianas:['¿Cuánto de profunda es la fosa de las Marianas?',['2 km','11 km','50 km'],1],
+ ss_2027:['¿Cuántos años tiene la Tierra?',['6.000 años','4.500 millones','13.800 millones'],1],
+ ss_venus_reves:['En Venus, ¿por dónde sale el Sol?',['Por el este','Por el oeste','No sale nunca'],1],
+ ss_saturno:['Si metieras Saturno en una bañera gigante…',['Se hundiría','Flotaría','Se disolvería'],1],
+ ss_luna_cara:['¿Cuánto tarda la Luna en girar sobre sí misma?',['24 horas','Unos 27 días','No gira'],1],
+ ss_lado_oscuro:['La cara oculta de la Luna…',['Siempre está a oscuras','Recibe luz como la otra','No existe'],1],
+ ss_luna:['¿A qué distancia está la Luna?',['3.800 km','384.000 km','15 millones de km'],1],
+ ss_jupiter_escudo:['¿Cuántas Tierras caben dentro de Júpiter?',['10','Unas 1.300','1 millón'],1],
+ ss_lunas:['¿Cuántas lunas tiene Saturno?',['2','27','Más de 200'],2],
+ ss_agujero_negro:['¿Qué puede escapar de un agujero negro?',['La luz','Nada, ni la luz','Solo el sonido'],1]
+};
+const STORY_NIGHT={
+ 1:['❓','Caja de preguntas','Pregunta','Pregúntame lo que quieras del espacio 🪐','Las mejores preguntas se convierten en vídeos. Respóndelas el sábado.'],
+ 2:['🗳️','Encuesta «Tú eliges»','Encuesta','¿A qué planeta caemos la próxima vez?\nUrano 🩵 / Neptuno 💙','Guárdala en la destacada «Tú eliges». El viernes publicas quién ganó.'],
+ 3:['🎚️','Deslizador de emoji','Deslizador 😱','¿Cuánto miedo te daría caer en un agujero negro?','Es la historia más fácil de contestar: sube mucho la interacción.'],
+ 4:['❓','Caja de preguntas','Pregunta','¿Qué planeta quieres que visitemos por dentro? 🕳️','Ideas para los «Viaje al centro de…».'],
+ 5:['🏆','Resultado de la encuesta','Texto + encuesta','Ganó ____ 🎉 Sale la semana que viene.\n¿Te lo esperabas? Sí / No','Rellena el ganador del martes y guárdala en «Tú eliges».'],
+ 6:['💬','Respuestas','Captura de la pregunta','Respondo vuestras preguntas 👇','Comparte 2 o 3 preguntas de la caja del lunes y responde con una frase.'],
+ 0:['🔁','Lo mejor de la semana','Reel compartido a mano + encuesta','¿Lo habías visto?\nSí 🙋 / No 😮','Comparte a mano el reel con más visitas de la semana, con la encuesta encima.']
+};
+function storyPlan(d){
+  const gs=grouped(events().filter(e=>e.d===d&&!e.p.archived&&(FOCUS==='all'||e.p.ch===FOCUS)&&e.p.kind!=='largo')).sort((a,b)=>a.t.localeCompare(b.t));
+  const first=gs[0], mid=gs.find(g=>g.t>='16:00'&&g.t<'20:00')||gs[1], out=[];
+  if(first){const p=first.p,q=(p.story&&p.story.quiz)||STORY_Q[p.id];
+    if(q)out.push({t:'11:30',ic:'🧠',lab:'Quiz',stk:'Sticker «Quiz»',txt:q[0]+'\n'+q[1].map((o,i)=>(i===q[2]?'✅ ':'· ')+o).join('\n'),why:`Calienta el vídeo de las ${first.t} («${p.copy?.title||p.name}»). Marca la correcta (✅) al crear el quiz.`});
+    else out.push({t:'11:30',ic:'🗳️',lab:'Encuesta',stk:'Sticker «Encuesta»',txt:`¿Te atreverías? 👀\nSí 🚀 / Ni loco 😱`,why:`Calienta el vídeo de las ${first.t} («${p.copy?.title||p.name}»).`});}
+  if(mid){const p=mid.p;out.push({t:'17:30',ic:'🎬',lab:'Adelanto',stk:'Captura del vídeo + sticker «Cuenta atrás»',txt:`Hoy a las ${mid.t} 👀\n${p.copy?.title||p.name}`,why:'Pon la cuenta atrás a la hora del vídeo: a quien la active le avisa Instagram cuando salga.'});}
+  const n=STORY_NIGHT[new Date(d+'T12:00').getDay()];
+  out.push({t:'22:30',ic:n[0],lab:n[1],stk:'Sticker «'+n[2]+'»',txt:n[3],why:n[4]});
+  return out;
+}
+function storiesCard(d,compact){
+  if(d==='2026-12-31')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
+  const pl=storyPlan(d);
+  return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
+   <p class="stsub">Para quien ya te sigue: preguntar y hacer que participen. <b>No compartas los reels con el interruptor «Tu historia».</b></p>
+   ${pl.map(x=>`<div class="field sti"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div><div class="fl"><span class="lab">${esc(x.stk)}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(x.txt)}</pre><p class="stw">💡 ${esc(x.why)}</p></div>`).join('')}
+   <p class="stw">⭐ Extra: si un reel del día va muy bien, compártelo <b>a mano</b> en historia con una encuesta encima.</p></section>`;
 }
 /* ---------- DATOS ---------- */
 function chart(rows,color){
