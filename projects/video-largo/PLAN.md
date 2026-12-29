@@ -53,3 +53,8 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 ## Cristales, diamantes y minerales (regla)
 - Siempre que salgan: gemas en 3D con facetas, fuego (destellos de colores), destellos en estrella, bokeh, cámara lenta. Que hagan soñar.
 - Motor reutilizable: `largo/diamantes.py` (capa(h, w, T, entorno)).
+
+## Idea de loop (inspiración viral, dic 2026)
+- Reel viral: el Sol enorme muy de cerca ocupando un lado, borde en llamas, una erupción que sale despacio y los planetas en
+  fila sobre un disco de polvo con sombras. ~10 s, cámara lenta, sin texto. Hacer nuestra versión (datos reales, loop perfecto).
+- Ya aplicado: arranque del «Viaje al centro del Sol» con Sol gigante a un lado, espículas y erupción.

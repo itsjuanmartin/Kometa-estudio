@@ -19,9 +19,9 @@ def ip(x, X, Y): return float(np.interp(x, X, Y))
 # ---------------- tiempos (fronteras entre capas)
 T_SUP, T_CONV, T_RAD, T_NUC, T_OUT = 13.6, 22.6, 30.2, 38.0, 45.4
 def R_disco(T):   # radio del Sol en pantalla (en medias alturas): de lejos a la granulación gigante
-    return math.exp(np.interp(T, [0, 4, 8, 11.5, T_SUP, 18, T_CONV], np.log([.20, .42, 1.6, 9, 40, 900, 9000])))
+    return math.exp(np.interp(T, [0, 5, 8.5, 11.5, T_SUP, 18, T_CONV], np.log([.60, .80, 2.2, 9, 40, 900, 9000])))
 def prof_km(T):   # <0 altitud sobre la superficie, >0 profundidad
-    if T < T_CONV: return -ip(T, [0, 4, 8, 11.5, T_SUP, 18, T_CONV], [2.4e6, 1.1e6, 2.6e5, 2.2e4, 0, 0, 0]) if T < T_SUP else ip(T, [T_SUP, T_CONV], [0, 900])
+    if T < T_CONV: return -ip(T, [0, 4, 8, 11.5, T_SUP, 18, T_CONV], [9.0e5, 6.0e5, 2.6e5, 2.2e4, 0, 0, 0]) if T < T_SUP else ip(T, [T_SUP, T_CONV], [0, 900])
     return ip(T, [T_CONV, T_RAD, T_NUC, T_OUT - .6], [900, 2.0e5, 5.2e5, 6.96e5])
 
 # ---------------- texturas procedurales (tileables)
@@ -58,10 +58,12 @@ def cmap(v, stops):
 # ---------------- 1-3. espacio, corona y fotosfera: un solo descenso hacia el centro del disco
 SPOT = (.010, -.004)
 def superficie(T, X, Y, R):
-    x, y = X / R, (Y - cy_disco(T)) / R; r2 = x * x + y * y; ins = r2 < 1; z = np.sqrt(np.clip(1 - r2, 0, 1))
+    x, y = (X - cx_disco(T)) / R, (Y - cy_disco(T)) / R; r2 = x * x + y * y; ins = r2 < 1; z = np.sqrt(np.clip(1 - r2, 0, 1))
     lon = np.arctan2(x, z) + .035 * T + 1.3; lat = np.arcsin(np.clip(-y, -1, 1))
     st = sol_tex(); base = samp(st, lon / (2 * math.pi), .5 - lat / math.pi)
     lum = base.mean(2, keepdims=True); base = (lum * .6 + .4 * base.mean()) * 1.0
+    hi = samp(fbm(1024, 1.25, 17), lon / (2 * math.pi) * 9 + T * .002, lat / math.pi * 4.5); hi2 = samp(fbm(1024, 1.1, 18), lon / (2 * math.pi) * 30, lat / math.pi * 15)
+    base = base + ((hi - .5) * .55 + (hi2 - .5) * .35)[..., None] * float(1 - sm(30, 120, R))
     # granulación a dos escalas (cada una aparece cuando su tamaño en pantalla es visible) + hervor
     ev = T * .9; acc = np.zeros_like(x)
     for K, a0, a1, s in ((260, 3, 40, 3), (2600, 40, 900, 5), (26000, 900, 20000, 7)):
@@ -80,14 +82,25 @@ def superficie(T, X, Y, R):
     col = cmap(np.clip(I * ld * 1.15, 0, 1.6), [(0, (.18, .02, 0)), (.4, (.75, .14, .01)), (.75, (1.7, .62, .10)), (1.05, (2.6, 1.45, .45)), (1.6, (3.6, 2.6, 1.4))])
     col *= (.75 + .25 * mu ** .4)[..., None]
     return col * ins[..., None], ins, r2
-def cy_disco(T): return ip(T, [0, 4, 8], [.10, .10, 0])
+def cy_disco(T): return ip(T, [0, 5, 8.5], [.18, .12, 0]) if T < 30 else 0.
+def cx_disco(T): return ip(T, [0, 5, 8.5], [-.58, -.46, 0]) if T < 30 else 0.
 def corona(T, X, Y, R, r2):
-    rr = np.sqrt(r2) + 1e-4; th = np.arctan2((Y - cy_disco(T)) / R, X / R)
+    rr = np.sqrt(r2) + 1e-4; th = np.arctan2((Y - cy_disco(T)) / R, (X - cx_disco(T)) / R)
     s1 = samp(fbm(1024, 1.6, 11), th / (2 * math.pi) * 3, np.log(rr) * .08 - T * .004); s2 = samp(fbm(1024, 1.3, 12), th / (2 * math.pi) * 5, np.log(rr) * .05)
     st = (.25 + 1.6 * s1 ** 3 + .6 * s2 ** 4)
-    out = (r2 >= 1) * (np.clip(rr - 1, 0, None) + .015) ** -1.15 * .018 * st
-    glow = np.exp(-np.clip(rr - 1, 0, None) * 9) * .9 * (r2 >= 1)
-    return ((out + glow) * float(1 - .8 * sm(4, 14, R)))[..., None] * np.array([1.0, .82, .58], np.float32)
+    out = (r2 >= 1) * (np.clip(rr - 1, 0, None) + .02) ** -1.1 * .011 * st
+    glow = np.exp(-np.clip(rr - 1, 0, None) * 14) * .5 * (r2 >= 1)
+    c = ((out + glow) * float(1 - .8 * sm(4, 14, R)))[..., None] * np.array([1.0, .82, .58], np.float32)
+    if R < 4:   # borde en llamas (espículas) y una erupción que crece despacio
+        k = float(1 - sm(2.5, 4, R)); fr = (rr - 1) * R * 14
+        n = samp(fbm(1024, 1.3, 13), th / (2 * math.pi) * 70, (rr - 1) * 5 - T * .12)
+        fringe = np.clip(1 - fr / (.25 + 1.5 * n ** 2), 0, 1) ** 2 * (r2 >= 1)
+        da = np.angle(np.exp(1j * (th + .22))); hh = .06 + .55 * float(sm(.3, 8, T)); dr = np.clip(rr - 1, 0, None)
+        wa = samp(fbm(1024, 2.0, 15), da * 2 + T * .01, dr * 3 - T * .05) - .5
+        msk = np.exp(-((da + wa * .12 + .25 * dr) / (.035 + .45 * dr)) ** 2) * sm(hh, hh * .4, dr) * (r2 >= 1)
+        tx = samp(fbm(1024, 1.7, 14), da * 4 + wa * .4, dr * 5 - T * .09)
+        c = c + ((fringe * 2.5 + msk * (.3 + tx ** 1.4) * 9) * k)[..., None] * np.array([2.6, .80, .14], np.float32)
+    return c
 PROM = [(-.35, .55, .22, 7), (2.55, .35, .14, 8), (1.25, .45, .18, 9)]
 def protuberancias(T, R, X, Y):
     if R > 3.5: return 0
@@ -110,7 +123,7 @@ def exterior(T):
     X, Y, rr, th = rejilla(); R = R_disco(T)
     col, ins, r2 = superficie(T, X, Y, R)
     im = col + corona(T, X, Y, R, r2)
-    im += estrellas_img() * (1 - ins[..., None]) * float(1 - sm(5, 9, T))
+    im += estrellas_img() * (1 - ins[..., None]) * float(1 - sm(6, 9.5, T))
     im += estelas(T, X, Y, rr, th, float(sm(6, 9, T) * (1 - sm(12.5, 14.5, T))) * .30, .5)
     # plasma tenue de la cromosfera entre la cámara y la superficie (parallax)
     for k, sc in ((.0, 1.0), (.5, 1.7)):
