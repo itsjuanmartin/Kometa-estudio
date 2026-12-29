@@ -57,17 +57,12 @@ def neptuno_viento(T):
     h, w = im.shape[:2]; k = int(w * .035) | 1; ker = np.zeros((1, k), np.float32); ker[0] = 1 / k
     im = im * .45 + cv2.filter2D(im, -1, ker) * .55
     return visera(tono(im, 1.15))
-def neptuno_diamantes(T):
-    im, c = nubes(T, 24 + T * .6, (.22, .36, 1.0), .55); h, w = im.shape[:2]
-    r = np.random.default_rng(7); n = 260; x = r.uniform(0, w, n); y0 = r.uniform(-h, h, n); v = r.uniform(.05, .22, n) * h; z = r.uniform(.3, 1, n)
-    y = (y0 + v * T) % (h * 1.2) - h * .1; lay = np.zeros((h, w), np.float32)
-    for i in range(n):
-        tw = .5 + .5 * math.sin(T * 9 + i * 1.7); b = z[i] * (.6 + .9 * tw)
-        cv2.line(lay, (int(x[i]), int(y[i] - v[i] * .02)), (int(x[i]), int(y[i])), float(b), 1, cv2.LINE_AA)
-        if tw > .92: cv2.circle(lay, (int(x[i]), int(y[i])), 1, float(b * 2), -1, cv2.LINE_AA)
-    g = cv2.GaussianBlur(lay, (0, 0), h / 300) * 2 + cv2.GaussianBlur(lay, (0, 0), h / 90) * .8 + lay
-    im = im + g[..., None] * np.array([.85, .95, 1.1], np.float32)
-    return visera(tono(im, 1.1))
+def neptuno_diamantes(T):   # lluvia de diamantes en cámara lenta: gemas talladas con fuego y destellos
+    import diamantes
+    im, c = nubes(T, 24 + T * .35, (.22, .36, 1.0), .45); h, w = im.shape[:2]
+    a, o = diamantes.capa(h, w, T, env=(.22, .42, 1.15))
+    im = im * (1 - o[..., None]) + a
+    return visera(tono(im, 1.05))
 def neptuno_globo(T):
     k = sm(0, 16, T); p = pol(lerp_log(3.3, 5.6, k), -.25, .4 + .3 * k); c = cam(p, (0, 0, 0), fov=42)
     return visera(tono(globo(c, 'neptune', eje=(.0, -.47, .88), giro=1.2 + T * .05, sol=(1, -.6, .3), atm=(.07, .16, .55), noche=.15), 1.3))

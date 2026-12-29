@@ -49,3 +49,7 @@ Fuentes de imagen: motores `espacio-*` (todos aceptan `ASPECTO=1.7778`), `largo/
 - Final: H.264 High, preset slow, CRF ~19-20 con tope (maxrate 8M largos 1080p / 6M Shorts), AAC 192k, +faststart.
 - Comprobar con capturas que no hay bloques/banding en cielos, nubes y estrellas antes de entregar; si los hay, subir calidad solo en ese caso.
 - Siempre decir el peso de cada archivo al entregar.
+
+## Cristales, diamantes y minerales (regla)
+- Siempre que salgan: gemas en 3D con facetas, fuego (destellos de colores), destellos en estrella, bokeh, cámara lenta. Que hagan soñar.
+- Motor reutilizable: `largo/diamantes.py` (capa(h, w, T, entorno)).
