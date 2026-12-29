@@ -12,7 +12,7 @@ T = lambda p, d=0.: V.t(p, d)
 
 # ------------------------------------------------------------ materiales
 LA, LE = M.tex_lava(1)
-TA, TE = M.tex_lava(5, .78, (.34, .13, .22))            # Theia: roca morada con pocas grietas
+TA, TE = M.tex_lava(5, .74, (.30, .22, .17))            # Theia: roca morada con pocas grietas
 DAY = tex('2k_earth_daymap.jpg'); NUB = tex('2k_earth_clouds.jpg'); NIG = tex('2k_earth_night.jpg') if os.path.exists(M.C + '/2k_earth_night.jpg') else tex('2k_earth_nightmap.jpg')
 LUNA = tex('2k_moon.jpg'); MARS = tex('2k_mars.jpg'); SOL = tex('2k_sun.jpg'); JUP = tex('2k_jupiter.jpg')
 CORTEZA = (LA * .9 + np.array([.05, .05, .055], np.float32)).astype(np.float32)
@@ -30,7 +30,7 @@ def tierra(img, cx, cy, R, t, k_frio=0., k_agua=0., luz=(-.55, .4, .7), giro=.08
              nubes=NUB * k_agua if (nubes or k_agua > .5) else None, nubes_rot=rotm(1.2 + t * giro * 1.15, pitch))
 
 def theia(img, cx, cy, R, t, luz=(-.55, .4, .7), k=1.):
-    M.esfera(img, cx, cy, R, TA, rotm(2 + t * .2, -.3), luz, TE, .55 * k, ((1.0, .35, .7), .9))
+    M.esfera(img, cx, cy, R, TA, rotm(2 + t * .2, -.3), luz, TE, .5 * k, ((1.0, .5, .25), .6))
 
 def luna(img, cx, cy, R, t, luz=(-.55, .4, .7), emis=0., atm=None):
     M.esfera(img, cx, cy, R, LUNA, rotm(.6 + t * .05, .1), luz, LE if emis else None, emis, atm, amb=.035)
@@ -42,12 +42,12 @@ def sol(img, cx, cy, R, t, k=1.):
 # ------------------------------------------------------------ rótulos (todos después del acabado)
 TX = []
 def rot(txt, t0, t1, y=1430, size=150, c2=(255, 200, 90)): TX.append((txt, t0, t1, y, size, c2))
-ORO, ROJO, AZ, VERDE, LILA = (255, 200, 90), (255, 120, 60), (120, 200, 255), (140, 255, 150), (230, 150, 255)
+ORO, ROJO, AZ, VERDE, LILA = (255, 200, 90), (255, 120, 60), (120, 200, 255), (140, 255, 150), (255, 175, 120)
 
 # ------------------------------------------------------------ escenas: (inicio, función)
 t_choque = T('cicatriz') - .1
 def e_gancho(img, t):
-    img[:] = M.fondo(t, 'morado', 3, 1.05 + t * .01)
+    img[:] = M.fondo(t, 'espacio', 3, 1.05 + t * .01)
     u = t - t_choque
     sh = (np.random.default_rng(int(t * 60)).normal(0, 1, 2) * 18 * math.exp(-max(u, 0) * 2.5)) if u > 0 else np.zeros(2)
     cx, cy = 560 + sh[0], 1180 + sh[1]
@@ -65,7 +65,10 @@ def e_gancho(img, t):
     if u > 0 and u < .12: img += (1 - u / .12) * .8
 
 def e_sin_golpe(img, t):
-    u = t - T('y que sin'); img[:] = M.fondo(t, 'azul', 5, 1.0 + u * .02)
+    u = t - T('y que sin')
+    if t > T('no estarías') - .1:
+        M.foto_full(img, 'limbo.jpg', (t - T('no estarías')) / 1.4, zoom=(1.0, 1.12), oscurece=.3); M.etiqueta(img, 'FOTO REAL · NASA'); return
+    img[:] = M.fondo(t, 'espacio', 5, 1.0 + u * .02)
     tierra(img, 540, 1130, 380, t, 1, 1, luz=(-.7, .3, .6))
     a = .9 + u * .25; luna(img, 540 + math.cos(a) * 520, 1130 - 260 + math.sin(a) * 120, 95, t, luz=(-.7, .3, .6))
     if t > T('no estarías'):
@@ -77,7 +80,7 @@ rot('¿EXISTIRÍAS?', T('no estarías'), T('hace 4.540') - .1, 1500, 145, ORO)
 
 def e_disco(img, t):
     t0 = T('hace 4.540'); u = t - t0
-    img[:] = M.fondo(t, 'fuego', 7, 1.1 + u * .015, deriva=(0, -4))
+    img[:] = M.fondo(t, 'calido', 7, 1.1 + u * .015, deriva=(0, -4))
     cx, cy = 540, 1050; r = np.random.default_rng(9); n = 1800
     rr = .25 + r.random(n) ** .8 * 1.6; th = r.random(n) * M.TAU + u * .8 / rr ** 1.5 + rr * 2.2
     junta = ss(T('chocaban'), T('formar un planeta') + 1.0, t)
@@ -99,7 +102,7 @@ rot('MILLONES DE AÑOS', T('hace 4.540') + .5, T('alrededor') + 1.2, 1590, 80, O
 rot('LA TIERRA', T('formar un planeta') + 1.0, T('pero no') - .1, 1450, 160, ROJO)
 
 def e_no_azul(img, t):
-    t0 = T('pero no'); u = t - t0; img[:] = M.fondo(t, 'morado', 11, 1.05)
+    t0 = T('pero no'); u = t - t0; img[:] = M.fondo(t, 'espacio', 11, 1.05)
     k = ss(T('era una bola') - .3, T('era una bola') + .6, t)
     tierra(img, 540, 1130, 400, t, 1 - k, 1 - k)
     if 0 < u < .1: img += .3
@@ -113,7 +116,7 @@ rot('MAGMA', T('magma') - .1, T('entonces') - .1, 1450, 200, ROJO)
 
 def e_theia(img, t):
     t0 = T('entonces'); u = t - t0
-    img[:] = M.fondo(t, 'morado', 3, 1.0 + u * .02)
+    img[:] = M.fondo(t, 'espacio', 3, 1.0 + u * .02)
     tm = T('tamaño de marte'); tv = T('que venía')
     if t < tm - .1 or t > tv:
         tierra(img, 620, 1420, 420, t)
@@ -132,7 +135,7 @@ rot('¡DIRECTO A NOSOTROS!', T('directo') - .1, T('el impacto') - .05, 1700, 115
 t_imp = T('el impacto') + .25
 def e_impacto(img, t):
     u = t - T('el impacto'); te = t_imp + (t - t_imp) * .45 if t > t_imp else t
-    img[:] = M.fondo(t, 'morado', 3, 1.08 + u * .01)
+    img[:] = M.fondo(t, 'espacio', 3, 1.08 + u * .01)
     v = te - t_imp; sh = np.random.default_rng(int(t * 60)).normal(0, 1, 2) * 26 * math.exp(-max(v, 0) * 1.5) if v > 0 else np.zeros(2)
     cx, cy = 640 + sh[0], 1350 + sh[1]
     tierra(img, cx, cy, 520, te)
@@ -151,7 +154,7 @@ rot('ROCA FUNDIDA', T('roca fundida'), T('esos restos') - .05, 1700, 140, ORO)
 
 def e_anillo(img, t):
     t0 = T('esos restos'); u = t - t0
-    img[:] = M.fondo(t, 'morado', 17, 1.0 + u * .015)
+    img[:] = M.fondo(t, 'espacio', 17, 1.0 + u * .015)
     cx, cy, R = 540, 1120, 300
     kj = ss(T('se fueron'), T('nació') + .2, t); la = 1.0 + t * .25
     Pz.anillo(img, cx, cy, R, t, kj, la, delante=False, k=1 - kj * .6)
@@ -166,9 +169,9 @@ rot('ANILLO', T('anillo') - .1, T('se fueron') - .05, 1550, 180, ORO)
 rot('LA LUNA', T('nació') + .1, T('cómo lo') - .1, 1550, 190, (230, 230, 255))
 
 def e_como(img, t):
-    u = t - T('cómo lo'); img[:] = M.fondo(t, 'azul', 19, 1.05)
-    luna(img, 540, 1080, 360 + u * 10, t, luz=(-.3, .3, .9))
-rot('¿CÓMO LO\nSABEMOS?', T('cómo lo'), T('las rocas') - .05, 1150, 150, ORO)
+    t0 = T('cómo lo'); u = (t - t0) / (T('las rocas', 45) - t0)
+    img[:] = M.fondo(t, 'espacio', 19, 1.0); luna(img, 540, 1050, 400 + u * 30, t, luz=(-.55, .3, .78))
+rot('¿CÓMO LO\nSABEMOS?', T('cómo lo'), T('las rocas', 45) - .05, 1150, 150, ORO)
 def e_apolo(img, t):
     t0 = T('las rocas', 45); u = (t - t0) / (T('huella') - t0)
     img[:] = M.fondo(t, 'noche', 21, 1.05)
@@ -183,7 +186,7 @@ def roca_tierra():
     bg = np.zeros_like(img) + .08; return np.where(mask[..., None], img * (.6 + .6 * (1 - yy / h))[..., None], bg).astype(np.float32)
 if not os.path.exists(M.C + '/fotos/_roca_tierra.jpg'): cv2.imwrite(M.C + '/fotos/_roca_tierra.jpg', (roca_tierra()[..., ::-1] * 255).astype(np.uint8))
 def e_huella(img, t):
-    t0 = T('huella'); u = t - t0; img[:] = M.fondo(t, 'morado', 23, 1.05)
+    t0 = T('huella'); u = t - t0; img[:] = M.fondo(t, 'espacio', 23, 1.05)
     k1 = ease(u / .4); k2 = ease((u - .25) / .4)
     M.tarjeta(img, 'roca.jpg', 290, 980, 470, 520, min(1, u / 4), crop=(.1, .52, .9, 1.0), borde=(.85, .85, 1.0), alpha=k1)
     if k2 > 0:
@@ -196,11 +199,11 @@ def e_huella(img, t):
         img += (Mx[..., None] * np.array([.5, 1.0, 1.2]) + cv2.GaussianBlur(Mx, (0, 0), 12)[..., None] * np.array([.3, .7, 1.0]) * 1.5) * kf * .8
 rot('CASI IGUALES', T('química') if 'química' in V.plain else T('huella') + 1, T('es la teoría') - .05, 1640, 140, AZ)
 def e_teoria(img, t):
-    t0 = T('es la teoría'); u = t - t0; img[:] = M.fondo(t, 'morado', 25, 1.05 + u * .01)
-    tierra(img, 620, 1050, 300, t); theia(img, 330, 780, 120, t)
+    t0 = T('es la teoría'); u = (t - t0) / (T('aquella') - t0)
+    M.foto_full(img, 'choque.jpg', u, foco=(.42, .5), pan=(.04, 0)); M.etiqueta(img, 'ILUSTRACIÓN · NASA/JPL-Caltech')
     ka = ss(T('aunque'), T('aunque') + .5, t)
     for i in range(5):
-        a = i * 1.3 + t * .6; Pz.texto(img, '?', 540 + math.cos(a) * 380, 1050 + math.sin(a * 1.3) * 380, 120, (1, .85, .4), ka * (.6 + .4 * math.sin(t * 3 + i)))
+        a = i * 1.3 + t * .6; Pz.texto(img, '?', 540 + math.cos(a) * 380, 1000 + math.sin(a * 1.3) * 420, 120, (1, .85, .4), ka * (.6 + .4 * math.sin(t * 3 + i)))
 rot('TEORÍA PRINCIPAL', T('es la teoría') + .1, T('aunque') + .3, 1520, 120, VERDE)
 rot('AÚN SE INVESTIGA', T('aunque') + .3, T('aquella') - .05, 1520, 120, ORO)
 
@@ -213,71 +216,63 @@ def e_gigante(img, t):
     tierra(img, 540, 1450 + 2900, 2900, t * .2, luz=(0, .9, .4), giro=.02, pitch=1.2, emis_k=1.4)
 rot('15×\nMÁS CERCA', T('15 veces'), T('y la tierra giraba') - .05, 1560, 140, ORO)
 def e_reloj(img, t):
-    t0 = T('y la tierra giraba'); u = t - t0; img[:] = M.fondo(t, 'morado', 29, 1.03)
+    t0 = T('y la tierra giraba'); u = t - t0; img[:] = M.fondo(t, 'espacio', 29, 1.03)
     tierra(img, 540, 1650, 260, t * 8, .3, giro=.6)
     Pz.reloj(img, 540, 900, 330, 24 * ease(u / .8) if u < .8 else lerp(24, 6, ease((u - .9) / 1.4)))
 rot('UN DÍA = 6 H', T('y la tierra giraba') + 1.6, T('poco a poco') - .05, 1350, 130, ORO)
 
 def e_enfria(img, t):
-    t0 = T('poco a poco'); u = t - t0; img[:] = M.fondo(t, 'azul', 31, 1.03)
+    t0 = T('poco a poco'); u = t - t0; img[:] = M.fondo(t, 'espacio', 31, 1.03)
     k = ss(t0, T('corteza') + .4, t); tierra(img, 540, 1120, 400, t, k, 0)
 rot('CORTEZA', T('corteza') - .1, T('el vapor') - .05, 1600, 170, (210, 200, 190))
 def e_lluvia(img, t):
-    t0 = T('el vapor'); u = t - t0
-    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
-    img[:] = (np.array([.05, .06, .09]) * (1 - y) + np.array([.12, .14, .18]) * y) + M.fondo(t, 'noche', 33, 1.1) * .25
-    hz = 1250; sea = np.zeros((H - hz, W, 3), np.float32) + np.array([.03, .07, .10])
-    ns = M.fbm(H - hz, W, 35, 5, 8, False); img[hz:] = sea + ns[..., None] * .05 + np.sin((np.arange(H - hz)[:, None] + t * 40) * .15 + ns * 9)[..., None] * .012
-    r = np.random.default_rng(3); n = 420
+    t0 = T('el vapor'); u = (t - t0) / (T('llenar') - t0); hz = 1250
+    M.foto_full(img, 'tormenta.jpg', u, zoom=(1.1, 1.3), oscurece=.3); img *= .8
+    r = np.random.default_rng(3); n = 380
     x = r.random(n) * W; ph = r.random(n); sp = 1600 + r.random(n) * 900
     yy = (ph * (H + 200) + t * sp) % (H + 200) - 100
     g = np.zeros((H // 2, W // 2, 3), np.float32)
-    for i in range(n): cv2.line(g, (int(x[i] / 2 - 4), int(yy[i] / 2 - 22)), (int(x[i] / 2), int(yy[i] / 2)), (.45, .5, .6), 1, cv2.LINE_AA)
+    for i in range(n): cv2.line(g, (int(x[i] / 2 - 4), int(yy[i] / 2 - 22)), (int(x[i] / 2), int(yy[i] / 2)), (.35, .4, .5), 1, cv2.LINE_AA)
     img += g.repeat(2, 0).repeat(2, 1)
     for k, tt in enumerate((t0 + .5, t0 + 2.2, t0 + 3.6)):
         v = t - tt
-        if 0 < v < .35:
-            pts = Pz.rayo_pts(200 + k * 330, -20, 300 + k * 250, hz, 40 + k); Pz.rayo(img, pts, (1 - v / .35) * 1.2)
-            img += (1 - v / .35) * .12
+        if 0 < v < .35: img += (1 - v / .35) * .25 * np.array([.8, .85, 1.0], np.float32)
+    M.etiqueta(img, 'FOTO REAL · NASA')
 rot('LLUEVE SIGLOS', T('lluvia') - .1, T('llenar') - .05, 1550, 140, AZ)
 def e_oceanos(img, t):
-    t0 = T('llenar'); u = t - t0; img[:] = M.fondo(t, 'azul', 37, 1.03)
+    t0 = T('llenar'); u = t - t0; img[:] = M.fondo(t, 'espacio', 37, 1.03)
     k = ss(t0 - .2, t0 + .9, t); tierra(img, 540, 1120, 400, t, 1, k * .85)
 rot('OCÉANOS', T('océanos', T('llenar')) - .1, T('unos cristales') - .05, 1600, 175, AZ)
 
 def e_cristal(img, t):
-    t0 = T('unos cristales'); u = t - t0; img[:] = M.fondo(t, 'morado', 39, 1.05 + u * .01)
-    M.destello(img, 540, 1000, 300, (1.0, .5, .7), .35)
-    Pz.cristal(img, 540, 1000 + math.sin(t * 1.5) * 15, 380, u * .6, .35, (1.0, .55, .3))
+    t0 = T('unos cristales'); u = t - t0; img[:] = M.fondo(t, 'espacio', 39, 1.05 + u * .01)
+    M.destello(img, 540, 1000, 260, (1.0, .7, .4), .25)
+    Pz.cristal(img, 540, 1000 + math.sin(t * 1.5) * 15, 380, u * .6, .35, (.85, .45, .22))
     r = np.random.default_rng(int(t * 6)); pts = np.stack([540 + r.normal(0, 260, 14), 1000 + r.normal(0, 340, 14)], 1)
     M.glow_pts(img, pts, r.random(14) * 3 + 1, (1.5, 1.2, 1.0), .8)
 rot('AUSTRALIA', T('australia') - .1, T('4.400') - .1, 1640, 120, ORO)
 rot('4.400', T('4.400') + .1, T('y en esa') - .05, 1560, 200, ORO)
 rot('MILLONES DE AÑOS', T('4.400') + .3, T('y en esa') - .05, 1730, 76, ORO)
 def e_microbios(img, t):
-    t0 = T('y en esa'); u = (t - t0) / 6; y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
-    img[:] = np.array([.02, .15, .22]) * (1 - y) + np.array([.0, .03, .06]) * y
-    cau = M.fbm(H // 4, W // 4, 41, 5, 6, False); cau = cv2.resize(np.abs(np.sin(cau * 20 + t * 1.2)), (W, H))
-    img += (cau ** 8)[..., None] * np.array([.1, .25, .3]) * (1 - y)
-    M.tarjeta(img, 'estromatolito.jpg', 540, 1000, 900, 800, u, crop=(.1, .1, .9, .85), borde=(.4, 1.0, .9))
-    Pz.burbujas(img, t, 50, 3, 0, W, H, 0, 140, (5, 18))
+    t0 = T('y en esa'); tm = T('microbios') - .1; u = (t - t0) / (T('unos de ellos') - t0)
+    if t < tm:
+        M.foto_full(img, 'sharkbay.jpg', (t - t0) / (tm - t0), foco=(.45, .45)); M.etiqueta(img, 'SHARK BAY, AUSTRALIA · NASA')
+    else:
+        y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]; img[:] = np.array([.02, .09, .11]) * (1 - y) + np.array([.0, .02, .03]) * y
+        M.tarjeta(img, 'estromatolito.jpg', 540, 1000, 900, 800, u, crop=(.1, .1, .9, .85), borde=(.6, .9, .85))
+        Pz.burbujas(img, t, 40, 3, 0, W, H, 0, 140, (5, 18), (.7, .9, .9), .7); M.etiqueta(img, 'ESTROMATOLITO FÓSIL · NASA')
 rot('3.500', T('3.500') + .1, T('microbios') - .05, 1560, 200, VERDE)
 rot('MILLONES DE AÑOS', T('3.500') + .3, T('microbios') - .05, 1730, 76, VERDE)
 rot('MICROBIOS', T('microbios') - .05, T('unos de ellos') - .05, 1600, 170, VERDE)
 def e_ciano(img, t):
-    t0 = T('unos de ellos'); u = t - t0; y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    t0 = T('unos de ellos'); u = t - t0
+    if t < T('comer luz') - .1:
+        M.foto_full(img, 'bloom.jpg', u / 3.2, foco=(.5, .45)); M.etiqueta(img, 'CIANOBACTERIAS VISTAS DESDE LA ISS · NASA'); return
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     img[:] = np.array([.0, .12, .1]) * (1 - y) + np.array([.0, .03, .03]) * y
     sol_k = ss(T('comer luz') - .3, T('comer luz') + .5, t)
     img += np.exp(-((np.arange(W)[None, :, None] - 700) ** 2 / 9e4 + (np.arange(H)[:, None, None] / 900) ** 2)) * np.array([.9, 1.0, .5]) * .5 * sol_k
-    g = np.zeros((H // 2, W // 2, 3), np.float32); r = np.random.default_rng(12)
-    for j in range(16):
-        bx = 40 + j * 64 + r.random() * 30; hgt = 900 + r.random() * 600; ph = r.random() * 6; fr = .006 + r.random() * .004
-        for s in range(0, int(hgt), 22):
-            yy = H - 60 - s; xx = bx + math.sin(s * fr + t * 1.4 + ph) * (30 + s * .05)
-            c = (.25 + .3 * (s / hgt), .95, .45 + .2 * math.sin(s * .1))
-            cv2.circle(g, (int(xx * 8), int(yy * 8)), 88, c, -1, cv2.LINE_AA, 4); cv2.circle(g, (int(xx * 8), int(yy * 8)), 88, (.05, .25, .1), 1, cv2.LINE_AA, 4)
-    img[:] = img * (1 - (g.max(2) > 0)[..., None].repeat(2, 0).repeat(2, 1)) + g.repeat(2, 0).repeat(2, 1)
-    img += cv2.GaussianBlur(g, (0, 0), 10).repeat(2, 0).repeat(2, 1) * .45
+    M.foto_full(img, 'bloom.jpg', .5 + u / 8, zoom=(1.0, 1.5), foco=(.45, .55)); img *= .85; M.etiqueta(img, 'CIANOBACTERIAS VISTAS DESDE LA ISS · NASA')
     ko = ss(T('oxígeno') - .6, T('oxígeno'), t)
     Pz.burbujas(img, t, int(10 + 70 * ko), 8, 0, W, H, 0, 220, (8, 26), (.8, 1.0, 1.1), .4 + ko)
 rot('CIANOBACTERIAS', T('cianobacterias'), T('comer luz') + .4, 1400, 120, VERDE)
@@ -287,7 +282,7 @@ def e_hierro(img, t):
     sea = np.array([.02, .12, .14]) * (1 - k) + np.array([.35, .08, .02]) * k
     img[:] = sea * (1 - y * .6)
     ns = M.fbm(H, W, 43, 5, 4, False); yy = np.arange(H, dtype=np.float32)[:, None] + ns * 120
-    band = (np.sin(yy * .06) > 0).astype(np.float32); bmask = ss(.5, .56, (y[..., 0] - .02 - (1 - ss(T('hierro'), T('2.400'), t)) * .5))
+    band = (np.sin(yy * .06) > 0).astype(np.float32); bmask = ss(0, .02, y[..., 0] - (1 - .5 * ss(T('hierro') - .5, T('hierro') + 2.0, t)))
     bc = band[..., None] * np.array([.55, .12, .06]) + (1 - band[..., None]) * np.array([.22, .2, .22])
     img[:] = img * (1 - bmask[..., None]) + bc * (.6 + ns[..., None] * .7) * bmask[..., None]
     Pz.burbujas(img, t, 40, 9, 0, W, 1000, 0, 180, (6, 18), (1.0, .7, .5), .6)
@@ -305,11 +300,14 @@ rot('AIRE', T('aire') - .6, T('hace 470') + .05, 1600, 200, AZ)
 
 def e_musgo(img, t):
     t0 = T('hace 470'); u = t - t0
-    rk = M.fbm(H // 2, W // 2, 45, 7, 4, False); rk2 = M.fbm(H // 2, W // 2, 46, 5, 14, False)
+    if t > T('tierra firme') - .3:
+        M.foto_full(img, 'bosque.jpg', (t - T('tierra firme') + .3) / 1.6, zoom=(1.0, 1.1)); M.etiqueta(img, 'FOTO REAL · NASA'); return
+    rk = M.fbm(H // 2, W // 2, 45, 7, 12, False); rk2 = M.fbm(H // 2, W // 2, 46, 5, 14, False)
     base = np.dstack([rk * .45 + .12, rk * .4 + .1, rk * .36 + .09]) * (.7 + rk2[..., None] * .5)
-    gr = ss(T('musgo') - 2.5, T('tierra firme') + 1.0, t); field = M.fbm(H // 2, W // 2, 47, 6, 6, False)
+    gr = ss(T('musgo') - 2.5, T('tierra firme') + 1.0, t); field = M.fbm(H // 2, W // 2, 47, 6, 5, False) * .7 + M.fbm(H // 2, W // 2, 48, 4, 40, False) * .3
     m = ss(1 - gr * 1.05, 1.03 - gr * 1.05, field)[..., None]
-    moss = np.dstack([.15 + rk2 * .2, .45 + rk2 * .4, .1 + rk2 * .15]) * (.6 + field[..., None] * .7)
+    fine = M.fbm(H // 2, W // 2, 49, 3, 120, False)[..., None]
+    moss = np.dstack([.10 + rk2 * .15, .38 + rk2 * .35, .06 + rk2 * .1]) * (.35 + fine * 1.1)
     img[:] = cv2.resize((base * (1 - m) + moss * m).astype(np.float32), (W, H))
     r = np.random.default_rng(5); n = 260; px = r.random(n) * W; py = r.random(n) * H
     vis = cv2.resize(m[..., 0], (W, H))[py.astype(int).clip(0, H - 1), px.astype(int).clip(0, W - 1)] > .8
@@ -322,7 +320,7 @@ rot('TIERRA FIRME', T('tierra firme'), T('hace 66') - .05, 1560, 150, VERDE)
 
 def e_asteroide(img, t):
     t0 = T('hace 66'); ti = T('asteroide') + .3; u = t - ti
-    img[:] = M.fondo(t, 'azul', 49, 1.04)
+    img[:] = M.fondo(t, 'espacio', 49, 1.04)
     sh = np.random.default_rng(int(t * 60)).normal(0, 1, 2) * 20 * math.exp(-max(u, 0) * 2) if u > 0 else np.zeros(2)
     cx, cy = 540 + sh[0], 1400 + sh[1]; tierra(img, cx, cy, 560, t * .3, 1, 1, luz=(-.5, .5, .7))
     P = np.array([cx + 260, cy - 480])
@@ -338,7 +336,7 @@ def e_asteroide(img, t):
 rot('66', T('hace 66') + .1, T('asteroide') + .2, 1000, 230, ROJO)
 rot('MILLONES DE AÑOS', T('hace 66') + .3, T('asteroide') + .2, 1180, 76, ROJO)
 def e_especies(img, t):
-    t0 = T('3 de cada'); u = t - t0; img[:] = M.fondo(t, 'fuego', 51, 1.03) * .7
+    t0 = T('3 de cada'); u = t - t0; img[:] = M.fondo(t, 'calido', 51, 1.03) * .7
     for i in range(4):
         cx, cy = 300 + (i % 2) * 480, 760 + (i // 2) * 480; muere = i != 3; kd = ss(.5 + i * .3, .9 + i * .3, u) if muere else 0
         col = np.array([.4, 1.0, .5]) * (1 - kd) + np.array([.25, .2, .2]) * kd
@@ -360,14 +358,20 @@ def e_aves(img, t):
     ka = ss(T('aves') - .3, T('aves') + .3, t)
     img[:] = (np.array([.45, .12, .05]) * (1 - ka) + np.array([.95, .55, .3]) * ka) * (1 - y * .7) + M.fondo(t, 'fuego', 53, 1.0) * .2
     hz = 1500; img[hz:] = .03
+    if ka < 1:
+        M.destello(img, 700, hz, 260, (1.5, .5, .15), (1 - ka) * .9)
+        r = np.random.default_rng(int(t * 3)); M.glow_pts(img, np.stack([r.random(40) * W, hz - r.random(40) * 900], 1), r.random(40) * 3 + 1, (1.5, .6, .2), 1 - ka)
     if ka > 0:
         for i in range(6): pajaro(img, (200 + i * 170 + (t - T('aves')) * 260) % 1300 - 100, 700 + (i % 3) * 140 + math.sin(t + i) * 20, 70 + (i % 2) * 30, t * 9 + i, ka)
 rot('DINOSAURIOS', T('dinosaurios') - .1, T('aves') - .1, 1200, 140, ROJO)
-rot('AVES', T('aves'), T('y nosotros') - .05, 1200, 210, ORO)
+rot('AVES', T('aves'), T('y nosotros') - .17, 1200, 210, ORO)
 
 EV = [('LUNA', 4.5), ('OCÉANOS', 4.4), ('VIDA', 3.5), ('OXÍGENO', 2.4), ('PLANTAS', .47), ('DINOS ✝', .066)]
 def e_linea(img, t):
-    t0 = T('y nosotros'); u = t - t0; img[:] = M.fondo(t, 'morado', 55, 1.03)
+    t0 = T('y nosotros'); u = t - t0
+    if t > T('somos') - .1:
+        M.foto_full(img, 'earthset.jpg', (t - T('somos')) / 1.8, zoom=(1.0, 1.1), foco=(.5, .5)); M.etiqueta(img, 'LA TIERRA DESDE LA LUNA · NASA ARTEMIS'); return
+    img[:] = M.fondo(t, 'espacio', 55, 1.03)
     x0, x1, y = 90, 990, 1000; k = ease(u / 1.2)
     g = np.zeros((H, W, 3), np.float32); cv2.line(g, (x0, y), (int(lerp(x0, x1, k)), y), (1, .8, .4), 10, cv2.LINE_AA)
     img += g + cv2.GaussianBlur(g, (0, 0), 12) * .7
@@ -382,7 +386,10 @@ rot('300.000 AÑOS', T('300.000') + .1, T('somos') - .05, 1450, 150, AZ)
 rot('LOS RECIÉN\nLLEGADOS', T('somos') + .1, T('pero la luna') - .05, 1450, 140, ORO)
 
 def e_mareas(img, t):
-    t0 = T('pero la luna'); u = t - t0; img[:] = M.fondo(t, 'azul', 57, 1.02)
+    t0 = T('pero la luna'); u = t - t0
+    if u < 1.25:
+        M.foto_full(img, 'dscovr.jpg', u / 1.25, zoom=(1.0, 1.06), oscurece=.3); M.etiqueta(img, 'LA LUNA PASANDO FRENTE A LA TIERRA · NASA DSCOVR'); return
+    img[:] = M.fondo(t, 'espacio', 57, 1.02)
     la = 2.6 + u * .35; cx, cy = 540, 1050
     lx, ly = cx + math.cos(la) * 420, cy + math.sin(la) * 420
     g = np.zeros((H, W, 3), np.float32); km = ss(t0 + .6, t0 + 1.4, t)
@@ -393,7 +400,7 @@ def e_mareas(img, t):
 rot('MAREAS', T('pero la luna') + 1.3, T('frena') - .05, 1560, 180, AZ)
 rot('FRENA SU GIRO', T('frena'), T('inclinación') - .4, 1560, 140, ORO)
 def e_eje(img, t):
-    t0 = T('inclinación') - .4; u = t - t0; img[:] = M.fondo(t, 'azul', 59, 1.02)
+    t0 = T('inclinación') - .4; u = t - t0; img[:] = M.fondo(t, 'espacio', 59, 1.02)
     cx, cy, R = 540, 1000, 330; tilt = math.radians(23.4)
     amp = math.radians(12) * math.exp(-u * .9); a = tilt + amp * math.sin(u * 5)
     M.esfera(img, cx, cy, R, DAY, rotm(t * .5, 0, a), (-.6, .3, .7), atm=AZUL, nubes=NUB, nubes_rot=rotm(t * .55, 0, a))
@@ -430,7 +437,10 @@ rot('MILLONES DE AÑOS', T('600') + .3, T('eclipses') - .9, 1770, 76, ORO)
 rot('ADIÓS ECLIPSES\nTOTALES', T('eclipses') - .2, T('así que') - .05, 1600, 120, ORO)
 
 def e_noche(img, t):
-    t0 = T('así que'); u = t - t0; img[:] = M.fondo(t, 'noche', 65, 1.0 + u * .02)
+    t0 = T('así que'); u = t - t0
+    if t < T('es la cicatriz', 150) - .1:
+        M.foto_full(img, 'superluna.jpg', u / 5.5, zoom=(1.0, 1.25), foco=(.42, .45), oscurece=.3); M.etiqueta(img, 'FOTO REAL · NASA'); return
+    img[:] = M.fondo(t, 'noche', 65, 1.0 + u * .02)
     kc = ss(T('es la cicatriz', 150) - .2, T('chocaron') + .5, t)
     luna(img, 540, 760, 230 + u * 18 + kc * 100, t, luz=(0, .1, 1), emis=kc * 1.2, atm=((1, .5, .2), kc * .8) if kc > 0 else None)
     xs = np.arange(W); hill = (1560 - 70 * np.sin(xs * .006 + 1) - 40 * np.sin(xs * .017) - 25 * M.fbm(1, W, 66, 4, 8, False)[0] * 3).astype(int)
@@ -439,7 +449,7 @@ rot('NUESTRA VECINA', T('vecina') - .5, T('es la cicatriz', 150) - .05, 1350, 12
 rot('CICATRIZ', T('es la cicatriz', 150) + .2, T('chocaron') - .05, 1350, 180, ROJO)
 rot('2 PLANETAS', T('chocaron') + .1, T('tú crees') - .05, 1350, 170, LILA)
 def e_sin(img, t):
-    t0 = T('tú crees'); u = t - t0; img[:] = M.fondo(t, 'morado', 67, 1.02)
+    t0 = T('tú crees'); u = t - t0; img[:] = M.fondo(t, 'espacio', 67, 1.02)
     tierra(img, 290, 1000, 210, t, 1, 1); luna(img, 470, 790, 50, t)
     M.esfera(img, 790, 1000, 210, CORTEZA * .8, rotm(t * .1, .3), (-.6, .4, .7), atm=((.6, .3, .3), .3))
     g = np.zeros((H, W, 3), np.float32); cv2.line(g, (540, 720), (540, 1280), (1, 1, 1), 3, cv2.LINE_AA); img += g * .6
@@ -447,7 +457,7 @@ def e_sin(img, t):
     Pz.texto(img, '?', 790, 1000, 200, (1, .85, .4), .7 + .3 * math.sin(t * 4))
 rot('¿EXISTIRÍAMOS?', T('existiríamos') - .1, T('te leo') - .05, 1550, 140, ORO)
 def e_cierre(img, t):
-    t0 = T('te leo'); u = t - t0; img[:] = M.fondo(t, 'morado', 69, 1.02)
+    t0 = T('te leo'); u = t - t0; img[:] = M.fondo(t, 'espacio', 69, 1.02)
     tj = T('la semana')
     if t < tj:
         Pz.globo(img, 540, 900, t, ease(u / .3))
@@ -457,7 +467,7 @@ def e_cierre(img, t):
         if t > T('encenderse') - .4: M.destello(img, 540, 1020, 300, (1.4, .8, .4), ss(T('encenderse') - .4, T('encenderse') + .3, t) * (1 - ss(T('encenderse') + .3, D, t)) * 1.5)
         Pz.boton(img, 540, 1700, 'SÍGUEME', t, k=.9)
 rot('COMENTA', T('te leo'), T('sígueme') - .3, 1500, 170, ORO)
-rot('PRÓXIMA SEMANA', T('la semana') + .1, D, 420, 90, ORO)
+rot('PRÓXIMA SEMANA', T('la semana') + .1, D, 600, 90, ORO)
 rot('JÚPITER', T('júpiter') - .05, D, 1500, 200, (255, 190, 130))
 
 SC = [(0, e_gancho), (T('y que sin'), e_sin_golpe), (T('hace 4.540'), e_disco), (T('pero no'), e_no_azul), (T('océanos de magma'), e_magma),

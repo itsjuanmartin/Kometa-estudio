@@ -115,9 +115,53 @@ PAL = {'morado': [(.02, .01, .05), (.25, .08, .45), (.55, .20, .70), (.95, .55, 
        'azul': [(.01, .02, .05), (.05, .15, .40), (.20, .45, .85), (.75, .85, 1.0)],
        'fuego': [(.03, .01, .01), (.35, .07, .03), (.85, .30, .06), (1.0, .75, .35)],
        'verde': [(.00, .03, .03), (.02, .20, .18), (.10, .55, .40), (.70, 1.0, .75)],
+       'espacio': [(.003, .004, .008), (.015, .022, .04), (.05, .065, .10), (.30, .30, .36)],
+       'calido': [(.004, .003, .003), (.04, .025, .02), (.14, .08, .05), (.55, .40, .30)],
        'noche': [(.005, .008, .02), (.03, .05, .12), (.10, .14, .30), (.40, .45, .70)]}
 @lru_cache(None)
+def cielo(seed=3, ang=.62, banda=1.):
+    """cielo estrellado fotográfico: Vía Láctea en diagonal con nubes y polvo, estrellas de colores reales"""
+    h, w = 2400, 1400; r = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h // 2, 0:w // 2].astype(np.float32) * 2
+    d = ((xx - w * .5) * math.sin(ang) - (yy - h * .45) * math.cos(ang)) / (w * .32)
+    n1 = fbm(h // 2, w // 2, seed + 1, 7, 5, False); n2 = fbm(h // 2, w // 2, seed + 2, 6, 12, False); n3 = fbm(h // 2, w // 2, seed + 3, 6, 3, False)
+    band = np.exp(-(d + (n3 - .5) * .9) ** 2 * 1.6) * banda
+    clouds = band * (.35 + n1 * .9) ** 2.2
+    rift = ss(.55, .8, 1 - np.abs(n2 - .5) * 2) * np.exp(-(d * 1.4) ** 2) * .85
+    glow = clouds * (1 - rift)
+    col = glow[..., None] * (np.array([.62, .52, .42], np.float32) * (1 - np.abs(d)[..., None] * .5) + np.array([.12, .16, .26], np.float32) * np.abs(d)[..., None]) * .62
+    col += np.array([.004, .006, .013], np.float32) + (n3[..., None] * np.array([.006, .008, .016], np.float32))
+    col = cv2.resize(col.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    G = cv2.resize(glow.astype(np.float32), (w, h))
+    st = np.zeros((h, w, 3), np.float32)
+    TEMP = np.array([[.62, .74, 1.0], [.85, .9, 1.0], [1.0, 1.0, 1.0], [1.0, .93, .78], [1.0, .78, .55], [1.0, .62, .42]], np.float32)
+    def pon(n, dens=None, bmax=1.0):
+        ys = r.integers(0, h, n * 3); xs = r.integers(0, w, n * 3)
+        if dens is not None: keep = r.random(n * 3) < dens[ys, xs]; ys, xs = ys[keep][:n], xs[keep][:n]
+        else: ys, xs = ys[:n], xs[:n]
+        b = (r.pareto(2.2, len(ys)) * .12 + .03).clip(0, 3) * bmax; c = TEMP[r.choice(6, len(ys), p=[.08, .17, .3, .25, .14, .06])]
+        np.add.at(st, (ys, xs), c * b[:, None])
+    pon(26000); pon(60000, np.clip(G * 2.2, 0, 1), .7)
+    st = cv2.GaussianBlur(st, (0, 0), .65) * 2.6
+    col += st
+    for _ in range(140):     # estrellas brillantes con halo
+        y, x = r.integers(0, h), r.integers(0, w); c = TEMP[r.integers(0, 6)]; b = .6 + r.random() * 1.6
+        sz = int(30 + b * 30); y0, y1, x0, x1 = max(0, y - sz), min(h, y + sz), max(0, x - sz), min(w, x + sz)
+        gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32); rr = np.sqrt((gy - y) ** 2 + (gx - x) ** 2)
+        col[y0:y1, x0:x1] += (np.exp(-rr ** 2 / 2.2) * 1.5 + np.exp(-rr / (3 + b * 3)) * .12)[..., None] * c * b
+    for _ in range(14):      # difracción en cruz
+        y, x = r.integers(80, h - 80), r.integers(80, w - 80); c = TEMP[r.integers(0, 4)]; L = 60 + r.random() * 90
+        for dy, dx in ((0, 1), (1, 0)):
+            t = np.arange(-L, L); py = (y + t * dy).astype(int).clip(0, h - 1); px = (x + t * dx).astype(int).clip(0, w - 1)
+            col[py, px] += c * (np.exp(-np.abs(t) / (L * .35)) * .9)[:, None]
+        col[y - 40:y + 40, x - 40:x + 40] += (np.exp(-((np.mgrid[-40:40, -40:40] ** 2).sum(0)) / 18.) * 2)[..., None] * c
+    col = cv2.GaussianBlur(col, (0, 0), .5)
+    return np.ascontiguousarray(col)
+
+@lru_cache(None)
 def nebulosa(pal='morado', seed=3):
+    if pal == 'espacio': return cielo(seed)
+    if pal == 'calido': return cielo(seed) * np.array([1.08, .98, .9], np.float32)
     h, w = 2400, 1400
     n = fbm(h // 2, w // 2, seed, 7, 3, False); m = fbm(h // 2, w // 2, seed + 11, 6, 2, False); k = fbm(h // 2, w // 2, seed + 5, 6, 6, False)
     v = np.clip((n * .65 + m * .35 - .30) * 1.7, 0, 1) ** 1.6
@@ -138,7 +182,7 @@ def nebulosa(pal='morado', seed=3):
     col += st[..., None] * np.array([.95, .95, 1.0], np.float32)
     return np.ascontiguousarray(col)
 
-def fondo(t, pal='morado', seed=3, zoom=1.0, dx=0., dy=0., deriva=(6, -10), k=1.):
+def fondo(t, pal='espacio', seed=3, zoom=1.0, dx=0., dy=0., deriva=(6, -10), k=1.):
     N = nebulosa(pal, seed); h, w = N.shape[:2]
     s = 1.0 / zoom; cx = w / 2 + dx + deriva[0] * t; cy = h / 2 + dy + deriva[1] * t
     M = np.float32([[s, 0, cx - s * W / 2], [0, s, cy - s * H / 2]])
@@ -367,3 +411,24 @@ class Voz:
             if self.w[i]['a'] >= desde - .01 and self.plain[i:i + len(q)] == q:
                 return self.w[i + len(q) - 1]['b'] if fin else self.w[i]['a']
         raise KeyError(frase)
+
+# ---------------------------------------------------------------- foto a pantalla completa (referencia real)
+def foto_full(img, n, u, zoom=(1.04, 1.18), pan=(0., 0.), foco=(.5, .5), k=1., oscurece=.55):
+    """llena la pantalla con la foto (recorte 9:16 centrado en 'foco'), Ken Burns lento y degradado abajo para el rótulo"""
+    F = foto(n); fh, fw = F.shape[:2]; z = lerp(zoom[0], zoom[1], ease(u) * .5 + u * .5)
+    s = max(W / fw, H / fh) * z; cw, ch = W / s, H / s
+    x0 = np.clip(foco[0] * fw - cw / 2 + pan[0] * fw * u, 0, max(0, fw - cw)); y0 = np.clip(foco[1] * fh - ch / 2 + pan[1] * fh * u, 0, max(0, fh - ch))
+    Mx = np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]])
+    ph = cv2.warpAffine(F, Mx, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    ph = ph * (1 - oscurece * ss(.55, 1., y)) * (1 - .35 * ss(.25, 0, y))
+    img[:] = img * (1 - k) + ph * k
+
+def etiqueta(img, txt, k=1.):
+    if k <= 0: return
+    a = etq(txt); pega(img, a, 40 + a.shape[1] / 2, 1790, 1., k * .9)
+@lru_cache(16)
+def etq(txt):
+    f = fuente('Nunito-Black.ttf', 26); w = f.getbbox(txt)[2] + 40
+    im = Image.new('RGBA', (w, 50)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 4, w - 1, 46), 21, fill=(0, 0, 0, 140), outline=(255, 255, 255, 90), width=2)
+    d.text((20, 25), txt, font=f, fill=(255, 255, 255, 230), anchor='lm'); return np.asarray(im, np.float32) / 255

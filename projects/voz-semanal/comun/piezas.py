@@ -74,7 +74,7 @@ def reloj(img, cx, cy, R, horas, k=1.):
 
 def cristal(img, cx, cy, S, yaw, pitch=.35, col=(1.0, .55, .25), k=1.):
     """cristal de circón (prisma de 4 caras con puntas) con brillo onírico"""
-    a, h, p = .38, .75, .45
+    a, h, p = .26, 1.0, .38
     V = np.array([[sx * a, sy * a, sz * h] for sz in (-1, 1) for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))] + [[0, 0, h + p], [0, 0, -h - p]], np.float32)
     Fc = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)] + [(4 + i, 4 + (i + 1) % 4, 8) for i in range(4)] + [((i + 1) % 4, i, 9) for i in range(4)]
     R = M.rotm(yaw, pitch, .3); P = V @ R.T
@@ -86,7 +86,7 @@ def cristal(img, cx, cy, S, yaw, pitch=.35, col=(1.0, .55, .25), k=1.):
         faces.append((q[:, 2].mean(), q, n))
     for _, q, n in sorted(faces, key=lambda z: z[0]):
         dif = max(0, n @ np.array([L[0], -L[1], L[2]])); spec = max(0, n[2]) ** 18
-        c = cb * (.35 + .9 * dif) + np.array([1, .9, .8]) * spec * .9 + np.array([.6, .2, .5]) * (1 - n[2]) * .5
+        c = cb * (.35 + .9 * dif) + np.array([1, .9, .8]) * spec * .9 + np.array([.3, .15, .05]) * (1 - n[2]) * .5
         pts = np.stack([cx + q[:, 0] * S, cy - q[:, 1] * S], 1)
         cv2.fillPoly(g, [(pts * 16).astype(np.int32)], tuple(float(v) for v in c), cv2.LINE_AA, 4)
         cv2.polylines(g, [(pts * 16).astype(np.int32)], True, tuple(float(v) for v in np.minimum(c * 1.6 + .2, 2)), 2, cv2.LINE_AA, 4)
