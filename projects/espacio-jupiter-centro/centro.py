@@ -226,7 +226,7 @@ def grade(im, T, t):
     x = x * grade.vg; x = x * (1 - v * (1 - grade.vis))[..., None] + v * (grade.edge * .12)[..., None] * np.array([.8, .9, 1.], np.float32)
     fog = JE.vaho(T) * (.30 + .25 * v); x = x * (1 - (grade.fogm * fog)[..., None]) + (grade.fogm * fog)[..., None] * np.array([.60, .62, .66], np.float32)
     return x
-def visera(T): return float(np.interp(T, [0, 11.5, 13.5, 50, 54, DUR], [1, 1, 0, 0, 1, 1]))
+def visera(T): return 0. if __import__('os').environ.get('SIN_VISOR') else float(np.interp(T, [0, 11.5, 13.5, 50, 54, DUR], [1, 1, 0, 0, 1, 1]))
 
 # ---------------- grieta del casco: aparece con el golpe y se queda todo el viaje
 @lru_cache(None)

@@ -12,7 +12,7 @@ def motor(t):
     if t <= ks[-1, 0]: return float(np.interp(t, ks[:, 0], ks[:, 1]))
     s = (ks[-1, 1] - ks[-2, 1]) / (ks[-1, 0] - ks[-2, 0]); return float(ks[-1, 1] + s * (t - ks[-1, 0]))
 PR = os.environ.get('PRUEBA')
-out = PR + '/' + nombre if PR else f'{HERE}/build/{v}/{nombre}'; os.makedirs(out, exist_ok=True)
+out = PR + '/' + nombre if PR else f'{HERE}/build/{v}' + ('s' if os.environ.get('SIN_VISOR') else '') + f'/{nombre}'; os.makedirs(out, exist_ok=True)
 import fuentes; F = fuentes.fuente(src)
 ns = list(range(int(round(a * FPS)), int(round(b * FPS))))[resto::paso]
 if PR: ns = [ns[0], ns[len(ns) // 2], ns[-1]]

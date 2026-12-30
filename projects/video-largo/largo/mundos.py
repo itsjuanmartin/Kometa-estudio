@@ -89,7 +89,7 @@ def visera(x, v=1.):
         yy, xx = np.mgrid[0:h, 0:w]; X = (xx - w / 2) / (w / 2); Y = (yy - h * .5) / (h / 2); e = np.sqrt((np.abs(X) / 1.10) ** 3.4 + (np.abs(Y) / 1.045) ** 3.4 + 1e-6)
         vis = (1 - np.clip((e - .90) / .12, 0, 1) ** 1.3).astype(np.float32)[..., None]; vg = (1 - .28 * np.clip(np.hypot((xx - w / 2) / w * 1.1, (yy - h / 2) / h) * 1.45 - .35, 0, 1) ** 1.5)[..., None].astype(np.float32)
         edge = (np.exp(-((e - .905) / .012) ** 2) * np.clip(.4 - Y * .5 - X * .5, 0, 1)).astype(np.float32)[..., None]; _VIS[(h, w)] = (vis, vg, edge)
-    vis, vg, edge = _VIS[(h, w)]; x = x * vg; return x * (1 - v * (1 - vis)) + v * edge * .10
+    vis, vg, edge = _VIS[(h, w)]; v = 0. if __import__('os').environ.get('SIN_VISOR') else v; x = x * vg; return x * (1 - v * (1 - vis)) + v * edge * .10
 # ---------------- nubes (motor de Júpiter)
 JE = None; JR_ = None
 def je():

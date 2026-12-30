@@ -112,7 +112,8 @@ RANGOS = [rango(p) for p in SH]
 XFN = int(round(planos.XF * FPS))
 CORTE = {'i_f1', 'i_f2', 'i_f3', 'i_f4', 'i_venus'}
 def leer(nombre, n):
-    im = cv2.imread(f'{HERE}/build/{V}/{nombre}/{n:05d}.jpg')
+    im = cv2.imread(f'{HERE}/build/{V}s/{nombre}/{n:05d}.jpg')   # planos sin visera (dic 2026)
+    if im is None: im = cv2.imread(f'{HERE}/build/{V}/{nombre}/{n:05d}.jpg')
     if im is None: return None
     return im[..., ::-1].astype(np.float32) / 255
 def placa(n):

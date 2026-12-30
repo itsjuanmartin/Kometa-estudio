@@ -142,7 +142,7 @@ class R:
         if not hasattr(s,'vis'):
             yy,xx=np.mgrid[0:h,0:w]; s.vg=(1-.26*np.clip(np.hypot((xx-w/2)/w*1.1,(yy-h/2)/h)*1.45-.35,0,1)**1.5)[...,None].astype(np.float32); X=(xx-w/2)/(w/2); Y=(yy-h*.5)/(h/2); e=np.sqrt((np.abs(X)/1.10)**3.4+(np.abs(Y)/1.045)**3.4+1e-6); s.vis=(1-np.clip((e-.90)/.12,0,1)**1.3).astype(np.float32)
             s.edge=(np.exp(-((e-.905)/.012)**2)*np.clip(.4-Y*.5-X*.5,0,1)).astype(np.float32); s.fogm=(np.clip((Y-.42)*1.7,0,1)**1.4*(.75+.5*cv2.GaussianBlur(cv2.resize(s.A[20],(w,h),interpolation=cv2.INTER_CUBIC),(0,0),h/30))).astype(np.float32)
-        v=1. if k in (0,2,4,6,7,8) else .0 if k in (3,5) else float(np.interp(t,[16.8,17.6,26,27],[1,0,0,1])); x=x*s.vg; x=x*(1-v*(1-s.vis))[...,None]+v*(s.edge*.10)[...,None]*np.array([.8,.9,1.],np.float32)
+        v=1. if k in (0,2,4,6,7,8) else .0 if k in (3,5) else float(np.interp(t,[16.8,17.6,26,27],[1,0,0,1])); v=0. if __import__('os').environ.get('SIN_VISOR') else v; x=x*s.vg; x=x*(1-v*(1-s.vis))[...,None]+v*(s.edge*.10)[...,None]*np.array([.8,.9,1.],np.float32)
         fog=vaho(t)*v*(.45 if k==4 else .22); fc=(.60,.62,.66) if k!=4 else (.62,.72,.82); x=x*(1-(s.fogm*fog)[...,None])+(s.fogm*fog)[...,None]*np.array(fc,np.float32)*(.45 if k>=6 else .8)
         return (np.clip(x,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':

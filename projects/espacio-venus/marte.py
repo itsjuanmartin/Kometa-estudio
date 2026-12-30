@@ -44,4 +44,4 @@ def escena(T):
     if not hasattr(escena, 'vis'):
         yy, xx = np.mgrid[0:h, 0:w]; X = (xx - w / 2) / (w / 2); Y = (yy - h * .5) / (h / 2); e2 = np.sqrt((np.abs(X) / 1.10) ** 3.4 + (np.abs(Y) / 1.045) ** 3.4 + 1e-6)
         escena.vis = (1 - np.clip((e2 - .90) / .12, 0, 1) ** 1.3).astype(np.float32)[..., None]; escena.vg = (1 - .28 * np.clip(np.hypot((xx - w / 2) / w * 1.1, (yy - h / 2) / h) * 1.45 - .35, 0, 1) ** 1.5)[..., None].astype(np.float32)
-    return x * escena.vg * escena.vis
+    return x * escena.vg * (1. if __import__('os').environ.get('SIN_VISOR') else escena.vis)
