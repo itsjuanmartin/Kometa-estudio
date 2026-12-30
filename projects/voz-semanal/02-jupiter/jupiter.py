@@ -208,25 +208,32 @@ rot('EL HERMANO\nMAYOR', T('pero sí') + .3, T('fue el primero') - .05, 1650, 13
 PLS = [(.39, (.7, .65, .6), 3), (.72, (1, .85, .6), 5), (1.0, (.4, .65, 1.2), 5), (1.52, (1, .45, .25), 4)]
 def e_tack(img, t):
     t0 = T('fue el primero'); u = t - t0; img[:] = M.fondo(t, 'espacio', 25, 1.0)
-    cx, cy, S = 540, 1000, 150
+    cx, cy = 505, 780
+    R = lambda r: 100 * r ** .75                       # escala comprimida: todo el sistema cabe y se ve grande
     rj = 5.2
     if t > T('se acercó') - .3: rj = lerp(5.2, 1.6, ease((t - T('se acercó') + .3) / 2.4))
-    if t > T('y luego') - .2: rj = lerp(1.6, 5.2, ease((t - T('y luego') + .2) / 2.4))
-    sol(img, cx, cy, 30, t)
+    if t > T('y luego', 88) - .2: rj = lerp(1.6, 5.2, ease((t - T('y luego', 88) + .2) / 2.4))
     g = np.zeros((H, W, 3), np.float32)
-    for r, c, s in PLS: cv2.ellipse(g, (cx, cy), (int(r * S), int(r * S)), 0, 0, 360, (.3, .3, .4), 1, cv2.LINE_AA)
+    for r, c, s_ in PLS: cv2.circle(g, (cx, cy), int(R(r)), (.28, .30, .40), 2, cv2.LINE_AA)
+    cv2.circle(g, (cx, cy), int(R(rj)), (.75, .55, .30), 3, cv2.LINE_AA)
     img += g
-    r_ = np.random.default_rng(3); n = 700; ar = r_.random(n) * M.TAU; rr = 2.2 + r_.random(n) * 1.1
+    r_ = np.random.default_rng(3); n = 1400; ar = r_.random(n) * M.TAU; rr = 2.2 + r_.random(n) * 1.1
     mix = ss(T('arrastrando') - 1, T('arrastrando') + 1, t); rr = rr + (r_.random(n) - .5) * 2.5 * mix
-    M.glow_pts(img, np.stack([cx + np.cos(ar + t * .1) * rr * S * .5 * 2 / 2.2 * 1.0, cy + np.sin(ar + t * .1) * rr * S * .5 * 2 / 2.2], 1) * 1 + 0, .9, (.8, .75, .65), .5)
-    for i, (r, c, s) in enumerate(PLS):
-        a = t * .6 / r ** 1.5 + i * 1.4; sz = s * (1 if i != 3 else lerp(1, .6, ss(T('por eso marte'), T('por eso marte') + .6, t)))
-        M.disco(img, cx + math.cos(a) * r * S, cy + math.sin(a) * r * S, sz, c)
-        if i == 2 and t > T('y por eso') - .2: M.onda(img, cx + math.cos(a) * r * S, cy + math.sin(a) * r * S, 22, 4, (.5, .9, 1.4), ss(T('y por eso') - .2, T('y por eso') + .3, t))
-        if i == 3 and t > T('por eso marte') - .2: M.onda(img, cx + math.cos(a) * r * S, cy + math.sin(a) * r * S, 20, 4, (1.4, .6, .3), ss(T('por eso marte') - .2, T('por eso marte') + .3, t) * (1 - ss(T('y por eso') - .3, T('y por eso'), t)))
-    a = t * .6 / rj ** 1.5 + 3
-    jupiter(img, cx + math.cos(a) * rj * S * (.85 if rj > 4 else 1), cy + math.sin(a) * rj * S * (.85 if rj > 4 else 1), 26, t)
-    Pz.texto(img, 'HIPÓTESIS', 500, 520, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
+    rp = 100 * np.clip(rr, .5, None) ** .75
+    M.glow_pts(img, np.stack([cx + np.cos(ar + t * .1) * rp, cy + np.sin(ar + t * .1) * rp], 1), 1.3, (.85, .78, .65), .55)
+    sol(img, cx, cy, 52, t)
+    NOM = ['MERCURIO', 'VENUS', 'TIERRA', 'MARTE']
+    for i, (r, c, s_) in enumerate(PLS):
+        a = t * .6 / r ** 1.5 + i * 1.4; sz = s_ * 2.4 * (1 if i != 3 else lerp(1, .6, ss(T('por eso marte'), T('por eso marte') + .6, t)))
+        x, y = cx + math.cos(a) * R(r), cy + math.sin(a) * R(r); M.disco(img, x, y, sz, c)
+        if i >= 2: Pz.texto(img, NOM[i], x, y + 38, 30, (.85, .9, 1.0), .85)
+        if i == 2 and t > T('y por eso') - .2: M.onda(img, x, y, 30, 5, (.5, .9, 1.4), ss(T('y por eso') - .2, T('y por eso') + .3, t))
+        if i == 3 and t > T('por eso marte') - .2: M.onda(img, x, y, 28, 5, (1.4, .6, .3), ss(T('por eso marte') - .2, T('por eso marte') + .3, t) * (1 - ss(T('y por eso') - .3, T('y por eso'), t)))
+    a = t * .6 / 5.2 ** 1.5 + 3
+    jx, jy = cx + math.cos(a) * R(rj), cy + math.sin(a) * R(rj)
+    jupiter(img, jx, jy, 44, t); Pz.texto(img, 'JÚPITER', jx, jy + 66, 32, (1, .8, .5), 1.)
+    Pz.texto(img, 'CINTURÓN DE ASTEROIDES', cx, cy - R(3.3) - 30, 30, (.9, .85, .75), .8 * (1 - mix * .7))
+    Pz.texto(img, 'HIPÓTESIS', 505, 455, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
 rot('EL PRIMERO\nEN FORMARSE', T('fue el primero') + .1, T('se acercó') - .3, 1650, 120, ORO)
 rot('HASTA MARTE', T('casi hasta') - .1, T('y luego') + .3, 1650, 150, ROJO)
 rot('MARTE PEQUEÑO', T('por eso marte') + .3, T('y por eso') - .05, 1650, 130, ROJO)
@@ -270,7 +277,7 @@ SC = [(0, e_comentario), (T('hoy vamos'), e_intro), (T('primero'), e_compo), (T(
 SC = [(max(0, a - .12) if i else 0, f) for i, (a, f) in enumerate(SC)]
 CORTES = [a for a, _ in SC[1:]]
 
-SIN_ENC = {e_dos_soles, e_hermano, e_intro}
+SIN_ENC = {e_dos_soles, e_hermano, e_intro, e_tack}
 def cuadro(t):
     i = max(k for k, (a, _) in enumerate(SC) if a <= t)
     img = np.zeros((H, W, 3), np.float32)
@@ -280,7 +287,7 @@ def cuadro(t):
     img = M.acabado(img, t)
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
-    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, M.enc_y(y), t, a, b, int(s * .92), c2)
+    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, min(M.enc_y(y), 1250), t, a, b, int(s * .78), c2)   # más arriba y más pequeño: lejos de los textos de la app
     M.subtitulo(img, V.G, t, 300); M.pie(img)
     return M.grano(img, t)
 
