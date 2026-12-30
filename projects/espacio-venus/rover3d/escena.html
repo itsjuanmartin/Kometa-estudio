@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const W=1080,H=1920; const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H); r.setClearColor(0,0);
+r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.95; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.add(new THREE.HemisphereLight(0xe0b48c,0x5a3520,1.25));
+const sun=new THREE.DirectionalLight(0xffdcb4,3.4); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.radius=6; sun.shadow.bias=-.0004;
+const sc=sun.shadow.camera; sc.left=-80; sc.right=80; sc.top=80; sc.bottom=-80; sc.near=1; sc.far=400; s.add(sun); s.add(sun.target);
+const pl=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.5})); pl.rotation.x=-Math.PI/2; pl.receiveShadow=true; s.add(pl);
+const cam=new THREE.PerspectiveCamera(70,W/H,.05,2000);
+const dl=new DRACOLoader(); dl.setDecoderPath('./node_modules/three/examples/jsm/libs/draco/gltf/');
+const g=await new GLTFLoader().setDRACOLoader(dl).loadAsync('rover.glb'); const base=g.scene;
+const b=new THREE.Box3().setFromObject(base), c=b.getCenter(new THREE.Vector3()), z=b.getSize(new THREE.Vector3());
+const k=2.2/z.y; // Perseverance mide ~2,2 m de alto
+function hacer(){ const o=base.clone(true); const w=new THREE.Group(); o.position.set(-c.x,-b.min.y,-c.z); w.add(o); w.scale.setScalar(k);
+  o.traverse(m=>{ if(m.isMesh){m.castShadow=true; m.receiveShadow=true; if(m.material){m.material=m.material.clone(); if(m.material.color) m.material.color.lerp(new THREE.Color(0xc9a27e),.18); if('roughness' in m.material) m.material.roughness=Math.min(1,m.material.roughness+.15);} } });
+  s.add(w); return w; }
+const P=hacer(), C=hacer(); let head=null; P.traverse(m=>{ if(m.name==='head') head=m; });
+const h0=head?head.rotation.y:0;
+window.frame=(T)=>{
+  const m=8+.4*(T-24); const pit=-12+(m-8)/2*6; const yaw=(m-8)/2*(-6);
+  cam.position.set(0,1.7,0); cam.rotation.order='YXZ'; cam.rotation.set(pit*Math.PI/180, -yaw*Math.PI/180*0.0 + yaw*Math.PI/180, 0);
+  const u=(T-24.6)/5.0; P.position.set(-7.5+u*11.5, 0, -10.5); P.rotation.y=Math.PI/2*(-1)+Math.PI; P.position.y=.01*Math.sin(T*7);
+  if(head) head.rotation.y=h0+Math.max(0,Math.min(1,(u-.25)/.3))*0.9-Math.max(0,Math.min(1,(u-.75)/.2))*0.6;
+  C.position.set(9.5,0,-58); C.rotation.y=-.5;
+  const a=-50*Math.PI/180, e=34*Math.PI/180; sun.position.set(Math.sin(a)*Math.cos(e)*150,Math.sin(e)*150,-Math.cos(a)*Math.cos(e)*150);
+  r.render(s,cam);
+  const pr=(v)=>{const q=v.clone().project(cam); return [(q.x+1)/2*W,(1-q.y)/2*H,q.z];};
+  return {p:pr(new THREE.Vector3(P.position.x,2.5,P.position.z)), c:pr(new THREE.Vector3(C.position.x,2.5,C.position.z))};
+};
+window.ready=true;
+</script></body></html>
