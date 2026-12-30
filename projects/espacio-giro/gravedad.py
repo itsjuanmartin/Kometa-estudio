@@ -3,7 +3,7 @@ La malla de luz (el «tejido» del espacio) se hunde bajo cada astro según su m
 Júpiter uno grande, la Tierra apenas la abolla. Un solo travelling lento en diagonal; el empalme se funde (XF s).
 Motor: el del loop «Así gira cada planeta» (galaxia, planetas con textura, Sol y estelas que se tapan con los planetas).
 python3 gravedad.py T [T …]                 -> build/gv_T.jpg
-python3 gravedad.py render ini fin paso resto -> build/gv3/NNNN.jpg"""
+python3 gravedad.py render ini fin paso resto -> build/gv4/NNNN.jpg"""
 import numpy as np, cv2, sys, os, math
 from PIL import Image, ImageDraw
 from functools import lru_cache
@@ -12,20 +12,21 @@ import giro3d as G3
 G0 = G3.G0; L, fp, f, F32 = G3.L, G3.fp, G3.f, G3.F32
 W, H, FPS = 1080, 1920, 30
 SS = 1.5; RW, RH = int(W * SS), int(H * SS)      # supersampling: se renderiza grande y se reduce
-D, XF = 20.0, 0.0                    # bucle exacto: cada planeta da vueltas enteras en D, la cámara oscila
+D, XF = 24.0, 0.0                    # bucle exacto: cada planeta da vueltas enteras en D, la cámara oscila
 TAU = 2 * math.pi; ss = G3.ss; K, S0 = G3.K, G3.S0
 RSOL = 1.25
 # índice en G3.PL, radio de órbita, profundidad del pozo, anchura del pozo
 # vueltas en D: Mercurio 4, Venus 3, Tierra 2, Marte 1; Júpiter y Saturno (lentísimos) quedan en su pozo girando sobre sí mismos
-SIS = [(0, 2.7, .55, .42, 4), (1, 3.8, 1.0, .52, 3), (2, 5.0, 1.1, .55, 2), (3, 6.3, .7, .46, 1), (4, 9.0, 4.2, 1.25, 0), (5, 12.0, 3.0, 1.1, 0), (6, 15.0, 1.7, .85, 0), (7, 17.6, 1.8, .85, 0)]
+SIS = [(0, 2.5, .55, .42, 8), (1, 3.5, 1.0, .52, 6), (2, 4.6, 1.1, .55, 5), (3, 5.7, .7, .46, 4), (4, 7.2, 4.2, 1.2, 3), (5, 8.9, 3.0, 1.05, 2), (6, 10.5, 1.7, .8, 1), (7, 11.8, 1.8, .8, 1)]
 POZO_SOL = (7.0, 1.6)
 AÑO = 30.0                           # s que tarda la Tierra en dar la vuelta (órbitas aceleradas)
 
-FIJO = {4: .35 + math.pi - .50, 5: .35 + math.pi + .42, 6: .35 + math.pi - .40, 7: .35 + math.pi + .30}   # los exteriores, delante y detrás del Sol: caben en vertical
+FIJO = {}
+FASE = {1: 2.09, 3: 4.2, 4: 1.1, 5: 3.3, 6: 5.4, 7: 2.4}   # los exteriores, delante y detrás del Sol: caben en vertical
 def ang(j, t):
     i = SIS[j][0]
     if i in FIJO: return FIJO[i]
-    return TAU * (G3.PL[i][7] + SIS[j][4] * t / D) + {1: 2.0944}.get(i, 0)
+    return TAU * (G3.PL[i][7] + SIS[j][4] * t / D) + FASE.get(i, 0)
 def ppos(j, t): a = ang(j, t); r = SIS[j][1]; return np.array([r * math.cos(a), r * math.sin(a)])
 def hondo(x, y, t):
     """altura de la malla (negativa = hundida) en (x, y)"""
@@ -40,13 +41,13 @@ def csol(t): return np.array([0., 0., hondo(0., 0., t) + RSOL * .55])
 
 def camara(t):
     ph = TAU * t / D
-    a = .35 + .22 * math.sin(ph)            # travelling lento en diagonal que vuelve al punto de partida
-    el = math.radians(25 + 3 * math.sin(ph + 1.2))
-    dist = 25.5 - 1.4 * math.cos(ph)
-    look = np.array([-5.4, -1.95, -2.8])
+    a = .35 - ph                            # la cámara da una vuelta completa alrededor del Sol: bucle perfecto
+    el = math.radians(52 + 4 * math.sin(2 * ph))
+    dist = 37.0 - 1.5 * math.cos(2 * ph)
+    look = np.array([0., 0., -1.6])
     c = look + dist * np.array([math.cos(el) * math.cos(a), math.cos(el) * math.sin(a), math.sin(el)])
     fw = look - c; fw /= np.linalg.norm(fw); R = np.cross(fw, [0, 0, 1]); R /= np.linalg.norm(R); U = np.cross(R, fw)
-    return F32(np.concatenate([S0 + c * K, R, U, fw, [RW * 1.32, RW * .5, RH * .43]]))
+    return F32(np.concatenate([S0 + c * K, R, U, fw, [RW * 1.32, RW * .5, RH * .46]]))
 
 MAPA = False
 AZUL = F32((.22, .55, 1.35)); AZUL2 = F32((.45, .75, 1.5)); ORO = F32((1.5, .85, .35))
@@ -79,7 +80,7 @@ def escena(t):
         th = a0 - np.linspace(0, TAU, 700); x, y = np.cos(th) * r, np.sin(th) * r; z = hondo(x, y, t) + .04
         pts = np.stack([x, y, z], 1) * K + S0
         L.estela(fp(o), RW, RH, fp(cam), fp(F32(np.concatenate([pts, np.full((700, 1), .10), np.full((700, 1), .014 * K)], 1))), 700, fp(F32(G3.COL[i])), fp(E), len(E), f(2.0), f(.6))
-        span = TAU * min(.45, .12 * nv)
+        span = TAU * min(.40, .06 * nv + .08)
         if nv == 0: continue
         q = np.linspace(0, 1, 500) ** 1.4; th = a0 - q * span; x, y = np.cos(th) * r, np.sin(th) * r; z = hondo(x, y, t) + radio(j) * .55
         pts = np.stack([x, y, z], 1) * K + S0; g = (1 - q) ** 1.5 * .65; wd = radio(j) * K * (.36 - .22 * q)
@@ -111,7 +112,7 @@ A, CS = G3.A, G3.CS
 @lru_cache(None)
 def titulo(): return G3.capa([('Así hunde el espacio', (255, 255, 255), A, 92), ('cada planeta', G3.GO, A, 104)], 360, anchor='mm', x=500)
 @lru_cache(None)
-def pie(): return G3.capa([('Video creado con KometaSym.com', (205, 205, 215), CS, 24)], 1440, anchor='mm', x=500)
+def pie(): return G3.capa([('Video creado con KometaSym.com', (205, 205, 215), CS, 24)], 1560, anchor='mm', x=500)
 
 def cuadro(u):
     if u < XF: a = ss(0, XF, u); x = pelicula(escena(u)) * a + pelicula(escena(u + D)) * (1 - a)
@@ -131,9 +132,9 @@ def cuadro(u):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'render':
-        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs('build/gv3', exist_ok=True)
+        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs('build/gv4', exist_ok=True)
         for n in range(a, b)[r::p]:
-            q = f'build/gv3/{n:04d}.jpg'
+            q = f'build/gv4/{n:04d}.jpg'
             if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', cuadro(n / FPS)[..., ::-1], [1, 95]); os.replace(q + '.t.jpg', q)
     else:
         import time

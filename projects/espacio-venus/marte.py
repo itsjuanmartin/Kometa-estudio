@@ -24,7 +24,7 @@ def cam(T):
         x, z = X0 - .8 * (1 - q) ** 2, Z0 - .3 * (1 - q) ** 2
     else:
         q = T - TOQUE; hgt = .0017 + math.exp(-q / .18) * math.sin(min(q, 1) * 40) * .0005 + salto(T) / 1000
-        yaw = float(np.interp(T, [TOQUE, 12, 14, 17, 22, 26, 36], [40, 34, 30, 26, 0, -30, -36])); pit = float(np.interp(T, [TOQUE, 10, 13.5, 14.5, 16.5, 18, 22, 26, 36], [-12, -6, -18, -40, -30, -5, 0, 4, 5])); roll = .02 * math.sin(T * .5)
+        yaw = float(np.interp(T, [TOQUE, 12, 14, 17, 22, 26, 36], [40, 34, 30, 26, 0, -30, -36])); pit = float(np.interp(T, [TOQUE, 10, 13.5, 14.5, 16.5, 18, 22, 26, 36, 37, 41], [-12, -6, -18, -40, -30, -5, 0, 4, 5, 5, 30])); roll = .02 * math.sin(T * .5)
         x, z = X0, Z0
     g = ME.suelo(x, z, .0015); return (x, g + hgt, z), ME.pol(math.radians(yaw), math.radians(pit)), roll
 R = None
