@@ -3,7 +3,7 @@ La malla de luz (el «tejido» del espacio) se hunde bajo cada astro según su m
 Júpiter uno grande, la Tierra apenas la abolla. Un solo travelling lento en diagonal; el empalme se funde (XF s).
 Motor: el del loop «Así gira cada planeta» (galaxia, planetas con textura, Sol y estelas que se tapan con los planetas).
 python3 gravedad.py T [T …]                 -> build/gv_T.jpg
-python3 gravedad.py render ini fin paso resto -> build/gv4/NNNN.jpg"""
+python3 gravedad.py render ini fin paso resto -> build/gv5/NNNN.jpg"""
 import numpy as np, cv2, sys, os, math
 from PIL import Image, ImageDraw
 from functools import lru_cache
@@ -12,13 +12,13 @@ import giro3d as G3
 G0 = G3.G0; L, fp, f, F32 = G3.L, G3.fp, G3.f, G3.F32
 W, H, FPS = 1080, 1920, 30
 SS = 1.5; RW, RH = int(W * SS), int(H * SS)      # supersampling: se renderiza grande y se reduce
-D, XF = 24.0, 0.0                    # bucle exacto: cada planeta da vueltas enteras en D, la cámara oscila
+D, XF = 30.0, 0.0                    # bucle exacto: cada planeta da vueltas enteras en D, la cámara oscila
 TAU = 2 * math.pi; ss = G3.ss; K, S0 = G3.K, G3.S0
 RSOL = 1.25
 # índice en G3.PL, radio de órbita, profundidad del pozo, anchura del pozo
 # vueltas en D: Mercurio 4, Venus 3, Tierra 2, Marte 1; Júpiter y Saturno (lentísimos) quedan en su pozo girando sobre sí mismos
-SIS = [(0, 2.5, .55, .42, 8), (1, 3.5, 1.0, .52, 6), (2, 4.6, 1.1, .55, 5), (3, 5.7, .7, .46, 4), (4, 7.2, 4.2, 1.2, 3), (5, 8.9, 3.0, 1.05, 2), (6, 10.5, 1.7, .8, 1), (7, 11.8, 1.8, .8, 1)]
-POZO_SOL = (7.0, 1.6)
+SIS = [(0, 2.5, .55, .42, 6), (1, 3.5, 1.0, .52, 5), (2, 4.6, 1.1, .55, 4), (3, 5.7, .7, .46, 3), (4, 7.2, 4.6, 1.2, 2), (5, 8.9, 3.3, 1.05, 1), (6, 10.5, 1.7, .8, 1), (7, 11.8, 1.8, .8, 1)]
+POZO_SOL = (8.0, 1.6)
 AÑO = 30.0                           # s que tarda la Tierra en dar la vuelta (órbitas aceleradas)
 
 FIJO = {}
@@ -41,9 +41,9 @@ def csol(t): return np.array([0., 0., hondo(0., 0., t) + RSOL * .55])
 
 def camara(t):
     ph = TAU * t / D
-    a = .35 - ph                            # la cámara da una vuelta completa alrededor del Sol: bucle perfecto
-    el = math.radians(52 + 4 * math.sin(2 * ph))
-    dist = 37.0 - 1.5 * math.cos(2 * ph)
+    a = .55 + .16 * math.sin(ph)            # cámara casi quieta: solo un vaivén suave que vuelve al inicio
+    el = math.radians(37 + 2.5 * math.sin(ph + 1.0))
+    dist = 37.5 - 1.0 * math.cos(ph)
     look = np.array([0., 0., -1.6])
     c = look + dist * np.array([math.cos(el) * math.cos(a), math.cos(el) * math.sin(a), math.sin(el)])
     fw = look - c; fw /= np.linalg.norm(fw); R = np.cross(fw, [0, 0, 1]); R /= np.linalg.norm(R); U = np.cross(R, fw)
@@ -132,9 +132,9 @@ def cuadro(u):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'render':
-        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs('build/gv4', exist_ok=True)
+        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs('build/gv5', exist_ok=True)
         for n in range(a, b)[r::p]:
-            q = f'build/gv4/{n:04d}.jpg'
+            q = f'build/gv5/{n:04d}.jpg'
             if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', cuadro(n / FPS)[..., ::-1], [1, 95]); os.replace(q + '.t.jpg', q)
     else:
         import time
