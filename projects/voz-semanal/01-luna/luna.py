@@ -208,7 +208,7 @@ def e_huella(img, t):
 rot('CASI IGUALES', T('química') if 'química' in V.plain else T('huella') + 1, T('es la teoría') - .05, 1116, 125, AZ)
 def e_teoria(img, t):
     t0 = T('es la teoría'); u = (t - t0) / (T('aquella') - t0)
-    M.foto_full(img, 'choque.jpg', u, foco=(.42, .5), pan=(.04, 0)); M.etiqueta(img, 'ILUSTRACIÓN · NASA/JPL-Caltech')
+    M.foto_full(img, 'choque.jpg', u, foco=(.42, .5), pan=(.04, 0))
     ka = ss(T('aunque'), T('aunque') + .5, t)
     for i in range(5):
         a = i * 1.3 + t * .6; Pz.texto(img, '?', 540 + math.cos(a) * 380, 1000 + math.sin(a * 1.3) * 420, 120, (1, .85, .4), ka * (.6 + .4 * math.sin(t * 3 + i)))

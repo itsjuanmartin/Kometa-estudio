@@ -165,7 +165,7 @@ rot('NEPTUNO', T('neptuno') + .1, Tn('4', T('neptuno')) - .05, 1500, 170, AZ)
 rot('4 HORAS', Tn('4', T('neptuno')), T('y aquí') - .05, 1500, 170, ORO)
 def e_voyager(img, t):
     t0 = T('y aquí'); u = (t - t0) / (T('pero apenas') - t0)
-    img[:] = M.fondo(t, 'espacio', 15, 1.0); M.foto_full(img, 'voyager.jpg', u, zoom=(1.05, 1.25), foco=(.35, .4), oscurece=.45); M.etiqueta(img, 'ILUSTRACIÓN · NASA/JPL')
+    img[:] = M.fondo(t, 'espacio', 15, 1.0); M.foto_full(img, 'voyager.jpg', u, zoom=(1.05, 1.25), foco=(.35, .4), oscurece=.45); None
 rot('VOYAGER 1', T('voyager') - .1, Tn('50') - .05, 1450, 160, BL)
 rot('50 AÑOS\nVIAJANDO', Tn('50'), T('alcanzas') - .05, 1450, 130, ORO)
 rot('TÚ: MENOS\nDE 1 DÍA', T('alcanzas') - .1, T('pero apenas') - .05, 1450, 130, AZ)
@@ -201,7 +201,7 @@ def e_centro(img, t):
     a = math.radians(90 + u * 1.2); here = (cx + math.cos(a) * GZ * .245, cy + math.sin(a) * GZ * .245)
     ruta(img, here, (cx, cy), t, Tn('27') + .1, 2.0, tag0='Estamos aquí', tag1=None)
     M.onda(img, here[0], here[1], 22, 3, (.6, .9, 1.4), 1.); Pz.texto(img, 'El centro', cx, cy - 70, 36, (1, .95, .8), ss(t0 + .5, t0 + 1, t))
-    M.etiqueta(img, 'ILUSTRACIÓN · NASA/JPL-CALTECH')
+    None
 rot('CENTRO DE\nLA GALAXIA', T('el centro') + .1, Tn('27') - .05, 1500, 130, BL)
 rot('27.000\nAÑOS LUZ', Tn('27'), T('la luz que') - .05, 1500, 140, ORO)
 rot('AÚN HABÍA\nMAMUTS', T('mamuts') - .3, Tn('andr') - .05, 1500, 140, ORO)
@@ -274,7 +274,7 @@ def cuadro(t):
     img = M.acabado(img, t)
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
-    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, M.enc_y(y), t, a, b, int(s * .92), c2)
+    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, min(M.enc_y(y), 1180), t, a, b, int(s * .78), c2)   # más arriba y más pequeño: lejos de los textos de la app
     M.subtitulo(img, V.G, t, 300); M.pie(img)
     return M.grano(img, t)
 
