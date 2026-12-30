@@ -1,4 +1,29 @@
-<title>Centro de Canales</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.dec{display:flex;gap:14px;align-items:flex-start;border-radius:18px;padding:14px 16px;border:2px solid var(--line,#333);background:rgba(255,255,255,.03)}
+.dec.on{border-color:#30d158;background:rgba(48,209,88,.10)}
+.dec .sw{flex:none;margin-top:2px;width:58px;height:34px;border-radius:20px;background:#55565c;position:relative}
+.dec .sw::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.dec.on .sw{background:#30d158}.dec.on .sw::after{left:27px}
+.dec .dt{font-size:17px;font-weight:800;line-height:1.2;color:inherit}
+.dec .dt small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.dec .dw{font-size:14px;line-height:1.4;margin-top:4px;opacity:.9}
+.dec ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
+
+.stc .stsub{margin:-4px 0 4px;font-size:13.5px;opacity:.85}
+.sti{border:1px solid var(--line,#333);border-radius:16px;padding:12px}
+.sth{display:flex;align-items:center;gap:10px;margin-bottom:6px}.stt{font-size:20px;font-weight:800}.stl{font-weight:700;font-size:14.5px}
+.stw{margin:6px 0 0;font-size:12.5px;opacity:.8}
+
+.stbg{display:flex;gap:12px;align-items:flex-start;margin:4px 0 8px}.stbg img{width:72px;height:128px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line,#333)}
+.stbg p{margin:2px 0 6px;font-size:13.5px;line-height:1.4}.stf{margin-top:6px}
+.stp{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5}.stok{margin:6px 0 0;font-size:14px}
+
+.stbg video{width:72px;height:128px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line,#333);background:#000}
+.stdone{width:100%;margin-top:10px}.stdone.on{background:rgba(48,209,88,.15);border-color:#30d158;color:#30d158}
+.sti.done{opacity:.7;border-color:#30d158}
+</style></head><body>
+<title>Centro de Canales</title><link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Panel de control para planificar y subir vídeos de canales de YouTube, TikTok e Instagram. Calendario de publicaciones, fichas con copys y descargas, voces, proyectos con guion y métricas de crecimiento. Estilo app con pestañas inferiores.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -609,19 +634,69 @@ details[open]>.clist,details[open]>.sec,details.cmore[open]>input{animation:.32s
 .gitem i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;display:block} .gitem i b{display:block;height:100%;border-radius:4px;background:var(--c)}
 .gitem small{color:var(--muted);font-size:12px;line-height:1.35} .gitem.ok{background:var(--ok-soft)} .gitem.ok .gt b::before{content:'✅ '} .gitem.ok i b{background:var(--ok)}
 .gitem .row{justify-content:space-between}
+
+.focussel{font:inherit;font-size:13px;font-weight:700;color:var(--acc);background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:999px;padding:6px 10px;max-width:46vw;min-height:34px}
+#askdlg{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .5);display:grid;place-items:center;padding:16px;animation:.2s ease both fadeIn}
+#askdlg .askc{background:var(--panel);color:var(--ink);border-radius:20px;padding:18px;width:min(380px,100%);display:grid;gap:14px;box-shadow:0 20px 60px rgb(0 0 0 / .35)} #askdlg p{margin:0;white-space:pre-line;font-size:15px}
+@media (max-width:520px){#sync span{display:none} .focussel{max-width:52vw}}
+
+.upnext{display:grid;gap:8px;padding:14px;border-radius:22px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 8px 28px color-mix(in srgb,var(--acc) 12%,transparent)}
+.upnext .unh{display:flex;justify-content:space-between;align-items:baseline;gap:8px} .upnext h2{margin:0;font-size:19px}
+.upnext.empty1 p{margin:0;color:var(--muted)} .upnext.empty1 .btn{justify-self:start}
+.und{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:4px} .und.td{color:var(--acc)}
+.unc{display:grid;grid-template-columns:48px 52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--sunk);border-left:4px solid var(--c);cursor:pointer}
+.unc.ytt{--c:var(--ytt)} .unc.ao{--c:var(--ao)} .unc.first{background:color-mix(in srgb,var(--acc) 12%,var(--sunk));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 40%,transparent)}
+.unt{font-family:var(--f-mono);font-weight:800;font-size:15px} .unc img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--panel)}
+.unb{display:grid;gap:4px;min-width:0} .unb b{font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .unb .stks{display:flex;gap:4px;flex-wrap:wrap}
+.unp{font-size:18px;opacity:.7}
+
+
+.whenc{display:grid;gap:8px;padding:14px;border-radius:22px;background:var(--panel);border:1px solid var(--line)} .whenc h2{margin:0;font-size:17px} .whenc .unh{display:flex;justify-content:space-between;align-items:baseline}
+.whg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} @media(min-width:640px){.whg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.whg>div{display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:var(--acc-soft)} .whg b{font-family:var(--f-mono);font-size:20px} .whg small{font-size:12px;color:var(--muted);line-height:1.3}
+.whg>div.lg{background:color-mix(in srgb,#ff3b30 12%,var(--panel));box-shadow:inset 0 0 0 1.5px #ff3b30}
+.whenc p{margin:0;font-size:12.5px;color:var(--muted)}
+
+
+.sbhead{display:flex;justify-content:space-between;align-items:center;gap:12px} .sbhead h1{margin:2px 0 4px;font-size:clamp(26px,7vw,34px);letter-spacing:-.01em} .hring.sm{width:78px;height:78px;flex:none}
+.mlist2{display:grid;gap:8px} .mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mrow .mi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--acc-soft)} .mrow span:nth-child(2){display:grid} .mrow small{color:var(--muted);font-size:12.5px} .mrow>span:last-child{color:var(--muted);font-size:20px}
+@media (max-width:759px){nav.tabs a{font-size:11px}}
+
+.awatch{display:flex;align-items:center;gap:12px;flex:none} .awatch svg{width:96px;height:96px;filter:drop-shadow(0 4px 14px rgb(0 0 0 / .25))}
+.awl{display:grid;gap:4px} .awl div{display:grid;grid-template-columns:8px auto;column-gap:6px;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted)}
+.awl i{width:8px;height:8px;border-radius:50%;grid-row:span 2} .awl b{grid-column:2;font-family:var(--f-mono);font-size:15px;color:var(--ink);line-height:1.1} .awl small{font-size:11px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.sbhead{flex-wrap:wrap} .awatch{width:100%;justify-content:flex-start}}
+.awt{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+.wgrid{display:grid;gap:8px} .wgk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)} .wgk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px} .wgk i.ok{background:#30d158} .wgk i.no{background:#ff453a}
+.wgh,.wgr{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:5px;align-items:stretch} .wgh span{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center}
+.wgd{font-size:11px;font-weight:800;color:var(--muted);text-transform:capitalize;line-height:1.2;align-self:center} .wgs{display:grid;gap:4px}
+.wgc{display:grid;gap:2px;text-align:left;padding:7px 7px;border-radius:11px;border:0;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;align-content:start}
+.wgc.ok{background:color-mix(in srgb,#30d158 22%,var(--panel));box-shadow:inset 0 0 0 1.5px #30d158} .wgc.no{background:color-mix(in srgb,#ff453a 20%,var(--panel));box-shadow:inset 0 0 0 1.5px #ff453a}
+.wgc b{font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden} .wgc small{font-size:10.5px;font-weight:700;color:var(--muted)} .wgt{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.wge{color:var(--muted);text-align:center;font-size:12px;align-self:center;opacity:.5} .wgl{margin-left:49px} .wgl .wgc{min-height:0}
+.wgc.res{background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;align-content:center;text-align:center} .wgk i.rs{background:var(--line)}
+
+#dpov{position:fixed;inset:0;z-index:80} #dpov[hidden]{display:none} .dpbg{position:absolute;inset:0;background:rgb(0 0 0 / .55)}
+.dpsheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px;max-width:720px;margin:0 auto}
+.dpsheet .dph{display:flex;justify-content:space-between;align-items:center;gap:8px} .dpsheet h2{margin:0;font-size:20px;text-transform:capitalize}
+.dpc{display:grid;gap:6px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)} .dpc.no{box-shadow:inset 3px 0 0 #ff453a} .dpc.ok{box-shadow:inset 3px 0 0 #30d158} .dpc.sel{border-color:var(--acc)}
+.dpc h3{margin:0;font-size:16px;line-height:1.25} .dpt{font-family:var(--f-mono);font-size:15px} .dps{font-size:12px;font-weight:700;color:var(--muted)}
+.dpm{display:flex;flex-wrap:wrap;gap:6px} .dpm span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--acc-soft)}
+.dpc p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45} .dpf{display:grid;font-size:13.5px} .dpf .lab{font-size:11px} .dpc .btn{justify-self:start}
 </style>
 
 <header class="top pad">
   <div class="topin">
     <span class="brand">Centro de Canales</span>
     <nav class="tabs" id="nav" aria-label="Secciones">
-      <a href="#hoy"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-6h6v6"/></svg>Hoy</a>
+      <a href="#hoy"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4h16v-4"/></svg>Subir</a>
       <a href="#calendario"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
-      <a href="#contenido"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Contenido</a>
-      <a href="#voces"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Voces</a>
-      <a href="#datos"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Datos</a>
+      <a href="#datos"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</a>
+      <a href="#mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</a>
     </nav>
-    <span class="sync" id="sync"><i></i><span>Conectando</span></span>
+    <select id="focus" class="focussel" aria-label="Canal en foco"></select><span class="sync" id="sync"><i></i><span>Conectando</span></span>
   </div>
 </header>
 
@@ -643,7 +718,7 @@ const logo=(ch,cls='clogo')=>{const u=logoUrl(ch);if(u)return `<img class="${cls
 const chName=id=>(S.channels.find(c=>c.id===id)||{}).name||id;
 const pfs=p=>(p.kind==='largo'?['yt']:['yt','tt','ig']).filter(pl=>!(p.skip||[]).includes(pl));
 const ptitle=p=>p.kind==='largo'?`${p.ep} · Vídeo largo: ${p.epTitle}`:p.name;
-function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2000)}
+function toast(t,ms){const el=$('#toast');const host=$('#dlg')?.open?$('#dlg'):document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,ms||2600)}
 
 /* dates: plan values are "YYYY-MM-DD HH:MM" in Spain time */
 function today(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}
@@ -666,7 +741,44 @@ async function save(id,patch,msg){
   Object.assign(p,patch); render(); if($('#dlg').open) openPost(id,true);
   try{ await db.collection('posts').doc(id).update(patch); if(msg) toast(msg); }catch(e){ toast('No se pudo guardar. Revisa la conexión.'); }
 }
-const setSt=(id,pl,val)=>{const p=S.posts.find(x=>x.id===id);save(id,{st:{...p.st,[pl]:val}},`${PL[pl]}: ${ST[val]}`)};
+const setSt=(id,pl,val)=>{const p=S.posts.find(x=>x.id===id);const st={...p.st,[pl]:val};save(id,{st},`${PL[pl]}: ${ST[val]}`);
+  /* subido en todas sus redes -> el vídeo se borra del Home a los 8 s (si lo desmarcas antes, no se borra) */
+  if(val!=='subido'){if(freeT[id]){clearTimeout(freeT[id]);delete freeT[id];toast('Vale, el vídeo se queda')}return}
+  if(p.dl&&pfs(p).every(x=>st[x]==='subido')){clearTimeout(freeT[id]);freeT[id]=setTimeout(()=>{delete freeT[id];freeVideo(id)},8000);setTimeout(()=>toast('🧹 Subido en todas las redes: en 8 s borro el vídeo del Home'),2100)}};
+
+/* ---------- ESPACIO: los vídeos ya subidos en todas sus redes se borran del Home (la voz se queda en Voces) ---------- */
+const freeT={}; let assetsCap, space=null;
+const blobId=u=>(String(u||'').match(/_blob\/([0-9a-f]{32})/)||[])[1];
+const vidIds=p=>(p.dl?.parts||[p.dl?.url]).map(blobId).filter(Boolean);
+const vidMB=p=>p.dl?.mb||null;
+const fullyUp=p=>pfs(p).every(pl=>p.st?.[pl]==='subido');
+function freeable(){return S.posts.filter(p=>p.dl&&fullyUp(p))}
+async function getAssets(){if(assetsCap===undefined)assetsCap=await claude.use('assets');return assetsCap}
+async function refreshSpace(){try{const a=await getAssets();if(!a)return;const r=await a.list();space=r.usage;if(['hoy','datos'].includes(route()))render()}catch(e){}}
+async function freeVideo(id,quiet){
+  const p=S.posts.find(x=>x.id===id); if(!p?.dl||!fullyUp(p)||!db) return 0;
+  const a=await getAssets(); if(!a){if(!quiet)toast('Solo quien edita el Home puede borrar vídeos');return 0}
+  const ids=vidIds(p); const shared=new Set(S.posts.filter(x=>x.id!==id).flatMap(vidIds).concat(S.voices.map(v=>blobId(v.url))));
+  let ok=true; for(const b of ids){if(shared.has(b))continue;try{await a.delete(b)}catch(e){ok=false}}
+  if(!ok){if(!quiet)toast('No se pudo borrar el vídeo. Prueba más tarde.');return 0}
+  const mb=vidMB(p); p.dl=null;
+  try{await db.collection('posts').doc(id).update({dl:null,dlBorrado:{at:new Date().toISOString(),mb}})}catch(e){}
+  if(!quiet)toast(`🧹 Vídeo borrado del Home${mb?' · '+mb+' MB libres':''}`); refreshSpace(); render(); return mb||0;
+}
+async function freeAll(){
+  const ls=freeable(); if(!ls.length) return; const mb=ls.reduce((n,p)=>n+(vidMB(p)||0),0);
+  if(!await askDlg(`¿Borrar del Home los vídeos de ${ls.length} ${ls.length===1?'pieza que ya está subida':'piezas que ya están subidas'} en todas sus redes${mb?' (≈ '+mb+' MB)':''}?\n\nLas fichas, textos, estadísticas y voces se quedan. Los vídeos no se pueden recuperar.`)) return;
+  let n=0,tot=0; for(const p of ls){const r=await freeVideo(p.id,true);if(r!==0||!p.dl){n++;tot+=r}}
+  toast(n?`🧹 ${n} ${n===1?'vídeo borrado':'vídeos borrados'}${tot?' · '+tot+' MB libres':''}`:'No se pudo borrar nada');
+}
+function spaceBox(where){
+  const ls=freeable(), u=space, pct=u?Math.round(u.bytes/u.maxBytes*100):null;
+  if(where==='hoy'&&!ls.length&&!(pct>=85)) return '';
+  const meter=u?`<div class="ubar ${pct<60?'ok':pct<85?'mid':'hi'}"><div class="row"><span>Espacio del Home</span><b class="num">${Math.round(u.bytes/1e6)} / ${Math.round(u.maxBytes/1e6)} MB</b></div><i><b style="width:${pct}%"></b></i></div>`:'';
+  const mb=ls.reduce((n,p)=>n+(vidMB(p)||0),0);
+  return `<section class="panel sec"><div><b>🧹 Espacio para vídeos</b><span class="empty" style="display:block;font-size:12.5px">Cuando marcas una pieza como subida en todas sus redes, su vídeo se borra solo del Home. Las fichas, los textos y las voces se quedan.</span></div>${meter}
+   ${ls.length?`<button class="btn pri" data-freeall style="width:100%">Liberar espacio · ${ls.length} ${ls.length===1?'vídeo ya subido':'vídeos ya subidos'}${mb?' (≈ '+mb+' MB)':''}</button>`:'<span class="empty" style="font-size:13px">Nada que liberar: todo lo que hay guardado está pendiente de subir.</span>'}</section>`;
+}
 const setPlan=(id,pl,val)=>{const p=S.posts.find(x=>x.id===id);const plan={...(p.plan||{})};if(val)plan[pl]=val.replace('T',' ');else delete plan[pl];save(id,{plan},'Fecha guardada')};
 
 /* downloads */
@@ -708,7 +820,7 @@ function dayBlock(d,split){
 }
 function monet(ch){const r=S.stats.filter(s=>s.ch===ch&&s.pl==='yt'&&s.f!=null).sort((a,b)=>a.date<b.date?-1:1).at(-1);const f=r?.f||0,p=Math.min(100,f/10);
   return `<a class="monet" href="#meta" data-metach="${ch}" style="text-decoration:none;color:inherit"><div class="row" style="justify-content:space-between"><span class="lab">💰 Monetización YouTube ›</span><b>${fmt(f)} / 1.000</b></div><i><b style="width:${Math.max(1.5,p)}%"></b></i><small>Toca para ver tu línea de tiempo y ponerte un objetivo.</small></a>`}
-function seriesIssues(){const out=[];const by={};for(const p of S.posts)if(p.kind==='short'&&p.ep)(by[p.ep]||=[]).push(p);
+function seriesIssues(){const out=[];const by={};for(const p of S.posts)if(p.kind==='short'&&p.ep&&p.ep!=='SS'&&!p.recrear)(by[p.ep]||=[]).push(p);
   for(const [ep,ps] of Object.entries(by)){ps.sort((a,b)=>a.n-b.n);for(const pl of ['yt','tt','ig'])for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i];const wa=a.plan?.[pl],wb=b.plan?.[pl];if(!wa||!wb)continue;if(a.st?.[pl]==='subido'&&b.st?.[pl]==='subido')continue;if(wb<wa)out.push({ep,pl,a,b})}}return out}
 const liveHidden=new Set();
 async function dismissLive(u){if(!u)return;liveHidden.add(u);if(route()==='hoy')render();try{await db?.collection('live').doc('now').update({seenFor:u})}catch(e){}}
@@ -768,6 +880,29 @@ function goalsBox(){
    <div class="ggrid">${groups.map(ch=>`<div class="panel gcard ${ch}"><div class="chead">${ch==='all'?'<span class="uico">🧭</span>':logo(ch,'clogo sm')}<h2 style="margin:0;font-size:16px">${ch==='all'?'Estrategia':esc(chName(ch))}</h2></div>${items.filter(g=>(g.ch||'all')===ch).map(item).join('')}</div>`).join('')}</div></section>`;
 }
 
+function whenCard(){return `<section class="whenc"><div class="unh"><h2>⏰ Cuándo subir</h2><span class="lab">hora España</span></div>
+  <div class="whg">${UPLOAD_SLOTS.map((t,i)=>`<div><b>${t}</b><small>${['Reel 1 · comida en España','Reel 2 · tarde España, mediodía LatAm','Reel 3 · pico de Instagram'][i]}</small></div>`).join('')}<div class="lg"><b>${LONG_SLOT}</b><small>Vídeo largo · viernes o domingo</small></div></div>
+  <p>YouTube te ve sobre todo España (48 %); Instagram, Latinoamérica (Argentina, México, Colombia), activa de 15:00 a 24:00.</p></section>`}
+function upNext(skipToday){
+  const td=today(), now=nowSpainHour(); const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+  const ev=events().filter(e=>e.st!=='subido'&&(skipToday?e.d>td:e.d>=td));
+  const gs=grouped(ev).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,6);
+  const lab=d=>d===td?'Hoy':d===addDays(td,1)?'Mañana':dlong(d);
+  if(!gs.length) return `<section class="upnext empty1"><div class="unh"><h2>📌 Próximas publicaciones</h2></div><p>No hay nada programado para subir.</p><a class="btn pri" href="#contenido">✨ Crear el siguiente vídeo</a></section>`;
+  const first=gs[0], soon=first.d===td;
+  let last='';
+  return `<section class="upnext"><div class="unh"><h2>${skipToday?'📅 Próximos días':'📌 Próximas publicaciones'}</h2><a href="#calendario" class="lab" style="color:var(--link)">Ver calendario ›</a></div>
+   ${gs.map((g,i)=>{const p=g.p,head=g.d!==last?`<div class="und ${g.d===td?'td':''}">${esc(lab(g.d))}</div>`:'';last=g.d;
+     return head+`<div class="unc ${p.ch} ${i===0?'first':''}" data-card="${p.id}"><span class="unt">${esc(g.t)}</span><img src="${esc(p.img)}" alt="" loading="lazy"><span class="unb"><b>${esc(p.kind==='largo'?(p.copy?.title||p.epTitle):p.name)}</b><span class="stks">${g.pls.map(e=>`<span class="stk ${e.pl}">${PL[e.pl]}</span>`).join('')}</span></span>${p.dl?`<button class="btn sm pri" data-dl="${p.id}" aria-label="Descargar vídeo">⬇</button>`:'<span class="unp">🛠️</span>'}</div>`}).join('')}
+   ${soon&&g0late(first,now)?'':''}</section>`;
+}
+const g0late=()=>false;
+function viewMas(){
+  const it=(h,i,t,d)=>`<a class="mrow" href="${h}"><span class="mi" aria-hidden="true">${i}</span><span><b>${t}</b><small>${d}</small></span><span aria-hidden="true">›</span></a>`;
+  return `<section class="sec"><div><h1>Más</h1><p class="sub">Lo que no usas a diario.</p></div>
+   <div class="mlist2">${it('#contenido','📚','Biblioteca de contenido','Todas las piezas, ideas y archivados')}${it('#proyectos','⭐️','Proyectos','Crear un vídeo nuevo: guion, voz y montaje')}${it('#voces','🎙️','Voces','Audios de ElevenLabs')}${it('#meta','💰','Monetización','Camino al Programa de Partners')}${it('#canal','➕','Añadir canal','Nuevo canal con su propuesta')}</div></section>
+   ${linksBox()}${spaceBox('mas')}`;
+}
 function viewHoy(){
   const td=today(), ev=events();
   const late=grouped(ev.filter(e=>e.d<td && e.st!=='subido'));
@@ -791,14 +926,24 @@ function viewHoy(){
   const lv=S.live.find(x=>x.id==='now'); const lvShow=lv&&lv.updated&&lv.seenFor!==lv.updated&&!liveHidden.has(lv.updated)&&(Date.now()-Date.parse(lv.updated)<(lv.pct>=100?24:12)*36e5);
   /* finished: shown until you tap OK, or 1 min after you first see it. The dismissal is saved in the database (seenFor), not in the browser, so it doesn't come back in the phone app */
   if(lvShow&&lv.pct>=100&&!viewHoy._t){const u=lv.updated;viewHoy._t=setTimeout(()=>{viewHoy._t=null;dismissLive(u)},60e3)}
-  return alert+alert2+(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')+hero+faltaBox()+`${totN?`<section class="sec"><h2 style="margin:0">Hoy toca</h2><span class="sub" style="margin:0">Descarga el vídeo, copia los textos y marca cada red al subirla.</span></section>`:''}
-    ${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
+  const ring=(()=>{const per=3, gs=grouped(ev), donePiece=g=>g.pls.every(e=>e.st==='subido');
+    const m0=td.slice(0,8)+'01', dim=new Date(Date.UTC(+td.slice(0,4),+td.slice(5,7),0)).getUTCDate();
+    const wd=(new Date(td+'T12:00:00Z').getUTCDay()+6)%7, w0=addDays(td,-wd), w1=addDays(w0,6);
+    const cnt=(a,b)=>gs.filter(g=>g.d>=a&&g.d<=b&&donePiece(g)).length;
+    const isLoop=p=>p.pillar==='loop'||/loop/i.test(p.name||''), m1=td.slice(0,8)+'31';
+    const RS='2026-12-28', ms=m0<RS?RS:m0, nd=Math.round((Date.parse(m1>td.slice(0,8)+String(dim).padStart(2,'0')?td.slice(0,8)+String(dim).padStart(2,'0'):m1)-Date.parse(ms))/864e5)+1; /* prorrateo: el mes empieza a contar el 28 dic */
+    const cm=f=>gs.filter(g=>g.d>=ms&&g.d<=m1&&donePiece(g)&&f(g.p)).length;
+    const R=[['Largos',cm(p=>p.kind==='largo'),Math.max(1,Math.round(4*nd/dim)),'#ff375f'],['Loops',cm(p=>p.kind!=='largo'&&isLoop(p)),nd,'#a6ff00'],['Caídas y viajes',cm(p=>p.kind!=='largo'&&!isLoop(p)),2*nd,'#00e0ff']];
+    const C2=r=>2*Math.PI*r, arc=(r,v,t,col)=>{const p=Math.min(1,t?v/t:0);return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="11"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C2(r)*p} ${C2(r)}" transform="rotate(-90 60 60)"/>`};
+    return `<div class="awatch"><svg viewBox="0 0 120 120" role="img" aria-label="${R.map(x=>x[0]+' '+x[1]+' de '+x[2]).join(', ')}">${arc(52,R[0][1],R[0][2],R[0][3])}${arc(39,R[1][1],R[1][2],R[1][3])}${arc(26,R[2][1],R[2][2],R[2][3])}</svg>
+      <div class="awl"><span class="awt">Subidos este mes</span>${R.map(x=>`<div><i style="background:${x[3]}"></i><span>${x[0]}</span><b>${x[1]}<small>/${x[2]}</small></b></div>`).join('')}</div></div>`})();
+  return alert+alert2+`<section class="sbhead"><div><span class="hdate">${esc(dlong(td))}</span>${(()=>{const gt=grouped(todayEv).sort((a,b)=>a.t.localeCompare(b.t)),dn=gt.filter(g=>g.pls.every(e=>e.st==='subido')).length,nx=gt.find(g=>!g.pls.every(e=>e.st==='subido'));
+      return gt.length?`<h1>${dn===gt.length?'Todo subido hoy 🎉':`Hoy: ${gt.length} ${gt.length===1?'vídeo':'vídeos'}`}</h1><span class="sub" style="margin:0">${dn} de ${gt.length} subidos${nx?` · el próximo a las <b>${esc(nx.t)}</b>`:''}<br>Cada vídeo va a YouTube, TikTok e Instagram.</span>`:`<h1>Hoy no toca subir nada</h1>`})()}</div>${ring}</section>`
+   +(lvShow?`<section class="sec">${liveProd({prod:lv},lv.title||'Claude está trabajando')}${lv.pct>=100?`<button class="btn" data-liveok="${esc(lv.updated)}">OK, visto</button>`:''}</section>`:'')
+   +`${late.length?`<section class="sec" id="late"><h2 class="down">Atrasado (${late.length})</h2><div class="tasks">${late.map(taskCard).join('')}</div></section>`:''}
     ${totN?`<section class="sec">${dayBlock(td,true)}</section>`:''}
-    ${nextDay?`<section class="sec"><details class="more" ${totN?'':'open'}><summary>${dlong(nextDay)} · ${grouped(ev.filter(e=>e.d===nextDay)).length} piezas</summary><div class="sec" style="margin-top:10px">${dayBlock(nextDay)}</div></details></section>`:''}
-    ${goalsBox()}
-    ${tipsBox()}
-    <section class="sec"><h2>Seguidores</h2><div class="kgrid">${chs}<a class="addch" href="#canal"><span>＋</span><b>Añadir canal</b><small>Te hago unas preguntas y preparo nombre, logo, banner, estilo y temas</small></a></div></section>
-    ${notes.length?`<a class="panel linkrow" href="#datos"><span>💡 <b>${notes.length} ${notes.length===1?'ajuste':'ajustes'} en prueba</b><span class="empty" style="display:block;font-size:13px">${esc(notes[0].title)}${notes.length>1?' y más':''}</span></span><span aria-hidden="true">›</span></a>`:''}`;
+    ${storiesCard(td)}
+    ${upNext(true)}`;
 }
 
 /* ---------- RENDIMIENTO ---------- */
@@ -959,12 +1104,54 @@ function calKey(){
    <div class="kgrp"><span class="lab">Color = canal</span>${chs.map(c=>`<span class="kit"><i class="kdot" style="--c:var(--${c.id})"></i>${esc(c.name)}</span>`).join('')}</div>
    <div class="kgrp"><span class="lab">Redes</span><span class="stk yt">YouTube</span><span class="stk tt">TikTok</span><span class="stk ig">Instagram</span><span class="kit">✓ = subido</span></div></div>`;
 }
+
+/* vista previa de un día de la grilla (aunque el vídeo no esté creado) */
+function dayPreview(d,sel){
+  const PIL={aterrizaje:['🛬','Caída','💬 Interacción'],dentro:['🕳️','Viaje al interior','➕ Seguidores'],loop:['🔁','Loop','📤 Compartir'],especial:['📤','Especial','📤 Compartir'],largo:['🎬','Vídeo largo','➕ Seguidores']};
+  const gs=grouped(events().filter(e=>e.d===d&&!e.p.archived&&(FOCUS==='all'||e.p.ch===FOCUS))).sort((a,b)=>a.t.localeCompare(b.t));
+  const card=g=>{const p=g.p,k=p.kind==='largo'?'largo':(p.pillar||(/loop/i.test(p.name||'')?'loop':'aterrizaje')),[ic,lab,goal]=PIL[k]||PIL.aterrizaje,done=g.pls.every(e=>e.st==='subido'),ready=done||!!p.dl,c=p.copy||{};
+    return `<article class="dpc ${ready?'ok':'no'} ${p.id===sel?'sel':''}">
+      <div class="dph"><b class="dpt">${esc(g.t)}</b><span class="dps">${done?'✓ Subido':ready?'🟢 Listo para subir':'🔴 Falta crear'}</span></div>
+      <h3>${esc(p.name||'')}</h3>
+      <div class="dpm"><span>${ic} ${lab}</span><span>Objetivo: ${goal}</span></div>
+      ${p.brief?`<p>${esc(p.brief)}</p>`:''}
+      ${c.title?`<div class="dpf"><span class="lab">Título</span>${esc(c.title)}</div>`:''}
+      ${c.poll?`<div class="dpf"><span class="lab">Encuesta IG</span>${esc(c.poll.q)} → ${esc((c.poll.opts||[]).join(' / '))}</div>`:c.noPoll?`<div class="dpf"><span class="lab">Encuesta IG</span>No lleva</div>`:''}
+      ${(a=>a?`<div class="dpf"><span class="lab">Reel de prueba IG</span>${a.yes?'🧪 SÍ':'No'}</div>`:'')(trialAdv(p))}
+      ${ready?`<button class="btn sm" data-dpopen="${p.id}">Abrir ficha completa ›</button>`:''}
+    </article>`};
+  let m=document.getElementById('dpov');if(!m){m=document.createElement('div');m.id='dpov';document.body.appendChild(m)}
+  m.innerHTML=`<div class="dpbg" data-dpclose></div><section class="dpsheet" role="dialog" aria-label="Vista previa del día"><div class="dph"><h2>${esc(dlong(d))}</h2><button class="btn sm" data-dpclose>Cerrar</button></div>
+    ${gs.length?gs.map(card).join(''):'<p class="empty">Nada programado este día.</p>'}${storiesCard(d,true)}</section>`;
+  m.hidden=false; m.querySelector('.sel')?.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-wgd]');if(a&&!e.target.closest('#dpov')){e.preventDefault();dayPreview(a.dataset.wgd,a.dataset.wgp);return}
+  if(e.target.closest('[data-dpclose]')){document.getElementById('dpov').hidden=true;return}
+  const o=e.target.closest('[data-dpopen]');if(o){document.getElementById('dpov').hidden=true;const b=document.createElement('button');b.dataset.card=o.dataset.dpopen;b.hidden=true;document.getElementById('app').appendChild(b);b.click();b.remove()}
+},true);
+function weekGrid(td,ev){
+  const wd=wdOf(td), end=addDays(td,6-wd||7), days=[], RES={'2026-12-31':'🎆 Año Nuevo · otra sesión'};for(let d=td;d<=end;d=addDays(d,1))days.push(d);
+  const gs=grouped(ev.filter(e=>e.d>=td&&e.d<=end)), PI={aterrizaje:'🛬',dentro:'🕳️',loop:'🔁',especial:'📤'};
+  const col=t=>{const h=+t.slice(0,2);return h<16?0:h<20?1:2};
+  const stOf=g=>g.pls.every(e=>e.st==='subido')?['ok','✓ Subido']:g.p.dl?['ok','Listo']:['no','Falta crear'];
+  const cell=g=>{const [c,l]=stOf(g),ic=g.p.kind==='largo'?'🎬':(PI[g.p.pillar]||(/loop/i.test(g.p.name||'')?'🔁':'🛬'));return `<button class="wgc ${c}" data-wgp="${g.p.id}" data-wgd="${g.d}"><span class="wgt">${esc(g.t)} ${ic}</span><b>${esc((g.p.name||'').replace(/\s*[·(].*$/,'').slice(0,46))}</b><small>${l}</small></button>`};
+  const tot=gs.length, ok=gs.filter(g=>stOf(g)[0]==='ok').length;
+  return `<section class="panel sec wgrid"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Esta semana</h2><span class="lab">${ok}/${tot} listos</span></div>
+   <div class="wgk"><span><i class="ok"></i>Listo para subir</span><span><i class="no"></i>Falta crear</span><span><i class="rs"></i>Otra sesión</span><span>🛬 caída · 🕳️ viaje · 🔁 loop · 🎬 largo</span></div>
+   <div class="wgh"><span></span><span>13:00</span><span>18:00</span><span>21:30</span></div>
+   ${days.map(d=>{const dg=gs.filter(g=>g.d===d).sort((a,b)=>a.t.localeCompare(b.t)),sh=dg.filter(g=>g.p.kind!=='largo'),lg=dg.filter(g=>g.p.kind==='largo');
+     const cols=[[],[],[]];sh.forEach(g=>cols[col(g.t)].push(g));
+     return `<div class="wgr"><span class="wgd" data-wgd="${d}" role="button" tabindex="0" style="cursor:pointer">${esc(dlong(d).split(' ')[0].slice(0,3))}<br><b style="font-size:16px;color:var(--ink)">${+d.slice(8)}</b></span>${cols.map(c=>`<div class="wgs">${c.map(cell).join('')||(RES[d]?`<span class="wgc res"><small>${RES[d]}</small></span>`:'<span class="wge">—</span>')}</div>`).join('')}</div>${lg.length?`<div class="wgl">${lg.map(cell).join('')}</div>`:''}`}).join('')}
+  </section>`;
+}
 function viewCal(){
   const td=today(), ev=events();
-  return `<section class="sec"><div class="calhead"><div><h1>Calendario</h1><p class="sub" style="margin:0">Hora de España. Toca una pieza para descargarla, copiar sus textos o cambiar la fecha.</p></div>
-    <div class="seg" role="group" aria-label="Vista"><button data-cm="mes" aria-pressed="${calMode==='mes'}">▦ Mes</button><button data-cm="lista" aria-pressed="${calMode==='lista'}">☰ Lista</button></div></div>
-    ${calKey()}</section>
-    ${calMode==='mes'?calMonthView(td,ev):calList(td,ev)}${heatBox()}`;
+  return `<section class="sec"><div class="calhead"><div><h1>Calendario</h1><p class="sub" style="margin:0">Hora de España. Toca una pieza para abrirla.</p></div></div></section>
+    ${weekGrid(td,ev)}
+    <section class="sec"><div class="seg" role="group" aria-label="Vista"><button data-cm="mes" aria-pressed="${calMode==='mes'}">▦ Mes</button><button data-cm="lista" aria-pressed="${calMode==='lista'}">☰ Lista</button></div></section>
+    ${calMode==='mes'?calMonthView(td,ev):calList(td,ev)}
+    <details class="csec" data-sec="cal-ley"><summary><span class="ce" aria-hidden="true">ℹ️</span><b>Leyenda y mapa de horas</b></summary><div class="clist">${calKey()}${heatBox()}</div></details>`;
 }
 
 /* ---------- CONTENIDO ---------- */
@@ -983,7 +1170,7 @@ function viewCont(){
   let all=S.posts.slice().sort((a,b)=>(b.madeAt||'').localeCompare(a.madeAt||'')||chO(a.ch)-chO(b.ch)||a.order-b.order);
   if(f.ch!=='all') all=all.filter(p=>p.ch===f.ch);
   const done=p=>pfs(p).every(pl=>p.st?.[pl]==='subido');
-  const secs=[['nuevo','🆕','Recién hecho',all.filter(recent)],['porsubir','⏳','Por subir',all.filter(p=>!done(p))],['subido','✅','Subido',all.filter(done)],
+  const secs=[['nuevo','🆕','Recién hecho',all.filter(recent)],['porsubir','⏳','Por subir',all.filter(p=>!done(p))],['subido','✅','Subido',all.filter(done)],['archivado','🗄️','Archivado',(S.archived||[]).slice().sort((a,b)=>(a.ep||'').localeCompare(b.ep||'')||a.order-b.order)],
     ['largo','▶️','Vídeos largos',all.filter(p=>p.kind==='largo')],['short','📱','Shorts / Reels',all.filter(p=>p.kind==='short')]];
   secs[0][3].sort((a,b)=>madeMs(b)-madeMs(a));
   const chBtns=S.channels.filter(c=>c.status==='activo').sort((a,b)=>a.order-b.order).map(c=>btn('ch',c.id,esc(c.name))).join('');
@@ -1071,7 +1258,7 @@ const RULES=`REGLAS DE GUION (obligatorias):
 function chCtx(ch){const c=S.channels.find(x=>x.id===ch)||{};return `Canal: «${c.name||ch}» — ${c.theme||''}.${ch==='ytt'?' Se narra en segunda persona («tú»), como si le pasara al espectador.':''}${ch==='ao'?' Narrador que cuenta un caso real como un expediente, con tensión de thriller.':''}`}
 function winnersCtx(){return S.posts.flatMap(p=>['yt','tt','ig'].filter(pl=>p.m?.[pl]?.v).map(pl=>`${p.name||p.epTitle} (${PL[pl]}: ${p.m[pl].v})`)).slice(0,8).join('; ')}
 let ahorro=(()=>{try{return localStorage.getItem('ahorro')!=='0'}catch(e){return true}})();
-async function sampler(){if(ahorro&&!confirm('Modo ahorro activado.\n\nEsto usa un poco de tu cuenta de Claude (mucho menos que un chat largo). ¿Continuar?'))throw {code:'cancelled_user'};if(sampleFn===undefined)sampleFn=await claude.use('sample');if(!sampleFn)throw {code:'unavailable'};return sampleFn}
+async function sampler(){if(ahorro&&!await askDlg('Modo ahorro activado.\n\nEsto usa un poco de tu cuenta de Claude (mucho menos que un chat largo). ¿Continuar?'))throw {code:'cancelled_user'};if(sampleFn===undefined)sampleFn=await claude.use('sample');if(!sampleFn)throw {code:'unavailable'};return sampleFn}
 function genErr(e){if(e?.code==='cancelled_user')return 'Cancelado. No se ha gastado nada.';return e?.code==='not_granted'?'Sin permiso para usar Claude aquí. Pídemelo por el chat y te lo escribo yo.':e?.code==='rate_limited'?'Demasiadas peticiones seguidas; prueba en un minuto.':e?.code==='unavailable'?'Aquí no se puede generar. Pídemelo por el chat.':'No salió bien. Prueba otra vez.'}
 async function saveDraft(id,patch){const d=S.drafts.find(x=>x.id===id);if(d)Object.assign(d,patch);try{await db.collection('drafts').doc(id).update(patch)}catch(e){toast('No se pudo guardar')}}
 async function genScript(id){
@@ -1194,8 +1381,10 @@ function igCopy(txt,i,fallback){const op=IG_OP[((i%3)+3)%3];let t=String(txt||''
   if(!t)t=String(fallback||'').replace(/^VIDEO COMPLETO EN EL LINK\s*\|\s*/i,'').trim()+'\n🔖 Síguenos y guarda este vídeo para que te salgan más historias como esta.';
   return op+' '+t}
 function placeholderFor(ch){return S.posts.find(p=>p.ch===ch&&p.kind==='largo'&&!p.projectId&&p.st?.yt==='produccion'&&!p.dl)}
-const UPLOAD_H=[13,20]; /* horario fijo de subida elegido por el creador */
-function slotHours(we){return UPLOAD_H.slice()}
+/* horario de subida (hora España), según el análisis del 28 dic 2026: YouTube 48 % España; Instagram mayoría Latinoamérica, activa 15:00–24:00 */
+const UPLOAD_SLOTS=['13:00','18:00','21:30'], LONG_SLOT='19:30', LONG_DAYS=[4,6]; /* vídeo largo: viernes o domingo */
+const UPLOAD_H=[13,18,21];
+function slotHours(we){return UPLOAD_SLOTS.slice()}
 function slotHoursHeat(we){const {g}=heatData('es');const t={};g.filter(c=>(c.wd>=5)===we&&c.h>=9).forEach(c=>t[c.h]=(t[c.h]||0)+c.sc);const two=[];for(const [h] of Object.entries(t).sort((a,b)=>b[1]-a[1])){if(two.every(x=>Math.abs(x-h)>=3))two.push(+h);if(two.length===2)break}return two.sort((a,b)=>a-b)}
 function lastPlanned(ch){let mx=today();for(const p of S.posts)if(p.ch===ch)for(const w of Object.values(p.plan||{}))if(w&&w.slice(0,10)>mx)mx=w.slice(0,10);return mx}
 const wdOf=d=>(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;
@@ -1207,20 +1396,21 @@ async function planProject(id){
     const ep=ph?.ep||E.code(E.n+1), base=ep.toLowerCase();
     /* dates: the long video on the placeholder's date or the day after the channel's last planned piece; shorts 2/day after it */
     let longD=ph?.plan?.yt?.slice(0,10)||addDays(lastPlanned(d.ch),1); if(longD<today())longD=addDays(today(),1);
-    const longH=UPLOAD_H.at(-1);
+    if(!ph)for(let k=0;k<7&&!LONG_DAYS.includes(wdOf(longD));k++)longD=addDays(longD,1);
+    const longH=LONG_SLOT;
     const titles=(d.kind==='short'?(d.shorts||[]).map(s=>s.title):(d.review?.shorts||[]).map(s=>s.titulo)).slice(0,5);
     while(titles.length<5)titles.push(`${d.title} · parte ${titles.length+1}`);
-    const sd=[];let day=d.kind==='largo'?addDays(longD,1):longD;while(sd.length<5){const hs=slotHours(wdOf(day)>=5);for(const h of hs){if(sd.length<5)sd.push(day+' '+String(h).padStart(2,'0')+':00')}day=addDays(day,1)}
+    const sd=[];let day=d.kind==='largo'?addDays(longD,1):longD;while(sd.length<5){const hs=slotHours(wdOf(day)>=5);for(const h of hs){if(sd.length<5)sd.push(day+' '+h)}day=addDays(day,1)}
     /* copys with the house rules */
     let copy={};try{const sf=await sampler();copy=await sf.json(`${chCtx(d.ch)}\nEpisodio: ${d.title}\nTítulos posibles: ${(d.review?.titulos||[]).join(' | ')}\nShorts (en orden, son Partes 1–5): ${titles.join(' | ')}\n${d.kind==='largo'?'Guion (resumen): '+String(d.script||'').slice(0,2500):''}
-Escribe los textos para subir. Reglas: público 18–45 en español; título ganador que se reafirma en los primeros segundos; las descripciones de Shorts empiezan EXACTAMENTE con «VIDEO COMPLETO EN EL LINK |» y no pasan de 100 caracteres; texto de Instagram distinto al de YouTube y TikTok, que empieza (rotando entre Shorts, nunca dos seguidos iguales) por «HISTORIA COMPLETA EN EL LINK |», «LINK EN BIO |» o «HISTORIA COMPLETA EN MI PERFIL |», 2–3 frases que enganchen, la frase «🔖 Síguenos y guarda este vídeo para que te salgan más historias como esta.» y 5 hashtags; hashtags de Instagram y TikTok = 2 del tema concreto (personaje, caso o hecho, los más buscados) + #historiareal siempre + 1 amplio de descubrimiento que vaya con el Short (#curiosidades, #sabiasque, #casosreales, #misterio o #segundaguerramundial) + el del canal (${d.ch==='ao'?'#archivooscuro':'#ysitetocara'}), sin #fyp ni hashtags genéricos vacíos; comentario fijado = una frase corta y natural, como la escribiría el creador desde el móvil, tuteando: una sola pregunta concreta sobre la historia + «Te leo 👇» o similar (ej.: «¿Tú te lo habrías creído? Te leo ⬇️»); nada de opciones en mayúsculas, listas, adelantos ni frases confusas; hechos no probados con «presunto».
-Responde SOLO JSON: {${d.kind==='largo'?'"largo":{"title":"…","alts":["…","…"],"desc":"descripción de YouTube con 3 párrafos cortos y CTA","tags":"12–18 etiquetas de YouTube separadas por comas (tema, personajes, búsquedas reales, nombre del canal), ≤ 450 caracteres","pin":"…"},':''}"shorts":[{"title":"título ≤100 con 1 emoji y 2 hashtags","desc":"VIDEO COMPLETO EN EL LINK | …","tags":"8–12 etiquetas de YouTube separadas por comas (tema, personajes, canal, shorts), ≤ 400 caracteres","ig":"…","tt":"…","pin":"…"}],"miniaturas":[{"idea":"escena y emoción","texto":"texto grande de 2–4 palabras","prompt":"prompt para ChatGPT, estilo cartoon 2D/3D del canal, 16:9"}]}`,{modelTier:'default',cache:false})}catch(e){copy={}}
+Escribe los textos para subir. MÉTODO OBLIGATORIO: para CADA texto (título, descripción, texto de TikTok, texto de Instagram, comentario fijado) escribe en tu cabeza 5 versiones distintas, puntúa cada una de 1 a 10 en gancho en las primeras palabras, curiosidad que obliga a ver, claridad, encaje con lo que premia esa red y cumplimiento de las reglas; mejora la mejor con lo bueno de las otras y devuelve SOLO la versión final, lista para pegar tal cual sin tocar nada. Optimización por red: YouTube Shorts → título de 40–60 caracteres con la promesa al principio (lo que se ve en el feed), palabra clave buscable del tema y 1 emoji como máximo; TikTok → la primera línea es el gancho (se corta pronto), frase corta y conversacional, invita a comentar, menciona que la parte siguiente está en el perfil; Instagram → la primera frase (antes de «más», ~125 caracteres) tiene que funcionar sola, luego 1–2 frases de contexto; comentario fijado → tiene que provocar respuestas reales y estar atado a ESTE vídeo: nombra un momento, dato o decisión concreta que sale en el vídeo y pregunta algo personal sobre eso (¿en cuál te rindes tú?, ¿qué habrías hecho en su lugar?, ¿a quién crees tú?, ¿qué le dirías?), que se conteste en una línea pero deje opinar o elegir; el creador da su propia respuesta corta al final para romper el hielo («Yo no paso de los rayos ⚡»); prohibido lo genérico que valdría para cualquier vídeo («¿te gustó?», «¿qué opinas?», «suscríbete») y las preguntas que solo se responden con sí o no. Ej. bueno: «Las nubes que huelen a huevo podrido, los rayos o la presión que te aplasta… ¿en cuál te rindes tú? Yo no paso de los rayos ⚡😅». TONO OBLIGATORIO en todos los textos: escribe como alguien que sabe mucho del tema y se lo está contando a un amigo, tuteando y con frases naturales («Oye, ¿sabías que…?», «Lo que más me vuela la cabeza es…», «Y no es teoría:…»); suelta 1 dato concreto y real que demuestre que sabes (fecha, cifra, nombre); nada de frases de anuncio ni de robot («Descubre», «Te contamos», «Increíble historia», «No te lo pierdas», «Sumérgete»); termina preguntando a los comentarios si lo sabían o qué habrían hecho («¿Tú lo sabías? Te leo 👇»). Sin faltas, sin mayúsculas gritadas salvo la etiqueta inicial, sin datos inventados. Reglas: público 18–45 en español; título ganador que se reafirma en los primeros segundos; las descripciones de Shorts empiezan EXACTAMENTE con «VIDEO COMPLETO EN EL LINK |» y no pasan de 100 caracteres; texto de Instagram distinto al de YouTube y TikTok, que empieza (rotando entre Shorts, nunca dos seguidos iguales) por «HISTORIA COMPLETA EN EL LINK |», «LINK EN BIO |» o «HISTORIA COMPLETA EN MI PERFIL |», 2–3 frases que enganchen, la frase «🔖 Síguenos y guarda este vídeo para que te salgan más historias como esta.» y 5 hashtags; hashtags de Instagram y TikTok = 2 del tema concreto (personaje, caso o hecho, los más buscados) + #historiareal siempre + 1 amplio de descubrimiento que vaya con el Short (#curiosidades, #sabiasque, #casosreales, #misterio o #segundaguerramundial) + el del canal (${d.ch==='ao'?'#archivooscuro':'#ysitetocara'}), sin #fyp ni hashtags genéricos vacíos; comentario fijado = 1–2 frases naturales, como las escribiría el creador desde el móvil, tuteando, con una sola pregunta atada a un momento concreto del vídeo y su propia respuesta corta; nada de opciones en mayúsculas, listas, adelantos ni frases confusas; hechos no probados con «presunto».
+Responde SOLO JSON: {${d.kind==='largo'?'"largo":{"title":"…","alts":["…","…"],"desc":"descripción de YouTube con 3 párrafos cortos y CTA","tags":"12–18 etiquetas de YouTube separadas por comas (tema, personajes, búsquedas reales, nombre del canal), ≤ 450 caracteres","pin":"…"},':''}"shorts":[{"title":"título ≤100 con 1 emoji y 2 hashtags","desc":"VIDEO COMPLETO EN EL LINK | …","tags":"8–12 etiquetas de YouTube separadas por comas (tema, personajes, canal, shorts), ≤ 400 caracteres","ig":"…","tt":"…","pin":"…"}],"miniaturas":[{"idea":"escena y emoción","texto":"texto grande de 2–4 palabras","prompt":"prompt para ChatGPT, estilo cartoon 2D/3D del canal, 16:9"}]}`,{modelTier:'complex',cache:false})}catch(e){copy={}}
     const writes=[];
     const order0=Math.max(0,...S.posts.filter(p=>p.ch===d.ch).map(p=>p.order||0));
     const img=logoUrl(d.ch)||'';
     if(d.kind==='largo'){const lc=copy.largo||{};
       writes.push([ph?.id||base+'-largo',{ch:d.ch,ep,epTitle:d.title,kind:'largo',n:0,name:'Vídeo largo',order:ph?.order??order0+1,img:ph?.img||img,thumbs:[],cover:null,m:{},projectId:id,
-        plan:{yt:longD+' '+String(longH).padStart(2,'0')+':00'},st:{yt:'produccion'},copy:{title:lc.title||d.review?.titulos?.[0]||d.title,alts:lc.alts||d.review?.titulos?.slice(1)||[],desc:lc.desc||'',tags:lc.tags||'',pin:lc.pin||''}}]);}
+        plan:{yt:longD+' '+longH},st:{yt:'produccion'},copy:{title:lc.title||d.review?.titulos?.[0]||d.title,alts:lc.alts||d.review?.titulos?.slice(1)||[],desc:lc.desc||'',tags:lc.tags||'',pin:lc.pin||''}}]);}
     for(let i=0;i<5;i++){const sc=(copy.shorts||[])[i]||{};
       writes.push([base+'-s'+(i+1),{ch:d.ch,ep,epTitle:d.title,kind:'short',n:i+1,name:titles[i],order:order0+2+i,img,thumbs:[],cover:null,m:{},projectId:id,
         plan:{yt:sd[i],tt:sd[i],ig:sd[i]},st:{yt:'produccion',tt:'produccion',ig:'produccion'},copy:{title:sc.title||titles[i],desc:sc.desc||'VIDEO COMPLETO EN EL LINK | '+titles[i],ig:igCopy(sc.ig,i+(+ep.replace(/\D/g,'')||0),sc.desc||titles[i]),tt:sc.tt||'',pin:sc.pin||'',tags:sc.tags||'',cierre:'siguiente parte'}}]);}
@@ -1417,10 +1607,128 @@ function openPost(id,keep,only){
     ${postPls&&postPls.length<pfs(p).length?`<div class="cpls">Ahora toca: <b>${postPls.map(x=>PL[x]).join(' + ')}</b><button class="btn sm" data-allcopys="${p.id}">Ver copys de todas las redes</button></div>`:''}
     ${copys}
     ${field('Comentario fijado',c.pin)}
-    ${imgs.length?`<div class="sec"><span class="lab">${p.kind==='largo'?'Miniaturas de YouTube':'Portada'}</span><div class="thumbs">${imgs.map(m=>`<figure><img src="${esc(m.src)}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}<button class="btn sm" data-img="${esc(m.src)}">⬇</button></figcaption></figure>`).join('')}</div></div>`:''}
+    ${c.poll?.q?`<div class="field" style="border:2px solid var(--acc);border-radius:16px;padding:12px"><div class="fl"><span class="lab">📊 Encuesta de Instagram · SÍ lleva</span></div><p style="margin:4px 0 8px;font-size:13px;color:var(--muted)">Toca «Encuesta» al escribir el texto del post y pon esto:</p><div class="fl"><span class="lab">Pregunta</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(c.poll.q)}</pre>${(c.poll.opts||[]).map((o,i)=>`<div class="fl"><span class="lab">Opción ${i+1}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(o)}</pre>`).join('')}${c.poll.why?`<p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">💡 ${esc(c.poll.why)}</p>`:''}</div>`:c.noPoll?decBox(false,'📊 Encuesta de Instagram','NO LLEVA',c.noPoll):''}
+    ${trialBox(p)}
+    ${imgs.length?`<div class="sec"><span class="lab">${p.kind==='largo'?'Miniaturas de YouTube':'Portada'}</span><div class="thumbs">${imgs.map((m,i)=>`<figure><img src="${esc(m.src)}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)}<button class="btn sm" data-img="${esc(m.src)}" data-n="${esc(((p.ep||'pieza')+'_'+(p.kind==='largo'?'miniatura_'+'ABC'[i]:'portada')).replace(/[^\w-]+/g,'_'))}" aria-label="Guardar ${esc(m.cap)}">⬇ Guardar</button></figcaption></figure>`).join('')}</div></div>`:''}
     ${!c.desc&&!c.ig&&!c.pin&&!c.tt?'<p class="empty">Esta pieza ya está publicada y no guardé su copy.</p>':''}
    </div>`;
   if(!$('#dlg').open) $('#dlg').showModal(); $('#dlg').scrollTop=scroll;
+}
+
+
+/* ---------- REEL DE PRUEBA (Instagram) ---------- */
+function trialAdv(p){
+  if(!p||p.kind==='largo')return null;
+  const c=p.copy||{},t=c.trial;
+  if(t&&typeof t==='object')return {yes:!!t.yes,why:t.why||''};
+  if(c.poll&&c.poll.q)return {yes:false,why:'Lleva encuesta: necesitas a tus seguidores votando y comentando, y un reel de prueba no les sale a ellos.'};
+  if(p.ep&&p.ep!=='SS'&&p.n)return {yes:false,why:'Es parte de una serie: tiene que salir en tu perfil para que sigan el orden.'};
+  if(p.pillar==='dentro')return {yes:false,why:'Su objetivo es ganar seguidores («Sígueme…»): tiene que quedarse en tu perfil desde el primer minuto.'};
+  if(p.pillar==='aterrizaje')return {yes:false,why:'Es el formato que ya funciona (Mercurio 8,4K). Súbelo normal, a todos.'};
+  if(p.pillar==='loop'||p.pillar==='especial')return {yes:true,why:'Formato nuevo o arriesgado: pruébalo primero con gente que no te sigue. Si funciona, Instagram lo pasa a todos y no pierdes nada.'};
+  return {yes:false,why:'Súbelo normal.'};
+}
+function decBox(on,head,title,why,extra){return `<div class="dec ${on?'on':''}"><span class="sw" aria-hidden="true"></span><div><div class="dt"><small>${head}</small>${title}</div><div class="dw">${esc(why)}</div>${extra||''}</div></div>`}
+function trialBox(p){const a=trialAdv(p);if(!a)return '';
+  return a.yes?decBox(true,'🧪 Reel de prueba (Instagram)','ACTÍVALO',a.why,`<ol><li>Activa «Reel de prueba».</li><li>En «configuración de reels de prueba» elige compartir <b>automáticamente con todos si funciona bien</b>.</li><li>No marques «Tu historia».</li></ol>`)
+  :decBox(false,'🧪 Reel de prueba (Instagram)','DÉJALO APAGADO',a.why);
+}
+
+/* ---------- HISTORIAS DE INSTAGRAM (plan diario) ---------- */
+const STORY_Q={
+ caer_pluton:['¿Cuánto tarda la luz del Sol en llegar a Plutón?',['8 minutos','Unas 5 horas','3 días'],1],
+ ss_centro_sol:['¿Qué temperatura hay en el núcleo del Sol?',['5.500 °C','1 millón de °C','15 millones de °C'],2],
+ ss_tamano:['Si pesas 60 kg en la Tierra, ¿cuánto pesarías en Júpiter?',['25 kg','60 kg','Unos 150 kg'],2],
+ ss_marte:['¿Cuánto dura un día en Marte?',['12 horas','24 h y 37 min','3 días'],1],
+ ss_marianas:['¿Cuánto mide de profundidad la fosa de las Marianas?',['2 km','11 km','50 km'],1],
+ ss_2027:['¿Cuántos años tiene la Tierra?',['6.000 años','4.500 millones','13.800 millones'],1],
+ ss_venus_reves:['En Venus, ¿por dónde sale el Sol?',['Por el este','Por el oeste','No sale nunca'],1],
+ ss_saturno:['Si metieras Saturno en una bañera gigante, ¿qué pasaría?',['Se hundiría','Flotaría','Se disolvería'],1],
+ ss_luna_cara:['¿Cuánto tarda la Luna en girar sobre sí misma?',['24 horas','Unos 27 días','No gira'],1],
+ ss_lado_oscuro:['La cara oculta de la Luna, ¿está siempre a oscuras?',['Siempre está a oscuras','Recibe luz como la otra','No existe'],1],
+ ss_luna:['¿A qué distancia está la Luna?',['3.800 km','384.000 km','15 millones de km'],1],
+ ss_jupiter_escudo:['¿Cuántas Tierras caben dentro de Júpiter?',['10','Unas 1.300','1 millón'],1],
+ ss_lunas:['¿Cuántas lunas tiene Saturno?',['2','27','Más de 200'],2],
+ ss_agujero_negro:['¿Qué puede escapar de un agujero negro?',['La luz','Nada, ni la luz','Solo el sonido'],1]
+};
+const STORY_Q_EXTRA={tierra_perfecta:['Si la Tierra fuera una manzana, ¿qué sería la atmósfera?',['La pulpa','La piel','El hueso'],1]};
+const QBG=["tierra_perfecta", "caer_pluton", "ss_centro_sol", "ss_tamano", "ss_marte", "ss_marianas", "ss_2027", "ss_venus_reves", "ss_saturno", "ss_luna_cara", "ss_lado_oscuro", "ss_luna", "ss_jupiter_escudo", "ss_lunas", "ss_agujero_negro"];
+const SBG=k=>({img:'stories/story_'+k+'.png',k});
+/* [icono, nombre, fondo, texto a escribir, sticker, contenido del sticker, pasos, por qué] */
+const STORY_NIGHT={
+ 1:['❓','Caja de preguntas',SBG('preguntas'),'','Preguntas','¿Qué quieres saber del universo?',['Pon el fondo «Pregúntame».','Sticker «Preguntas» en el centro y pega el texto.','Música opcional: algo cinematográfico y oscuro (busca «Interstellar» o «cinematic»).'],'Las mejores preguntas se convierten en vídeos. Las respondes el sábado.'],
+ 2:['🗳️','Encuesta «Tú eliges»',SBG('eliges'),'','Encuesta','¿Cuál es la próxima misión?\nUrano\nNeptuno',['Pon el fondo «Tú decides».','Sticker «Encuesta»: pregunta en la primera línea y una opción en cada casilla.','Después de subirla, toca «Destacar» → «Tú eliges».'],'La gente siente que decide el canal. El viernes publicas quién ganó.'],
+ 3:['🎚️','Deslizador de emoji',SBG('miedo'),'','Deslizador (elige el emoji 😱)','Caer en un agujero negro. ¿Cuánto miedo?',['Pon el fondo «¿Te atreverías?».','Sticker «Deslizador», elige el emoji 😱 y pega el texto como pregunta.'],'Es la historia más fácil de contestar: sube mucho la interacción.'],
+ 4:['❓','Caja de preguntas',SBG('preguntas'),'','Preguntas','¿Qué planeta quieres ver por dentro?',['Pon el fondo «Pregúntame».','Sticker «Preguntas» y pega el texto.'],'Ideas para los «Viaje al centro de…».'],
+ 5:['🏆','Resultado de la encuesta',SBG('resultado'),'Gana ____.\nPróxima misión: la semana que viene.','Encuesta','¿Era tu opción?\nSí\nNo',['Pon el fondo «La mayoría ha hablado».','Escribe el texto con el ganador del martes (mira el resultado en su historia, en «Destacadas»).','Añade el sticker «Encuesta».','Destácala en «Tú eliges».'],'Cierra el ciclo de la encuesta: la gente vuelve a ver si ganó su opción.'],
+ 6:['💬','Respuestas',SBG('respuestas'),'','Respuesta a pregunta','(Contesta en 1 frase cada pregunta)',['Abre la historia del lunes → «Ver respuestas».','Toca una pregunta → «Compartir respuesta»: sale con la pregunta encima.','Como fondo, pon el fondo «Respuestas» y escribe tu respuesta en 1 frase.','Haz 2 o 3 historias así.'],'Conecta mucho: la gente ve que lees lo que preguntan.'],
+ 0:['🔁','Lo mejor de la semana',SBG('mejor'),'Lo más visto esta semana.','Encuesta','¿Lo habías visto?\nSí\nNo',['Busca el reel con más visitas de la semana.','Toca el avión de papel ✈️ → «Añadir a tu historia».','Escribe el texto encima y añade el sticker «Encuesta».'],'Quien no lo vio, lo ve ahora. Así se comparte a mano, no con el interruptor.']
+};
+const STORY_ASK={
+ tierra_perfecta:'¿Qué te gustaría saber de la Tierra que nunca te han explicado?',
+ caer_pluton:'¿Plutón debería volver a ser planeta? Defiende tu respuesta.',
+ ss_centro_sol:'¿Qué es lo que más te intriga del Sol?',
+ ss_tamano:'¿Qué planeta te parece más impresionante y por qué?',
+ ss_marte:'¿Te irías a vivir a Marte? ¿Qué echarías de menos?',
+ ss_marianas:'¿Qué crees que hay en el fondo del mar que aún no hemos visto?',
+ ss_2027:'¿Qué pregunta sobre el tiempo te vuela la cabeza?',
+ ss_venus_reves:'¿Por qué crees que Venus gira al revés?',
+ ss_saturno:'¿Qué te gustaría saber de Saturno?',
+ ss_luna_cara:'¿Qué misterio de la Luna te gustaría entender?',
+ ss_lado_oscuro:'¿Qué crees que hay en la cara oculta de la Luna?',
+ ss_luna:'¿Volverías a la Luna o irías directo a Marte?',
+ ss_jupiter_escudo:'¿Qué otra cosa del espacio nos protege sin que lo sepamos?',
+ ss_lunas:'¿Qué luna del sistema solar te gustaría visitar?',
+ ss_agujero_negro:'¿Qué crees que hay dentro de un agujero negro?'
+};
+function storyPlan(d){
+  const gs=grouped(events().filter(e=>e.d===d&&!e.p.archived&&(FOCUS==='all'||e.p.ch===FOCUS)&&e.p.kind!=='largo')).sort((a,b)=>a.t.localeCompare(b.t));
+  const first=gs[0], out=[], T=p=>p.copy?.title||p.name||'';
+  /* 1 · Quiz (encuesta) */
+  if(first){const p=first.p,q=(p.story&&p.story.quiz)||STORY_Q[p.id]||STORY_Q_EXTRA[p.id];
+    if(q)out.push({t:'12:30',ic:'🧠',lab:'Quiz',bg:QBG.includes(p.id)?{img:'stories/quiz_'+p.id+'.png',k:'pregunta'}:SBG('quiz'),write:QBG.includes(p.id)?'':q[0],stk:'Quiz (solo las opciones)',stkTxt:q[1].join('\n'),ok:q[1][q[2]],
+      steps:['Toca «Guardar fondo»'+(QBG.includes(p.id)?': la pregunta ya va escrita en la imagen.':'.'),'Historia nueva → desliza hacia arriba y elige el fondo.','Sticker «Quiz»: deja la pregunta vacía (si Instagram no te deja, escribe solo «Elige») y pon una opción en cada casilla.','Toca la respuesta correcta para marcarla en verde y coloca el sticker en la zona negra, encima del planeta.'],why:`Antes del vídeo de las ${first.t} («${T(p)}»): quien acierte o falle querrá verlo.`});}
+  /* 2 · Caja de preguntas */
+  const ev=gs.filter(g=>g.t>='16:00').pop()||first, ask=(ev&&((ev.p.story&&ev.p.story.ask)||STORY_ASK[ev.p.id]))||'¿Qué quieres saber del universo?';
+  out.push({t:'21:00',ic:'💬',lab:'Caja de preguntas',bg:SBG('preguntas'),write:'',stk:'Preguntas',stkTxt:ask,
+    steps:['Toca «Guardar fondo» y ponlo de fondo.','Sticker «Preguntas»: borra el texto que trae y pega este.','Colócalo en el centro, en la zona negra.','Al día siguiente, comparte 1 o 2 respuestas buenas (Ver respuestas → toca una → Compartir) y apúntalas como ideas de vídeo.'],
+    why:'Es la hora con más gente conectada. Una pregunta con opinión hace que escriban; las mejores respuestas son ideas de vídeo.'});
+  return out;
+}
+
+/* ---------- HISTORIAS KOMETA (venta) ---------- */
+const KOM_CASES=[
+ ['«Si caes en Mercurio»: 8.400 visualizaciones.\nHecho con Kometa.','Captura real de las estadísticas del reel de Mercurio en Y Si Te Tocará (Instagram → reel → Ver estadísticas).'],
+ ['9.178 visualizaciones en 28 días.\nTodos los vídeos, hechos con Kometa.','Captura real del panel de Instagram de Y Si Te Tocará (Panel profesional → Visualizaciones, últimos 28 días).'],
+ ['+92 seguidores en un mes.\nSin editar un solo vídeo a mano.','Captura real de seguidores de Y Si Te Tocará (Panel profesional → Seguidores).'],
+ ['73,7 horas vistas en YouTube.\nCada vídeo, hecho con Kometa.','Captura real de YouTube Studio de Y Si Te Tocará (Estadísticas → Tiempo de visualización).']
+];
+function kometaStoryPlan(d){
+  const all=grouped(events().filter(e=>!e.p.archived&&e.p.ch==='kometa'&&e.p.kind!=='largo')).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  const today=all.filter(g=>g.d===d), t0=today[0]?today[0].t:'20:00', di=Math.floor(Date.parse(d+'T12:00')/864e5);
+  const h=(m)=>{const [a,b]=t0.split(':').map(Number),x=a*60+b+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const e=1+di%4, v=1+di%2;
+  return [
+   {t:h(60),ic:'🎬',lab:'Experiencia + caso de éxito',vid:'stories/kometa_exp'+e+'.mp4',stk:'Preguntas (opcional)',stkTxt:'¿Qué vídeo harías tú con una sola frase?',
+    steps:['Toca «Guardar vídeo».','Historia nueva → elige el vídeo de tu galería.','Opcional: sticker «Preguntas» con el texto, en la zona de abajo.','Música: algo instrumental y moderno, bajito.'],why:'Enseña el proceso (una frase) y un dato real de tu canal. Quita el miedo a «no sé editar».'},
+   {t:h(62),ic:'🚀',lab:'Venta',vid:'stories/kometa_venta'+v+'.mp4',stk:'Enlace → kometasym.com',stkTxt:'Crea el tuyo',
+    steps:['Toca «Guardar vídeo» y súbelo como historia.','Sticker «Enlace»: URL kometasym.com y como texto del enlace «Crea el tuyo».','Colócalo justo donde apunta la flecha ↓.'],why:'Va justo después de la de experiencia: primero ven que funciona, luego el enlace.'}
+  ];
+}
+function storiesCard(d,compact){
+  if(d==='2026-12-31'&&FOCUS!=='kometa')return `<section class="sec stc"><h2>📱 Historias del día</h2><p class="empty">31 dic: historias de Año Nuevo, las prepara la otra sesión.</p></section>`;
+  const KOM=FOCUS==='kometa', pl=KOM?kometaStoryPlan(d):storyPlan(d), cp=(lab,txt)=>`<div class="field stf"><div class="fl"><span class="lab">${lab}</span><button class="btn sm" data-copy>Copiar</button></div><pre>${esc(txt)}</pre></div>`;
+  return `<section class="sec stc"><h2>📱 Historias de Instagram${compact?'':' · hoy'}</h2>
+   <p class="stsub">${KOM?'Kometa · 2 seguidas: experiencia + caso de éxito, y luego la de venta con enlace.':'2 al día: un quiz y una caja de preguntas.'} <b>No compartas los reels con el interruptor «Tu historia».</b></p>
+   ${pl.map((x,i)=>`<div class="sti ${(S.live.find(z=>z.id==='stories')?.done||{})[d+'_'+FOCUS+'_'+i]?'done':''}"><div class="sth"><b class="stt">${x.t}</b><span class="stl">${x.ic} ${esc(x.lab)}</span></div>
+     ${x.vid?`<div class="stbg"><video src="${esc(x.vid)}#t=6" muted playsinline loop autoplay preload="metadata"></video><div><span class="lab">🎥 Vídeo listo</span><p>Ya está hecho: solo súbelo${x.stk&&x.stk.startsWith('Enlace')?' y pon el enlace':''}.</p><button class="btn sm pri" data-img="${esc(x.vid)}" data-n="historia_${esc(x.vid.split('/').pop().replace('.mp4',''))}">⬇ Guardar vídeo</button></div></div>`:''}
+     ${x.vid?'':`<div class="stbg">${x.bg?`<img src="${esc(x.bg.img)}" alt="Fondo">`:''}<div><span class="lab">🖼️ Fondo</span><p>${x.bg&&x.bg.k!=='portada'?'Fondo «'+({pregunta:'Pregunta del día',quiz:'¿Sabrías responder?',eliges:'Tú decides',preguntas:'Pregúntame',miedo:'¿Te atreverías?',resultado:'La mayoría ha hablado',respuestas:'Respuestas',mejor:'Lo más visto'}[x.bg.k]||'')+'» del canal'+(x.bgAlt?' ('+esc(x.bgAlt)+')':''):x.bg?'La portada del vídeo':''}${x.bgTxt?(x.bg?'. O bien: ':'')+esc(x.bgTxt):''}</p>${x.bg?`<button class="btn sm" data-img="${esc(x.bg.img)}" data-n="fondo_historia_${esc(x.bg.k)}">⬇ Guardar fondo</button>`:''}</div></div>`}
+     ${x.write?cp('✍️ Texto que escribes arriba',x.write):''}
+     ${cp('🔘 Sticker «'+esc(x.stk)+'»',x.stkTxt)}
+     ${x.ok?`<p class="stok">✅ Correcta: <b>${esc(x.ok)}</b></p>`:''}
+     <ol class="stp">${x.steps.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>
+     <p class="stw">💡 ${esc(x.why)}</p>${(()=>{const k=d+'_'+FOCUS+'_'+i,on=!!(S.live.find(z=>z.id==='stories')?.done||{})[k];return `<button class="btn ${on?'':'pri'} big stdone ${on?'on':''}" data-stdone="${k}">${on?'✓ Subida':'Marcar como subida'}</button>`})()}</div>`).join('')}
+   <p class="stw">⭐ Extra: si un reel del día va muy bien, compártelo <b>a mano</b> en historia con una encuesta encima.</p></section>`;
 }
 
 /* ---------- DATOS ---------- */
@@ -1531,13 +1839,19 @@ function viewDatos(){
   const top=all.slice(0,8).map(topCard).join(''), rest=all.slice(8).map((r,i)=>topCard(r,i+8)).join('');
   const hist=S.stats.slice().sort((a,b)=>a.date<b.date?1:-1).map(s=>`<tr><td class="num">${esc(s.date)}</td><td><span class="chip ${s.ch}">${esc(chName(s.ch))}</span></td><td>${PL[s.pl]}</td><td class="r num">${fmt(s.f)}</td><td class="r num">${fmt(s.v)}</td><td>${esc(s.vl||'')} ${esc(s.vp||'')}</td><td class="empty" style="font-size:12.5px">${esc(s.note||'')}</td></tr>`).join('');
   const notes=S.notes.slice().sort((a,b)=>(a.done-b.done)||(a.order-b.order)).map(n=>`<label class="note ${n.done?'done':''}"><input type="checkbox" data-note="${n.id}" ${n.done?'checked':''}><span><b>${esc(n.title)}</b><p>${esc(n.text)}</p></span></label>`).join('');
-  return `<section class="sec"><div><h1>Datos</h1><p class="sub">Sube tus capturas de YouTube Studio, TikTok o Instagram y los números se apuntan solos.</p></div>${capBox()}</section>
-   ${usageSec()}
-   <section class="sec"><h2>Seguidores</h2><div class="kgrid">${chCards}</div></section>
+  return `<section class="sec"><div><h1>Estadísticas</h1><p class="sub">Cómo vas y qué hacer ahora.</p></div></section>
+   <section class="sec"><div class="kgrid">${chCards}</div>${S.channels.filter(c=>c.status==='activo').map(c=>monet(c.id)).join('')}</section>
+   ${tipsBox()}
+   ${whenCard()}
    <section class="sec"><h2>Lo que mejor funciona</h2><div class="topl">${top||'<p class="empty">Sin datos todavía.</p>'}</div>${rest?`<details class="more"><summary>Ver ${all.length-8} más</summary><div class="topl" style="margin-top:8px">${rest}</div></details>`:''}</section>
+   ${goalsBox()}
+   <section class="sec"><h2>📷 Actualizar con capturas</h2>${capBox()}</section>
+   <details class="csec" data-sec="d-ajustes"><summary><span class="ce" aria-hidden="true">⚙️</span><b>Más datos y ajustes</b></summary><div class="clist">
+   ${usageSec()}
    <section class="panel sec"><h2>Ajustes que estamos probando</h2><div>${notes||'<span class="empty">Sin ajustes.</span>'}</div></section>
    <section class="panel sec"><details class="more"><summary>Historial de capturas (${S.stats.length})</summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Fecha</th><th>Canal</th><th>Plataforma</th><th class="r">Seguidores</th><th class="r">Vistas / me gusta</th><th>Periodo</th><th>Nota</th></tr></thead><tbody>${hist}</tbody></table></div></details></section>
    <section class="panel sec"><label class="row" style="justify-content:space-between;gap:10px;cursor:pointer"><span><b>🌱 Modo ahorro</b><span class="empty" style="display:block;font-size:12.5px">Ver y usar el Home no gasta nada. Solo los botones con ✨ (guiones, ideas, sugerencias, leer capturas, crear canal) usan tu cuenta de Claude. Con el modo ahorro, te pregunto antes de cada uno.</span></span><input type="checkbox" data-ahorro ${ahorro?'checked':''} style="width:22px;height:22px;accent-color:var(--acc)"></label></section>
+   ${spaceBox('datos')}
    <section class="panel sec"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>Copia de seguridad</b><span class="empty" style="display:block;font-size:12.5px">Descarga todo (calendario, copys, datos, voces, proyectos) en un archivo.</span></span><button class="btn" data-backup>⬇ Exportar</button></div></section>
    <section class="panel sec"><details class="more"><summary>¿Prefieres escribirlo a mano?</summary>
     <form class="form" id="statform" style="margin-top:12px">
@@ -1548,7 +1862,7 @@ function viewDatos(){
      <label>Vistas<input type="number" id="sf-v" min="0" inputmode="numeric"></label>
      <label>Periodo<select id="sf-vp"><option>28 días</option><option>30 días</option><option>7 días</option><option>total</option></select></label>
      <label style="grid-column:1/-1">Nota<input type="text" id="sf-note"></label>
-     <button class="btn pri" type="submit">Guardar</button></form></details></section>`;
+     <button class="btn pri" type="submit">Guardar</button></form></details></section></div></details>`;
 }
 
 /* ---------- SUGERENCIAS ---------- */
@@ -1634,8 +1948,17 @@ async function saveCaps(){
   cap.stage='idle'; cap.msg=''; cap.rows=[]; cap.vids=[]; cap.imgs.forEach(u=>URL.revokeObjectURL(u)); cap.imgs=[]; render(); toast(n?`${n} ${n===1?'dato guardado':'datos guardados'}`:'No se pudo guardar');
 }
 
+
+/* ---- canal en foco ---- */
+let FOCUS=(()=>{try{return localStorage.getItem('focus')||'ytt'}catch(e){return 'ytt'}})();
+function withFocus(fn){const keepP=S.posts;S.archived=keepP.filter(p=>p.archived&&(FOCUS==='all'||p.ch===FOCUS));S.posts=keepP.filter(p=>!p.archived);try{return withFocus0(fn)}finally{S.posts=keepP}}
+function withFocus0(fn){if(FOCUS==='all')return fn();const keep={};for(const k of ['posts','stats','voices','ideas','drafts','live','usage']){if(!Array.isArray(S[k]))continue;keep[k]=S[k];S[k]=S[k].filter(x=>!x.ch||x.ch===FOCUS||x.ch==='all')}keep.channels=S.channels;S.channels=S.channels.filter(c=>c.id===FOCUS||c.status!=='activo');try{return fn()}finally{Object.assign(S,keep)}}
+function syncFocus(){const el=document.getElementById('focus');if(!el)return;const act=S.channels.filter(c=>c.status==='activo').sort((a,b)=>a.order-b.order);if(FOCUS!=='all'&&!act.some(c=>c.id===FOCUS)&&act.length)FOCUS=act[0].id;el.innerHTML=act.map(c=>`<option value="${esc(c.id)}" ${FOCUS===c.id?'selected':''}>🎯 ${esc(c.name)}</option>`).join('')+`<option value="all" ${FOCUS==='all'?'selected':''}>Todos los canales</option>`}
+document.addEventListener('change',e=>{if(e.target.id!=='focus')return;FOCUS=e.target.value;try{localStorage.setItem('focus',FOCUS)}catch(err){}if(S.filter)S.filter.ch='all';render();scrollTo(0,0)});
+/* ---- diálogo propio (confirm() está bloqueado dentro del Home) ---- */
+function askDlg(msg){return new Promise(res=>{const d=document.createElement('div');d.id='askdlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="askc"><p></p><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" data-ans="0">Cancelar</button><button class="btn pri" data-ans="1">Continuar</button></div></div>`;d.querySelector('p').textContent=msg;const done=v=>{d.remove();res(v)};d.addEventListener('click',e=>{const b=e.target.closest('[data-ans]');if(b)done(b.dataset.ans==='1');else if(e.target===d)done(false)});document.body.appendChild(d);d.querySelector('[data-ans="1"]').focus()})}
 /* ---------- router ---------- */
-const V={hoy:viewHoy,calendario:viewCal,contenido:viewCont,voces:viewVoces,datos:viewDatos,proyectos:viewProj,canal:viewCanal,meta:viewMeta};
+const V={mas:viewMas,hoy:viewHoy,calendario:viewCal,contenido:viewCont,voces:viewVoces,datos:viewDatos,proyectos:viewProj,canal:viewCanal,meta:viewMeta};
 const route=()=>V[location.hash.slice(1)]?location.hash.slice(1):'hoy';
 function chColors(){let el=document.getElementById('chcol');if(!el){el=document.createElement('style');el.id='chcol';document.head.appendChild(el)}
   el.textContent=S.channels.filter(c=>c.color).map(c=>`:root{--${c.id}:${c.color};--${c.id}-soft:color-mix(in srgb,${c.color} 18%,var(--panel))} .${c.id}{--c:var(--${c.id});--cs:var(--${c.id}-soft)} .chip.${c.id}{background:var(--${c.id}-soft);color:var(--${c.id})}`).join('\n')}
@@ -1643,10 +1966,10 @@ function render(){
   chColors();
   if(!Object.values(S.ready).every(Boolean)) return;
   const r=route(); document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const y=window.scrollY; $('#app').innerHTML=V[r](); window.scrollTo(0,y);
+  const y=window.scrollY; $('#app').innerHTML=withFocus(()=>V[r]());syncFocus(); window.scrollTo(0,y);
 }
 /* smooth, app-like transitions between tabs and screens */
-const ORDER=['hoy','calendario','contenido','voces','datos','proyectos','canal','meta'];
+const ORDER=['hoy','calendario','datos','mas','contenido','proyectos','voces','meta','canal'];
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastRoute=route();
 function transition(update,dir){
@@ -1677,6 +2000,7 @@ document.addEventListener('click',async e=>{
   if(t.closest('[data-popx]')||t.id==='daypop'){closePop();return}
   if(t.closest('[data-goday]')){const d=t.closest('[data-goday]').dataset.goday;closePop();calSel=d;calMonth=d.slice(0,7);render();requestAnimationFrame(()=>$('#daylist')?.scrollIntoView({behavior:'smooth',block:'start'}));return}
   if(t.closest('[data-alert]')){$('#late')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.closest('[data-freeall]')){freeAll();return}
   if(t.closest('[data-newtips]')){newTips();return}
   if(t.closest('[data-fitheat]')){fitPop();return}
   if(t.closest('[data-fitapply]')){fitApply();return}
@@ -1687,14 +2011,14 @@ document.addEventListener('click',async e=>{
   const ifl=t.closest('[data-ideafill]'); if(ifl){const i=S.ideas.find(x=>x.id===ifl.dataset.ideafill);if(i){const f=$('#createform');f.querySelector('#cf-title').value=i.title;const r=f.querySelector(`input[name=cf-ch][value=${i.ch}]`);if(r)r.checked=true;if(i.hook){const det=f.querySelector('.cmore');det.open=true;f.querySelector('#cf-note').value='Gancho: '+i.hook}f.querySelector('#cf-title').focus()}return}
   const ui=t.closest('[data-useidea]'); if(ui){const i=S.ideas.find(x=>x.id===ui.dataset.useidea);if(i){createPrefill={ch:i.ch,title:i.title,note:i.hook?'Gancho: '+i.hook:''};render();requestAnimationFrame(()=>document.querySelector('[data-sec=crear]')?.scrollIntoView({behavior:'smooth',block:'start'}))}return}
   const dsb=t.closest('[data-dstage]'); if(dsb&&db){const d=S.drafts.find(x=>x.id===dsb.dataset.dstage);if(d){const v=+dsb.dataset.v,nv=(d.stage??0)===v+1?v:v+1>4?4:(v<(d.stage??0)?v:v+0);d.stage=v===(d.stage??0)?Math.min(4,v+1):v;render();try{await db.collection('drafts').doc(d.id).update({stage:d.stage});toast('Etapa: '+STAGES[d.stage])}catch(err){toast('No se pudo guardar')}}return}
-  const dd=t.closest('[data-ddel]'); if(dd&&db){if(!confirm('¿Borrar este proyecto? No se puede deshacer.'))return;const id=dd.dataset.ddel;try{await db.collection('drafts').doc(id).delete();S.drafts=S.drafts.filter(x=>x.id!==id);toast('Borrado');if(projOpen===id)go(()=>{projOpen=null;render()},'back')}catch(err){toast('No se pudo borrar')}return}
+  const dd=t.closest('[data-ddel]'); if(dd&&db){if(!await askDlg('¿Borrar este proyecto? No se puede deshacer.'))return;const id=dd.dataset.ddel;try{await db.collection('drafts').doc(id).delete();S.drafts=S.drafts.filter(x=>x.id!==id);toast('Borrado');if(projOpen===id)go(()=>{projOpen=null;render()},'back')}catch(err){toast('No se pudo borrar')}return}
   const cho=t.closest('[data-chopen]'); if(cho){e.preventDefault();chanOpen=cho.dataset.chopen;if(route()!=='canal')location.hash='#canal';else go(()=>render(),'fwd');return}
   if(t.closest('[data-chback]')){go(()=>{chanOpen=null;render()},'back');return}
   if(t.closest('.addch')){chanOpen=null}
   if(t.closest('[data-backup]')){const data={exportado:new Date().toISOString(),channels:S.channels,posts:S.posts,stats:S.stats,notes:S.notes,tips:S.tips,ideas:S.ideas,voices:S.voices,drafts:S.drafts};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});try{if(dlCap===undefined)dlCap=await claude.use('downloads');if(dlCap)await dlCap.save({filename:'centro-de-canales-'+today()+'.json',data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='centro-de-canales-'+today()+'.json';a.click()}}catch(err){if(err?.code!=='dismissed')toast('No se pudo exportar')}return}
   if(t.closest('[data-goback]')){history.length>1?history.back():(location.hash='#hoy');return}
   const cha=t.closest('[data-chact]'); if(cha&&db){const c=S.channels.find(x=>x.id===cha.dataset.chact);try{await db.collection('channels').doc(c.id).update({status:'activo'});const date=today();const ts=(c.proposal?.temas||[]).slice(0,6);for(let i=0;i<ts.length;i++)await db.collection('ideas').doc(c.id+'-i'+(i+1)).set({ch:c.id,title:ts[i].titulo,why:ts[i].por_que||'',hook:ts[i].gancho||'',tag:'Siempre buscado',icon:'💡',kind:'',score:3,date});toast('✅ Canal activado');go(()=>{chanOpen=null;location.hash='#hoy'},'back')}catch(err){toast('No se pudo activar')}return}
-  const chd=t.closest('[data-chdel]'); if(chd&&db){if(!confirm('¿Borrar esta propuesta de canal?'))return;try{await db.collection('channels').doc(chd.dataset.chdel).delete();S.channels=S.channels.filter(x=>x.id!==chd.dataset.chdel);go(()=>{chanOpen=null;render()},'back')}catch(err){toast('No se pudo borrar')}return}
+  const chd=t.closest('[data-chdel]'); if(chd&&db){if(!await askDlg('¿Borrar esta propuesta de canal?'))return;try{await db.collection('channels').doc(chd.dataset.chdel).delete();S.channels=S.channels.filter(x=>x.id!==chd.dataset.chdel);go(()=>{chanOpen=null;render()},'back')}catch(err){toast('No se pudo borrar')}return}
   const chr=t.closest('[data-chrename]'); if(chr&&db){try{await db.collection('channels').doc(chr.dataset.chrename).update({name:chr.dataset.n});toast('Nombre cambiado')}catch(err){}return}
   const mc=t.closest('[data-metach]'); if(mc){metaCh=mc.dataset.metach;if(route()==='meta'){e.preventDefault();render()}return}
   const gi=t.closest('[data-goalinc]'); if(gi&&db){const doc=S.goals.find(g=>g.id==='plan');if(!doc)return;const items=(doc.items||[]).map((g,i)=>i===+gi.dataset.goalinc?{...g,cur:(+g.cur||0)+1}:g);doc.items=items;render();try{await db.collection('goals').doc('plan').update({items});toast('🎯 +1')}catch(err){toast('No se pudo guardar')}return}
@@ -1716,7 +2040,10 @@ document.addEventListener('click',async e=>{
   const mn=t.closest('[data-mnav]'); if(mn){const td=today();const v=+mn.dataset.mnav;if(!v){calMonth=null;calSel=null}else{const m=calMonth||td.slice(0,7);const d=new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1+v,1));calMonth=d.toISOString().slice(0,7);calSel=null}render();return}
   const f=t.closest('[data-f]'); if(f){S.filter[f.dataset.f]=f.dataset.v;render();return}
   const cp=t.closest('[data-copy]'); if(cp){const pre=cp.closest('.field').querySelector('pre');const sel=()=>{const r=document.createRange();r.selectNodeContents(pre);const g=getSelection();g.removeAllRanges();g.addRange(r);cp.textContent='Seleccionado'};try{navigator.clipboard.writeText(pre.textContent).then(()=>{cp.textContent='Copiado ✓';setTimeout(()=>cp.textContent='Copiar',1500)},sel)}catch(err){sel()}return}
-  const im=t.closest('[data-img]'); if(im){try{if(dlCap===undefined)dlCap=await claude.use('downloads');const b=await (await fetch(im.dataset.img)).blob();if(dlCap)await dlCap.save({filename:im.dataset.img.split('/').pop(),data:b});else toast('Mantén pulsada la imagen para guardarla')}catch(err){if(err?.code!=='dismissed')toast('No se pudo descargar')}}
+  const sd=t.closest('[data-stdone]'); if(sd){const k=sd.dataset.stdone;let doc=S.live.find(z=>z.id==='stories');if(!doc){doc={id:'stories',done:{}};S.live.push(doc)}doc.done=doc.done||{};const v=!doc.done[k];doc.done[k]=v;render();try{const ref=db.collection('live').doc('stories');try{await ref.update({done:{[k]:v}})}catch(e){await ref.set({done:{[k]:v}})}}catch(e){toast('No se pudo guardar')}return}
+  const im=t.closest('[data-img]'); if(im){const lab=im.textContent;im.textContent='Guardando…';try{if(dlCap===undefined)dlCap=await claude.use('downloads');const r=await fetch(im.dataset.img);if(!r.ok)throw {code:'fetch'};const b=await r.blob();const ext=({'image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4'})[b.type]||'jpg';const name=(im.dataset.n||'imagen')+'.'+ext;
+    if(dlCap){await dlCap.save({filename:name,data:b});toast('Imagen guardada')}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Imagen guardada')}}
+    catch(err){if(err?.code==='declined'||err?.code==='dismissed'){}else toast(err?.code==='fetch'?'No encuentro esa imagen en el Home':'No se pudo guardar. Mantén pulsada la imagen y elige «Guardar».',3500)}finally{im.textContent=lab}}
 });
 document.addEventListener('change',async e=>{
   if(e.target.matches('[data-ahorro]')){ahorro=e.target.checked;try{localStorage.setItem('ahorro',ahorro?'1':'0')}catch(err){}toast(ahorro?'🌱 Modo ahorro activado':'Modo ahorro desactivado');return}
@@ -1779,9 +2106,12 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-day]'))e.
   try{db.collection('usage').onSnapshot(snap=>{S.usage=snap.docs.map(d=>({id:d.id,...d.data()}));const a=document.activeElement;if(!(a&&a.closest&&a.closest('#usebox')))render()})}catch(e){}
   for(const c of ['channels','posts','stats','notes','tips','ideas','voices','drafts','goals']) db.collection(c).onSnapshot(snap=>{
     S[c]=snap.docs.map(d=>({id:d.id,...d.data()})); S.ready[c]=true;
-    if(Object.values(S.ready).every(Boolean)){clearTimeout(fail);$('#sync').classList.add('on');$('#sync span').textContent='Guardado'}
+    if(Object.values(S.ready).every(Boolean)){clearTimeout(fail);$('#sync').classList.add('on');$('#sync span').textContent='Guardado';if(!space&&!refreshSpace._d){refreshSpace._d=1;refreshSpace()}}
     const a=document.activeElement; if(!(a&&a.closest&&(a.closest('#statform')||a.closest('#capbox')||a.closest('#createform')||a.closest('#projd')||a.closest('#chanform')||a.matches('input.when'))))render();
   },err=>{clearTimeout(fail);$('#sync span').textContent='Error';$('#app').innerHTML='<div class="banner">No se pudieron cargar los datos. Recarga la página.</div>'});
 })();
 </script>
 
+
+
+</body></html>

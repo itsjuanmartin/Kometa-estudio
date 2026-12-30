@@ -111,3 +111,77 @@ Sustituyen a los cierres suaves. Ver `assets/cierres_shorts/CIERRES_CONTUNDENTES
 
 ## Pausa de producción (16–19 nov 2026)
 - Sin crear contenido hasta el jueves 19 (memoria). Para no dejar Instagram vacío, los 5 Shorts de EP02 «Bastardos sin gloria» (antes sin IG) van a Instagram: mié 18 13:00 y 20:00, jue 19 13:00 y 20:00, vie 20 13:00.
+
+## Copys: la mejor versión, lista para pegar (regla fija desde 28 dic 2026)
+Cada copy que se escriba para el Home (título de YouTube, descripción, texto de TikTok, texto de Instagram, comentario fijado), lo escriba Claude en una sesión o el botón del Home: escribir 5 versiones, puntuarlas (gancho en las primeras palabras, curiosidad, claridad, encaje con la red, reglas de la casa) y guardar solo la mejor, pulida, para que el creador la suba tal cual sin revisarla.
+- YouTube Shorts: título de 40–60 caracteres, la promesa al principio, palabra clave buscable, máximo 1 emoji.
+- TikTok: primera línea = gancho; corto y conversacional; invita a comentar; «la parte siguiente está en mi perfil».
+- Instagram: la primera frase (~125 caracteres, antes de «más») funciona sola; luego 1–2 frases de contexto; hashtags según las reglas de la casa.
+- Comentario fijado: votación con 2 emojis que se responde en un toque + adelanto del vídeo completo.
+
+## Horario de subida (actualizado 28 dic 2026, sustituye al de 13:00/20:00)
+Según las estadísticas: en YouTube el 48 % del público es de España; en Instagram la mayoría es de Latinoamérica (Argentina 24 %, México 16 %, Colombia 11 %), activa de 15:00 a 24:00 hora de España. 3 reels al día:
+- **13:00** (comida en España) · **18:00** (tarde en España, mediodía en Latinoamérica) · **21:30** (pico de Instagram).
+- **Vídeo largo: 19:30, viernes o domingo.**
+Toda pieza que se añada al Home lleva ya su `plan` con estas horas exactas (el Home las usa al aceptar un proyecto: UPLOAD_SLOTS / LONG_SLOT).
+
+## Aprendizajes de las estadísticas (28 dic 2026) — OBLIGATORIO para Shorts, largos y copys de YSTT
+**Qué funciona:** el espacio en formato «¿Y si te tocara caer en…?» (Sol 25 K en 48 h, Mercurio 8,4 K en IG). La historia ahora casi no tira (Bolívar: 41 vistas).
+**Público:** 25–54 años, ~90 % hombres. YouTube: 48 % España. Instagram: Argentina, México, Colombia (activos 15:00–24:00 hora España). Tono: curiosidad científica seria, no infantil.
+**Problemas a corregir:**
+- 99,7 % son espectadores nuevos y casi nadie se suscribe → todo va en serie («Sistema Solar · N/10») con cierre que pide seguir.
+- El link de la bio no funciona (130 visitas al perfil → 2 toques) → en Instagram NO poner «historia completa / link en bio»; poner «Sígueme: el próximo viaje es…».
+- Las horas de Shorts no cuentan para monetizar → hacen falta largos de 10–12 min; cada Short enlaza al largo con «Vídeo relacionado» en YouTube.
+- No subir reels-aviso («¡Atentos hoy!», «Mañana saldrá…»): solo historias. No subir el mismo vídeo dos veces.
+- Casi nada viene de búsqueda → títulos con la frase que se busca: «Qué pasaría si caes en Marte», promesa primero, ≤60 caracteres.
+- El público comparte por WhatsApp → cierre «Mándaselo a quien…».
+
+**3 pilares, cada uno con un objetivo (campo `pillar` y `goal` en el Home):**
+| Pilar | Objetivo | Cierre | Encuesta IG |
+|---|---|---|---|
+| 🛬 Aterrizaje («Si caes en…») | 💬 interacción | pregunta de sí/no + «¿qué planeta sigue? el que más se repita, va» | SÍ («¿Sobrevivirías?») |
+| 🕳️ Meterse dentro («Viaje al centro de…», el mar) | ➕ seguidores | «Sígueme: el próximo viaje es…» | opcional («¿Qué viaje hacemos después?») |
+| 🔁 Loop (visual hipnótico + dato) | 📤 compartir | «Mándaselo a quien…» | NO (que lo vean 2 veces) |
+Cada día: un aterrizaje, un viaje al interior y un loop, a las 13:00 / 18:00 / 21:30. Largo: viernes o domingo a las 19:30.
+
+**Vídeo largo prioritario:** «¿Y si te tocara caer en cada planeta del Sistema Solar?» (10–12 min), montado con los Shorts de planetas + nuevos. Está pensado para TV (20 % del público ve en TV).
+
+## Estilo de los loops (referencia del 29 dic 2026: reel «Galactic Odyssey», 20 K likes, 2,2 K compartidos, 2,4 K guardados en 11 s)
+Todos los loops 🔁 de YSTT siguen este estilo salvo que se pida otra cosa:
+- 9:16, **10–12 s**, **un solo movimiento de cámara lento** (travelling en diagonal o rodeando), sin cortes.
+- **Fotorrealista y bello**: colores cálidos contra fríos, bloom suave, profundidad de campo, polvo de estrellas. Que den ganas de ponerlo de fondo de pantalla.
+- **Sin voz.** Solo **una línea de texto pequeña** los 2 primeros segundos (la pregunta o el dato). Nada más en pantalla.
+- **Último fotograma = primero**, para que el bucle no se note y lo vean varias veces.
+- **Sin música horneada**: la música se pone dentro de Instagram/TikTok desde su biblioteca (evita problemas de derechos; la referencia usa Hans Zimmer).
+- Copy: dato curioso corto + cierre «Mándaselo a quien…». Sin encuesta.
+Primer loop con este estilo: «Así hunde el espacio cada planeta» (gravedad), miércoles 30 a las 13:00.
+
+## Reel de prueba de Instagram (29 dic 2026)
+El Home dice en cada ficha si activar «Reel de prueba» (se calcula solo; se puede forzar con copy.trial = {yes, why}):
+- SÍ: loops y especiales (formatos nuevos o arriesgados). Activar «compartir automáticamente con todos si funciona bien». Sin «Tu historia».
+- NO: piezas con encuesta, partes de una serie, pilar «dentro» (busca seguidores) y aterrizajes (formato probado).
+
+## Historias de Instagram (29 dic 2026)
+Estrategia aparte de los reels: las historias son para quien ya nos sigue (preguntar, que participen). El Home genera el plan de cada día (pestaña Subir y vista previa del día):
+- 11:30 Quiz sobre el vídeo de las 13:00 (preguntas en STORY_Q del Home, o p.story.quiz = [pregunta, [opciones], índice_correcta]).
+- 17:30 Adelanto del vídeo de las 18:00 con sticker «Cuenta atrás».
+- 22:30 Rotación semanal: lun preguntas · mar encuesta «Tú eliges» · mié deslizador · jue preguntas · vie resultado · sáb respuestas · dom lo mejor de la semana.
+- Nunca compartir los reels con el interruptor «Tu historia»; solo a mano el que mejor vaya, con encuesta encima.
+Cada pieza nueva debe llevar su quiz (p.story.quiz).
+- Tono de las historias: serio y cinematográfico, nada infantil. Fotos reales de la NASA, tipografía limpia (Inter Display + JetBrains Mono), sin emojis decorativos en encuestas ni textos. Fondos en home/stories/.
+- Quiz de historias: cada pregunta lleva su propio fondo (home/stories/quiz_<id>.png) con la pregunta ya escrita y la foto NASA del tema (si habla de la Tierra, sale la Tierra). En Instagram solo se añade el sticker «Quiz» con las opciones. Generador: tools/stories/qbg.js + quizzes.json (necesita las fotos NASA en ./nasa/).
+- ESQUEMA FINAL DE HISTORIAS (29 dic 2026, decidido por el usuario): 2 al día y nada más.
+  1) 12:30 Quiz: fondo con la pregunta escrita + sticker «Quiz» solo con opciones (STORY_Q / p.story.quiz).
+  2) 21:00 Caja de preguntas: fondo «Pregúntame» + sticker «Preguntas» con una pregunta de opinión sobre el tema del día (STORY_ASK / p.story.ask).
+  Cada pieza nueva debe traer p.story.quiz y p.story.ask. (Sustituye a la rotación anterior de 3 historias.)
+
+## Historias de la cuenta Kometa (venta) — 29 dic 2026
+Distintas a las de YSTT. 3 seguidas cada día, 1 h después del reel de Kometa, en este orden:
+1) Caso de éxito: captura REAL de estadísticas de YSTT + texto con el dato + encuesta «¿Crees que se puede hacer sin saber editar?». Solo datos reales (KOM_CASES en el Home); nunca testimonios inventados.
+2) Experiencia creando vídeos: grabación de pantalla escribiendo la frase a la IA con Kometa + sticker «Preguntas».
+3) Venta: el reel del día compartido a mano + «¿Quieres crear vídeos así?» + sticker «Enlace» a kometasym.com («Crea el tuyo»). El enlace lo pone el usuario.
+Enlace de Kometa: https://kometasym.com (sustituye a itsjuanmartin.github.io/Kometa-estudio).
+- ACTUALIZADO (29 dic 2026): las historias de Kometa son 2 al día y en VÍDEO ya hecho (home/stories/kometa_exp1-4.mp4 y kometa_venta1-2.mp4, rotan solos por día). El usuario solo añade el sticker de enlace a kometasym.com en la de venta. Generador: tools/stories/story.html + render.js + variants.json (solo datos reales en los números).
+- Cada historia del Home tiene botón «Marcar como subida» (se guarda en live/stories.done).
+- Logo de Kometa: el dorado de la web (gradiente #ff9d2e → #ffc24a → #fff0c2). Foto de perfil: brand/kometa_perfil_borde.png.
+- Feed de Kometa (propuesta del usuario): 1 reel + 1 carrusel al día, alternando en la cuadrícula carrusel · reel · carrusel. Carruseles: IA para crear contenido y para negocios, temas variados.
