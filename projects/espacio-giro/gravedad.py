@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import giro3d as G3
 G0 = G3.G0; L, fp, f, F32 = G3.L, G3.fp, G3.f, G3.F32
 W, H, FPS = 1080, 1920, 30
+SS = 1.5; RW, RH = int(W * SS), int(H * SS)      # supersampling: se renderiza grande y se reduce
 D, XF = 20.0, 0.0                    # bucle exacto: cada planeta da vueltas enteras en D, la cámara oscila
 TAU = 2 * math.pi; ss = G3.ss; K, S0 = G3.K, G3.S0
 RSOL = 1.25
@@ -41,7 +42,7 @@ def camara(t):
     look = np.array([.9, 1.3, -3.4])
     c = look + dist * np.array([math.cos(el) * math.cos(a), math.cos(el) * math.sin(a), math.sin(el)])
     fw = look - c; fw /= np.linalg.norm(fw); R = np.cross(fw, [0, 0, 1]); R /= np.linalg.norm(R); U = np.cross(R, fw)
-    return F32(np.concatenate([S0 + c * K, R, U, fw, [W * 1.32, W * .5, H * .50]]))
+    return F32(np.concatenate([S0 + c * K, R, U, fw, [RW * 1.32, RW * .5, RH * .50]]))
 
 MAPA = False
 AZUL = F32((.22, .55, 1.35)); AZUL2 = F32((.45, .75, 1.5))
@@ -49,45 +50,45 @@ def escena(t):
     global MAPA
     G0.init()
     if not MAPA: L.mapa(6000000); MAPA = True
-    cam = camara(t); o = np.zeros((H, W, 3), np.float32)
-    k = .5; w, h = int(W * k), int(H * k); v = np.zeros((h, w, 3), np.float32)
-    L.volumen(fp(v), w, h, f(k), fp(cam), f(.30), f(1.0), 90); v = cv2.GaussianBlur(v, (0, 0), .8); o += cv2.resize(v, (W, H), interpolation=cv2.INTER_CUBIC).clip(0) * .24
-    L.estrellas(fp(o), W, H, fp(cam), f(.9), f(1.4), f(.05))
+    cam = camara(t); o = np.zeros((RH, RW, 3), np.float32)
+    k = .5; w, h = int(RW * k), int(RH * k); v = np.zeros((h, w, 3), np.float32)
+    L.volumen(fp(v), w, h, f(k), fp(cam), f(.30), f(1.0), 90); v = cv2.GaussianBlur(v, (0, 0), .8); o += cv2.resize(v, (RW, RH), interpolation=cv2.INTER_CUBIC).clip(0) * .24
+    L.estrellas(fp(o), RW, RH, fp(cam), f(.9), f(1.4), f(.05))
     sw = S0 + csol(t) * K; P = [S0 + centro(j, t) * K for j in range(len(SIS))]
     E = F32([(*sw, RSOL * K)] + [(*P[j], radio(j) * K) for j in range(len(SIS))])
     # malla: líneas en x e y, se apagan hacia el horizonte; más brillo donde se hunde
-    ext, n = 18.0, 420; ls = np.linspace(-ext, ext, 49)
+    ext, n = 18.0, 420; ls = np.linspace(-ext, ext, 61)
     u = np.linspace(-ext, ext, n)
     for eje in (0, 1):
         for c in ls:
             x, y = (np.full(n, c), u) if eje == 0 else (u, np.full(n, c))
             z = hondo(x, y, t); d = np.sqrt(x * x + y * y)
-            al = np.clip(1 - (d / ext) ** 2, 0, 1) ** 1.3 * (.34 + .6 * np.clip(-z / 4.0, 0, 1))
+            al = np.clip(1 - (d / ext) ** 2, 0, 1) ** 1.8 * (.30 + .6 * np.clip(-z / 4.0, 0, 1))
             pts = np.stack([x, y, z], 1) * K + S0
-            L.estela(fp(o), W, H, fp(cam), fp(F32(np.concatenate([pts, al[:, None], np.full((n, 1), .018 * K)], 1))), n, fp(AZUL), fp(E), len(E), f(1.6), f(.55))
+            L.estela(fp(o), RW, RH, fp(cam), fp(F32(np.concatenate([pts, al[:, None], np.full((n, 1), .013 * K)], 1))), n, fp(AZUL), fp(E), len(E), f(1.6), f(.55))
     # órbitas: siguen la malla un poco por encima, con estela brillante detrás de cada planeta
     for j, (i, r, a_, w_, nv) in enumerate(SIS):
         a0 = ang(j, t)
         th = a0 - np.linspace(0, TAU, 700); x, y = np.cos(th) * r, np.sin(th) * r; z = hondo(x, y, t) + .04
         pts = np.stack([x, y, z], 1) * K + S0
-        L.estela(fp(o), W, H, fp(cam), fp(F32(np.concatenate([pts, np.full((700, 1), .16), np.full((700, 1), .025 * K)], 1))), 700, fp(F32(G3.COL[i])), fp(E), len(E), f(2.0), f(.6))
+        L.estela(fp(o), RW, RH, fp(cam), fp(F32(np.concatenate([pts, np.full((700, 1), .10), np.full((700, 1), .014 * K)], 1))), 700, fp(F32(G3.COL[i])), fp(E), len(E), f(2.0), f(.6))
         span = TAU * min(.45, .12 * nv)
         if nv == 0: continue
         q = np.linspace(0, 1, 500) ** 1.4; th = a0 - q * span; x, y = np.cos(th) * r, np.sin(th) * r; z = hondo(x, y, t) + radio(j) * .55
-        pts = np.stack([x, y, z], 1) * K + S0; g = (1 - q) ** 1.3 * .9; wd = radio(j) * K * (.55 - .3 * q)
-        L.estela(fp(o), W, H, fp(cam), fp(F32(np.concatenate([pts, g[:, None], wd[:, None]], 1))), 500, fp(F32(G3.COL[i])), fp(E), len(E), f(3.0), f(1.3))
+        pts = np.stack([x, y, z], 1) * K + S0; g = (1 - q) ** 1.5 * .65; wd = radio(j) * K * (.36 - .22 * q)
+        L.estela(fp(o), RW, RH, fp(cam), fp(F32(np.concatenate([pts, g[:, None], wd[:, None]], 1))), 500, fp(F32(G3.COL[i])), fp(E), len(E), f(3.0), f(1.3))
     zS = G3.proy(cam, sw)[2]; zs = [G3.proy(cam, p)[2] for p in P]
     def pinta(j):
         i = SIS[j][0]; p = G3.PL[i]; ring = i == 5; tx = G0.TX[p[1]]; an = G0.TX['anillo'] if ring else None
-        L.planeta(fp(o), W, H, fp(cam), fp(F32(P[j])), f(radio(j) * K), fp(F32(G3.eje(i))), f(-TAU * (3 if i in (4, 5) else 1) * t / D), fp(tx), tx.shape[1], tx.shape[0], fp(F32(sw)),
+        L.planeta(fp(o), RW, RH, fp(cam), fp(F32(P[j])), f(radio(j) * K), fp(F32(G3.eje(i))), f(-TAU * (3 if i in (4, 5) else 1) * t / D), fp(tx), tx.shape[1], tx.shape[0], fp(F32(sw)),
                   fp(an) if ring else None, len(an) if ring else 0, f(1.24), f(2.30), fp(F32(p[8])), f(1.0))
     orden = sorted(range(len(SIS)), key=lambda j: -zs[j])
     for j in orden:
         if zs[j] > zS: pinta(j)
-    L.sol(fp(o), W, H, fp(cam), f(sw[0]), f(sw[1]), f(sw[2]), f(RSOL * K), f(1.5 + .8 * math.sin(TAU * t / D)), f(1.0))
+    L.sol(fp(o), RW, RH, fp(cam), f(sw[0]), f(sw[1]), f(sw[2]), f(RSOL * K), f(1.5 + .8 * math.sin(TAU * t / D)), f(1.0))
     for j in orden:
         if zs[j] <= zS: pinta(j)
-    return o
+    return cv2.resize(o, (W, H), interpolation=cv2.INTER_AREA)
 
 def pelicula(o):
     b = np.zeros_like(o); s = np.minimum(o, 12)
