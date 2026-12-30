@@ -84,7 +84,7 @@ def plasma(x, T):
 def mt(T):
     if T < TOQUE: return T - BAJA                            # 0..8: descenso, toca suelo (8)
     if T < 29.0: return 8 + (T - TOQUE) * .4                 # pausa: pasa el rover
-    if T < ATARD: return min(17., T - 19)                    # 10..17: peso y salto (14 → T=33)
+    if T < ATARD: return T - 19 if T < 36 else 17 + (T - 36) * .55   # 10..18,1: peso y salto (14 → T=33), la cámara sigue moviéndose
     if T < SUBE: return 30 + (T - ATARD) * 6.5 / 8           # 30..36,5: atardecer azul
     return 36.5 + 4.5 * sm(SUBE, SUBE + 4.5, T)              # y la cámara sube al cielo, sin corte
 def suelo(T):
@@ -201,8 +201,8 @@ CAP = [(0, 4.2, [('SI SALTAS A MARTE', B, A, 118), ('¿LLEGAS VIVO', G, A, 156),
        (16.4, 20.0, [('Pero su aire es', B, N, 90), ('100 VECES MÁS FINO', G, A, 124), ('el paracaídas casi no frena', B, N, 88)]),
        (20.3, 23.8, [('Por eso los robots', B, N, 92), ('aterrizan con COHETES', G, A, 124)]),
        (24.5, 29.3, [('Y no estás solo:', B, N, 92), ('2 ROBOTS DE LA NASA', G, A, 124), ('siguen explorando Marte', B, N, 88)]),
-       (29.5, 33.4, [('Aquí pesas el 38 %:', B, N, 92), ('si en la Tierra pesas 70 kg,', B, N, 88), ('AQUÍ PESAS 27', G, A, 146)]),
-       (33.7, 37.7, [('¿Y si saltas?', B, N, 92), ('llegas 3 VECES', G, A, 146), ('MÁS ALTO', G, A, 146)]),
+       (29.5, 32.5, [('Aquí pesas el 38 %:', B, N, 92), ('si en la Tierra pesas 70 kg,', B, N, 88), ('AQUÍ PESAS 27', G, A, 146)]),
+       (32.7, 37.6, [('¿Y si saltas?', B, N, 92), ('llegas 3 VECES', G, A, 146), ('MÁS ALTO', G, A, 146)]),
        (38.4, 42.6, [('Y al atardecer…', B, N, 92), ('el cielo se vuelve', B, N, 92), ('AZUL', AZ, A, 190)]),
        (42.9, 46.2, [('El polvo de Marte', B, N, 90), ('deja pasar la luz azul', G, A, 116), ('justo alrededor del Sol', B, N, 88)]),
        (49.6, 52.6, [('Y ese punto azul…', B, N, 92), ('ES LA TIERRA', AZ, A, 156)]),
@@ -238,7 +238,7 @@ def rotulos(im, t):
         for w, x, y, n in Rr:
             k = 1 if a == 0 else eo((t - a - n * .06) / .28)
             if k > 0: im.alpha_composite(fade(w, k * out), (max(0, x), y + int((1 - k) * 34 - (1 - out) * 14)))
-    f = Fo('Nunito-Black', 26); s = 'Video creado con KometaSym.com'; ImageDraw.Draw(im).text((505 - f.getlength(s) / 2, 1500), s, font=f, fill=(255, 255, 255, 90))
+    f = Fo('Nunito-Black', 23); s = 'Video creado con KometaSym.com'; o = Image.new('RGBA', im.size); ImageDraw.Draw(o).text((505 - f.getlength(s) / 2, 1500), s, font=f, fill=(255, 255, 255, 80)); im.alpha_composite(o)
 
 # ---------------- indicador: altitud, temperatura y aire (datos reales de Marte)
 def es(v, d=0): return (f'{v:,.{d}f}').replace(',', 'X').replace('.', ',').replace('X', '.')
