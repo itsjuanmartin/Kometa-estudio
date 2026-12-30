@@ -273,6 +273,6 @@ if __name__ == '__main__':
     elif m == 'audio': audio()
     elif m == 'montaje':
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', 'build/m2/%04d.jpg', '-i', 'build/marte2.wav',
-                        '-af', 'acompressor=threshold=0.25:ratio=3:attack=5:release=150,volume=6dB,alimiter=limit=0.8:attack=1:release=60:level=false', '-ar', '48000',
+                        '-af', 'acompressor=threshold=0.25:ratio=3:attack=5:release=150,volume=3.3dB,alimiter=limit=0.8:attack=1:release=60:level=false', '-ar', '48000',
                         '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                         '-movflags', '+faststart', '-shortest', 'out/YSTT_Marte_v2.mp4'], check=True)
