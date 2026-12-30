@@ -102,7 +102,7 @@ def e_luz(img, t):
         kk = ss(0, .3, w); vv = min(7.5, w / 1.6 * 7.5); ss_ = min(1.0, w / 1.6)
         numero(img, f'{vv:.1f}'.replace('.', ','), 'vueltas', 290, 1360, kk, 180); numero(img, f'{ss_:.2f}'.replace('.', ','), 'segundo', 760, 1360, kk, 180)
 rot('LA LUZ', T('la luz') - .05, Tn('300') - .05, 1500, 170, BL)
-rot('300.000 KM\nCADA SEGUNDO', Tn('300'), T('siete vueltas') - .35, 1530, 120, ORO)
+rot('300.000 KM\nCADA SEGUNDO', Tn('300'), T('siete vueltas') - .9, 1530, 120, ORO)
 
 def e_despegue(img, t):
     t0 = T('imagina'); u = t - t0; img[:] = M.fondo(t, 'espacio', 7, 1.0 + u * .05, k=.7)

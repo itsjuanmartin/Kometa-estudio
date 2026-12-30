@@ -233,7 +233,7 @@ def e_tack(img, t):
     jx, jy = cx + math.cos(a) * R(rj), cy + math.sin(a) * R(rj)
     jupiter(img, jx, jy, 44, t); Pz.texto(img, 'JÚPITER', jx, jy + 66, 32, (1, .8, .5), 1.)
     Pz.texto(img, 'CINTURÓN DE ASTEROIDES', cx, cy - R(3.3) - 30, 30, (.9, .85, .75), .8 * (1 - mix * .7))
-    Pz.texto(img, 'HIPÓTESIS', 505, 455, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
+    Pz.texto(img, 'HIPÓTESIS', 505, 410, 34, (1, .85, .4), ss(T('y según'), T('y según') + .4, t) * .9)
 rot('EL PRIMERO\nEN FORMARSE', T('fue el primero') + .1, T('se acercó') - .3, 1650, 120, ORO)
 rot('HASTA MARTE', T('casi hasta') - .1, T('y luego') + .3, 1650, 150, ROJO)
 rot('MARTE PEQUEÑO', T('por eso marte') + .3, T('y por eso') - .05, 1650, 130, ROJO)
