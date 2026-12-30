@@ -19,7 +19,7 @@ def eo(k): k = min(1, max(0, k)); return 1 - (1 - k) ** 3
 ENTRA, BAJA, TOQUE, ATARD, SUBE = 12.0, 19.0, 24.0, 38.0, 46.0
 F1, F2 = 13.0, 14.2     # globo → foto de Jezero
 S1, S2 = 18.5, 19.4     # foto → suelo
-ROV0, ROV1 = 24.6, 29.6           # el rover pasa por delante
+ROV0, ROV1 = 24.6, 28.2           # el rover pasa por delante
 
 # ---------------- Marte desde fuera (motor de globos de los largos, en vertical)
 _GL = None
@@ -174,6 +174,47 @@ def rover(x, T):
             d.text((px, ty + 34), t2, font=Fo('Nunito-Black', 26), fill=(240, 240, 240, int(235 * k)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(120 * k)))
         im.alpha_composite(o); x = np.asarray(im.convert('RGB')).astype(np.float32) / 255
     return x
+# ---------------- remolinos de polvo (dust devils): el orbitador MRO los ha fotografiado de hasta ~20 km de alto
+DEV = [dict(az=47., dist=30., alto=13., w0=.9, w1=3.6, a=.80, hz=.30, fase=0.), dict(az=24., dist=3.0, alto=.75, w0=.07, w1=.26, a=.85, hz=.10, fase=2.1)]
+NZ = None
+def cambase(T):
+    import marte as MA
+    ME = MA.ME; m = mcont(T); (x, y, z), look, roll = MA.cam(m); sh = (ME.wob(m, 1) * .002, ME.wob(m, 4) * .002)
+    f = np.array(look, float); f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
+    f = f + r * sh[0] + u * sh[1]; f /= np.linalg.norm(f); r = np.cross(f, u); r /= np.linalg.norm(r); u = np.cross(r, f); c_, s_ = math.cos(roll), math.sin(roll)
+    return f, r * c_ + u * s_, u * c_ - r * s_
+def remolinos(x, T):
+    global NZ
+    if NZ is None:
+        rg = np.random.default_rng(5); NZ = sum(cv2.resize(rg.random((8 * 2 ** i, 4 * 2 ** i)).astype(np.float32), (256, 512), interpolation=cv2.INTER_CUBIC) * .5 ** i for i in range(4)); NZ = (NZ - NZ.min()) / (NZ.max() - NZ.min())
+    hh, ww = x.shape[:2]; fpx = hh / 2 / math.tan(math.radians(35)); f, r, u = cambase(T)
+    for dv in DEV:
+        az = math.radians(dv['az']); dh = np.array([math.sin(az), 0, math.cos(az)]); lat = np.array([dh[2], 0, -dh[0]])
+        hs = np.linspace(0, 1, 80); pts = []
+        for h in hs:
+            P = dh * dv['dist'] + np.array([0, h * dv['alto'], 0]) + lat * dv['w1'] * .35 * h * math.sin(h * 3 - T * .6 + dv['fase'])
+            dep = P @ f
+            if dep <= .01: pts = []; break
+            pts.append((ww / 2 + fpx * (P @ r) / dep, hh / 2 - fpx * (P @ u) / dep, fpx * (dv['w0'] + (dv['w1'] - dv['w0']) * h ** 1.4) / dep))
+        if not pts: continue
+        pts = np.array(pts); yb, yt = pts[0, 1], pts[-1, 1]
+        if yt > hh or yb < 0 or (pts[:, 0] + pts[:, 2]).max() < 0 or (pts[:, 0] - pts[:, 2]).min() > ww: continue
+        y0, y1 = int(max(0, math.floor(yt))), int(min(hh, math.ceil(yb)))
+        if y1 - y0 < 3: continue
+        ys = np.arange(y0, y1, dtype=np.float32); cx = np.interp(ys, pts[::-1, 1], pts[::-1, 0]); hw = np.maximum(np.interp(ys, pts[::-1, 1], pts[::-1, 2]), 1.)
+        v = np.clip((yb - ys) / (yb - yt), 0, 1)
+        x0, x1 = int(max(0, (cx - hw).min() - 2)), int(min(ww, (cx + hw).max() + 2))
+        if x1 - x0 < 2: continue
+        xs = np.arange(x0, x1, dtype=np.float32)[None, :]; U = (xs - cx[:, None]) / hw[:, None]; V = v[:, None]
+        den = np.clip(1 - U ** 2, 0, 1) ** .9 * (.62 + .38 * np.exp(-V * 6)) * (1 - np.clip((V - .62) / .38, 0, 1) ** 1.3)
+        mu = ((np.arcsin(np.clip(U, -1, 1)) / math.pi + .5) * .5 + T * .35 + V * 1.3 + dv['fase']) % 1 * 255; mv = np.broadcast_to((V * 3.2 - T * .25 + dv["fase"]) % 1 * 511, mu.shape)
+        tx = cv2.remap(NZ, mu.astype(np.float32), mv.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        al = (den * (.45 + .75 * tx) * dv['a'])[..., None]
+        ky = int(max(0, min(hh - 1, yt - 10))); sky = x[ky:ky + 8, x0:x1].reshape(-1, 3).mean(0) if ky < y1 else x[y0, x0:x1].mean(0)
+        col = np.array([.60, .43, .30], np.float32) * (1 - .28 * U[..., None]) * (.75 + .5 * tx[..., None])
+        col = col * (1 - dv['hz']) + sky * dv['hz'] * 1.02
+        x[y0:y1, x0:x1] = x[y0:y1, x0:x1] * (1 - al) + col * al
+    return x
 EST = None
 def noche(x, T):
     """al mirar arriba: salen las estrellas y la Tierra, un punto azul sobre el resplandor del atardecer"""
@@ -212,11 +253,11 @@ def escena(T):
     if T < F1: x = plasma(casco(fobos(globo(T), T), T), T)
     elif T < F2: a = sm(F1, F2, T); x = plasma(globo(T) * (1 - a) + foto(T) * a, T)
     elif T < S1: x = plasma(foto(T), T)
-    elif T < S2: a = sm(S1, S2, T); x = plasma(foto(T) * (1 - a) + suelo(T, mcont(T)) * a, T)
+    elif T < S2: a = sm(S1, S2, T); x = plasma(foto(T) * (1 - a) + remolinos(suelo(T, mcont(T)), T) * a, T)
     else:
         x = None
         if T < ATARD + .5:
-            x = suelo(T, mcont(T))
+            x = remolinos(suelo(T, mcont(T)), T)
             if T >= ROV0: x = rover(x, T)
         if T > ATARD - .5:                                       # fundido suave a la tarde (sin negro)
             y = suelo(T, mtarde(T)); a = sm(ATARD - .5, ATARD + .5, T); x = y if x is None else x * (1 - a) + y * a
@@ -232,9 +273,10 @@ CAP = [(0, 4.2, [('SI SALTAS A MARTE', B, A, 118), ('¿LLEGAS VIVO', G, A, 156),
        (12.4, 16.0, [('Entras a 20.000 km/h:', G, A, 116), ('tu escudo térmico llega a', B, N, 88), ('2.000 °C', RJ, A, 176)]),
        (16.4, 20.0, [('Pero su aire es', B, N, 90), ('100 VECES MÁS FINO', G, A, 124), ('el paracaídas casi no frena', B, N, 88)]),
        (20.3, 23.8, [('Por eso los robots', B, N, 92), ('aterrizan con COHETES', G, A, 124)]),
-       (24.5, 29.3, [('Y no estás solo:', B, N, 92), ('2 ROBOTS DE LA NASA', G, A, 124), ('siguen explorando Marte', B, N, 88)]),
-       (29.5, 32.5, [('Aquí pesas el 38 %:', B, N, 92), ('si en la Tierra pesas 70 kg,', B, N, 88), ('AQUÍ PESAS 27', G, A, 146)]),
-       (32.7, 37.6, [('¿Y si saltas?', B, N, 92), ('llegas 3 VECES', G, A, 146), ('MÁS ALTO', G, A, 146)]),
+       (24.5, 28.0, [('Y no estás solo:', B, N, 92), ('2 ROBOTS DE LA NASA', G, A, 124), ('siguen explorando Marte', B, N, 88)]),
+       (28.2, 30.6, [('Y al fondo…', B, N, 92), ('REMOLINOS DE POLVO', G, A, 124), ('de hasta 20 km de alto', B, N, 88)]),
+       (30.8, 32.9, [('Aquí pesas el 38 %:', B, N, 92), ('si en la Tierra pesas 70 kg,', B, N, 88), ('AQUÍ PESAS 27', G, A, 146)]),
+       (33.0, 37.6, [('¿Y si saltas?', B, N, 92), ('llegas 3 VECES', G, A, 146), ('MÁS ALTO', G, A, 146)]),
        (38.4, 42.6, [('Y al atardecer…', B, N, 92), ('el cielo se vuelve', B, N, 92), ('AZUL', AZ, A, 190)]),
        (42.9, 46.2, [('El polvo de Marte', B, N, 90), ('deja pasar la luz azul', G, A, 116), ('justo alrededor del Sol', B, N, 88)]),
        (49.6, 52.6, [('Y ese punto azul…', B, N, 92), ('ES LA TIERRA', AZ, A, 156)]),
