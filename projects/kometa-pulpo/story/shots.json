@@ -1,0 +1,249 @@
+{
+ "title": "Kometa · El pulpo (y no te lo creerás)",
+ "duration": 40.6,
+ "music": [
+  {
+   "start": 0,
+   "end": 27.3,
+   "mood": "playful",
+   "intensity": 0.55
+  },
+  {
+   "start": 27.3,
+   "end": 32.8,
+   "mood": "mystery",
+   "intensity": 0.35
+  },
+  {
+   "start": 32.8,
+   "end": 40.6,
+   "mood": "triumph",
+   "intensity": 0.6
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 4.28,
+   "scene": "hook",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "hit",
+     "gain": -8
+    },
+    {
+     "at": 1.6,
+     "name": "pop",
+     "gain": -10
+    },
+    {
+     "at": 3.36,
+     "name": "pop",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 4.28,
+   "end": 9.42,
+   "scene": "swim",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "whoosh",
+     "gain": -10
+    },
+    {
+     "at": 4.7,
+     "name": "hit",
+     "gain": -9
+    },
+    {
+     "at": 4.72,
+     "name": "heartbeat",
+     "gain": -8
+    }
+   ],
+   "amb": {
+    "name": "underwater",
+    "gain": -24
+   }
+  },
+  {
+   "id": "s3",
+   "start": 9.42,
+   "end": 14.85,
+   "scene": "walk",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 2.3,
+     "name": "pop",
+     "gain": -11
+    }
+   ],
+   "amb": {
+    "name": "underwater",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s4",
+   "start": 14.85,
+   "end": 22.14,
+   "scene": "neurons",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "whoosh",
+     "gain": -11
+    },
+    {
+     "at": 3.4,
+     "name": "pop",
+     "gain": -10
+    }
+   ],
+   "amb": {
+    "name": "underwater",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s5",
+   "start": 22.14,
+   "end": 27.3,
+   "scene": "chat",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "fade",
+    "dur": 0.25
+   },
+   "sfx": [
+    {
+     "at": 1.8,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 2.4,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 3.0,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 3.6,
+     "name": "pop",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "underwater",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s6",
+   "start": 27.3,
+   "end": 32.76,
+   "scene": "reveal",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 4.5,
+     "name": "glitch",
+     "gain": -6
+    },
+    {
+     "at": 4.55,
+     "name": "hit",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "start": 32.76,
+   "end": 36.5,
+   "scene": "prompt",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "name": "pop",
+     "gain": -12
+    },
+    {
+     "at": 0.2,
+     "name": "typewriter",
+     "gain": -14,
+     "dur": 1.6
+    }
+   ],
+   "captions": false
+  },
+  {
+   "id": "s8",
+   "start": 36.5,
+   "end": 40.6,
+   "scene": "end",
+   "params": {},
+   "bars": "none",
+   "in": {
+    "type": "flash",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.05,
+     "name": "whoosh",
+     "gain": -8
+    },
+    {
+     "at": 0.4,
+     "name": "hit",
+     "gain": -8
+    }
+   ],
+   "captions": false
+  }
+ ]
+}

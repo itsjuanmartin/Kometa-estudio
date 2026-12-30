@@ -1,0 +1,27 @@
+{
+ "title": "Kometa · El pulpo (y no te lo creerás)",
+ "aspect": "9:16",
+ "resolution": "1080p",
+ "fps": 30,
+ "style": "toon",
+ "voiceover": "input/voiceover.mp3",
+ "duration": 40.6,
+ "captions": true,
+ "captionStyle": {
+  "y": 1500,
+  "size": 78
+ },
+ "bars": "none",
+ "fadeIn": 0.1,
+ "fadeOut": 0.5,
+ "music": {
+  "enabled": true,
+  "source": "procedural",
+  "gainDb": -21
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -7
+ },
+ "loudness": -14
+}
