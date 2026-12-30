@@ -1,0 +1,46 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const W=1080,H=1920; const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H); r.setClearColor(0,0);
+r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.92; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); const hemi=new THREE.HemisphereLight(0xe2b892,0x5a3520,1.2); s.add(hemi);
+const sun=new THREE.DirectionalLight(0xffdcb4,3.3); sun.castShadow=true; sun.shadow.mapSize.set(4096,4096); sun.shadow.radius=5; sun.shadow.bias=-.0003; s.add(sun); s.add(sun.target);
+const cam=new THREE.PerspectiveCamera(70,W/H,.05,3000);
+const dl=new DRACOLoader(); dl.setDecoderPath('./node_modules/three/examples/jsm/libs/draco/gltf/');
+const g=await new GLTFLoader().setDRACOLoader(dl).loadAsync('rover.glb'); const base=g.scene; base.updateMatrixWorld(true);
+const bb=new THREE.Box3().setFromObject(base);
+function hacer(){
+  const o=base.clone(true); o.updateMatrixWorld(true); const ruedas=[]; let W0=null; o.traverse(m=>{ if(m.name==='Wheels_objs') W0=m; });
+  const nuevos=[];
+  W0.traverse(m=>{ if(!m.isMesh) return; const geo=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone(); geo.applyMatrix4(m.matrixWorld);
+    const P=geo.attributes.position, N=geo.attributes.normal, UV=geo.attributes.uv; const grupos={};
+    for(let t=0;t<P.count;t+=3){ const cx=(P.getX(t)+P.getX(t+1)+P.getX(t+2))/3, cz=(P.getZ(t)+P.getZ(t+1)+P.getZ(t+2))/3;
+      const key=(cx<0?'L':'R')+(cz<-.45?0:cz<.45?1:2); (grupos[key]=grupos[key]||[]).push(t); }
+    for(const k in grupos){ const ts=grupos[k]; const pos=new Float32Array(ts.length*9), nor=N?new Float32Array(ts.length*9):null, uv=UV?new Float32Array(ts.length*6):null;
+      ts.forEach((t,i)=>{ for(let j=0;j<3;j++){ pos.set([P.getX(t+j),P.getY(t+j),P.getZ(t+j)],i*9+j*3); if(nor) nor.set([N.getX(t+j),N.getY(t+j),N.getZ(t+j)],i*9+j*3); if(uv) uv.set([UV.getX(t+j),UV.getY(t+j)],i*6+j*2);} });
+      const gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.BufferAttribute(pos,3)); if(nor) gg.setAttribute('normal',new THREE.BufferAttribute(nor,3)); if(uv) gg.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+      gg.computeBoundingBox(); nuevos.push({k,gg,mat:m.material}); }
+    m.visible=false; });
+  // centro de cada rueda: del conjunto más grande de su grupo
+  const cen={}; for(const n of nuevos){ const b=n.gg.boundingBox; const c=b.getCenter(new THREE.Vector3()); const sz=b.getSize(new THREE.Vector3()).length(); if(!cen[n.k]||sz>cen[n.k].sz) cen[n.k]={c,sz}; }
+  for(const n of nuevos){ const c=cen[n.k].c; n.gg.translate(-c.x,-c.y,-c.z); const piv=new THREE.Group(); piv.position.copy(c); const me=new THREE.Mesh(n.gg,n.mat); me.castShadow=true; me.receiveShadow=true; piv.add(me); o.add(piv); ruedas.push(piv); }
+  o.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; if(m.material&&!m.material._d){ m.material=m.material.clone(); m.material._d=1; if(m.material.color) m.material.color.lerp(new THREE.Color(0xc9a27e),.2); if('roughness' in m.material) m.material.roughness=Math.min(1,m.material.roughness+.15);} } });
+  const w=new THREE.Group(); o.position.set(-(bb.min.x+bb.max.x)/2,-bb.min.y,-(bb.min.z+bb.max.z)/2); w.add(o);
+  const pl=new THREE.Mesh(new THREE.CircleGeometry(14,48),new THREE.ShadowMaterial({opacity:.5})); pl.rotation.x=-Math.PI/2; pl.position.y=.005; pl.receiveShadow=true; w.add(pl);
+  s.add(w); let head=null; o.traverse(m=>{ if(m.name==='head') head=m; }); return {w,ruedas,head,h0:head?head.rotation.y:0};
+}
+const P=hacer(), C=hacer();
+const R0=.2625;
+window.frame=(d)=>{
+  const c=d.cam; cam.position.set(...c.pos); const M=new THREE.Matrix4(); const rv=new THREE.Vector3(...c.r), uv=new THREE.Vector3(...c.u), fv=new THREE.Vector3(...c.f);
+  M.makeBasis(rv,uv,fv.clone().negate()); cam.quaternion.setFromRotationMatrix(M); cam.fov=d.fovy; cam.updateProjectionMatrix();
+  for(const [R,q] of [[P,d.P],[C,d.C]]){ R.w.position.set(...q.pos); R.w.rotation.set(q.pit||0,q.yaw,q.rol||0,'YXZ'); R.ruedas.forEach(x=>x.rotation.x=q.spin||0); if(R.head) R.head.rotation.y=R.h0+(q.head||0); }
+  sun.position.set(d.P.pos[0]+d.sun[0]*150,d.P.pos[1]+d.sun[1]*150,d.P.pos[2]+d.sun[2]*150); sun.target.position.set(...d.P.pos);
+  const sc=sun.shadow.camera; sc.left=-90; sc.right=90; sc.top=90; sc.bottom=-90; sc.near=1; sc.far=400; sc.updateProjectionMatrix();
+  r.render(s,cam);
+  const pr=(v)=>{const q=new THREE.Vector3(...v).project(cam); return [(q.x+1)/2*W,(1-q.y)/2*H,q.z];};
+  return {p:pr([d.P.pos[0],d.P.pos[1]+2.4,d.P.pos[2]]), c:pr([d.C.pos[0],d.C.pos[1]+2.4,d.C.pos[2]])};
+};
+window.ready=true;
+</script></body></html>
