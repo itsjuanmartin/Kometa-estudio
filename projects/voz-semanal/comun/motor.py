@@ -472,3 +472,9 @@ def encuadre(img, relleno=None):
 def atenua(img, f):
     img *= f
     if ENC['on'] and ENC['last'] is not None: ENC['last'] = ENC['last'] * f
+
+# Rótulos grandes: sutiles y solo para lo clave (cifras y llamadas a comentar). Regla para todas las ediciones.
+CTA_CLAVE = {'COMENTA', '¿QUÉ EXPLORAMOS?', '¿ESTAMOS\nSOLOS?', '¿Y LA TIERRA?'}
+def es_clave(txt): return any(ch.isdigit() for ch in txt) or '×' in txt or txt in CTA_CLAVE
+def rotulo_clave(img, txt, t, a, b, s, c2):
+    if es_clave(txt): rotulo_anim(img, txt, 540, 1335, t, a, b, int(s * .55), c2, flota=False)

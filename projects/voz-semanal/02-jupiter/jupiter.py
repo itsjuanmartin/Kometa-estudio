@@ -287,7 +287,7 @@ def cuadro(t):
     img = M.acabado(img, t)
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
-    for txt, a, b, y, s, c2 in TX: M.rotulo_anim(img, txt, 540, min(M.enc_y(y), 1250), t, a, b, int(s * .78), c2)   # más arriba y más pequeño: lejos de los textos de la app
+    for txt, a, b, y, s, c2 in TX: M.rotulo_clave(img, txt, t, a, b, s, c2)   # más arriba y más pequeño: lejos de los textos de la app
     M.subtitulo(img, V.G, t, 300); M.pie(img)
     return M.grano(img, t)
 
