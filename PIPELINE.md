@@ -165,3 +165,9 @@ Enlace de Kometa: https://kometasym.com (sustituye a itsjuanmartin.github.io/Kom
 - Cada historia del Home tiene botón «Marcar como subida» (se guarda en live/stories.done).
 - Logo de Kometa: el dorado de la web (gradiente #ff9d2e → #ffc24a → #fff0c2). Foto de perfil: brand/kometa_perfil_borde.png.
 - Feed de Kometa (propuesta del usuario): 1 reel + 1 carrusel al día, alternando en la cuadrícula carrusel · reel · carrusel. Carruseles: IA para crear contenido y para negocios, temas variados.
+
+## Copies: link en bio y algoritmo (30 dic 2026)
+- Y Si Te Tocará: NUNCA «link en bio», «historia completa en el link» ni «vídeo completo en el link» (Instagram: 130 visitas al perfil → 2 toques; en un Short de YouTube el enlace no se puede tocar). El generador del Home ya no lo añade.
+- Si hay un vídeo largo relacionado: en YouTube Studio → «Vídeo relacionado» del Short. En Instagram/TikTok, como mucho «El vídeo largo está en YouTube: Y Si Te Tocará».
+- Kometa SÍ lleva «link en bio» (es el embudo de venta), siempre DESPUÉS de dar valor y con un motivo («le das una frase y te devuelve el vídeo»). En la descripción de YouTube, https://kometasym.com completo.
+- Estructura de todo copy: 1.ª frase = gancho + palabra clave buscable (los tres buscadores indexan el texto) → 2–3 frases que expliquen el dato con una cifra o nombre real, como a un amigo → UNA pregunta abierta atada al vídeo (nunca «¿lo sabías?» ni preguntas de sí/no) → 3–5 hashtags del tema.
