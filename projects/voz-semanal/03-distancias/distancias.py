@@ -1,6 +1,6 @@
 """Serie con voz 03 — «¿Qué tan lejos estamos de todo?». 9:16, voz de ElevenLabs (voz/voz.wav).
 python3 distancias.py T [T …]                  -> build/p_T.jpg
-python3 distancias.py render ini fin paso resto -> build/f/NNNNN.jpg"""
+python3 distancias.py render ini fin paso resto -> build/f2/NNNNN.jpg"""
 import sys, os, math, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE + '/../comun')
 import motor as M, piezas as Pz
@@ -297,7 +297,7 @@ if __name__ == '__main__':
         a, b, p, r = map(int, sys.argv[2:6])
         for n in range(a, b):
             if n % p != r: continue
-            q = f'build/f/{n:05d}.jpg'
+            q = f'build/f2/{n:05d}.jpg'
             if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', (cuadro(n / FPS)[..., ::-1] * 255).astype(np.uint8), [1, 93]); os.replace(q + '.t.jpg', q)
     else:
         for x in sys.argv[1:]:
