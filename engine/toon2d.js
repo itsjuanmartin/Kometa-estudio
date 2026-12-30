@@ -74,7 +74,22 @@ export function toonFace(g, hx, hy, r, o = {}) {
   }
   const mx = front ? hx : hx + r * 0.32, my = hy + r * 0.36;
   const talk = o.talk || 0;
-  if (talk > 0.05) {
+  if (o.mouth2 && front) { // opt-in cartoon talking mouth: wide «D» shape (teeth on top, tongue), vowel shapes, smile when closed
+    const v = o.vowel ?? 0.5; // 0 = «o» (round, narrow) … 1 = «e/a» (wide)
+    if (talk < 0.08) { g.strokeStyle = OL; g.lineWidth = r * 0.06; g.beginPath(); g.arc(mx, my - r * 0.14, r * 0.2, 0.5, Math.PI - 0.5); g.stroke(); }
+    else {
+      const w = r * (0.2 + 0.1 * v) * (0.9 + 0.2 * talk), h = r * (0.07 + 0.26 * talk) * (1.12 - 0.25 * v), top = my - r * 0.05;
+      const mpath = () => { g.beginPath(); g.moveTo(mx - w, top); g.quadraticCurveTo(mx, top + r * 0.03, mx + w, top);
+        g.bezierCurveTo(mx + w, top + h * 0.9, mx + w * 0.55, top + h * 1.25, mx, top + h * 1.25);
+        g.bezierCurveTo(mx - w * 0.55, top + h * 1.25, mx - w, top + h * 0.9, mx - w, top); g.closePath(); };
+      mpath(); g.fillStyle = '#4a1418'; g.fill();
+      g.save(); g.clip();
+      g.fillStyle = '#ffffff'; g.fillRect(mx - w, top - r * 0.02, w * 2, Math.min(h * 0.3, r * 0.075));
+      if (talk > 0.3) { g.fillStyle = '#e0707a'; g.beginPath(); g.ellipse(mx, top + h * 1.15, w * 0.6, h * 0.42, 0, 0, Math.PI * 2); g.fill(); }
+      g.restore();
+      mpath(); g.lineJoin = 'round'; g.strokeStyle = OL; g.lineWidth = r * 0.05; g.stroke();
+    }
+  } else if (talk > 0.05) {
     oval(g, mx, my, r * 0.15, r * (0.05 + 0.17 * talk), 0, '#5a1f1f', r * 0.05);
     if (talk > 0.4) { g.save(); g.beginPath(); g.ellipse(mx, my, r * 0.15, r * (0.05 + 0.17 * talk), 0, 0, 7); g.clip(); disc(g, mx, my + r * 0.16 * talk, r * 0.1, '#e0707a', 0); g.restore(); }
   } else switch (ex.mouth) {
@@ -285,7 +300,7 @@ export function toonBigFace(g, cx, cy, r, o = {}) {
   if (of.hair === 'bun' && !of.hat) hair(g, of, 0, 0, HEAD_R, true);
   disc(g, 0, 0, HEAD_R, of.skin || '#fbf7ef', LW * 0.9);
   if (!of.hat || of.hat === 'none') hair(g, of, 0, 0, HEAD_R, true);
-  toonFace(g, 0, 0, HEAD_R, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, front: true });
+  toonFace(g, 0, 0, HEAD_R, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, front: true, mouth2: o.mouth2, vowel: o.vowel });
   accessories(g, of, 0, 0, HEAD_R, true);
   mouthStuff(g, of, 0, 0, HEAD_R, true, o.t || 0);
   if (of.hat && of.hat !== 'none') hat(g, of, 0, 0, HEAD_R, true);

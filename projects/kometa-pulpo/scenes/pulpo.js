@@ -137,7 +137,7 @@ function hearts3(g, x, y, t, n, deadIdx = -1, deadT = 0) {
 // ---------- the presenter ----------
 function host(g, gt, x, y, r, o = {}) {
   const tl = talk(gt); const bounce = Math.sin(gt * 3.1) * 6 + tl * 10;
-  toonBigFace(g, x, y + bounce, r, { outfit: HOST, expr: o.expr || 'happy', talk: tl, blink: blinkAt(gt), look: o.look || [0, 0], tilt: (o.tilt || 0) + Math.sin(gt * 1.7) * 0.03, t: gt });
+  toonBigFace(g, x, y + bounce, r, { outfit: HOST, expr: o.expr || 'happy', talk: tl, mouth2: true, vowel: 0.5 + 0.5 * noise(gt * 7, 4), blink: blinkAt(gt), look: o.look || [0, 0], tilt: (o.tilt || 0) + Math.sin(gt * 1.7) * 0.03, t: gt });
 }
 function chip(g, s, x, y, size, bg, col = '#fff', sc = 1) {
   scaleAt(g, x, y, sc, () => { g.font = `${size}px "Anton"`; const w = g.measureText(s).width + size * 0.9; rr(g, -w / 2, -size * 0.75, w, size * 1.5, size * 0.4, bg, INK, 7); T(g, s, 0, 2, size, col, { stroke: 0 }); });
