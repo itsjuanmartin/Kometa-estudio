@@ -32,13 +32,14 @@ ORO, ROJO, AZ, VERDE, BL = (255, 200, 90), (255, 120, 60), (120, 200, 255), (140
 
 # ------------------------------------------------------------ escenas (estilo de la referencia: 3D + rutas con la luz viajando)
 PLAN = [(.39, MER, 7), (.72, VEN, 11), (1.0, None, 12), (1.52, MAR, 9), (2.6, JUPT, 26), (3.6, SATT, 22), (4.6, URAT, 16), (5.6, NEP, 16)]
-def sistema(img, t, cx, cy, S, inc=.42, Rs=55, k=1., etiquetas=(), hasta=8):
+def sistema(img, t, cx, cy, S, inc=.42, Rs=55, k=1., etiquetas=(), hasta=8, sin_tierra=False):
     """sistema solar 3D: órbitas inclinadas, planetas como esferas que giran; devuelve posiciones"""
     g = np.zeros((H, W, 3), np.float32); pos = []
     for i, (r, tx, rad) in enumerate(PLAN[:hasta]):
         cv2.ellipse(g, (int(cx), int(cy)), (int(r * S), int(r * S * inc)), 0, 0, 360, (.45, .55, .85), 2, cv2.LINE_AA)
         a = t * .5 / r ** 1.2 + i * 2.1; pos.append((cx + math.cos(a) * r * S, cy + math.sin(a) * r * S * inc, rad * S / 100, tx, math.sin(a)))
     img += g * .45 * k
+    if sin_tierra: pos = [p for p in pos if p[3] is not None]
     det = [p for p in pos if p[4] < 0]; dl = [p for p in pos if p[4] >= 0]
     for p in det: planeta(img, p, t)
     sol(img, cx, cy, Rs * S / 100, t, k=k)
@@ -48,7 +49,7 @@ def planeta(img, p, t):
     x, y, r, tx, _ = p; r = max(r, 3)
     if tx is None: tierra(img, x, y, r, t)
     else: M.esfera(img, x, y, r, tx, rotm(t * .2, .2), (-(x - 540) / 600, .2, .7), atm=((.8, .8, 1), .2))
-def ruta(img, p0, p1, t, ta, dur, col=(1.4, 1.35, 1.2), k=1., tag0=None, tag1=None):
+def ruta(img, p0, p1, t, ta, dur, col=(1.4, 1.35, 1.2), k=1., tag0=None, tag1=None, off1=60):
     """línea punteada entre dos puntos y la luz que la recorre (sale en ta, llega en ta+dur)"""
     g = np.zeros((H, W, 3), np.float32); L = math.dist(p0, p1); n = int(L / 22)
     for i in range(n):
@@ -61,7 +62,7 @@ def ruta(img, p0, p1, t, ta, dur, col=(1.4, 1.35, 1.2), k=1., tag0=None, tag1=No
         M.glow_pts(img, tr, np.linspace(6, 1, 15), np.array(col) * .55, k)
         M.glow_pts(img, q[None], 9, col, k * 1.3); M.destello(img, q[0], q[1], 40, col, .35 * k)
     if tag0: Pz.texto(img, tag0, p0[0], p0[1] + 52, 34, (1, .95, .8), k)
-    if tag1: Pz.texto(img, tag1, p1[0], p1[1] - 60, 34, (1, .95, .8), k)
+    if tag1: Pz.texto(img, tag1, p1[0], p1[1] - off1, 34 if off1 < 100 else 44, (1, .95, .8), k)
 def numero(img, txt, sub, x, y, k, size=150):
     if k <= 0: return
     M.pega(img, M.rotulo(txt, size, (255, 255, 255), ORO), x, y, M.pop(k) if k < 1 else 1., min(1, k * 3))
@@ -72,7 +73,7 @@ def e_gancho(img, t):
     sistema(img, t * 1.5, 540, 960, 150 - t * 8, inc=.45 - t * .02)
 def e_promesa(img, t):
     u = t - T('quédate'); img[:] = M.fondo(t, 'espacio', 3, 1.05 + u * .01)
-    z = ease(u / 1.6); sistema(img, t * 1.5, 540, 960, lerp(130, 600, z), inc=.4, k=1 - z)
+    z = ease(u / 1.6); sistema(img, t * 1.5, 540, 960, lerp(130, 600, z), inc=.4, k=(1 - z) ** 2, sin_tierra=True)
     tierra(img, 540, 960, lerp(30, 330, z) + u * 4, t)
 rot('¿QUÉ TAN LEJOS?', .15, T('quédate') - .05, 1450, 150, ORO)
 rot('QUÉDATE\nHASTA EL FINAL', T('quédate'), T('te voy') + .3, 1450, 130, BL)
@@ -91,11 +92,6 @@ def e_luz(img, t):
     else:          # la luz da 7,5 vueltas a la Tierra en un segundo
         w = t - tv; img[:] = M.fondo(t, 'espacio', 5, 1.04)
         cx, cy, R = 540, 900, 300; tierra(img, cx, cy, R, t)
-        g = np.zeros((H, W, 3), np.float32)
-        for j, (ia, ib) in enumerate(((.25, .1), (.9, .55), (-.6, .3))):
-            pts = [(cx + math.cos(a) * R * 1.18 * math.cos(ib) - 0, cy + math.sin(a) * R * 1.18 * ia + math.cos(a) * R * .2 * j) for a in np.linspace(0, M.TAU, 120)]
-            cv2.polylines(g, [(np.array(pts) * 16).astype(np.int32)], True, (.5, .7, 1.1), 2, cv2.LINE_AA, 4)
-        img += (g + cv2.GaussianBlur(g, (0, 0), 6)) * .7
         ph = min(w, 1.6) / 1.6 * 7.5 * M.TAU; a = ph - np.arange(30) * .06
         pts = np.stack([cx + np.cos(a) * R * 1.18, cy + np.sin(a) * R * 1.18 * .25], 1)
         M.glow_pts(img, pts, np.linspace(9, 1, 30), np.array([1.4, 1.35, 1.2]) * np.linspace(1.3, .1, 30)[:, None], 1.)
@@ -107,11 +103,18 @@ rot('300.000 KM\nCADA SEGUNDO', Tn('300'), T('siete vueltas') - .9, 1530, 120, O
 def e_despegue(img, t):
     t0 = T('imagina'); u = t - t0; img[:] = M.fondo(t, 'espacio', 7, 1.0 + u * .05, k=.7)
     k = ss(T('ahora') - .5, T('ahora') + .2, t)
-    r = np.random.default_rng(4); n = 500; a = r.random(n) * M.TAU; d0 = r.random(n)
-    d = (d0 + u * (.08 + k * 1.2)) % 1; rr = d ** 2.2 * 1300; L = (.02 + k * .18) * 1300 * d
-    p = np.stack([540 + np.cos(a) * rr, 960 + np.sin(a) * rr], 1); q = np.stack([540 + np.cos(a) * np.maximum(0, rr - L), 960 + np.sin(a) * np.maximum(0, rr - L)], 1)
-    M.glow_pts(img, p, 1 + d * 2.5, np.array([.9, .95, 1.1]) * (.3 + d[:, None]), 1., (0.6, 3.), lineas=q)
-    luna(img, 540, 960, 30 + k * 120, t)
+    img[:] = img * (1 - .55 * k)
+    r = np.random.default_rng(4); n = 1000; a = r.random(n) * M.TAU; d0 = r.random(n); tint = r.random(n)
+    vel = .06 + k * 1.1; d = (d0 + u * vel) % 1; rr = 40 + d ** 2.4 * 1500; L = (.01 + k * .16) * 1500 * d ** 1.2
+    g = np.zeros((H * 2 // 2, W, 3), np.float32)
+    for i in range(n):
+        x1, y1 = 540 + math.cos(a[i]) * rr[i], 960 + math.sin(a[i]) * rr[i]; x0, y0 = 540 + math.cos(a[i]) * max(30, rr[i] - L[i]), 960 + math.sin(a[i]) * max(30, rr[i] - L[i])
+        v = (.25 + d[i] * .9); c = (v * (.85 + .3 * tint[i]), v * .95, v * (1.15 - .2 * tint[i]))
+        cv2.line(g, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), c, 1 + int(d[i] * 2.2), cv2.LINE_AA, 3)
+    img += g * (.55 + .5 * k) + cv2.GaussianBlur(g, (0, 0), 5) * .9 * k
+    yy, xx = np.ogrid[:H, :W]; rc = np.hypot(xx - 540, yy - 960)
+    img += (np.exp(-rc / 90) * (.25 + .9 * k))[..., None] * np.array([.75, .85, 1.1], np.float32)       # el punto de fuga brilla
+    img += (np.exp(-((rc - 520) / 260) ** 2) * .10 * k)[..., None] * np.array([.3, .5, 1.0], np.float32)  # túnel azulado
 rot('DESPEGAS', T('imagina') + .4, T('ahora') - .05, 1500, 150, BL)
 
 def e_luna(img, t):
@@ -178,9 +181,10 @@ rot('Y APENAS\nSALES DE CASA', T('pero apenas') + .1, T('la estrella') - .05, 15
 
 def e_proxima(img, t):
     t0 = T('la estrella'); u = t - t0; img[:] = M.fondo(t, 'espacio', 19, 1.03 + u * .005)
-    A = (270., 1190.); B = (790., 700.)
-    sol(img, A[0], A[1], 16, t); sol(img, B[0], B[1], 70 + u * .4, t, tinte=(1.0, .55, .35))
-    ruta(img, A, B, t, T('tú tardas') - .1, 1.8, tag0='Nuestra casa', tag1='Próxima Centauri')
+    zc = 1 + .05 * ss(0, 8, u); A = (230., 1290.); B = (790., 800.)
+    sol(img, A[0], A[1], 34 * zc, t); M.destello(img, A[0], A[1], 160, (1.3, 1.1, .8), .5)
+    sol(img, B[0], B[1], (135 + u * .8) * zc, t, tinte=(1.0, .50, .30)); M.destello(img, B[0], B[1], 380, (1.4, .55, .3), .35)
+    ruta(img, A, B, t, T('tú tardas') - .1, 1.8, tag0='Nuestra casa (el Sol)', tag1='Próxima Centauri', off1=200)
     if t > T('la voyager tardaría') - .2:     # la Voyager: apenas se ha movido
         kv = ss(T('la voyager tardaría') - .2, T('la voyager tardaría') + .3, t); q = np.array(A) + (np.array(B) - A) * .02
         M.glow_pts(img, q[None], 5, (1, .7, .4), kv); Pz.texto(img, 'Voyager', q[0] + 95, q[1] + 10, 32, (1, .8, .5), kv)
@@ -213,7 +217,7 @@ rot('2,5 MILLONES\nDE AÑOS LUZ', Tn('2', Tn('andr')), T('especie') - .3, 1450, 
 rot('NI EXISTÍAMOS', T('especie') - .2, T('y el borde') - .05, 1450, 140, BL)
 def e_borde(img, t):
     t0 = T('y el borde'); u = (t - t0) / (T('pero hay') - t0)
-    M.foto_full(img, 'campo_profundo.jpg', u, zoom=(1.0, 1.5), oscurece=.35); M.etiqueta(img, 'CADA PUNTO ES UNA GALAXIA · NASA/HUBBLE')
+    M.foto_full(img, 'webb_campo.jpg', u, zoom=(1.0, 1.35), foco=(.5, .5), oscurece=.30); M.etiqueta(img, 'CADA PUNTO ES UNA GALAXIA · NASA/JAMES WEBB')
 rot('EL BORDE\nDEL UNIVERSO', T('y el borde') + .1, Tn('46') - .05, 1450, 130, BL)
 rot('46.000 MILLONES\nDE AÑOS LUZ', Tn('46'), T('pero hay') - .05, 1450, 110, ORO)
 def e_estira(img, t):
@@ -246,7 +250,15 @@ rot('¿TE ACUERDAS?', T('te acuerdas') + .1, T('ahora mismo', 100) - .05, 1500, 
 rot('MÁS LEJOS QUE\nAL EMPEZAR', T('ahora mismo', 100) + .1, T('y con tanta') - .05, 1450, 120, ORO)
 def e_solos(img, t):
     t0 = T('y con tanta'); u = (t - t0) / (T('porque la pregunta') - t0)
-    M.foto_full(img, 'punto_azul.jpg', u, zoom=(1.0, 1.15), foco=(.45, .5), oscurece=.35); M.etiqueta(img, 'LA TIERRA DESDE 6.000 MILLONES DE KM · NASA')
+    fo = (1141 / 1899, 986 / 1920); zz = (1.0, 1.7)
+    M.foto_full(img, 'punto_azul.jpg', u, zoom=zz, foco=fo, oscurece=.35); M.etiqueta(img, 'LA TIERRA DESDE 6.000 MILLONES DE KM · NASA')
+    F = M.foto('punto_azul.jpg'); fh, fw = F.shape[:2]; z = lerp(zz[0], zz[1], ease(u) * .5 + u * .5); s_ = max(W / fw, H / fh) * z; cw, ch = W / s_, H / s_
+    x0 = np.clip(fo[0] * fw - cw / 2, 0, max(0, fw - cw)); y0 = np.clip(fo[1] * fh - ch / 2, 0, max(0, fh - ch)); ex, ey = (1141 - x0) * s_, (986 - y0) * s_
+    ke = ss(.12, .3, u); pul = 1 + .06 * math.sin(t * 5)
+    g = np.zeros((H, W, 3), np.float32); cv2.circle(g, (int(ex * 8), int(ey * 8)), int(70 * pul * 8), (.55, .8, 1.2), 3, cv2.LINE_AA, 3)
+    img += (g + cv2.GaussianBlur(g, (0, 0), 8) * 1.5) * ke
+    M.glow_pts(img, np.array([[ex, ey]]), 5, (.7, .9, 1.4), ke)
+    Pz.texto(img, 'LA TIERRA', ex, ey + 115, 44, (.7, .88, 1), ke); Pz.texto(img, 'todos estamos aquí', ex, ey + 160, 30, (.85, .9, 1), ke * .9)
     if t > T('compártelo') - .2: Pz.boton(img, 500, 1000, 'COMPÁRTELO', t, col=(.1, .45, .95), k=ease((t - T('compártelo') + .2) / .3))
 rot('¿ESTAMOS\nSOLOS?', T('estamos solos') - .5, T('te leo') + .4, 1500, 150, ORO)
 rot('COMENTA', T('te leo') + .4, T('compártelo') - .05, 1500, 170, ORO)
