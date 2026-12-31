@@ -5,7 +5,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + '/..')
 SR = 48000
-V = {'v1': ('entrega/YSTT_V1_CadaPlaneta.mp4', 'voz/control/c', [37.0, 91.2, 148.3, 163.6, 203.0, 235.5, 247.65, 313.4, 334.6, 367.0, 403.3, 423.0, 488.55], 'entrega/YSTT_V1_CadaPlaneta_v2.mp4', (300, 3400)),
+V = {'v1': ('entrega/YSTT_V1_CadaPlaneta.mp4', 'voz/control/c', [37.0, 91.2, 148.3, 163.6, 203.0, 235.5, 247.45, 313.4, 334.6, 367.0, 403.3, 423.0, 488.55], 'entrega/YSTT_V1_CadaPlaneta_v2.mp4', (300, 3400)),
      'v2': ('entrega/YSTT_V2_DejarLaTierra.mp4', 'voz/aria2/b', [30.0, 76.0, 104.5, 132.0, 156.6, 195.3, 218.0, 265.0, 305.0], 'entrega/YSTT_V2_DejarLaTierra_v2.mp4', (380, 3600))}
 v = sys.argv[1]; src, pre, ts, dst, band = V[v]
 tmp = f'/tmp/claude-0/s/074450258894/scratchpad/{v}_a.wav'

@@ -21,7 +21,7 @@ def tx(n):
         im = cv2.resize(cv2.imread(TEX + '8k_moon.jpg'), (4096, 2048), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; return F32(im[..., ::-1] ** 2.2 * 1.15)
     return G0.TX[n]
 
-RE, RM, DM = .34, .135, 1.55
+RE, RM, DM = .34, .135, 1.2
 EC = np.array([0., 0., 0.])                      # Tierra en el centro de la escena
 SUN = np.array([-60., 25., 6.]) * 3                # Sol lejano: fases
 SG, S0M = -1., .25                                # sentido del giro de bloqueo (ajustado a ojo) y longitud que mira a la Tierra
@@ -38,7 +38,7 @@ def mkcam(c, look, fo, cx, cy, up=(0, 0, 1.)):
     return F32(np.concatenate([wp(c), R, U, fw, [fo, cx, cy]]))
 def camara(t):
     a = .55 + .25 * math.sin(TAU * t / DUR); r = 3.15; z = 1.55 + .12 * math.cos(TAU * t / DUR)
-    c = np.array([r * math.cos(a - 1.75), r * math.sin(a - 1.75), z]); look = np.array([0., 0., -.05])
+    c = np.array([r * math.cos(a - 1.75), r * math.sin(a - 1.75), z]); look = np.array([0., 0., -.27])
     return mkcam(c, look, W * 1.25, W * .5, H * .50)
 def proy(cam, Pw): d = np.asarray(Pw, float) - cam[:3]; z = d @ cam[9:12]; return cam[13] + cam[12] * (d @ cam[3:6]) / max(z, 1e-9), cam[14] - cam[12] * (d @ cam[6:9]) / max(z, 1e-9), z
 AXM = np.array([0, 0, 1.]); AXE = np.array([math.sin(.41) * .7, -math.sin(.41) * .7, math.cos(.41)])
@@ -117,10 +117,10 @@ def textos(im, t, cam):
     d.polygon([(x1 + math.cos(ang2) * s, y1 + math.sin(ang2) * s), (x1 + math.cos(ang2 + 2.4) * s, y1 + math.sin(ang2 + 2.4) * s), (x1 + math.cos(ang2 - 2.4) * s, y1 + math.sin(ang2 - 2.4) * s)], fill=col + (230,))
     d.text((x1 + math.cos(ang2) * 26, y1 + math.sin(ang2) * 26 - 4), 'cara visible', font=Fo(CH, 30), fill=col + (230,), anchor='lm' if math.cos(ang2) > 0 else 'rm', stroke_width=3, stroke_fill=(0, 0, 0, 160))
     # recuadro «desde la Tierra»
-    S = 380; ins = inset(t, S); xi = G3.pelicula(np.ascontiguousarray(ins), t) if False else None
+    S = 300; ins = inset(t, S); xi = G3.pelicula(np.ascontiguousarray(ins), t) if False else None
     x = np.clip(ins * 1.0, 0, 50); x = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); x = np.clip(x, 0, 1) ** (1 / 2.2)
     rgba = np.concatenate([x * 255, mascara(S) * 255], 2).astype(np.uint8); ci = Image.fromarray(rgba, 'RGBA')
-    X0, Y0 = W - S - 70, 1040
+    X0, Y0 = W - S - 72, 1140
     d.ellipse((X0 - 6, Y0 - 6, X0 + S + 6, Y0 + S + 6), outline=(255, 255, 255, 120), width=3)
     o.alpha_composite(ci, (X0, Y0))
     lab = 'DESDE LA TIERRA' if libre(t) < .5 else 'ASÍ LA VERÍAS'
