@@ -132,6 +132,7 @@ def textos(im, t, cam):
         o.alpha_composite(sh, (xo + 12, yo + 16)); o.alpha_composite(c2, (xo, yo))
         d.text((W / 2, yo + c2.height + 50), 'la primera foto de la cara oculta', font=Fo(N, 42), fill=(235, 235, 240, int(240 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
     al = bump(37.2, 37.6, 40, 41, t)
+    if al > 0: d.rounded_rectangle((W / 2 - 470, 1352, W / 2 + 470, 1418), 33, fill=(8, 8, 14, int(175 * al)))
     if al > 0: d.text((W / 2, 1400), 'Mañana a las 13:00: el planeta que rueda tumbado', font=Fo(N, 42), fill=(235, 235, 240, int(235 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
