@@ -170,12 +170,12 @@ def textos(im, t, cam):
         elif c_ < -.45: st, col, em = 'POLO NORTE: DE NOCHE', (160, 175, 230), '🌑'
         else: st, col, em = 'POLO NORTE: AMANECER' if (np.cross(sd, ax)[2] > 0) else 'POLO NORTE: ATARDECER', (235, 235, 240), '🌗'
         x, y, z = proy(cam, wp(P_)); yy = y + 115
-        fn = Fo(A, 48); ln = fn.getlength(st) + 56; xx = min(max(x - ln / 2, 60), 1020 - ln)
+        fn = Fo(A, 52); ln = fn.getlength(st) + 58; xx = W / 2 - ln / 2; yy = 1435
         d.text((xx, yy), st, font=fn, fill=col + (int(255 * al),), anchor='ls', stroke_width=4, stroke_fill=(0, 0, 0, 170))
         e = emo(em, 44); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al))); o.alpha_composite(e2, (int(xx + fn.getlength(st) + 10), int(yy - 42)))
         yr = int(round(years(t)))
-        d.text((W / 2, 1420), f'AÑO {yr}', font=Fo(A, 96), fill=(255, 255, 255, int(255 * al)), anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0, 170))
-        d.text((W / 2, 1468), 'de 84', font=Fo(N, 40), fill=(220, 220, 230, int(230 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 160))
+        sx, sy, _ = proy(cam, S0); d.text((sx, sy + 200), f'AÑO {yr}', font=Fo(A, 84), fill=(255, 255, 255, int(255 * al)), anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0, 170))
+        d.text((sx, sy + 244), 'de 84', font=Fo(N, 38), fill=(220, 220, 230, int(230 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 160))
         sx, sy, _ = proy(cam, S0); d.text((sx, sy + 95), 'SOL', font=Fo(A, 46), fill=GO + (int(255 * al),), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, 170))
     # rebobinado
     al = bump(25.0, 25.2, 26.4, 26.7, t)
