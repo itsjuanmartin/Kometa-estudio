@@ -27,7 +27,7 @@ VPOS0 = np.array([4.3, 0., 0.])
 def av(t): return TAU * eo((t - 15.2) / 6.4) if t > 15.2 else 0.          # una vuelta completa al Sol en la escena del año
 def vpos(t): a = av(t); return np.array([4.3 * math.cos(a), 4.3 * math.sin(a), 0.])
 def rv(t): return RV * (1 + 1.1 * bump(13.8, 15.4, 21.6, 23.0, t))       # en la vista de la órbita se ve más grande (no a escala)
-def rsun(t): return .22 + (RSUN0 - .22) * sm(10.0, 15.0, t)
+def rsun(t): return .22 + (RSUN0 - .22) * bump(14.9, 15.9, 21.5, 22.4, t)
 AXV = np.array([math.sin(math.radians(2.6)), 0, math.cos(math.radians(2.6))])   # Venus: eje casi derecho, gira al revés
 AXE = np.array([math.sin(math.radians(23.4)) * .6, -math.sin(math.radians(23.4)) * .8, math.cos(math.radians(23.4))])
 # giro de Venus (vueltas): positivo = al revés. Antes del choque, en la recreación, gira «al derecho»
