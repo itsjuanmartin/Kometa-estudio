@@ -2,7 +2,7 @@
 de la medianoche barriendo la Tierra de noche, y cuenta atrás final con fuegos sobre todo el planeta.
 python3 cuenta.py prueba T… | render ini fin paso resto | audio | nframes"""
 import numpy as np, cv2, sys, os, math
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import loop as L                                         # Tierra de noche, texturas, estrellas, banderas, fuentes
@@ -14,7 +14,7 @@ CAMK = [(0, 11.0, -171.3, -14, 2.3), (4.8, 11.05, -171.2, -14, 2.45),
         (6.0, 9.0, 150, 10, .78), (9.4, 9.6, -170, 5, .78), (10.6, 10.0, -157, 2, 1.25), (14.8, 10.6, -165, -8, 1.25),
         (16.0, 11.0, -172, -14, 1.35), (20.4, 11.6, -172, -14, 1.35), (21.8, 16.0, 110, 30, .9), (25.6, 16.6, 104, 32, .95),
         (26.8, 18.25, 85, 28, 1.25), (30.6, 18.6, 85, 28, 1.25), (31.8, 24.0, -20, 25, .78), (35.8, 24.4, -25, 25, .78),
-        (37.0, 30.0, -150, -68, .95), (41.2, 30.4, -165, -70, .95), (42.4, 35.6, -171, 10, .85), (50.0, 36.0, -175, 10, .85)]
+        (37.0, 30.0, -150, -68, .95), (41.2, 30.4, -165, -70, .95), (42.4, 35.8, -172, 6, .85), (45.0, 36.0, -175, 4, .92), (50.0, 36.1, -176, 4, .80)]
 def _k(t, j): return float(np.interp(t, [k[0] for k in CAMK], [k[j] for k in CAMK]))
 def camara(t):
     # interpolación suave (smoothstep entre llaves) para que la cámara no vaya a tirones
@@ -80,6 +80,12 @@ def fuegos(u, t):
         x, y, z = L.proyecta(u, la, lo, .01)
         if z < .1: continue
         burst(o, x, y - R * .03, R * .11 * sz, tq, ci, sd, LW)
+    if t > FZ - .05:   # fuegos también en el cielo, alrededor del planeta
+        rs = np.random.default_rng(91)
+        for j in range(16):
+            t0 = FZ + j * .26 + rs.uniform(0, .15); xx = rs.uniform(.12, .88) * RW; yy = rs.uniform(.16, .52) * RH; ci = int(rs.integers(0, 8)); sd = int(rs.integers(1e9)); ss = RW * rs.uniform(.09, .15)
+            tq = t - t0
+            if 0 <= tq < 2.2: burst(o, xx, yy, ss, tq, ci, sd, LW)
     return o
 
 # ---------------- textos (arriba, grandes pero limpios) — (ini, fin, líneas [(texto, color, tamaño)])
@@ -92,7 +98,7 @@ CAP = [(0.25, 4.9, [('Aquí puedes celebrar', B, 72), ('EL AÑO NUEVO', GO, 124)
        (26.8, 31.2, [('Nepal va', B, 76), ('+5 h 45 min', GO, 132), ('respecto a Londres:', B, 60), ('ni hora exacta, ni media', B, 60)]),
        (31.8, 36.4, [('En la Estación Espacial', B, 70), ('16 AMANECERES', GO, 128), ('al día… y brindan', B, 60), ('con la hora de Londres', B, 60)]),
        (37.0, 41.8, [('En el Polo Sur se juntan', B, 70), ('LOS 24 HUSOS', GO, 132), ('das la vuelta a todas', B, 60), ('las horas en unos pasos', B, 60)])]
-CUENTA = [(42.6, '3'), (43.4, '2'), (44.2, '1')]
+CUENTA = [(42.0, '3'), (43.0, '2'), (44.0, '1')]
 FZ = 45.0
 GANCHO = [(.8, -13.83, -171.76, '🇼🇸', 'Samoa', '00:00'), (3.2, -14.28, -170.70, '🇦🇸', 'Samoa Americana', '00:00… 24 h después')]
 def avion(o, u, t):
@@ -130,13 +136,44 @@ def capa_txt(im, t, u):
         for s, c, z in lin:
             fn = L.Fo('BarlowCondensed-ExtraBold' if z > 100 else 'BarlowCondensed-Bold', z)
             d.text((72, y), s, font=fn, fill=c + (int(255 * al),), anchor='lt', stroke_width=5 if z > 100 else 4, stroke_fill=(0, 0, 0, int(150 * al))); y += int(z * 1.08)
+    R_, cx_, cy_ = geometria(u)[:3]; sc = W / RW; gx, gy, gr = cx_ * sc, cy_ * sc, R_ * sc
+    ar = float(sm(41.7, 42.0, t) * (1 - sm(45.0, 45.4, t)))
+    if ar > 0:
+        p = float(np.clip((t - 42.0) / 3.0, 0, 1)); rr = gr * 1.06
+        d.ellipse((gx - rr, gy - rr, gx + rr, gy + rr), outline=(255, 255, 255, int(45 * ar)), width=6)
+        if p > 0: d.arc((gx - rr, gy - rr, gx + rr, gy + rr), -90, -90 + 360 * p, fill=GO + (int(255 * ar),), width=12)
+        a_ = math.radians(-90 + 360 * p); d.ellipse((gx + rr * math.cos(a_) - 14, gy + rr * math.sin(a_) - 14, gx + rr * math.cos(a_) + 14, gy + rr * math.sin(a_) + 14), fill=(255, 240, 200, int(255 * ar)))
+    al = float(sm(41.8, 42.2, t) * (1 - sm(44.85, 45.05, t)))
+    if al > 0:
+        y = 250 + (1 - al) * 26
+        d.text((72, y), 'El último lugar del planeta', font=L.Fo('BarlowCondensed-Bold', 70), fill=B + (int(255 * al),), anchor='lt', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * al)))
+        d.text((72, y + 78), 'ENTRA EN 2027 EN…', font=L.Fo('BarlowCondensed-ExtraBold', 116), fill=GO + (int(255 * al),), anchor='lt', stroke_width=5, stroke_fill=(0, 0, 0, int(150 * al)))
+        x, y2, zf = L.proyecta(u, .19, -176.48, .01); x *= sc; y2 *= sc
+        if zf > .05:
+            d.ellipse((x - 10, y2 - 10, x + 10, y2 + 10), outline=GO + (int(255 * al),), width=4)
+            d.line((x + 12, y2 + 4, x + 140, y2 + 50), fill=GO + (int(230 * al),), width=3); d.text((x + 148, y2 + 66), 'Isla Baker', font=L.Fo('BarlowCondensed-ExtraBold', 46), fill=B + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, 170))
     for a, s in CUENTA:
         k = t - a
-        if 0 <= k < .8:
-            al = (1 - float(sm(.55, .8, k))); z = int(560 * (1.25 - .25 * eo(k / .25)))
-            d.text((W / 2, H * .42), s, font=L.Fo('BarlowCondensed-ExtraBold', z), fill=GO + (int(255 * al),), anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0, int(140 * al)))
+        if 0 <= k < 1.0:
+            rw = gr * (1.06 + .9 * eo(k / .7)); aw = (1 - float(sm(0, .7, k))) * .9
+            if aw > 0: d.ellipse((gx - rw, gy - rw, gx + rw, gy + rw), outline=(255, 220, 150, int(200 * aw)), width=max(2, int(14 * aw)))
+            al = (1 - float(sm(.72, .98, k))) * min(1, k / .05); z = int(460 * (1 + .55 * (1 - eo(min(1, k / .2)))))
+            fn = L.Fo('BarlowCondensed-ExtraBold', z)
+            g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).text((W / 2, gy), s, font=fn, fill=(255, 170, 60, int(200 * al)), anchor='mm')
+            o.alpha_composite(g.filter(ImageFilter.GaussianBlur(28)))
+            d.text((W / 2, gy), s, font=fn, fill=GO + (int(255 * al),), anchor='mm', stroke_width=10, stroke_fill=(40, 20, 0, int(170 * al)))
     if t > FZ:
-        al = min(1, eo((t - FZ) / .35)) * (1 - float(sm(DUR - .5, DUR, t))); z = int(210 * (1.1 - .1 * eo((t - FZ) / .4)))
+        rg = np.random.default_rng(27); cols = [(255, 200, 92), (255, 255, 255), (255, 110, 80), (140, 210, 255), (150, 235, 140), (255, 150, 220)]
+        tt = t - FZ; aa = (1 - float(sm(DUR - .6, DUR, t)))
+        for j in range(230):
+            x0 = rg.uniform(-40, W + 40); y0 = -rg.uniform(20, 900); vy = rg.uniform(380, 720); sw = rg.uniform(20, 60); fq = rg.uniform(1, 3); ph = rg.uniform(0, 6.3)
+            sz = rg.uniform(10, 22); rot = rg.uniform(3, 9); c = cols[j % len(cols)]
+            y = y0 + vy * tt; x = x0 + sw * math.sin(fq * tt + ph)
+            if not -40 < y < H + 40: continue
+            ca = math.cos(rot * tt + ph); sa = math.sin(rot * tt + ph); hw, hh = sz * .5, sz * .3 * (.25 + .75 * abs(math.sin(rot * tt * .7 + ph)))
+            d.polygon([(x + ca * px - sa * py, y + sa * px + ca * py) for px, py in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))], fill=c + (int(235 * aa),))
+    if t > FZ:
+        al = min(1, eo((t - FZ) / .12)) * (1 - float(sm(DUR - .5, DUR, t))); k_ = t - FZ; z = int(210 * (1 + .45 * math.exp(-k_ / .12) * math.cos(k_ * 18))) if k_ < 1.2 else 210
         d.text((W / 2, H * .30), '¡FELIZ', font=L.Fo('BarlowCondensed-ExtraBold', z), fill=B + (int(255 * al),), anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0, int(150 * al)))
         d.text((W / 2, H * .30 + z * 1.0), '2027!', font=L.Fo('BarlowCondensed-ExtraBold', int(z * 1.35)), fill=GO + (int(255 * al),), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, int(150 * al)))
         a2 = min(1, eo((t - FZ - .7) / .35)) * al
@@ -234,10 +271,15 @@ def cuadro(t):
     ln = linea_medianoche(u, np.zeros((RH, RW, 3), np.float32)) * float(sm(5.0, 6.0, t) * (1 - sm(42.1, 42.7, t))) + franjas(u) * float(sm(5.2, 6.4, t) * (1 - sm(42.1, 42.7, t))); ln += iss(u, t); avion(ln, u, t)
     fw = fuegos(u, t)
     x = col + ln + cv2.GaussianBlur(ln, (0, 0), RH / 200) * 1.2 + fw + cv2.GaussianBlur(fw, (0, 0), RH / 300) * .9 + cv2.GaussianBlur(fw, (0, 0), RH / 80) * .45
-    pulse = sum(max(0., 1 - abs(t - a) / .12) for a, s in CUENTA) * .25 + max(0., 1 - abs(t - FZ) / .25) * .9
-    x = x + pulse * np.array([1, .9, .7], np.float32)
+    pulse = sum(math.exp(-(t - a) / .08) for a, s in CUENTA if t >= a) * .10 + (math.exp(-(t - FZ) / .055) * .85 if t >= FZ else 0)
+    x = x * (1 + pulse * 3.5 * np.array([1, .92, .78], np.float32))
     x = np.clip(x * .9 / (1 + x * .9 * .55), 0, 1) ** (1 / 2.2)
-    x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4); x = x + (x - cv2.GaussianBlur(x, (0, 0), 1.4)) * .3
+    x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4)
+    pk = sum(math.exp(-(t - a) / .14) for a, s_ in CUENTA if t >= a) * .6 + (math.exp(-(t - FZ) / .25) * 1.6 if t >= FZ else 0)
+    if pk > .01:
+        gy_ = geometria(u)[2] * W / RW; rgs = np.random.default_rng(int(t * FPS)); sz_ = 1 + .03 * pk; dx_, dy_ = rgs.normal(0, 5 * pk, 2)
+        Mx = np.float32([[sz_, 0, (1 - sz_) * W / 2 + dx_], [0, sz_, (1 - sz_) * gy_ + dy_]]); x = cv2.warpAffine(x, Mx, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    x = x + (x - cv2.GaussianBlur(x, (0, 0), 1.4)) * .3
     x = x + np.random.default_rng(int(t * FPS) + 7).normal(size=(H, W, 1)).astype(np.float32) * .008
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); capa_txt(im, t, u)
     return np.asarray(im.convert('RGB'))
@@ -271,6 +313,13 @@ def audio():
     for t0, *_ in GANCHO: put(pop(g=.9), t0, -.2)
     for a, b, *_ in PINES: put(pop(1250, 420, .95), a + .35, .15); put(ding(1568, .5), a + .9, .1)
     for a, b, codes, _ in PAISES: put(pop(900, 300, .7), a + .1, -.15)
+    Lr = int(3.0 * sr); k = np.arange(Lr) / sr; fr_ = 200 + 2600 * (k / 3.0) ** 2   # riser que sube hasta el FELIZ
+    rz = bp(r.normal(size=Lr), 400, 6000) * (k / 3.0) ** 2.2 * .55 + np.sin(2 * np.pi * np.cumsum(fr_) / sr) * (k / 3.0) ** 3 * .12
+    put(rz, FZ - 3.0)
+    for a, s in CUENTA:     # latido grave en cada número
+        Lb = int(.5 * sr); k = np.arange(Lb) / sr; put(np.sin(2 * np.pi * (48 + 60 * np.exp(-k / .04)) * k) * np.exp(-k / .18) * 1.6, a)
+    Lb = int(2.5 * sr); k = np.arange(Lb) / sr   # golpe del FELIZ: sub + platillo
+    put(np.sin(2 * np.pi * (40 + 120 * np.exp(-k / .05)) * k) * np.exp(-k / .6) * 2.2 + bp(r.normal(size=Lb), 3000, 12000) * np.exp(-k / .5) * .7, FZ)
     for a, s in CUENTA:     # tic-tac de la cuenta atrás
         Lb = int(.6 * sr); k = np.arange(Lb) / sr; put((np.sin(2 * np.pi * 880 * k) * .4 + np.sin(2 * np.pi * 55 * k) * 1.2) * np.exp(-k / .15), a)
     for t0, la, lo, ci, sz, sd in eventos():
