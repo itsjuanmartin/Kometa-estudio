@@ -21,7 +21,7 @@ G.HERO = [('CADA 88 DÍAS', (255, 200, 92), 'brindarías 4 veces', 'en un solo a
 G.titulo.cache_clear(); G.ficha.cache_clear(); G.chip.cache_clear(); G.brillo.cache_clear()
 G.titulo = lambda: _c('t', lambda: G.capa([('¿CADA CUÁNTO', B, A, 124), ('ES AÑO NUEVO', GO, A, 146), ('en cada planeta?', B, N, 72)], 300))
 G.cta = lambda: _c('c', lambda: G.capa([('¡FELIZ 2027!', GO, A, 170), ('SÍGUENOS', B, A, 120), ('¿cuántos años tendrías en Marte?', B, N, 60)], 1120))
-G.pie = lambda: _c('p', lambda: G.capa([('Recreación 3D con Kometa Sym · órbitas aceleradas · tamaños no a escala', (210, 210, 220), G.CS, 24)], 1872))
+G.pie = lambda: _c('p', lambda: G.fade(G.capa([('Video creado con KometaSym.com', (200, 200, 210), G.CS, 22)], 1560), .5))
 _K = {}
 # ---------------- cámara distinta al vídeo de giros: cenital, por fuera de la órbita, mirando hacia el Sol
 _pose0 = G.pose
@@ -32,7 +32,7 @@ def _pose(k, t):
     look = P - u * R * 1.6 + np.array([0, 0, -R * .2])
     return c, look, R
 G.pose = _pose
-G.ficha = lambda i: _c('f%d' % i, lambda: G.capa([(G.PL[i][0], B, A, 84), (G.HERO[i][0], G.HERO[i][1], A, min(150, int(150 * 860 / G.Fo(A, 150).getlength(G.HERO[i][0])))), ('', B, N, 10), (G.HERO[i][2], B, N, 62), (G.HERO[i][3], B, N, 62)], 1440))
+G.ficha = lambda i: _c('f%d' % i, lambda: G.capa([(G.PL[i][0], B, A, 84), (G.HERO[i][0], G.HERO[i][1], A, min(150, int(150 * 860 / G.Fo(A, 150).getlength(G.HERO[i][0])))), ('', B, N, 10), (G.HERO[i][2], B, N, 62), (G.HERO[i][3], B, N, 62)], 296))
 def _c(k, fn):
     if k not in _K: _K[k] = fn()
     return _K[k]
@@ -117,9 +117,9 @@ if __name__ == '__main__':
     if m == 'prueba':
         for x in sys.argv[2:]: cv2.imwrite(f'{OUT}/q_{float(x):05.2f}.jpg', G.cuadro(float(x))[..., ::-1], [1, 90]); print(x, flush=True)
     elif m == 'render':
-        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs(OUT + '/pl', exist_ok=True)
+        a, b, p, r = map(int, sys.argv[2:6]); os.makedirs(OUT + '/pl2', exist_ok=True)
         for n in range(a, b)[r::p]:
-            q = f'{OUT}/pl/{n:04d}.jpg'
+            q = f'{OUT}/pl2/{n:04d}.jpg'
             if not os.path.exists(q): cv2.imwrite(q + '.t.jpg', G.cuadro(n / FPS)[..., ::-1], [1, 95]); os.replace(q + '.t.jpg', q); print(n, flush=True)
     elif m == 'audio': audio()
     elif m == 'nframes': print(int(D * FPS))
