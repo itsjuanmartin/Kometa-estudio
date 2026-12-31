@@ -206,7 +206,7 @@ CAP = [(0.3, 6.3, [('Si te tocara vivir en Venus', B, 66), ('VERÍAS EL SOL SALI
        (29.6, 35.3, [('O quizá…', B, 70), ('SU ATMÓSFERA', GO, 140), ('90 veces más densa que la nuestra:', B, 54), ('la frenó… y le dio la vuelta', B, 54)]),
        (35.5, 38.0, [('Y tú,', B, 80), ('¿CUÁL CREES?', GO, 150)]),
        (38.6, 43.3, [('¿Y lo de que vino', B, 76), ('DE OTRA GALAXIA?', GO, 136), ('nació con la Tierra, del mismo disco,', B, 54), ('hace 4.500 millones de años', B, 54)]),
-       (43.4, 48.4, [('Pero en la Vía Láctea', B, 72), ('SÍ HAY ESTRELLAS', GO, 132), ('DE OTRA GALAXIA', GO, 132), ('llegaron en un choque hace 10.000 M de años', B, 48)]),
+       (43.4, 47.9, [('Pero en la Vía Láctea', B, 72), ('SÍ HAY ESTRELLAS', GO, 132), ('DE OTRA GALAXIA', GO, 132), ('llegaron en un choque hace 10.000 M de años', B, 48)]),
        (48.0, 51.2, [('¿Choque o atmósfera?', GO, 116), ('te leo en comentarios', B, 66)])]
 def flecha_arco(d, cx, cy, rx, ry, a0, a1, col, al, w=7):
     """arco con punta (ángulos en grados de pantalla, de a0 a a1)"""
