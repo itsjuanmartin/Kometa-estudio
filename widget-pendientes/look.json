@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "pending posts today and next days: time, channel, title; next one first; tick when uploaded", "asked": "", "theme": false, "build": "digest",
+ "things": ["broadcast rundown sheet", "ON AIR light", "clapperboard", "upload progress bar", "calendar day tile", "phone screen with reel"],
+ "ideas": [
+  {"name": "Rundown on air", "body": "dark ground, gold time column like a TV rundown sheet, channel dot", "holds": "hero: next post time and title; rows: time · channel · title", "detail": "no clapper art, no glow", "own": false, "ground": "#0E0D0B, #1A1814, #FFC24A, #F2EEE6; dark twin same", "type": "default", "rows": "gold time at left, title 2 lines, channel word under", "fit": 5, "calm": false},
+  {"name": "Day segments", "body": "today's posts as a row of segments filling gold when uploaded", "holds": "segments = today's posts; count left as hero", "detail": "no rings", "own": false, "ground": "#111014, #26242B, #FFC24A, #FFFFFF", "type": "rounded", "rows": "time and title", "fit": 4, "calm": false},
+  {"name": "Day tile", "body": "a big calendar tile with the day and count, list beside it", "holds": "tile holds count today", "detail": "no paper texture", "own": false, "ground": "#F6F3EC, #FFFFFF, #B7791F, #1C1A16; dark #121110", "type": "default", "rows": "time, title", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, ink text, gold for times only", "holds": "count and next post on top, list under", "detail": "nothing decorative", "own": false, "ground": "#FFFFFF, #1C1A16, #9A6A10; dark #151412", "type": "default", "rows": "time, title, channel", "fit": 4, "calm": true}
+ ]}

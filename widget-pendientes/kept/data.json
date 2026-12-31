@@ -1,0 +1,165 @@
+{
+ "at": "2026-12-31T12:59:46Z",
+ "items": [
+  {
+   "id": "kometa_loop",
+   "day": "2026-12-29",
+   "time": "20:00",
+   "ch": "Kometa",
+   "title": "Este video no tiene final",
+   "nets": "YT · TT"
+  },
+  {
+   "id": "kometa_pulpo",
+   "day": "2026-12-30",
+   "time": "21:30",
+   "ch": "Kometa",
+   "title": "El pulpo y sus 3 corazones",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "an_cuenta",
+   "day": "2026-12-31",
+   "time": "12:30",
+   "ch": "YSTT",
+   "title": "El Año Nuevo tarda 26 horas",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "kometa_veinte",
+   "day": "2026-12-31",
+   "time": "13:00",
+   "ch": "Kometa",
+   "title": "Veinte minutos",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "an_loop",
+   "day": "2026-12-31",
+   "time": "18:00",
+   "ch": "YSTT",
+   "title": "Así llega el 2027 a todo el planeta",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_2027",
+   "day": "2027-01-01",
+   "time": "13:00",
+   "ch": "YSTT",
+   "title": "¿De verdad estamos en 2027?",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_venus_reves",
+   "day": "2027-01-01",
+   "time": "18:00",
+   "ch": "YSTT",
+   "title": "Por qué Venus gira al revés",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "voz_que_tan_lejos",
+   "day": "2027-01-01",
+   "time": "21:30",
+   "ch": "YSTT",
+   "title": "¿Qué tan lejos está todo?",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "kometa_torpedo",
+   "day": "2027-01-02",
+   "time": "13:00",
+   "ch": "Kometa",
+   "title": "El torpedo: ¿quién lo disparó?",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_luna_cara",
+   "day": "2027-01-02",
+   "time": "13:00",
+   "ch": "YSTT",
+   "title": "Por qué siempre vemos la misma cara de la Luna",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_lado_oscuro",
+   "day": "2027-01-02",
+   "time": "18:00",
+   "ch": "YSTT",
+   "title": "Viaje al lado oscuro de la Luna",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "voz_jupiter_estrella",
+   "day": "2027-01-02",
+   "time": "21:30",
+   "ch": "YSTT",
+   "title": "Júpiter, la estrella que no fue",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_marianas",
+   "day": "2027-01-03",
+   "time": "13:00",
+   "ch": "YSTT",
+   "title": "Si caes en la Fosa de las Marianas",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "largo_sistema_solar",
+   "day": "2027-01-03",
+   "time": "19:30",
+   "ch": "YSTT",
+   "title": "Largo «Caer en cada planeta»",
+   "nets": "YT"
+  },
+  {
+   "id": "ss_jupiter_escudo",
+   "day": "2027-01-04",
+   "time": "13:00",
+   "ch": "YSTT",
+   "title": "Júpiter, el escudo que nos salva de asteroides",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "largo_dejar_tierra",
+   "day": "2027-01-04",
+   "time": "19:30",
+   "ch": "YSTT",
+   "title": "Largo «Si tuviéramos que dejar la Tierra»",
+   "nets": "YT"
+  },
+  {
+   "id": "ss_lunas",
+   "day": "2027-01-05",
+   "time": "13:00",
+   "ch": "YSTT",
+   "title": "Así giran las lunas de cada planeta",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_agujero_negro",
+   "day": "2027-01-05",
+   "time": "18:00",
+   "ch": "YSTT",
+   "title": "Qué pasa si entras en un agujero negro",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_saturno",
+   "day": "2027-01-06",
+   "time": "21:30",
+   "ch": "YSTT",
+   "title": "Si caes en Saturno, ¿te tragan los anillos?",
+   "nets": "YT · TT · IG"
+  },
+  {
+   "id": "ss_luna",
+   "day": "2027-01-07",
+   "time": "21:30",
+   "ch": "YSTT",
+   "title": "Si caes en la Luna",
+   "nets": "YT · TT · IG"
+  }
+ ]
+}
