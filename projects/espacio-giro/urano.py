@@ -29,9 +29,11 @@ def tilt(t):   # grados: 98 → 0 (rebobinado) → choque → 98
     if t < 25.2: return 97.8
     if t < 26.6: return 97.8 * (1 - sm(25.2, 26.6, t))
     if t < TIMP: return 0.
-    q = (t - TIMP) / 1.6
-    return 97.8 * min(1.0, eo(q)) + 6 * math.sin(q * 9) * math.exp(-q * 2.2) * (q > 0)
-def axu(t): e = math.radians(tilt(t)); return np.array([math.sin(e) * math.cos(AZ0), math.sin(e) * math.sin(AZ0), math.cos(e)])
+    q = (t - TIMP) / 2.5
+    return 97.8 * min(1.0, 1 - (1 - min(q, 1)) ** 3) + 9 * math.sin(q * 7.5) * math.exp(-q * 2.6) * (q > 0)
+def azi(t):
+    q = max(t - TIMP, 0) / 2.5; return AZ0 + .45 * math.sin(q * 6.5) * math.exp(-q * 2.2) * (t > TIMP)
+def axu(t): e = math.radians(tilt(t)); az = azi(t); return np.array([math.sin(e) * math.cos(az), math.sin(e) * math.sin(az), math.cos(e)])
 AXE = np.array([math.sin(math.radians(23.4)) * math.cos(AZ0), math.sin(math.radians(23.4)) * math.sin(AZ0), math.cos(math.radians(23.4))])
 def spin(t): return -t / 2.4                                   # visible, sin ser real
 TIMP = 28.2
@@ -70,6 +72,49 @@ def wp(p): return S0 + np.asarray(p, float) * K
 @lru_cache(None)
 def anillo():
     a = G0.TX['anillo_u'].copy(); a[:, 3] = np.clip(a[:, 3] * 1.9, 0, .9); return F32(a)
+_ND = np.random.default_rng(5).normal(size=(16, 3)); _ND /= np.linalg.norm(_ND, axis=1, keepdims=True); _NP = np.random.default_rng(6).uniform(0, 6.3, 16); _NF = np.random.default_rng(7).uniform(9, 34, 16)
+def _deb():
+    r = np.random.default_rng(21); N = 900; a = np.cross(IMPD, [0, 0, 1.]); a /= np.linalg.norm(a); b = np.cross(IMPD, a)
+    th = r.uniform(0, TAU, N); sp = r.uniform(.25, 1.25, N) ** 1.4
+    dv = IMPD[None] * (1.0 - .35 * sp)[:, None] + (np.cos(th)[:, None] * a + np.sin(th)[:, None] * b) * sp[:, None]
+    dv /= np.linalg.norm(dv, axis=1, keepdims=True); v = dv * r.uniform(.08, .55, N)[:, None] * np.where(r.random(N) < .10, 1.6, 1.)[:, None]
+    return v, r.uniform(.4, 1.6, N), r.random(N) < .05
+DEB = _deb()
+def impacto(o, cam, t):
+    """choque realista: destello breve, cráter de magma sobre la esfera (trazado por píxel), onda que recorre la superficie y eyecciones en 3D"""
+    q = max(t - TIMP, 0.); C = wp(upos(t)); R = RU * K; pos = cam[:3].astype(np.float64); Rr, Uu, Fw = cam[3:6], cam[6:9], cam[9:12]; fo, cx, cy = cam[12], cam[13], cam[14]
+    xc, yc, zc = proy(cam, C); rp = fo * R / zc; x0, x1 = int(max(0, xc - rp - 4)), int(min(W, xc + rp + 4)); y0, y1 = int(max(0, yc - rp - 4)), int(min(H, yc + rp + 4))
+    if x1 > x0 and y1 > y0:
+        X, Y = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
+        D = Fw[None, None] + ((X - cx) / fo)[..., None] * Rr[None, None] - ((Y - cy) / fo)[..., None] * Uu[None, None]; D /= np.linalg.norm(D, axis=2, keepdims=True)
+        oc = pos - C; bq = D @ oc; disc = bq * bq - (oc @ oc - R * R); hit = disc > 0
+        tt = -bq - np.sqrt(np.maximum(disc, 0)); P = pos[None, None] + tt[..., None] * D; n = (P - C) / R
+        ang = np.arccos(np.clip(n @ IMPD, -1, 1)); mu = np.clip(-(D * n).sum(2), 0, 1)
+        nz = sum(np.sin(_NF[k] * (n @ _ND[k]) + _NP[k] + np.sin(_NF[15 - k] * .7 * (n @ _ND[15 - k])) * 1.3) for k in range(16)) / 5.5; vein = np.exp(-(nz / .12) ** 2)
+        sg = .07 + .17 * eo(min(q / 1.2, 1)); temp = min(1, q / .08 + .05) * (.3 + .7 * math.exp(-q / 1.6))
+        hm = np.exp(-(ang / sg) ** 2) * temp * (.55 + .45 * vein + .25 * nz) * hit
+        rr = 1.6 * eo(min(q / 2.6, 1)); ring = np.exp(-((ang - rr) / (.025 + .03 * q)) ** 2) * math.exp(-q / 1.1) * 1.3 * hit
+        dust = np.exp(-(ang / max(rr * .8, .01)) ** 3) * .8 * min(1, q / .3) * math.exp(-max(q - 2.5, 0) / 1.5) * hit
+        reg = o[y0:y1, x0:x1]; reg *= (1 - dust[..., None] * np.array([.62, .7, .78])); reg *= (1 - (np.exp(-(ang / (sg * 1.5)) ** 2) * min(1, q / .1) * hit)[..., None] * .85)
+        h = hm[..., None]; reg += (h * np.array([2.6, .55, .08]) + h ** 2.5 * np.array([2.2, 1.3, .5])) * (.5 + .5 * mu[..., None])
+        reg += ring[..., None] * np.array([1.5, 1.05, .7])
+    g = np.zeros_like(o); P0 = upos(t) + IMPD * RU; x, y, z = proy(cam, wp(P0))
+    if z > 0:
+        fl = math.exp(-q / .1) * 7 + math.exp(-q / .6) * .8
+        for rad, gk in ((10, 1.), (34, .35), (110, .08)): cv2.circle(g, (int(x), int(y)), rad, (fl * gk, fl * gk * .8, fl * gk * .55), -1, cv2.LINE_AA)
+        v, br, big = DEB; gr = -IMPD * .27
+        for qq, w_ in ((q, 1.), (max(q - .05, 0), 0)):
+            pass
+        p1 = P0[None] + v * q + gr[None] * q * q; p0 = P0[None] + v * max(q - .06, 0) + gr[None] * max(q - .06, 0) ** 2
+        out = np.linalg.norm(p1 - upos(t), axis=1) > RU * .995
+        for k in np.nonzero(out)[0]:
+            a_ = proy(cam, wp(p0[k])); b_ = proy(cam, wp(p1[k]))
+            if a_[2] <= 0 or b_[2] <= 0: continue
+            if b_[2] > zc and (b_[0] - xc) ** 2 + (b_[1] - yc) ** 2 < rp * rp: continue   # detrás de Venus
+            cool = math.exp(-q / (.9 * br[k])) * math.exp(-max(q - 1.0, 0) / .45); c_ = (2.6 * cool + .25, 1.1 * cool ** 1.5 + .12, .35 * cool ** 3 + .06)
+            if big[k]: cv2.circle(g, (int(b_[0]), int(b_[1])), 4, tuple(x_ * 1.3 for x_ in c_), -1, cv2.LINE_AA)
+            cv2.line(g, (int(a_[0]), int(a_[1])), (int(b_[0]), int(b_[1])), c_, 2, cv2.LINE_AA)
+    o += g + cv2.GaussianBlur(g, (0, 0), 6) * .9 + cv2.GaussianBlur(g, (0, 0), 30) * .6
 def escena(t):
     G0.init()
     if not G3.MAPA: L.mapa(6000000); G3.MAPA = True
@@ -96,18 +141,7 @@ def escena(t):
     L.sol(fp(o), W, H, fp(cam), f(sw[0]), f(sw[1]), f(sw[2]), f(RSV * K), f(t * .6), f(1.0))
     for c_ in cs:
         if proy(cam, wp(c_[1]))[2] <= zS: pinta(c_)
-    if TIMP - .03 < t < TIMP + 3.0:
-        q = t - TIMP; x, y, z = proy(cam, wp(upos(t) + IMPD * RU))
-        if z > 0:
-            g = np.zeros_like(o); fl = math.exp(-max(q, 0) / .22) * 6
-            cv2.circle(g, (int(x), int(y)), int(18 + 80 * eo(q / .4)), (fl * .8, fl * .95, fl * 1.0), -1, cv2.LINE_AA)
-            rr = int(50 + 560 * eo(q / 1.4)); a_ = math.exp(-q / .7); cv2.circle(g, (int(x), int(y)), rr, (1.2 * a_, 2.0 * a_, 2.4 * a_), 9, cv2.LINE_AA)
-            rg = np.random.default_rng(5)
-            for j in range(140):
-                an_ = rg.uniform(0, TAU); s = rg.uniform(.3, 1) * 850; L_ = s * (1 - math.exp(-q / .6)); b = math.exp(-q / 1.0) * rg.uniform(1, 2.6)
-                x1, y1 = x + math.cos(an_) * L_, y + math.sin(an_) * L_ * .85; x0, y0 = x + math.cos(an_) * L_ * .88, y + math.sin(an_) * L_ * .85 * .88
-                cv2.line(g, (int(x0), int(y0)), (int(x1), int(y1)), (b * 1.5, b * .9, b * .5), 3, cv2.LINE_AA)
-            o += g + cv2.GaussianBlur(g, (0, 0), 16) * 1.1
+    if TIMP - .02 < t < TIMP + 4.2: impacto(o, cam, t)
     if 26.6 < t < TIMP:
         x1, y1, z1 = proy(cam, wp(ipos(t))); x0, y0, z0 = proy(cam, wp(ipos(max(26.6, t - .3))))
         if z1 > 0 and z0 > 0:
@@ -180,14 +214,28 @@ def textos(im, t, cam):
     # rebobinado
     al = bump(25.0, 25.2, 26.4, 26.7, t)
     if al > 0:
-        e = emo('⏪', 120); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al * (.75 + .25 * math.sin(t * 20))))); o.alpha_composite(e2, (int(W / 2 - e.width / 2), 1180))
-        d.text((W / 2, 1380), 'hace unos 4.000 millones de años', font=Fo(N, 44), fill=(235, 235, 240, int(240 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 160))
+        e = emo('⏪', 90); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al * (.75 + .25 * math.sin(t * 20))))); o.alpha_composite(e2, (int(W / 2 - e.width / 2), 1300))
+        d.text((W / 2, 1440), 'hace unos 4.000 millones de años', font=Fo(N, 44), fill=(235, 235, 240, int(240 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 160))
         for k in range(6):   # líneas de vídeo rebobinando
             yy = int((t * 900 + k * 330) % H); d.rectangle((0, yy, W, yy + 3), fill=(255, 255, 255, int(40 * al)))
-    al = bump(26.8, 27.2, 30.6, 31.0, t)
+    al = bump(25.3, 25.6, 30.9, 31.3, t)
     if al > 0:
-        P_ = upos(t); eje(d, cam, P_, axu(t), RU * .95, CY, al, w=4)
-        d.text((W / 2, 1440), 'RECREACIÓN', font=Fo(CS, 30), fill=(235, 235, 235, int(170 * al)), anchor='ms')
+        P_ = upos(t); ax = axu(t); xc, yc, zc = proy(cam, wp(P_)); rp = cam[12] * RU * K / zc
+        xr, yr, _ = proy(cam, wp(P_ + ZC * RU)); a_ref = math.atan2(yr - yc, xr - xc)
+        xa, ya, _ = proy(cam, wp(P_ + ax * RU)); a_ax = math.atan2(ya - yc, xa - xc)
+        R1 = rp * 1.95
+        for k_ in range(14):   # eje de referencia (vertical) en discontinua
+            u0, u1 = -1 + k_ / 7, -1 + (k_ + .55) / 7
+            d.line((xc + math.cos(a_ref) * R1 * 1.05 * u0, yc + math.sin(a_ref) * R1 * 1.05 * u0, xc + math.cos(a_ref) * R1 * 1.05 * u1, yc + math.sin(a_ref) * R1 * 1.05 * u1), fill=(255, 255, 255, int(150 * al)), width=3)
+        dg = tilt(t); da = (a_ax - a_ref + math.pi) % TAU - math.pi
+        if abs(da) > .02:
+            st_, en_ = sorted((math.degrees(a_ref), math.degrees(a_ref + da)))
+            for rr, wd, aa in ((R1 * .78, 26, 50), (R1 * .78, 5, 230)): d.arc((xc - rr, yc - rr, xc + rr, yc + rr), st_, en_, fill=GO + (int(aa * al),), width=wd)
+        eje(d, cam, P_, ax, RU * .98, CY, al, w=5)
+        am = a_ref + da / 2; tx_, ty_ = xc + math.cos(am) * R1 * .78 + (60 if math.cos(am) >= 0 else -60) * 1.4, yc + math.sin(am) * R1 * .78
+        tx_ = min(max(tx_, 150), 930); ty_ = min(max(ty_, 560), 1330)
+        d.text((tx_, ty_), f'{int(round(max(0, dg)))}°', font=Fo(A, 110), fill=GO + (int(255 * al),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(170 * al)))
+        d.text((W / 2, 1440), 'RECREACIÓN', font=Fo(CS, 30), fill=(235, 235, 235, int(170 * al * sm(26.6, 27.0, t))), anchor='ms')
     # termómetro
     al = bump(32.0, 32.4, 35.6, 36.0, t)
     if al > 0:
@@ -242,6 +290,11 @@ def audio():
     for tt in (14.6, 18.5, 23.4): put(ding(1318, .3), tt)
     Lr = int(1.5 * sr); k = np.arange(Lr) / sr; put(np.sin(2 * np.pi * np.cumsum(900 - 500 * k / 1.5) / sr) * .15 * np.sin(np.pi * k / 1.5) + bp(r.normal(size=Lr), 800, 4000) * .2 * np.sin(np.pi * k / 1.5), 25.2)   # rebobinado
     put(whoosh(1.6, .45, 120, 1200), TIMP - 1.6)
+    last = None
+    for tt in np.arange(25.2, TIMP + 3.0, 1 / 300):   # clic cada 10° de inclinación (rebobinado y vuelco)
+        dd = int(tilt(tt) // 10)
+        if last is not None and dd != last: put(clic(.5), tt)
+        last = dd
     Lb = int(4 * sr); k = np.arange(Lb) / sr; put((np.sin(2 * np.pi * (36 + 70 * np.exp(-k / .08)) * k) * 1.6 + lp(r.normal(size=Lb), 500) * 3.0) * np.exp(-k / .9), TIMP)
     Lf = int(2 * sr); k = np.arange(Lf) / sr; put(np.sin(2 * np.pi * np.cumsum(1200 - 700 * k / 2) / sr) * .06 * np.exp(-k / 1.2), 32.2)    # el termómetro baja
     put(ding(1046, .5), 33.9)

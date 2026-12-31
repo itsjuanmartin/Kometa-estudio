@@ -62,17 +62,19 @@ CAP = [(0.25, 3.7, [('El lado oscuro de la Luna…', B, 74), ('¿DE VERDAD', GO,
        (7.3, 10.7, [('Míralo bien:', B, 76), ('ESTÁ A PLENO SOL', GO, 138), ('ahora mismo es de día ahí', B, 58)]),
        (12.4, 17.6, [('Cuando tú ves', B, 72), ('LUNA NUEVA…', AZ, 140), ('la cara oculta tiene su día', B, 60), ('14 días de sol y 14 de noche, como la otra', B, 50)]),
        (19.6, 25.6, [('Y es OTRA Luna:', B, 76), ('CASI SIN MARES', GO, 134), ('y llena de cráteres', B, 62)]),
-       (25.8, 29.4, [('Nadie la vio hasta', B, 74), ('1959', GO, 160), ('la sonda soviética Luna 3', B, 60)]),
+       (25.8, 27.5, [('Nadie la vio hasta', B, 74), ('1959', GO, 160), ('la sonda soviética Luna 3', B, 60)]),
+       (27.55, 29.4, [('Y en 2026, con ojos humanos:', B, 66), ('ARTEMIS II', GO, 150), ('la Tierra ocultándose tras la cara oculta', B, 52)]),
        (29.6, 33.4, [('Y nadie la pisó hasta', B, 74), ('2019', GO, 160), ('China aterrizó allí con Chang\u2019e 4', B, 58)]),
        (33.6, 37.0, [('¿Entonces por qué «oscuro»?', B, 66), ('PORQUE ERA', GO, 132), ('DESCONOCIDO', RJ, 150)]),
        (37.2, 39.5, [('¿Lo sabías?', GO, 140), ('sí 🙋  ·  no 🤯', B, 74)])]
 PINES = [(20.4, 25.6, 'MAR DE MOSCÚ', 'uno de sus pocos mares', 27, 148), (21.4, 25.6, 'TSIOLKOVSKI', 'cráter de 185 km', -20, 129),
          (29.9, 33.4, 'CHANG\u2019E 4 · 🇨🇳', 'cráter Von Kármán', -45.4, 177.6)]
 @lru_cache(None)
-def foto():
-    im = Image.open(HERE + '/assets/luna3_1959.jpg').convert('RGB'); w = 600; im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+def foto(k=0):
+    fn, lab, w = (('luna3_1959.jpg', 'Luna 3 · 7 oct 1959', 600), ('artemis2_earthset_2026.jpg', 'Artemis II · 6 abr 2026 · NASA', 860))[k]
+    im = Image.open(HERE + '/assets/' + fn).convert('RGB'); im = im.crop((0, int(im.height * .30), im.width, im.height)) if k else im; im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
     c = Image.new('RGBA', (w + 28, im.height + 90), (245, 242, 235, 255)); c.paste(im, (14, 14))
-    ImageDraw.Draw(c).text((c.width / 2, im.height + 56), 'Luna 3 · 7 oct 1959', font=Fo(CH, 34), fill=(40, 40, 46, 255), anchor='ms'); return c
+    ImageDraw.Draw(c).text((c.width / 2, im.height + 56), lab, font=Fo(CH, 34), fill=(40, 40, 46, 255), anchor='ms'); return c
 def linea_txt(d, o, x, y, s, fn, z, col, al):
     if '🇨🇳' in s:
         s2 = s.replace(' 🇨🇳', ''); d.text((x, y), s2, font=Fo(fn, z), fill=col + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
@@ -121,16 +123,22 @@ def textos(im, t, cam):
         xx = min(max(xx, 60), 1010 - ln)
         linea_txt(d, o, xx, ly - 8, nom, A, 50, GO, al)
         d.text((xx, ly + 34), sub, font=Fo(N, 38), fill=(235, 235, 240, int(240 * al)), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
-    # foto real de Luna 3
+    # fotos reales: Luna 3 (1959) → se encoge a la esquina y entra Artemis II (2026)
     al = bump(26.0, 26.5, 29.0, 29.5, t)
     if al > 0:
-        c = foto(); ang = 4 - 2 * eo((t - 26) / .5); sc = .92 + .08 * eo((t - 26) / .5)
-        c2 = c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
-        sh = Image.new('RGBA', c2.size, (0, 0, 0, 0)); sh.putalpha(c2.getchannel('A').point(lambda v: int(v * .5 * al)))
-        c2.putalpha(c2.getchannel('A').point(lambda v: int(v * al)))
-        xo, yo = int(W / 2 - c2.width / 2), int(1020 - c2.height / 2 + (1 - al) * 30)
-        o.alpha_composite(sh, (xo + 12, yo + 16)); o.alpha_composite(c2, (xo, yo))
-        d.text((W / 2, yo + c2.height + 50), 'la primera foto de la cara oculta', font=Fo(N, 42), fill=(235, 235, 240, int(240 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
+        mv = eo(min(1, max(0, (t - 27.35) / .45)))
+        for k in (0, 1):
+            if k == 1 and t < 27.35: continue
+            c = foto(k)
+            if k == 0: sc = (.92 + .08 * eo((t - 26) / .5)) * (1 - .58 * mv); ang = (4 - 2 * eo((t - 26) / .5)) * (1 - mv) - 6 * mv; cxp, cyp = W / 2 + (-340 + W / 2 - W / 2) * mv * 1.0, 1020 - 330 * mv
+            else: a1 = eo(min(1, (t - 27.35) / .4)); sc = 1.08 - .08 * a1; ang = 3 - 5 * a1; cxp, cyp = W / 2 + 30, 1080 + (1 - a1) * 40
+            ak = al * (1 if k == 0 else eo(min(1, (t - 27.35) / .3)))
+            c2 = c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
+            sh = Image.new('RGBA', c2.size, (0, 0, 0, 0)); sh.putalpha(c2.getchannel('A').point(lambda v: int(v * .5 * ak)))
+            c2.putalpha(c2.getchannel('A').point(lambda v: int(v * ak)))
+            xo, yo = int(cxp - c2.width / 2), int(cyp - c2.height / 2 + (1 - al) * 30)
+            o.alpha_composite(sh, (xo + 12, yo + 16)); o.alpha_composite(c2, (xo, yo))
+            if k == 0 and mv < 1: d.text((W / 2, yo + c2.height + 50), 'la primera foto de la cara oculta', font=Fo(N, 42), fill=(235, 235, 240, int(240 * al * (1 - mv))), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al * (1 - mv))))
     al = bump(37.2, 37.6, 40, 41, t)
     if al > 0: d.rounded_rectangle((W / 2 - 470, 1352, W / 2 + 470, 1418), 33, fill=(8, 8, 14, int(175 * al)))
     if al > 0: d.text((W / 2, 1400), 'Mañana a las 13:00: el planeta que rueda tumbado', font=Fo(N, 42), fill=(235, 235, 240, int(235 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
@@ -171,7 +179,7 @@ def audio():
     put(bouum(.9), 7.4); put(ding(1568, .45), 7.6)
     for tt in (13.1, 13.35, 13.6): put(pop(1150, 400, .8), tt)
     for a, b, *_ in PINES: put(pop(1200, 420, .95), a); put(ding(1760, .3), a + .15)
-    put(camara_foto(1.0), 26.0); put(bouum(.6), 25.9)
+    put(camara_foto(1.0), 26.0); put(bouum(.6), 25.9); put(camara_foto(1.0), 27.35); put(ding(1760, .35), 27.5)
     put(bouum(.8), 33.6); put(pop(1250, 420, .9), 37.25); put(pop(1000, 360, .9), 37.45)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .4))[:, None]
     with wave.open(HERE + '/build/lo_audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
