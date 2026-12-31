@@ -6,7 +6,7 @@
  "style": "toon",
  "voiceover": "input/voiceover.mp3",
  "duration": 40.6,
- "captions": true,
+ "captions": false,
  "captionStyle": {
   "y": 1500,
   "size": 78
