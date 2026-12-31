@@ -17,6 +17,7 @@ C.CAMK = [(0, 20.30, 16, 30, .80), (3.9, 20.34, 14, 34, .86), (5.4, 20.38, 12.5,
           (28.8, 20.72, 101, 15, 1.6), (32.2, 20.76, 101, 15, 1.7), (33.4, 20.8, 39.5, 9.5, 1.85), (37.6, 20.84, 39.5, 9.5, 1.95),
           (38.8, 20.88, 30, 14, .95), (42.6, 20.95, 22, 14, .36), (47.0, 21.0, 18, 14, .40)]
 C.luna = lambda col, u, t: col
+C.SKY = False
 C.PAISES = [(5.4, 9.8, ('ITA',), 3), (20.0, 23.4, ('ISR',), 6), (24.2, 27.6, ('SAU',), 0), (28.8, 32.2, ('THA',), 0), (33.4, 37.6, ('ETH',), 0)]
 C.PINES = [(5.4, 9.8, '🇮🇹', 'Roma', 41.9, 12.5), (20.0, 23.4, '🇮🇱', 'Israel', 31.5, 35.0), (24.2, 27.6, '🇸🇦', 'La Meca', 21.4, 39.8),
            (28.8, 32.2, '🇹🇭', 'Tailandia', 15.0, 101.0), (33.4, 37.6, '🇪🇹', 'Etiopía', 9.0, 39.5)]
@@ -35,16 +36,16 @@ C.eventos = eventos
 # ---------------- textos (arriba, zona segura)
 CAP = [(0.3, 4.3, [('¿DE VERDAD', GO, 150), ('ESTAMOS EN 2027?', GO, 124), ('depende de a quién le preguntes…', B, 62)]),
        (5.4, 9.9, [('El año 1 lo calculó un monje:', B, 66), ('DIONISIO EL EXIGUO', GO, 130), ('en Roma, en el año 525', B, 60)]),
-       (10.8, 15.0, [('Y se equivocó', B, 76), ('POR 4 A 6 AÑOS', GO, 136), ('Jesús nació hacia el 6–4 a. C.:', B, 60), ('hoy estaríamos en el 2032', B, 60)]),
-       (15.5, 19.4, [('Y el año 0', B, 76), ('NUNCA EXISTIÓ', RJ, 140), ('del 1 a. C. se pasó al 1 d. C.', B, 60)]),
+       (10.8, 15.0, [('Pero ese 2027', B, 76), ('NO ES DE TODOS', GO, 140), ('es solo una forma de contar los años', B, 60)]),
+       (15.5, 19.4, [('Cada calendario', B, 76), ('EMPIEZA A CONTAR', GO, 132), ('desde un momento distinto…', B, 60), ('y hoy cada uno va en otro año', B, 60)]),
        (20.0, 23.5, [('En Israel', B, 76), ('CALENDARIO HEBREO', GO, 132), ('cuenta desde la creación del mundo', B, 56)]),
        (24.2, 27.7, [('En La Meca', B, 76), ('CALENDARIO ISLÁMICO', GO, 132), ('cuenta desde la Hégira, en el 622', B, 56)]),
        (28.8, 32.3, [('En Tailandia', B, 76), ('CALENDARIO BUDISTA', GO, 132), ('cuenta desde la muerte de Buda', B, 56)]),
        (33.4, 37.7, [('Y Etiopía…', B, 76), ('VA 7 AÑOS ATRÁS', GO, 140), ('su año tiene 13 meses', B, 60)]),
        (38.8, 42.9, [('¿Y para la Tierra?', B, 76), ('ES EL AÑO…', GO, 140), ('y aún le quedan otros 5.000 millones', B, 58)])]
 # contador: (t inicio, valor, duración del rodaje) — entre 15,5 y 19,6 pasa a texto (el año 0)
-KV = [(0.35, 0, 0), (0.45, 2027, 1.3), (5.5, 525, .9), (10.9, 2027, .7), (12.3, 2032, .8), (19.7, 5787, .8), (24.3, 1448, .8), (28.9, 2570, .8), (33.5, 2019, .8), (38.9, 4500000000, 3.2)]
-TXT = [(15.5, '1 a. C.', B), (16.7, '0', RJ), (17.7, '1 d. C.', B)]
+KV = [(0.35, 0, 0), (0.45, 2027, 1.3), (5.5, 525, .9), (10.9, 2027, .7), (16.0, 5787, .28), (16.6, 1448, .28), (17.2, 2570, .28), (17.8, 2019, .28), (18.4, 2027, .3), (19.7, 5787, .8), (24.3, 1448, .8), (28.9, 2570, .8), (33.5, 2019, .8), (38.9, 4500000000, 3.2)]
+TXT = []
 def valor(t):
     v = 0.
     for i, (a, x, d) in enumerate(KV):
@@ -128,8 +129,8 @@ def cuadro(t):
     if po is not None: col = col * (1 - .45 * apaga)[..., None] + po
     fw = C.fuegos(u, t)
     x = col + fw + cv2.GaussianBlur(fw, (0, 0), RH / 300) * .9 + cv2.GaussianBlur(fw, (0, 0), RH / 80) * .45
-    pulse = max([0.] + [max(0., 1 - abs(t - (a + d)) / .14) * .10 for a, xv, d in KV if d]) + max(0., 1 - abs(t - 16.75) / .12) * .18 + max(0., 1 - abs(t - 43.0) / .25) * .5
-    x = x + pulse * np.array([1, .9, .7], np.float32)
+    pulse = max([0.] + [max(0., 1 - abs(t - (a + d)) / .14) * .10 for a, xv, d in KV if d]) + (math.exp(-(t - 43.0) / .07) * .8 if t >= 43.0 else 0)
+    x = x * (1 + pulse * 3.5 * np.array([1, .92, .78], np.float32))
     x = np.clip(x * .9 / (1 + x * .9 * .55), 0, 1) ** (1 / 2.2)
     x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4); x = x + (x - cv2.GaussianBlur(x, (0, 0), 1.4)) * .3
     x = x + np.random.default_rng(int(t * FPS) + 7).normal(size=(H, W, 1)).astype(np.float32) * .008
@@ -167,7 +168,7 @@ def audio():
     for a, x, d in KV:
         if d: put(ding(1568 if x != 2019 else 1318, .45), a + d - .02)
     for a, s, col in TXT: put(pop(900, 300, .9) if s != '0' else np.zeros(10), a)
-    Lz = int(.45 * sr); k = np.arange(Lz) / sr; put((np.sign(np.sin(2 * np.pi * 110 * k)) * .25 + np.sin(2 * np.pi * 55 * k) * .5) * np.exp(-k / .2) * .7, 16.7)   # «error»: el año 0
+    Lz = int(.45 * sr); k = np.arange(Lz) / sr; pass   # «error»: el año 0
     for a, *_ in C.PINES: put(pop(1250, 420, .95), a + .35, .15)
     for a, b, lin in CAP: put(clic(.8), a + .05)
     for a in (4.4, 10.0, 19.4, 23.6, 27.8, 32.4, 38.0): put(whoosh(1.2, .28), a)

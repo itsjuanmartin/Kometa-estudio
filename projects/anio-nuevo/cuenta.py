@@ -80,7 +80,7 @@ def fuegos(u, t):
         x, y, z = L.proyecta(u, la, lo, .01)
         if z < .1: continue
         burst(o, x, y - R * .03, R * .11 * sz, tq, ci, sd, LW)
-    if t > FZ - .05:   # fuegos también en el cielo, alrededor del planeta
+    if SKY and t > FZ - .05:   # fuegos también en el cielo, alrededor del planeta
         rs = np.random.default_rng(91)
         for j in range(16):
             t0 = FZ + j * .26 + rs.uniform(0, .15); xx = rs.uniform(.12, .88) * RW; yy = rs.uniform(.16, .52) * RH; ci = int(rs.integers(0, 8)); sd = int(rs.integers(1e9)); ss = RW * rs.uniform(.09, .15)
@@ -100,6 +100,7 @@ CAP = [(0.25, 4.9, [('Aquí puedes celebrar', B, 72), ('EL AÑO NUEVO', GO, 124)
        (37.0, 41.8, [('En el Polo Sur se juntan', B, 70), ('LOS 24 HUSOS', GO, 132), ('das la vuelta a todas', B, 60), ('las horas en unos pasos', B, 60)])]
 CUENTA = [(42.0, '3'), (43.0, '2'), (44.0, '1')]
 FZ = 45.0
+SKY = True
 GANCHO = [(.8, -13.83, -171.76, '🇼🇸', 'Samoa', '00:00'), (3.2, -14.28, -170.70, '🇦🇸', 'Samoa Americana', '00:00… 24 h después')]
 def avion(o, u, t):
     if not 1.3 < t < 3.6: return
