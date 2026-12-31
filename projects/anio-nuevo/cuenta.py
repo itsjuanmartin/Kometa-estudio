@@ -257,6 +257,20 @@ def audio():
     for a, b, lin in CAP:   # golpe suave + whoosh al entrar cada dato
         Lw = int(1.0 * sr); k = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 300, 3000) * np.sin(np.pi * k / 1.0) ** 2 * .35, a - .5)
         Lb = int(.8 * sr); k = np.arange(Lb) / sr; put(np.sin(2 * np.pi * 60 * k) * np.exp(-k / .2) * .8, a)
+    # soniditos virales al señalar algo: «pop» al aparecer cada país, «clic» al entrar cada dato, «ding» en el número clave
+    def pop(f0=1100, f1=380, g=1.):
+        L = int(.12 * sr); k = np.arange(L) / sr; ph = 2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-k / .018)) / sr
+        return (np.sin(ph) * np.exp(-k / .035) + bp(r.normal(size=L), 2000, 8000) * np.exp(-k / .003) * .6) * g
+    def clic(g=1.):
+        L = int(.06 * sr); k = np.arange(L) / sr; x = bp(r.normal(size=L), 1800, 7000) * np.exp(-k / .0025); x[int(.022 * sr):] += bp(r.normal(size=L - int(.022 * sr)), 1500, 6000) * np.exp(-k[:L - int(.022 * sr)] / .002) * .7
+        return x * 2.2 * g
+    def ding(f=1568, g=1.):
+        L = int(1.4 * sr); k = np.arange(L) / sr
+        return sum(np.sin(2 * np.pi * f * m * k) * a_ * np.exp(-k / d) for m, a_, d in ((1, 1, .45), (2.76, .35, .18), (5.4, .15, .08))) * g * .5
+    for a, b, lin in CAP: put(clic(.9), a + .05, 0.)
+    for t0, *_ in GANCHO: put(pop(g=.9), t0, -.2)
+    for a, b, *_ in PINES: put(pop(1250, 420, .95), a + .35, .15); put(ding(1568, .5), a + .9, .1)
+    for a, b, codes, _ in PAISES: put(pop(900, 300, .7), a + .1, -.15)
     for a, s in CUENTA:     # tic-tac de la cuenta atrás
         Lb = int(.6 * sr); k = np.arange(Lb) / sr; put((np.sin(2 * np.pi * 880 * k) * .4 + np.sin(2 * np.pi * 55 * k) * 1.2) * np.exp(-k / .15), a)
     for t0, la, lo, ci, sz, sd in eventos():
