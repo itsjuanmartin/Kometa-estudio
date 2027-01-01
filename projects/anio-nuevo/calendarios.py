@@ -34,7 +34,7 @@ def eventos():
 C.eventos = eventos
 
 # ---------------- textos (arriba, zona segura)
-CAP = [(0.3, 4.3, [('Hoy empieza 2027…', B, 76), ('PERO NO', GO, 150), ('PARA TODO EL MUNDO', GO, 124)]),
+CAP = [(0.3, 4.3, [('Hoy empieza 2027…', B, 72), ('PERO NO PARA', GO, 120), ('TODO EL MUNDO', GO, 120)]),
        (5.4, 9.9, [('Nuestro año 1 lo calculó', B, 66), ('UN MONJE', GO, 150), ('Dionisio el Exiguo, en Roma, en el 525', B, 54)]),
        (10.8, 15.0, [('Pero 2027', B, 76), ('ES SOLO UNA FORMA', GO, 132), ('de contar los años', B, 60)]),
        (15.5, 19.4, [('Cada calendario empieza', B, 70), ('EN OTRO MOMENTO', GO, 132), ('y hoy cada uno va en otro año', B, 58)]),
