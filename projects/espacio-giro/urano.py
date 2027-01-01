@@ -266,7 +266,7 @@ def textos(im, t, cam):
         d.text((tx_, ty_), f'{int(round(max(0, dg)))}°', font=Fo(A, 110), fill=GO + (int(255 * al),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(170 * al)))
         d.text((W / 2, 1440), 'RECREACIÓN', font=Fo(CS, 30), fill=(235, 235, 235, int(170 * al * sm(26.6, 27.0, t))), anchor='ms')
     # termómetro
-    al = bump(32.0, 32.4, 35.6, 36.0, t)
+    al = 0   # termómetro retirado (ya no se habla del frío)
     if al > 0:
         X, Y0, Y1 = 900, 900, 1320; d.rounded_rectangle((X - 22, Y0, X + 22, Y1), 22, fill=(255, 255, 255, int(50 * al)), outline=(255, 255, 255, int(160 * al)), width=3)
         lvl = .08 + .5 * (1 - eo((t - 32.2) / 1.6)); yl = Y1 - (Y1 - Y0) * lvl
@@ -322,7 +322,7 @@ def audio():
         if last is not None and dd != last: put(clic(.5), tt)
         last = dd
     Lb = int(4 * sr); k = np.arange(Lb) / sr; put((np.sin(2 * np.pi * (36 + 70 * np.exp(-k / .08)) * k) * 1.6 + lp(r.normal(size=Lb), 500) * 3.0) * np.exp(-k / .9), TIMP)
-    Lf = int(2 * sr); k = np.arange(Lf) / sr; put(np.sin(2 * np.pi * np.cumsum(1200 - 700 * k / 2) / sr) * .06 * np.exp(-k / 1.2), 32.2)    # el termómetro baja
+    Lf = int(2 * sr); k = np.arange(Lf) / sr; put(np.sin(2 * np.pi * np.cumsum(1200 - 700 * k / 2) / sr) * .06 * np.exp(-k / 1.2) * 0, 32.2)    # el termómetro baja (retirado)
     put(ding(1046, .5), 33.9)
     put(pop(1250, 420, .9), 36.7); put(pop(1000, 360, .9), 36.9)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .4))[:, None]
