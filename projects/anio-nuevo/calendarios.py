@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cuenta as C
-L = C.L; W, H, FPS = 1080, 1920, 24; DUR = 49.0
+L = C.L; W, H, FPS = 1080, 1920, 24; DUR = 51.8
 RH, RW = L.RH, L.RW; sm, eo = L.sm, L.eo
 GO, B, RJ, AZ = (255, 200, 92), (255, 255, 255), (255, 96, 80), (140, 210, 255)
 
@@ -157,10 +157,10 @@ def textos(im, t, u):
     if t > 43.0:   # cierre: felicitación + síguenos + compártelo
         al = min(1, eo((t - 43.0) / .4)) * (1 - float(sm(DUR - .35, DUR, t))); z = int(150 * (1.1 - .1 * eo((t - 43.0) / .4)))
         d.text((W / 2, 330), '¡FELIZ 2027!', font=L.Fo('BarlowCondensed-ExtraBold', z), fill=GO + (int(255 * al),), anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0, int(150 * al)))
-        a2 = min(1, eo((t - 43.8) / .4)) * al
+        a2 = min(1, eo((t - 45.1) / .4)) * al
         d.text((W / 2, 480), 'SÍGUENOS', font=L.Fo('BarlowCondensed-ExtraBold', 120), fill=B + (int(255 * a2),), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0, int(150 * a2)))
         d.text((W / 2, 570), 'para más videos así', font=L.Fo('BarlowCondensed-Bold', 60), fill=B + (int(235 * a2),), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * a2)))
-        if a2 > 0: cta(o, d, t, a2, 44.9, 46.3)
+        if a2 > 0: cta(o, d, t, a2, 45.6, 47.9)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=L.Fo('ChakraPetch-SemiBold', 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
 
@@ -179,6 +179,7 @@ def cuadro(t):
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); textos(im, t, u)
     return np.asarray(im.convert('RGB'))
 
+VOZ = [('v1', .3), ('v2', 5.4), ('v3', 10.8), ('v4', 15.5), ('v5', 19.9), ('v6', 24.2), ('v7', 28.8), ('v8', 33.4), ('v9', 38.7), ('v10', 43.4)]
 def audio():
     from scipy.signal import butter, sosfilt
     import wave
@@ -221,9 +222,16 @@ def audio():
         for j in range(25):
             a0 = int(r.uniform(.3, 1.5) * sr); Lc = int(r.integers(60, 300)); cr[a0:a0 + Lc] += bp(r.normal(size=Lc), 2500, 9000) * np.exp(-np.arange(Lc) / (Lc / 5)) * r.uniform(.05, .2)
         put(boom + cr, t0, pan)
-    put(clic(1.2), 44.9); put(ding(1568, .5), 44.95); put(pop(1200, 420, .9), 46.3)
+    put(clic(1.2), 45.6); put(ding(1568, .5), 45.65); put(pop(1200, 420, .9), 47.9)
     for a_ in (5.7, 20.3, 24.5, 29.1, 33.7): put(pop(1300, 500, .6), a_)
-    out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .3))[:, None]
+    out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9
+    vz = np.zeros(n)
+    for f, at in VOZ:
+        with wave.open(HERE + '/voz27/' + f + '.wav') as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.
+        x = x / np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) * .16; i = int(at * sr); Lx = min(len(x), n - i); vz[i:i + Lx] += x[:Lx]
+    ev = np.convolve(np.abs(vz) > .01, np.ones(int(.25 * sr)) / int(.25 * sr), 'same'); ev = np.clip(ev * 4, 0, 1)
+    out = out * (1 - .5 * ev)[:, None] + vz[:, None]
+    out = np.tanh(out * 1.2) / np.tanh(1.2) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .3))[:, None]
     with wave.open(HERE + '/build/cal_audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 
 if __name__ == '__main__':
