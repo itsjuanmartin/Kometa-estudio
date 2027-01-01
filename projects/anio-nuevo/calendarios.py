@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cuenta as C
-L = C.L; W, H, FPS = 1080, 1920, 24; DUR = 47.0
+L = C.L; W, H, FPS = 1080, 1920, 24; DUR = 49.0
 RH, RW = L.RH, L.RW; sm, eo = L.sm, L.eo
 GO, B, RJ, AZ = (255, 200, 92), (255, 255, 255), (255, 96, 80), (140, 210, 255)
 
@@ -34,15 +34,59 @@ def eventos():
 C.eventos = eventos
 
 # ---------------- textos (arriba, zona segura)
-CAP = [(0.3, 4.3, [('¿DE VERDAD', GO, 150), ('ESTAMOS EN 2027?', GO, 124), ('depende de a quién le preguntes…', B, 62)]),
-       (5.4, 9.9, [('El año 1 lo calculó un monje:', B, 66), ('DIONISIO EL EXIGUO', GO, 130), ('en Roma, en el año 525', B, 60)]),
-       (10.8, 15.0, [('Pero ese 2027', B, 76), ('NO ES DE TODOS', GO, 140), ('es solo una forma de contar los años', B, 60)]),
-       (15.5, 19.4, [('Cada calendario', B, 76), ('EMPIEZA A CONTAR', GO, 132), ('desde un momento distinto…', B, 60), ('y hoy cada uno va en otro año', B, 60)]),
+CAP = [(0.3, 4.3, [('Hoy empieza 2027…', B, 76), ('PERO NO', GO, 150), ('PARA TODO EL MUNDO', GO, 124)]),
+       (5.4, 9.9, [('Nuestro año 1 lo calculó', B, 66), ('UN MONJE', GO, 150), ('Dionisio el Exiguo, en Roma, en el 525', B, 54)]),
+       (10.8, 15.0, [('Pero 2027', B, 76), ('ES SOLO UNA FORMA', GO, 132), ('de contar los años', B, 60)]),
+       (15.5, 19.4, [('Cada calendario empieza', B, 70), ('EN OTRO MOMENTO', GO, 132), ('y hoy cada uno va en otro año', B, 58)]),
        (20.0, 23.5, [('En Israel', B, 76), ('CALENDARIO HEBREO', GO, 132), ('cuenta desde la creación del mundo', B, 56)]),
        (24.2, 27.7, [('En La Meca', B, 76), ('CALENDARIO ISLÁMICO', GO, 132), ('cuenta desde la Hégira, en el 622', B, 56)]),
        (28.8, 32.3, [('En Tailandia', B, 76), ('CALENDARIO BUDISTA', GO, 132), ('cuenta desde la muerte de Buda', B, 56)]),
-       (33.4, 37.7, [('Y Etiopía…', B, 76), ('VA 7 AÑOS ATRÁS', GO, 140), ('su año tiene 13 meses', B, 60)]),
-       (38.8, 42.9, [('¿Y para la Tierra?', B, 76), ('ES EL AÑO…', GO, 140), ('y aún le quedan otros 5.000 millones', B, 58)])]
+       (33.4, 37.7, [('Y en Etiopía', B, 76), ('VAN 7 AÑOS ATRÁS', GO, 140), ('su año tiene 13 meses', B, 60)]),
+       (38.8, 42.9, [('Y para la Tierra es el', B, 70), ('AÑO 4.500 MILLONES', GO, 124), ('y aún le quedan otros 5.000 millones', B, 56)])]
+# fotos reales de referencia (Wikimedia Commons): (ini, fin, archivo, pie, crédito)
+FOTOS = [(5.7, 9.7, 'dionisio.jpg', 'Dionisio el Exiguo', 'dominio público'),
+         (20.3, 23.3, 'muro.jpg', 'Muro de los Lamentos, Jerusalén', 'Someone35 · CC BY-SA 3.0'),
+         (24.5, 27.5, 'kaaba.jpg', 'La Kaaba, La Meca', 'Wikimedia Commons · CC BY-SA 4.0'),
+         (29.1, 32.1, 'watarun.jpg', 'Templo Wat Arun, Bangkok', 'Don Ramey Logan · CC BY-SA 3.0'),
+         (33.7, 37.5, 'lalibela.jpg', 'Iglesia de San Jorge, Lalibela', 'Wikimedia Commons · CC BY-SA 4.0')]
+@lru_cache(None)
+def foto_card(fn, lab, cr):
+    im = Image.open(HERE + '/assets/fotos/' + fn).convert('RGB'); tw, th = (250, 250) if 'dionisio' in fn else (380, 250)
+    r = max(tw / im.width, th / im.height); im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
+    oy = 0 if 'dionisio' in fn else (im.height - th) // 2
+    im = im.crop(((im.width - tw) // 2, oy, (im.width - tw) // 2 + tw, oy + th)).convert('RGBA')
+    g = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); dg = ImageDraw.Draw(g)
+    for yy in range(th - 90, th): dg.line((0, yy, tw, yy), fill=(0, 0, 0, int(200 * (yy - th + 90) / 90)))
+    im.alpha_composite(g); di = ImageDraw.Draw(im)
+    fz = 34 if L.Fo('BarlowCondensed-Bold', 34).getlength(lab) < tw - 24 else 28
+    di.text((tw / 2, th - 36), lab, font=L.Fo('BarlowCondensed-Bold', fz), fill=(255, 255, 255, 255), anchor='ms')
+    di.text((tw / 2, th - 12), 'foto: ' + cr, font=L.Fo('BarlowCondensed-Bold', 19), fill=(210, 210, 215, 230), anchor='ms')
+    c = Image.new('RGBA', (tw + 12, th + 12), (0, 0, 0, 0)); dc = ImageDraw.Draw(c); dc.rounded_rectangle((0, 0, tw + 11, th + 11), 18, fill=(245, 240, 228, 255))
+    m = Image.new('L', (tw, th), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, tw - 1, th - 1), 13, fill=255); c.paste(im, (6, 6), m); return c
+def fotos(o, d, t):
+    for a, b, fn, lab, cr in FOTOS:
+        if not a < t < b: continue
+        al = min(1, eo((t - a) / .45)) * (1 - float(sm(b - .4, b, t))); c = foto_card(fn, lab, cr)
+        zk = .9 + .1 * eo(min(1, (t - a) / .5)); c2 = c.resize((int(c.width * zk), int(c.height * zk)), Image.LANCZOS)
+        c2.putalpha(c2.getchannel('A').point(lambda v: int(v * al))); x0 = int(W / 2 - c2.width / 2); y0 = int(912 - c2.height / 2 + (1 - al) * 24)
+        sh = Image.new('RGBA', c2.size, (0, 0, 0, int(110 * al))); o.alpha_composite(sh, (x0 + 8, y0 + 12)); o.alpha_composite(c2, (x0, y0))
+def cta(o, d, t, al, tap, t2):
+    """cierre: botón de seguir que se pulsa y compartir"""
+    on = t >= tap; k = math.exp(-max(t - tap, 0) / .12) if on else 0; F = L.Fo
+    bw, bh = 520 * (1 - .06 * k), 120 * (1 - .06 * k); x0, y0 = W / 2 - bw / 2, 1010 - bh / 2
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), int(bh / 2), fill=((60, 60, 70) if on else (255, 60, 80)) + (int(245 * al),))
+    d.text((W / 2, 1012), 'SIGUIENDO' if on else '+ SEGUIR', font=F('BarlowCondensed-ExtraBold', 66), fill=(255, 255, 255, int(255 * al)), anchor='mm')
+    if t > tap - .7:
+        q = min(1, (t - tap + .7) / .6); e = L.bandera('👆'); e = e.resize((int(e.width * 110 / e.height), 110)); e.putalpha(e.getchannel('A').point(lambda v: int(v * al * min(1, q * 2) * (1 - float(sm(tap + .5, tap + .9, t))))))
+        o.alpha_composite(e, (int(W / 2 + 120 - 60 * eo(q)), int(1060 + 120 * (1 - eo(q)) - 20 * (k > .3))))
+    if on and k > .02:
+        rr = int(bw / 2 + 120 * (1 - k)); d.rounded_rectangle((W / 2 - rr, 1010 - bh / 2 - 60 * (1 - k), W / 2 + rr, 1010 + bh / 2 + 60 * (1 - k)), int(bh / 2 + 60 * (1 - k)), outline=(255, 255, 255, int(200 * k * al)), width=4)
+    a2 = al * eo(min(1, max(0, (t - t2) / .4)))
+    if a2 > 0:
+        b_ = 1 + .12 * math.exp(-max(t - t2, 0) / .2) * math.cos((t - t2) * 20)
+        e = L.bandera('📤'); h = int(84 * b_); e = e.resize((int(e.width * h / e.height), h)); e.putalpha(e.getchannel('A').point(lambda v: int(v * a2))); o.alpha_composite(e, (int(W / 2 - 300 - e.width / 2), int(1210 - e.height / 2)))
+        d.text((W / 2 - 230, 1200), 'Compártelo con quien', font=F('BarlowCondensed-Bold', 58), fill=(255, 255, 255, int(255 * a2)), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
+        d.text((W / 2 - 230, 1262), 'hoy brinda por 2027', font=F('BarlowCondensed-ExtraBold', 70), fill=GO + (int(255 * a2),), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, int(160 * a2)))
 # contador: (t inicio, valor, duración del rodaje) — entre 15,5 y 19,6 pasa a texto (el año 0)
 KV = [(0.35, 0, 0), (0.45, 2027, 1.3), (5.5, 525, .9), (10.9, 2027, .7), (16.0, 5787, .28), (16.6, 1448, .28), (17.2, 2570, .28), (17.8, 2019, .28), (18.4, 2027, .3), (19.7, 5787, .8), (24.3, 1448, .8), (28.9, 2570, .8), (33.5, 2019, .8), (38.9, 4500000000, 3.2)]
 TXT = []
@@ -63,7 +107,7 @@ def tira(z, col):
 def contador(o, t):
     al = float(sm(.3, .5, t) * (1 - sm(42.9, 43.4, t)))
     if al <= 0: return
-    y0 = 790
+    y0 = 690
     tx = [x for x in TXT if x[0] <= t]
     if 15.4 <= t < 19.7 and tx:
         a, s, col = tx[-1]; k = t - a; z = int(210 * (1.18 - .18 * eo(k / .25))); sh = (math.sin(k * 60) * 10 * math.exp(-k / .15)) if s == '0' else 0
@@ -75,7 +119,7 @@ def contador(o, t):
         return
     v = valor(t); n = max(1, len(str(int(round(v))))) if v >= 1 else 1
     big = v > 99999; nd = 10 if big else max(n, len(str(int(KV[max([0] + [i for i, k in enumerate(KV) if k[0] <= t])][1]))))
-    z = 230 if nd <= 4 else int(min(230, 880 / (nd * .53 + (nd - 1) // 3 * .22)))
+    z = 175 if nd <= 4 else int(min(175, 880 / (nd * .53 + (nd - 1) // 3 * .22)))
     col = GO
     im, cw, ch = tira(z, col); dw = int(z * .22)
     cells = [];
@@ -109,16 +153,14 @@ def textos(im, t, u):
             d.text((72, y), s, font=L.Fo(fn, z), fill=c + (int(255 * al),), anchor='lt', stroke_width=5 if z > 100 else 4, stroke_fill=(0, 0, 0, int(150 * al))); y += int(z * 1.08)
     contador(o, t)
     C.pines_txt(d, u, t)
-    if t > 43.0:   # cierre
-        al = min(1, eo((t - 43.0) / .4)) * (1 - float(sm(DUR - .35, DUR, t))); z = int(196 * (1.1 - .1 * eo((t - 43.0) / .4)))
-        d.text((W / 2, 520), '¡FELIZ 2027!', font=L.Fo('BarlowCondensed-ExtraBold', z), fill=GO + (int(255 * al),), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, int(150 * al)))
-        d.text((W / 2, 660), '(o 5787, o 1448, o 2570…)', font=L.Fo('BarlowCondensed-Bold', 64), fill=B + (int(255 * al),), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * al)))
-        a2 = min(1, eo((t - 43.9) / .4)) * al
-        if a2 > 0:
-            d.text((W / 2, 1290), 'Mándaselo a quien hoy', font=L.Fo('BarlowCondensed-ExtraBold', 76), fill=B + (int(255 * a2),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(160 * a2)))
-            d.text((W / 2, 1375), 'brinde por el 2027 🥂'.replace(' 🥂', ''), font=L.Fo('BarlowCondensed-ExtraBold', 76), fill=GO + (int(255 * a2),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(160 * a2)))
-            cp = L.bandera('🥂'); cp = cp.resize((int(cp.width * .95), int(cp.height * .95))); cp.putalpha(cp.getchannel('A').point(lambda v: int(v * a2)))
-            o.alpha_composite(cp, (int(W / 2 + L.Fo('BarlowCondensed-ExtraBold', 76).getlength('brinde por el 2027') / 2 + 14), 1375 - cp.height // 2 - 4))
+    fotos(o, d, t)
+    if t > 43.0:   # cierre: felicitación + síguenos + compártelo
+        al = min(1, eo((t - 43.0) / .4)) * (1 - float(sm(DUR - .35, DUR, t))); z = int(150 * (1.1 - .1 * eo((t - 43.0) / .4)))
+        d.text((W / 2, 330), '¡FELIZ 2027!', font=L.Fo('BarlowCondensed-ExtraBold', z), fill=GO + (int(255 * al),), anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0, int(150 * al)))
+        a2 = min(1, eo((t - 43.8) / .4)) * al
+        d.text((W / 2, 480), 'SÍGUENOS', font=L.Fo('BarlowCondensed-ExtraBold', 120), fill=B + (int(255 * a2),), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0, int(150 * a2)))
+        d.text((W / 2, 570), 'para más videos así', font=L.Fo('BarlowCondensed-Bold', 60), fill=B + (int(235 * a2),), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * a2)))
+        if a2 > 0: cta(o, d, t, a2, 44.9, 46.3)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=L.Fo('ChakraPetch-SemiBold', 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
 
@@ -179,6 +221,8 @@ def audio():
         for j in range(25):
             a0 = int(r.uniform(.3, 1.5) * sr); Lc = int(r.integers(60, 300)); cr[a0:a0 + Lc] += bp(r.normal(size=Lc), 2500, 9000) * np.exp(-np.arange(Lc) / (Lc / 5)) * r.uniform(.05, .2)
         put(boom + cr, t0, pan)
+    put(clic(1.2), 44.9); put(ding(1568, .5), 44.95); put(pop(1200, 420, .9), 46.3)
+    for a_ in (5.7, 20.3, 24.5, 29.1, 33.7): put(pop(1300, 500, .6), a_)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .3))[:, None]
     with wave.open(HERE + '/build/cal_audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
 

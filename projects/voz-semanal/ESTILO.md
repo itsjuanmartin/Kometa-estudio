@@ -12,3 +12,11 @@
 - Nada de preguntas/encuestas al final del vídeo. El cierre son dos CTA: «SÍGUENOS para más videos así» (botón que se pulsa)
   y «Compártelo con quien no sabía esto». Las preguntas para comentar van en el copy y en el comentario fijado.
 - La historia va en línea recta: dato claro → por qué → consecuencia → cierre. Sin encadenar incógnitas.
+
+## Estructura de guion (regla fija, ene 2027)
+1. **Gancho (0–3 s):** una afirmación sorprendente con imagen clara. Sin preguntas encadenadas.
+2. **Incógnita:** UNA sola pregunta abierta que se promete resolver al final («y al final te digo por qué», «¿cuál fue? te lo digo al final»).
+3. **Desarrollo:** datos que escalan, cada uno con su ejemplo visual o foto real de referencia (con crédito).
+4. **Respuesta:** se cierra la incógnita en el último 15–25 %, pegada al cierre.
+5. **CTA:** «Síguenos para más videos así» (botón que se pulsa) + «Compártelo con quien…». Nada después de la respuesta salvo el CTA.
+- Rótulos arriba (y 250–600), número/foto en medio, mapa o planeta libre: ningún texto encima de lo que se señala.

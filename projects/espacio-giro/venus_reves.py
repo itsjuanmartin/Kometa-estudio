@@ -8,7 +8,7 @@ from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import giro3d as G3
 G0, L, fp, f, F32 = G3.G0, G3.L, G3.fp, G3.f, G3.F32
-W, H, FPS, DUR = 1080, 1920, 30, 51.0
+W, H, FPS, DUR = 1080, 1920, 30, 55.5
 TAU = 2 * math.pi; K = G3.K; S0 = G3.S0
 def sm(a, b, x): x = min(1., max(0., (x - a) / (b - a))); return x * x * (3 - 2 * x)
 eo = lambda k: 1 - (1 - min(1., max(0., k))) ** 3
@@ -202,12 +202,30 @@ def emo(s, h=64):
 CAP = [(0.3, 6.3, [('Si te tocara vivir en Venus', B, 66), ('VERÍAS EL SOL SALIR', GO, 124), ('POR EL OESTE', RJ, 150)]),
        (7.4, 13.7, [('Porque Venus', B, 76), ('GIRA AL REVÉS', RJ, 150), ('que la Tierra y casi todos los planetas', B, 52)]),
        (15.2, 21.8, [('Y gira tan lento que', B, 72), ('SU DÍA DURA', GO, 132), ('MÁS QUE SU AÑO', GO, 132)]),
-       (22.8, 29.1, [('¿Qué la volteó?', B, 70), ('UN CHOQUE GIGANTE', RJ, 136), ('otro planeta la golpeó de lado', B, 58)]),
-       (29.6, 35.3, [('O quizá…', B, 70), ('SU ATMÓSFERA', GO, 140), ('90 veces más densa que la nuestra:', B, 54), ('la frenó… y le dio la vuelta', B, 54)]),
-       (35.5, 38.0, [('Y tú,', B, 80), ('¿CUÁL CREES?', GO, 150)]),
-       (38.6, 43.3, [('¿Y lo de que vino', B, 76), ('DE OTRA GALAXIA?', GO, 136), ('nació con la Tierra, del mismo disco,', B, 54), ('hace 4.500 millones de años', B, 54)]),
-       (43.4, 47.9, [('Pero en la Vía Láctea', B, 72), ('SÍ HAY ESTRELLAS', GO, 132), ('DE OTRA GALAXIA', GO, 132), ('llegaron en un choque hace 10.000 M de años', B, 48)]),
-       (48.0, 51.2, [('¿Choque o atmósfera?', GO, 116), ('te leo en comentarios', B, 66)])]
+       (21.9, 25.4, [('Nadie sabe seguro por qué…', B, 66), ('HAY 2 SOSPECHOSOS', GO, 136)]),
+       (25.5, 29.2, [('El primero:', B, 70), ('UN CHOQUE GIGANTE', RJ, 136), ('otro planeta la golpeó de lado', B, 58)]),
+       (29.6, 35.5, [('El segundo:', B, 70), ('SU ATMÓSFERA', GO, 140), ('90 veces más densa que la nuestra:', B, 54), ('la frenó… y le dio la vuelta', B, 54)]),
+       (35.7, 38.3, [('¿Cuál fue?', B, 80), ('TE LO DIGO AL FINAL', GO, 130)]),
+       (38.6, 45.2, [('Y no, no vino', B, 76), ('DE OTRA GALAXIA', GO, 136), ('nació con la Tierra, del mismo disco,', B, 54), ('hace 4.500 millones de años', B, 54)]),
+       (45.4, 49.8, [('La respuesta:', B, 76), ('FUERON LAS DOS', GO, 146), ('el choque la tumbó y la atmósfera la frenó', B, 50)]),
+       (50.0, 55.5, [('¿Te gustó?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
+def cta(o, d, t, al, tap=49.1, t2=50.6):
+    """cierre: botón de seguir que se pulsa y compartir"""
+    on = t >= tap; k = math.exp(-max(t - tap, 0) / .12) if on else 0
+    bw, bh = 520 * (1 - .06 * k), 120 * (1 - .06 * k); x0, y0 = W / 2 - bw / 2, 1010 - bh / 2
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), int(bh / 2), fill=((60, 60, 70) if on else (255, 60, 80)) + (int(245 * al),))
+    d.text((W / 2, 1012), 'SIGUIENDO' if on else '+ SEGUIR', font=Fo(A, 66), fill=(255, 255, 255, int(255 * al)), anchor='mm')
+    if t > tap - .7:
+        q = min(1, (t - tap + .7) / .6); e = emo('👆', 110); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al * min(1, q * 2) * (1 - sm(tap + .5, tap + .9, t)))))
+        o.alpha_composite(e2, (int(W / 2 + 120 - 60 * eo(q)), int(1060 + 120 * (1 - eo(q)) - 20 * (k > .3))))
+    if on and k > .02:
+        rr = int(bw / 2 + 120 * (1 - k)); d.rounded_rectangle((W / 2 - rr, 1010 - bh / 2 - 60 * (1 - k), W / 2 + rr, 1010 + bh / 2 + 60 * (1 - k)), int(bh / 2 + 60 * (1 - k)), outline=(255, 255, 255, int(200 * k * al)), width=4)
+    a2 = al * eo(min(1, max(0, (t - t2) / .4)))
+    if a2 > 0:
+        b_ = 1 + .12 * math.exp(-max(t - t2, 0) / .2) * math.cos((t - t2) * 20)
+        e = emo('📤', int(84 * b_)); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * a2))); o.alpha_composite(e2, (int(W / 2 - 300 - e.width / 2), int(1210 - e.height / 2)))
+        d.text((W / 2 - 230, 1200), 'Compártelo con quien', font=Fo(N, 58), fill=(255, 255, 255, int(255 * a2)), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
+        d.text((W / 2 - 230, 1262), 'no sabía esto', font=Fo(A, 70), fill=GO + (int(255 * a2),), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, int(160 * a2)))
 def flecha_arco(d, cx, cy, rx, ry, a0, a1, col, al, w=7):
     """arco con punta (ángulos en grados de pantalla, de a0 a a1)"""
     pts = [(cx + rx * math.cos(math.radians(a)), cy + ry * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 40)]
@@ -259,7 +277,7 @@ def textos(im, t, cam):
             fn = A if z > 100 else N; z = int(min(z, z * 930 / Fo(fn, z).getlength(s)))
             d.text((72, y), s, font=Fo(fn, z), fill=c + (int(255 * al),), anchor='lt', stroke_width=5 if z > 100 else 4, stroke_fill=(0, 0, 0, int(150 * al))); y += int(z * 1.08)
     brujula(d, cam, t, bump(1.6, 2.6, 5.8, 6.6, t))
-    for a0_, b0_, lab, col in ((22.8, 29.1, 'TEORÍA 1', RJ), (29.6, 35.3, 'TEORÍA 2', GO)):
+    for a0_, b0_, lab, col in ((25.5, 29.2, 'SOSPECHOSO 1', RJ), (29.6, 35.5, 'SOSPECHOSO 2', GO)):
         al = min(1, eo((t - a0_ - .15) / .35)) * (1 - sm(b0_ - .4, b0_, t)) if a0_ < t < b0_ else 0
         if al > 0:
             fn_ = Fo(CH, 34); wq = fn_.getlength(lab) + 44; xq = 72 - (1 - al) * 40
@@ -291,28 +309,30 @@ def textos(im, t, cam):
         flecha_arco(d, x, y, rp * 1.16, rp * .38, a0, a1, RJ if after else AZ, al * (min(1, (t - 26.0) / .3) if after else (1 - sm(25.4, 25.7, t))) if True else al)
         d.text((W / 2, 1430), 'RECREACIÓN', font=Fo(CS, 30), fill=(235, 235, 235, int(170 * al)), anchor='ms')
     # sello de BULO
-    al = bump(41.05, 41.3, 42.9, 43.3, t)
+    al = bump(42.15, 42.4, 44.4, 44.8, t)
     if al > 0:
-        sc = 1.25 - .25 * eo((t - 41.05) / .25); st = Image.new('RGBA', (760, 240), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sc = 1.25 - .25 * eo((t - 42.15) / .25); st = Image.new('RGBA', (760, 240), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
         sd.rounded_rectangle((10, 10, 750, 230), 26, outline=RJ + (255,), width=14); sd.text((380, 122), 'FALSO', font=Fo(A, 190), fill=RJ + (255,), anchor='mm')
         st = st.rotate(-12, expand=True, resample=Image.BICUBIC); st = st.resize((int(st.width * sc), int(st.height * sc)), Image.LANCZOS)
         st.putalpha(st.getchannel('A').point(lambda v: int(v * al * .92))); o.alpha_composite(st, (int(W / 2 - st.width / 2), int(1030 - st.height / 2)))
-    al = bump(44.2, 45.2, 60, 61, t)
+    al = 0
     if al > 0:
         d.text((W / 2, 1330), 'estrellas de GAIA-ENCÉLADO', font=Fo(CH, 40), fill=(255, 190, 120, int(255 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(150 * al)))
         d.text((W / 2, 1380), 'una galaxia que se tragó la nuestra', font=Fo(N, 40), fill=(235, 235, 235, int(230 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(150 * al)))
-    al = bump(35.6, 36.0, 37.7, 38.1, t)
-    if al > 0:   # encuesta: dos tarjetas con la escena de cada teoría
-        for k, (lab, sub, col) in enumerate([('CHOQUE', 'teoría 1', RJ), ('ATMÓSFERA', 'teoría 2', GO)]):
-            ak = min(1, eo((t - 35.6 - .18 * k) / .35)) * al; xk = 292 + k * 496; yk = 1000 + (1 - ak) * 60
+    t0c = 45.6 if t > 42 else 35.8; al = bump(35.8, 36.2, 38.0, 38.4, t) + bump(45.6, 46.0, 49.4, 49.8, t)
+    if al > 0:   # las dos teorías: dos tarjetas con la escena de cada teoría
+        for k, (lab, sub, col) in enumerate([('CHOQUE', 'sospechoso 1', RJ), ('ATMÓSFERA', 'sospechoso 2', GO)]):
+            ak = min(1, eo((t - t0c - .18 * k) / .35)) * al; xk = 292 + k * 496; yk = 1000 + (1 - ak) * 60
             th_ = tarjeta(k); im2 = th_.copy(); im2.putalpha(im2.getchannel('A').point(lambda v: int(v * ak)))
             o.alpha_composite(im2, (int(xk - th_.width / 2), int(yk - th_.height / 2)))
             d.rounded_rectangle((xk - th_.width / 2, yk - th_.height / 2, xk + th_.width / 2, yk + th_.height / 2), 34, outline=col + (int(255 * ak),), width=6)
             d.text((xk, yk + th_.height / 2 + 78), lab, font=Fo(A, 74), fill=col + (int(255 * ak),), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, int(170 * ak)))
             d.text((xk, yk + th_.height / 2 + 124), sub, font=Fo(N, 40), fill=B + (int(220 * ak),), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(150 * ak)))
-        av_ = min(1, eo((t - 35.95) / .3)) * al; zz = int(84 * (1 + .25 * math.exp(-max(t - 35.95, 0) / .15)))
+        av_ = min(1, eo((t - t0c - .35) / .3)) * al; zz = int(84 * (1 + .25 * math.exp(-max(t - t0c - .35, 0) / .15)))
         d.ellipse((W / 2 - 62, 1000 - 62, W / 2 + 62, 1000 + 62), fill=(12, 10, 16, int(230 * av_)), outline=B + (int(255 * av_),), width=4)
-        d.text((W / 2, 1003), 'VS', font=Fo(A, zz), fill=B + (int(255 * av_),), anchor='mm')
+        d.text((W / 2, 1000), '+' if t > 42 else 'VS', font=Fo(A, int(zz * (1.3 if t > 42 else 1))), fill=B + (int(255 * av_),), anchor='mm')
+    al = bump(50.1, 50.5, 60, 61, t)
+    if al > 0: cta(o, d, t, al, 51.0, 52.7)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
 def cuadro(t):
@@ -359,12 +379,13 @@ def audio():
     # viento de la superrotación
     Lw = int(7 * sr); k = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 200, 1600) * np.sin(np.pi * k / 7) ** 2 * (1 + .4 * np.sin(2 * np.pi * .6 * k)) * .45, 29.4)
     put(pop(1250, 420, .95), 35.8); put(pop(1000, 360, .95), 36.0)
-    Lz = int(.35 * sr); k = np.arange(Lz) / sr; put((np.sin(2 * np.pi * 70 * k) * 1.2 + bp(r.normal(size=Lz), 100, 800) * 2) * np.exp(-k / .12), 41.05)   # sello
-    Lg = int(5 * sr); k = np.arange(Lg) / sr; put(sum(np.sin(2 * np.pi * fq * k + j) for j, fq in enumerate((523, 659, 784, 1046))) * np.sin(np.pi * k / 5) ** 2 * .05, 43.6)
+    put(clic(1.2), 51.0); put(ding(1568, .5), 51.05); put(pop(1200, 420, .9), 52.7); put(pop(1250, 420, .95), 45.6); put(pop(1000, 360, .95), 45.8)
+    Lz = int(.35 * sr); k = np.arange(Lz) / sr; put((np.sin(2 * np.pi * 70 * k) * 1.2 + bp(r.normal(size=Lz), 100, 800) * 2) * np.exp(-k / .12), 42.15)   # sello
+    Lg = int(5 * sr); k = np.arange(Lg) / sr; put(sum(np.sin(2 * np.pi * fq * k + j) for j, fq in enumerate((523, 659, 784, 1046))) * np.sin(np.pi * k / 5) ** 2 * .05, 45.4)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9
     # voz del narrador (ElevenLabs) con la música y efectos agachados debajo
     vz = np.zeros(n)
-    for fn, at in (('l1', .4), ('l2', 7.5), ('l3', 15.4), ('l4', 22.6), ('l5f', 29.4), ('l6', 36.2), ('l7', 38.6), ('l8', 43.7), ('l9', 48.0)):
+    for fn, at in (('l1', .4), ('l2', 7.5), ('l3', 15.4), ('m4', 21.9), ('m5', 29.4), ('m6', 36.0), ('m7', 38.5), ('m8', 45.4), ('n9', 50.0)):
         with wave.open(HERE + f'/voz_venus/{fn}.wav') as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.
         i = int(at * sr); vz[i:i + len(x)] += x[:n - i]
     vz = vz / (np.sqrt(np.mean(vz[np.abs(vz) > .02] ** 2)) + 1e-9) * .16

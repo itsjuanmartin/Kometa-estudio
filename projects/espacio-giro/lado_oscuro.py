@@ -6,7 +6,7 @@ from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import luna_cara as LC
 G3, G0, L, fp, f, F32 = LC.G3, LC.G0, LC.L, LC.fp, LC.f, LC.F32
-W, H, FPS, DUR = 1080, 1920, 30, 39.5
+W, H, FPS, DUR = 1080, 1920, 30, 42.0
 TAU = 2 * math.pi; K = LC.K; S0 = LC.S0
 sm, eo, bump, wp, mkcam, proy, tx = LC.sm, LC.eo, LC.bump, LC.wp, LC.mkcam, LC.proy, LC.tx
 import ctypes as _C
@@ -66,7 +66,7 @@ CAP = [(0.25, 3.7, [('El lado oscuro de la Luna…', B, 74), ('¿DE VERDAD', GO,
        (27.05, 29.4, [('Y en 2026, con ojos humanos:', B, 66), ('ARTEMIS II', GO, 150), ('la Tierra ocultándose tras la cara oculta', B, 52)]),
        (29.6, 33.4, [('Y nadie la pisó hasta', B, 74), ('2019', GO, 160), ('China aterrizó allí con Chang\u2019e 4', B, 58)]),
        (33.6, 37.0, [('¿Entonces por qué «oscuro»?', B, 66), ('PORQUE ERA', GO, 132), ('DESCONOCIDO', RJ, 150)]),
-       (37.2, 39.5, [('¿Lo sabías?', GO, 140), ('sí 🙋  ·  no 🤯', B, 74)])]
+       (37.2, 42.0, [('¿Te gustó?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
 PINES = [(22.6, 25.6, 'MAR DE MOSCÚ', 'uno de sus pocos mares', 27, 148), (23.2, 25.6, 'TSIOLKOVSKI', 'cráter de 185 km', -20, 129),
          (29.9, 33.4, 'CHANG\u2019E 4 · 🇨🇳', 'cráter Von Kármán', -45.4, 177.6)]
 ZK = [1.0]
@@ -97,6 +97,26 @@ def linea_txt(d, o, x, y, s, fn, z, col, al):
         s2 = s.replace(' 🇨🇳', ''); d.text((x, y), s2, font=Fo(fn, z), fill=col + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
         e = emo('🇨🇳', int(z * .8)); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al))); o.alpha_composite(e2, (int(x + Fo(fn, z).getlength(s2) + 10), int(y - z * .78)))
     else: d.text((x, y), s, font=Fo(fn, z), fill=col + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
+def emo(s, h):
+    fn = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); im = Image.new('RGBA', (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4, 4), s, font=fn, embedded_color=True); im = im.crop(im.getbbox()); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+def cta(o, d, t, al, tap, t2):
+    """cierre: botón de seguir que se pulsa y compartir"""
+    on = t >= tap; k = math.exp(-max(t - tap, 0) / .12) if on else 0
+    bw, bh = 520 * (1 - .06 * k), 120 * (1 - .06 * k); x0, y0 = W / 2 - bw / 2, 1010 - bh / 2
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), int(bh / 2), fill=((60, 60, 70) if on else (255, 60, 80)) + (int(245 * al),))
+    d.text((W / 2, 1012), 'SIGUIENDO' if on else '+ SEGUIR', font=Fo(A, 66), fill=(255, 255, 255, int(255 * al)), anchor='mm')
+    if t > tap - .7:
+        q = min(1, (t - tap + .7) / .6); e = emo('👆', 110); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al * min(1, q * 2) * (1 - sm(tap + .5, tap + .9, t)))))
+        o.alpha_composite(e2, (int(W / 2 + 120 - 60 * eo(q)), int(1060 + 120 * (1 - eo(q)) - 20 * (k > .3))))
+    if on and k > .02:
+        rr = int(bw / 2 + 120 * (1 - k)); d.rounded_rectangle((W / 2 - rr, 1010 - bh / 2 - 60 * (1 - k), W / 2 + rr, 1010 + bh / 2 + 60 * (1 - k)), int(bh / 2 + 60 * (1 - k)), outline=(255, 255, 255, int(200 * k * al)), width=4)
+    a2 = al * eo(min(1, max(0, (t - t2) / .4)))
+    if a2 > 0:
+        b_ = 1 + .12 * math.exp(-max(t - t2, 0) / .2) * math.cos((t - t2) * 20)
+        e = emo('📤', int(84 * b_)); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * a2))); o.alpha_composite(e2, (int(W / 2 - 300 - e.width / 2), int(1210 - e.height / 2)))
+        d.text((W / 2 - 230, 1200), 'Compártelo con quien', font=Fo(N, 58), fill=(255, 255, 255, int(255 * a2)), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
+        d.text((W / 2 - 230, 1262), 'no sabía esto', font=Fo(A, 70), fill=GO + (int(255 * a2),), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, int(160 * a2)))
 def textos(im, t, cam):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
     ab = max([min(1, eo((t - a) / .4)) * (1 - sm(b - .4, b, t)) for a, b, _ in CAP if a - .1 < t < b] + [0])
@@ -165,9 +185,8 @@ def textos(im, t, cam):
             xo, yo = int(cxp - c2.width / 2), int(cyp - c2.height / 2 + (1 - al) * 30)
             o.alpha_composite(sh, (xo + 12, yo + 16)); o.alpha_composite(c2, (xo, yo))
             if k == 0 and mv < 1: d.text((W / 2, yo + c2.height + 50), 'la primera foto de la cara oculta', font=Fo(N, 42), fill=(235, 235, 240, int(240 * al * (1 - mv))), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al * (1 - mv))))
-    al = bump(37.2, 37.6, 40, 41, t)
-    if al > 0: d.rounded_rectangle((W / 2 - 470, 1352, W / 2 + 470, 1418), 33, fill=(8, 8, 14, int(175 * al)))
-    if al > 0: d.text((W / 2, 1400), 'Mañana a las 13:00: el planeta que rueda tumbado', font=Fo(N, 42), fill=(235, 235, 240, int(235 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
+    al = bump(37.3, 37.7, 60, 61, t)
+    if al > 0: cta(o, d, t, al, 38.2, 39.7)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
 def cuadro(t):
@@ -201,6 +220,7 @@ def audio():
     pad = sum(np.sin(2 * np.pi * fq * t + r.uniform(0, 6)) * (1 + .3 * np.sin(2 * np.pi * .06 * t + k)) for k, fq in enumerate([55, 82.4, 110, 164.8]))
     out += (pad * .05 * env + lp(r.normal(size=n), 120) * .3 * env)[:, None]
     for a, b, lin in CAP: put(clic(.8), a + .05)
+    put(clic(1.2), 38.2); put(ding(1568, .5), 38.25); put(pop(1200, 420, .9), 39.7)
     for a in (3.7, 10.7, 17.7, 32.1): put(whoosh(2.0, .32), a)
     put(bouum(.9), 7.4); put(ding(1568, .45), 7.6)
     for tt in (13.1, 13.35, 13.6): put(pop(1150, 400, .8), tt)

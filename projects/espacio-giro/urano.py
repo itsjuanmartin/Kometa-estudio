@@ -157,12 +157,12 @@ Fo = G0.Fo; GO = (255, 200, 92); B = (255, 255, 255); RJ = (255, 110, 80); AZ = 
 def emo(s, h):
     fn = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); im = Image.new('RGBA', (160, 160), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((4, 4), s, font=fn, embedded_color=True); im = im.crop(im.getbbox()); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
-CAP = [(0.25, 4.8, [('Hay un planeta que', B, 74), ('GIRA TUMBADO', CY, 150), ('rueda de lado, como una pelota', B, 60)]),
+CAP = [(0.25, 4.8, [('Hay un planeta que', B, 74), ('GIRA TUMBADO', CY, 150), ('y al final te digo por qué', B, 60)]),
        (6.4, 12.0, [('La Tierra está inclinada 23°…', B, 64), ('URANO, 98°', CY, 150), ('está literalmente de lado', B, 60)]),
        (13.6, 23.6, [('Por eso, en su vuelta al Sol (84 años)', B, 56), ('CADA POLO TIENE', GO, 112), ('42 AÑOS DE DÍA', GO, 112), ('y luego 42 de noche', (170, 185, 240), 62)]),
-       (24.4, 26.6, [('¿Cómo acabó así?', B, 80), ('Rebobinemos…', CY, 130)]),
+       (24.4, 26.6, [('El porqué:', B, 80), ('REBOBINEMOS…', CY, 130)]),
        (26.8, 30.9, [('Hace 4.000 millones de años', B, 66), ('UN CHOQUE', RJ, 150), ('lo dejó tumbado para siempre', B, 60)]),
-       (31.4, 36.0, [('Y por si fuera poco,', B, 70), ('ES EL MÁS FRÍO', CY, 140), ('−224 °C: más que Neptuno,', B, 58), ('que está más lejos del Sol', B, 58)]),
+       (31.4, 36.0, [('Ese golpe es la razón de', B, 70), ('42 AÑOS DE DÍA', GO, 124), ('Y 42 DE NOCHE', (170, 185, 240), 124), ('sigue tumbado hasta hoy', B, 58)]),
        (36.4, 41.0, [('¿Te voló la cabeza?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
 def eje(d, cam, P, ax, r, col, al, lab=None, w=5):
     x0, y0, _ = proy(cam, wp(P - ax * r * 1.9)); x1, y1, _ = proy(cam, wp(P + ax * r * 1.9))
