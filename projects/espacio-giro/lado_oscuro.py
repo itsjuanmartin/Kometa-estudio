@@ -61,20 +61,37 @@ emo = LC.G3emo
 CAP = [(0.25, 3.7, [('El lado oscuro de la Luna…', B, 74), ('¿DE VERDAD', GO, 140), ('ES OSCURO?', GO, 150)]),
        (7.3, 10.7, [('Míralo bien:', B, 76), ('ESTÁ A PLENO SOL', GO, 138), ('ahora mismo es de día ahí', B, 58)]),
        (12.4, 17.6, [('Cuando tú ves', B, 72), ('LUNA NUEVA…', AZ, 140), ('la cara oculta tiene su día', B, 60), ('14 días de sol y 14 de noche, como la otra', B, 50)]),
-       (19.6, 25.6, [('Y es OTRA Luna:', B, 76), ('CASI SIN MARES', GO, 134), ('y llena de cráteres', B, 62)]),
-       (25.8, 27.5, [('Nadie la vio hasta', B, 74), ('1959', GO, 160), ('la sonda soviética Luna 3', B, 60)]),
-       (27.55, 29.4, [('Y en 2026, con ojos humanos:', B, 66), ('ARTEMIS II', GO, 150), ('la Tierra ocultándose tras la cara oculta', B, 52)]),
+       (19.6, 25.6, [('Y es OTRA Luna:', B, 76), ('CASI SIN MARES', GO, 134)]),
+       (25.8, 27.0, [('Nadie la vio hasta', B, 74), ('1959', GO, 160), ('la sonda soviética Luna 3', B, 60)]),
+       (27.05, 29.4, [('Y en 2026, con ojos humanos:', B, 66), ('ARTEMIS II', GO, 150), ('la Tierra ocultándose tras la cara oculta', B, 52)]),
        (29.6, 33.4, [('Y nadie la pisó hasta', B, 74), ('2019', GO, 160), ('China aterrizó allí con Chang\u2019e 4', B, 58)]),
        (33.6, 37.0, [('¿Entonces por qué «oscuro»?', B, 66), ('PORQUE ERA', GO, 132), ('DESCONOCIDO', RJ, 150)]),
        (37.2, 39.5, [('¿Lo sabías?', GO, 140), ('sí 🙋  ·  no 🤯', B, 74)])]
-PINES = [(20.4, 25.6, 'MAR DE MOSCÚ', 'uno de sus pocos mares', 27, 148), (21.4, 25.6, 'TSIOLKOVSKI', 'cráter de 185 km', -20, 129),
+PINES = [(22.6, 25.6, 'MAR DE MOSCÚ', 'uno de sus pocos mares', 27, 148), (23.2, 25.6, 'TSIOLKOVSKI', 'cráter de 185 km', -20, 129),
          (29.9, 33.4, 'CHANG\u2019E 4 · 🇨🇳', 'cráter Von Kármán', -45.4, 177.6)]
-@lru_cache(None)
+ZK = [1.0]
+def zoomk(im, k):
+    if not k or ZK[0] <= 1.001: return im
+    z = ZK[0]; w_, h_ = im.size; cw, ch = w_ / z, h_ / z; x0, y0 = (w_ - cw) * .5, (h_ - ch) * .35
+    return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
 def foto(k=0):
-    fn, lab, w = (('luna3_1959.jpg', 'Luna 3 · 7 oct 1959', 600), ('artemis2_earthset_2026.jpg', 'Artemis II · 6 abr 2026 · NASA', 860))[k]
-    im = Image.open(HERE + '/assets/' + fn).convert('RGB'); im = im.crop((0, int(im.height * .30), im.width, im.height)) if k else im; im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    fn, lab, w = (('luna3_1959.jpg', 'Luna 3 · 7 oct 1959', 600), ('artemis2_earthset_2026.jpg', 'Artemis II · 6 abr 2026 · NASA', 960))[k]
+    im = Image.open(HERE + '/assets/' + fn).convert('RGB'); im = im.crop((0, int(im.height * .30), im.width, im.height)) if k else im; im = zoomk(im, k); im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
     c = Image.new('RGBA', (w + 28, im.height + 90), (245, 242, 235, 255)); c.paste(im, (14, 14))
     ImageDraw.Draw(c).text((c.width / 2, im.height + 56), lab, font=Fo(CH, 34), fill=(40, 40, 46, 255), anchor='ms'); return c
+@lru_cache(None)
+def _banda():
+    y = np.arange(H, dtype=np.float32); a = np.clip(np.minimum((y - 120) / 140, (760 - y) / 220), 0, 1) ** 1.3
+    im = np.zeros((H, W, 4), np.uint8); im[..., 3] = (a[:, None] * 255).astype(np.uint8); return Image.fromarray(im, 'RGBA')
+def banda(al):
+    b = _banda().copy(); b.putalpha(b.getchannel('A').point(lambda v: v * al // 255)); return b
+@lru_cache(None)
+def disco(fn, lab, pct, col):
+    im = Image.open(HERE + '/assets/' + fn).convert('RGB'); s_ = min(im.size); im = im.crop(((im.width - s_) // 2, (im.height - s_) // 2, (im.width + s_) // 2, (im.height + s_) // 2)).resize((330, 330), Image.LANCZOS).convert('RGBA')
+    m = Image.new('L', (330, 330), 0); ImageDraw.Draw(m).ellipse((4, 4, 326, 326), fill=255); im.putalpha(m)
+    c = Image.new('RGBA', (400, 520), (0, 0, 0, 0)); dc = ImageDraw.Draw(c); dc.rounded_rectangle((0, 0, 399, 519), 30, fill=(10, 10, 16, 215), outline=col + (255,), width=4)
+    c.alpha_composite(im, (35, 30)); dc.text((200, 415), lab, font=Fo(CH, 34), fill=(235, 235, 240, 255), anchor='ms')
+    dc.text((200, 488), pct, font=Fo(A, 66), fill=col + (255,), anchor='ms'); return c
 def linea_txt(d, o, x, y, s, fn, z, col, al):
     if '🇨🇳' in s:
         s2 = s.replace(' 🇨🇳', ''); d.text((x, y), s2, font=Fo(fn, z), fill=col + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
@@ -82,6 +99,9 @@ def linea_txt(d, o, x, y, s, fn, z, col, al):
     else: d.text((x, y), s, font=Fo(fn, z), fill=col + (int(255 * al),), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al)))
 def textos(im, t, cam):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+    ab = max([min(1, eo((t - a) / .4)) * (1 - sm(b - .4, b, t)) for a, b, _ in CAP if a - .1 < t < b] + [0])
+    if ab > 0: o.alpha_composite(banda(int(150 * ab)))
+    d = ImageDraw.Draw(o)
     for a, b, lin in CAP:
         if not a - .1 < t < b: continue
         al = min(1, eo((t - a) / .4)) * (1 - sm(b - .4, b, t)); y = 260 + (1 - al) * 24
@@ -90,12 +110,18 @@ def textos(im, t, cam):
             if '🙋' in s:
                 parts = [('sí ', None), ('🙋', 1), ('   ·   no ', None), ('🤯', 1)]; x = 72
                 for p, e in parts:
-                    if e: em = emo(p, int(z * .9)); e2 = em.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al))); o.alpha_composite(e2, (int(x), int(y + z * .1))); x += em.width + 6
+                    if e: em = emo(p, int(z * .82)); e2 = em.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al))); o.alpha_composite(e2, (int(x), int(y - z * .06))); x += em.width + 6
                     else: d.text((x, y), p, font=Fo(fn, z), fill=c + (int(255 * al),), anchor='lt', stroke_width=4, stroke_fill=(0, 0, 0, int(150 * al))); x += Fo(fn, z).getlength(p)
             else:
                 z = int(min(z, z * 930 / Fo(fn, z).getlength(s)))
                 d.text((72, y), s, font=Fo(fn, z), fill=c + (int(255 * al),), anchor='lt', stroke_width=5 if z > 100 else 4, stroke_fill=(0, 0, 0, int(150 * al)))
             y += int(z * 1.08)
+    al = bump(20.0, 20.5, 22.1, 22.6, t)
+    if al > 0:
+        for k, (fn, lab, pct, col) in enumerate((('clementine_cara_visible.jpg', 'LA QUE VES', '31 % mares', AZ), ('clementine_cara_oculta.jpg', 'LA OCULTA', 'solo 2 %', GO))):
+            ak = al * eo(min(1, max(0, (t - 20.0 - .25 * k) / .4))); c = disco(fn, lab, pct, col).copy(); c.putalpha(c.getchannel('A').point(lambda v: int(v * ak)))
+            o.alpha_composite(c, (int(W / 2 - 430 + k * 460), int(780 + (1 - ak) * 50)))
+        d.text((W / 2, 1390), 'fotos reales: sonda Clementine (NASA)', font=Fo(N, 36), fill=(225, 225, 232, int(220 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * al)))
     # etiquetas del plano general
     al = bump(13.0, 13.6, 17.2, 17.8, t)
     if al > 0:
@@ -126,13 +152,13 @@ def textos(im, t, cam):
     # fotos reales: Luna 3 (1959) → se encoge a la esquina y entra Artemis II (2026)
     al = bump(26.0, 26.5, 29.0, 29.5, t)
     if al > 0:
-        mv = eo(min(1, max(0, (t - 27.35) / .45)))
+        mv = eo(min(1, max(0, (t - 26.85) / .45)))
         for k in (0, 1):
-            if k == 1 and t < 27.35: continue
+            if k == 1 and t < 26.85: continue
             c = foto(k)
             if k == 0: sc = (.92 + .08 * eo((t - 26) / .5)) * (1 - .58 * mv); ang = (4 - 2 * eo((t - 26) / .5)) * (1 - mv) - 6 * mv; cxp, cyp = W / 2 + (-340 + W / 2 - W / 2) * mv * 1.0, 1020 - 330 * mv
-            else: a1 = eo(min(1, (t - 27.35) / .4)); sc = 1.08 - .08 * a1; ang = 3 - 5 * a1; cxp, cyp = W / 2 + 30, 1080 + (1 - a1) * 40
-            ak = al * (1 if k == 0 else eo(min(1, (t - 27.35) / .3)))
+            else: a1 = eo(min(1, (t - 26.85) / .4)); sc = 1.08 - .08 * a1; ang = 2 - 3 * a1; cxp, cyp = W / 2 + 10, 1060 + (1 - a1) * 40; ZK[0] = 1 + .22 * sm(26.9, 29.5, t)
+            ak = al * ((1 - eo(min(1, max(0, (t - 26.85) / .5)))) if k == 0 else eo(min(1, (t - 26.85) / .3)))
             c2 = c.resize((int(c.width * sc), int(c.height * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
             sh = Image.new('RGBA', c2.size, (0, 0, 0, 0)); sh.putalpha(c2.getchannel('A').point(lambda v: int(v * .5 * ak)))
             c2.putalpha(c2.getchannel('A').point(lambda v: int(v * ak)))
@@ -179,7 +205,7 @@ def audio():
     put(bouum(.9), 7.4); put(ding(1568, .45), 7.6)
     for tt in (13.1, 13.35, 13.6): put(pop(1150, 400, .8), tt)
     for a, b, *_ in PINES: put(pop(1200, 420, .95), a); put(ding(1760, .3), a + .15)
-    put(camara_foto(1.0), 26.0); put(bouum(.6), 25.9); put(camara_foto(1.0), 27.35); put(ding(1760, .35), 27.5)
+    put(camara_foto(1.0), 26.0); put(bouum(.6), 25.9); put(camara_foto(1.0), 26.85); put(ding(1760, .35), 27.0); put(pop(1150, 400, .9), 20.05); put(pop(1000, 360, .9), 20.3)
     put(bouum(.8), 33.6); put(pop(1250, 420, .9), 37.25); put(pop(1000, 360, .9), 37.45)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9; out *= np.minimum(1, np.minimum(t / .05, (DUR - t) / .4))[:, None]
     with wave.open(HERE + '/build/lo_audio.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
