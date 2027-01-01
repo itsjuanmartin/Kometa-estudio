@@ -157,18 +157,35 @@ Fo = G0.Fo; GO = (255, 200, 92); B = (255, 255, 255); RJ = (255, 110, 80); AZ = 
 def emo(s, h):
     fn = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); im = Image.new('RGBA', (160, 160), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((4, 4), s, font=fn, embedded_color=True); im = im.crop(im.getbbox()); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
-CAP = [(0.25, 4.8, [('En este planeta', B, 74), ('UN DÍA PUEDE', CY, 134), ('DURAR 42 AÑOS', CY, 134)]),
-       (6.4, 12.0, [('Porque Urano', B, 76), ('GIRA TUMBADO', CY, 144), ('rueda por su órbita como una pelota', B, 54)]),
-       (13.6, 23.6, [('Tarda 84 años en dar la vuelta al Sol…', B, 58), ('Y CADA POLO PASA', GO, 112), ('42 AÑOS DE DÍA', GO, 112), ('Y 42 DE NOCHE', (160, 175, 230), 112)]),
-       (24.4, 26.6, [('¿Quién lo tumbó?', B, 80), ('Rebobinemos…', CY, 130)]),
-       (26.8, 30.9, [('Lo más probable:', B, 74), ('UN CHOQUE', RJ, 150), ('con algo de 2 veces la masa de la Tierra', B, 50)]),
-       (31.4, 36.0, [('Y además es el planeta', B, 70), ('MÁS FRÍO', CY, 150), ('del Sistema Solar: −224 °C', B, 62), ('más que Neptuno, que está más lejos', B, 50)]),
-       (36.4, 41.0, [('¿Aguantarías', B, 80), ('42 AÑOS DE NOCHE?', GO, 128)])]
+CAP = [(0.25, 4.8, [('Hay un planeta que', B, 74), ('GIRA TUMBADO', CY, 150), ('rueda de lado, como una pelota', B, 60)]),
+       (6.4, 12.0, [('La Tierra está inclinada 23°…', B, 64), ('URANO, 98°', CY, 150), ('está literalmente de lado', B, 60)]),
+       (13.6, 23.6, [('Por eso, en su vuelta al Sol (84 años)', B, 56), ('CADA POLO TIENE', GO, 112), ('42 AÑOS DE DÍA', GO, 112), ('y luego 42 de noche', (170, 185, 240), 62)]),
+       (24.4, 26.6, [('¿Cómo acabó así?', B, 80), ('Rebobinemos…', CY, 130)]),
+       (26.8, 30.9, [('Hace 4.000 millones de años', B, 66), ('UN CHOQUE', RJ, 150), ('lo dejó tumbado para siempre', B, 60)]),
+       (31.4, 36.0, [('Y por si fuera poco,', B, 70), ('ES EL MÁS FRÍO', CY, 140), ('−224 °C: más que Neptuno,', B, 58), ('que está más lejos del Sol', B, 58)]),
+       (36.4, 41.0, [('¿Te voló la cabeza?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
 def eje(d, cam, P, ax, r, col, al, lab=None, w=5):
     x0, y0, _ = proy(cam, wp(P - ax * r * 1.9)); x1, y1, _ = proy(cam, wp(P + ax * r * 1.9))
     d.line((x0, y0, x1, y1), fill=col + (int(220 * al),), width=w)
     for xx, yy in ((x0, y0), (x1, y1)): d.ellipse((xx - 6, yy - 6, xx + 6, yy + 6), fill=col + (int(240 * al),))
     return (x0, y0), (x1, y1)
+def cta(o, d, t, al):
+    """cierre: botón de seguir que se pulsa y compartir"""
+    tap = 37.6; on = t >= tap; k = math.exp(-max(t - tap, 0) / .12) if on else 0
+    bw, bh = 520 * (1 - .06 * k), 120 * (1 - .06 * k); x0, y0 = W / 2 - bw / 2, 1010 - bh / 2
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), int(bh / 2), fill=((60, 60, 70) if on else (255, 60, 80)) + (int(245 * al),))
+    d.text((W / 2, 1012), 'SIGUIENDO' if on else '+ SEGUIR', font=Fo(A, 66), fill=(255, 255, 255, int(255 * al)), anchor='mm')
+    if t > tap - .7:   # dedo que pulsa
+        q = min(1, (t - tap + .7) / .6); e = emo('👆', 110); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al * min(1, q * 2) * (1 - sm(tap + .5, tap + .9, t)))))
+        o.alpha_composite(e2, (int(W / 2 + 120 - 60 * eo(q)), int(1060 + 120 * (1 - eo(q)) - 20 * (k > .3))))
+    if on and k > .02:
+        rr = int(bw / 2 + 120 * (1 - k)); d.rounded_rectangle((W / 2 - rr, 1010 - bh / 2 - 60 * (1 - k), W / 2 + rr, 1010 + bh / 2 + 60 * (1 - k)), int(bh / 2 + 60 * (1 - k)), outline=(255, 255, 255, int(200 * k * al)), width=4)
+    a2 = al * eo(min(1, max(0, (t - 38.4) / .4)))
+    if a2 > 0:
+        b_ = 1 + .12 * math.exp(-max(t - 38.4, 0) / .2) * math.cos((t - 38.4) * 20)
+        e = emo('📤', int(84 * b_)); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * a2))); o.alpha_composite(e2, (int(W / 2 - 300 - e.width / 2), int(1210 - e.height / 2)))
+        d.text((W / 2 - 230, 1200), 'Compártelo con quien', font=Fo(N, 58), fill=(255, 255, 255, int(255 * a2)), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
+        d.text((W / 2 - 230, 1262), 'no sabía esto', font=Fo(A, 70), fill=GO + (int(255 * a2),), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, int(160 * a2)))
 def textos(im, t, cam):
     o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
     for a, b, lin in CAP:
@@ -177,6 +194,20 @@ def textos(im, t, cam):
         for s, c, z in lin:
             fn = A if z > 100 else N; z = int(min(z, z * 930 / Fo(fn, z).getlength(s)))
             d.text((72, y), s, font=Fo(fn, z), fill=c + (int(255 * al),), anchor='lt', stroke_width=5 if z > 100 else 4, stroke_fill=(0, 0, 0, int(150 * al))); y += int(z * 1.08)
+    al = bump(1.0, 1.6, 4.6, 5.2, t)
+    if al > 0:   # gancho: el eje tumbado y la flecha de giro alrededor de él
+        P_ = upos(t); ax = axu(t); xc, yc, zc = proy(cam, wp(P_)); rp = cam[12] * RU * K / zc
+        (xa, ya), (xb, yb) = eje(d, cam, P_, ax, RU * .9, CY, al, w=6)
+        ang = math.degrees(math.atan2(yb - ya, xb - xa))
+        lay = Image.new('RGBA', (int(rp * 3), int(rp * 3)), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); c0 = rp * 1.5
+        ex, ey = rp * .45, rp * 1.2; bb = (c0 - ex, c0 - ey, c0 + ex, c0 + ey)
+        dl.ellipse(bb, outline=GO + (int(90 * al),), width=4)
+        for m in range(2):
+            a0 = (t * 160 + m * 180) % 360; dl.arc(bb, a0, a0 + 75, fill=GO + (int(255 * al),), width=11)
+            th = math.radians(a0 + 75); px, py = c0 + ex * math.cos(th), c0 + ey * math.sin(th)
+            tx_, ty_ = -ex * math.sin(th), ey * math.cos(th); nn = math.hypot(tx_, ty_); tx_, ty_ = tx_ / nn, ty_ / nn
+            dl.polygon([(px + tx_ * 34, py + ty_ * 34), (px - ty_ * 20, py + tx_ * 20), (px + ty_ * 20, py - tx_ * 20)], fill=GO + (int(255 * al),))
+        lay = lay.rotate(-ang, resample=Image.BICUBIC); o.alpha_composite(lay, (int(xc - lay.width / 2), int(yc - lay.height / 2)))
     # ejes y grados (comparación con la Tierra)
     al = bump(7.4, 8.0, 11.6, 12.2, t)
     if al > 0:
@@ -190,10 +221,8 @@ def textos(im, t, cam):
             eje(d, cam, P_, ax, r, col, a2)
             xc, yc, _ = proy(cam, wp(P_)); rp = cam[12] * r * K / proy(cam, wp(P_))[2]
             deg = '23°' if lab == 'TIERRA' else '98°'
-            d.text((xc, yc + rp * 2.1 + 70), deg, font=Fo(A, 84 if lab == 'URANO' else 64), fill=col + (int(255 * a2),), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, int(170 * a2)))
-            d.text((xc, yc + rp * 2.1 + 118), lab, font=Fo(CH, 34), fill=(235, 235, 240, int(235 * a2)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
-    al = bump(9.6, 10.0, 11.6, 12.2, t)
-    if al > 0: d.text((W / 2, 1440), 'Tamaños reales: cabrían 63 Tierras dentro', font=Fo(N, 40), fill=(235, 235, 240, int(230 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * al)))
+            yl_ = min(yc + rp * 2.1 + 70, 1370); d.text((xc, yl_), deg, font=Fo(A, 84 if lab == 'URANO' else 64), fill=col + (int(255 * a2),), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, int(170 * a2)))
+            d.text((xc, yl_ + 48), lab, font=Fo(CH, 34), fill=(235, 235, 240, int(235 * a2)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(160 * a2)))
     # vista de la órbita: contador de años y polo norte
     al = bump(14.0, 14.6, 23.2, 23.8, t)
     if al > 0:
@@ -245,11 +274,7 @@ def textos(im, t, cam):
         v = int(round(15 + (-224 - 15) * eo((t - 32.2) / 1.6)))
         d.text((X - 60, yl + 14), f'{v} °C'.replace('-', '−'), font=Fo(A, 64), fill=CY + (int(255 * al),), anchor='rs', stroke_width=4, stroke_fill=(0, 0, 0, 170))
     al = bump(36.6, 37.0, 42, 43, t)
-    if al > 0:
-        for k, (em, lab) in enumerate([('🌑', 'NI LOCO'), ('☀️', 'ME VOY AL DE DÍA')]):
-            x = 290 + k * 500; y = 1250; e = emo(em, 110); e2 = e.copy(); e2.putalpha(e2.getchannel('A').point(lambda v: int(v * al)))
-            o.alpha_composite(e2, (int(x - e.width / 2), y - 150)); d.text((x, y + 30), lab, font=Fo(A, 60), fill=GO + (int(255 * al),), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, int(160 * al)))
-        d.text((W / 2, 1420), 'vota en comentarios', font=Fo(N, 44), fill=(235, 235, 240, int(230 * al)), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, 160))
+    if al > 0: cta(o, d, t, al)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
 def cuadro(t):
@@ -290,6 +315,7 @@ def audio():
     for tt in (14.6, 18.5, 23.4): put(ding(1318, .3), tt)
     Lr = int(1.5 * sr); k = np.arange(Lr) / sr; put(np.sin(2 * np.pi * np.cumsum(900 - 500 * k / 1.5) / sr) * .15 * np.sin(np.pi * k / 1.5) + bp(r.normal(size=Lr), 800, 4000) * .2 * np.sin(np.pi * k / 1.5), 25.2)   # rebobinado
     put(whoosh(1.6, .45, 120, 1200), TIMP - 1.6)
+    put(clic(1.2), 37.6); put(ding(1568, .5), 37.65); put(pop(1200, 420, .9), 38.4)
     last = None
     for tt in np.arange(25.2, TIMP + 3.0, 1 / 300):   # clic cada 10° de inclinación (rebobinado y vuelco)
         dd = int(tilt(tt) // 10)

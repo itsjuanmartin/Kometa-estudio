@@ -7,3 +7,8 @@
 - Caídas: en algún momento se mira al cielo (cielo muy trabajado, efecto wow) y respiración baja.
 - Formato vertical 1080×1920 SIEMPRE con zonas seguras: todo texto y dato importante entre y=290 y y=1440,
   centrado en x≈505 y sin pasar de x≈940 (botones de la derecha). Nada clave en la franja de abajo (usuario y descripción).
+
+## Cierre (regla fija, ene 2027)
+- Nada de preguntas/encuestas al final del vídeo. El cierre son dos CTA: «SÍGUENOS para más videos así» (botón que se pulsa)
+  y «Compártelo con quien no sabía esto». Las preguntas para comentar van en el copy y en el comentario fijado.
+- La historia va en línea recta: dato claro → por qué → consecuencia → cierre. Sin encadenar incógnitas.
