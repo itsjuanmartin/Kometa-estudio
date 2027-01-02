@@ -23,9 +23,11 @@
 
 ## Cierres rotativos (regla fija, 2 ene 2027)
 Módulo único: `projects/comun/cierres.py` (demo: `projects/comun/demo/demo_cierres.mp4`). Se alternan en este orden entre vídeos seguidos:
-1. **seguir**: tarjeta de cristal del canal (logo, «Y Si Te Tocará», @YSiTeTocaraATi) y botón azul «Seguir» que se pulsa (onda + clic + ding) y pasa a gris «Siguiendo». Frases: «Síguenos» → «para no perderte» → «nada del espacio.»
+1. **seguir**: tarjeta de cristal del canal (logo del canal `assets/marca/logo_canal.png`, «Y Si Te Tocará», @YSiTeTocaraATi) y botón azul «Seguir» que se pulsa (onda + clic + ding) y pasa a gris «Siguiendo». Frases: «Síguenos» → «para no perderte» → «nada del espacio.»
 2. **guardar**: botones redondos Compartir (avión) y Guardar (marcador que se rellena dorado). Frases: «Compártelo» → «y guarda este video» → «para verlo otra vez.»
-3. **link**: tarjeta KometaSym + botón «Descripción» con flecha. Frases: «¿Quieres crear» → «videos así?» → «Link en la descripción».
+3. **link**: perfil animado (aro de historia, y.si.te.tocara.a.ti, bio que se escribe línea a línea, «🔗 kometasym.com» que se pulsa) y al pulsar aparece la tarjeta KometaSym con su logo (`assets/marca/logo_kometasym.png`). Frases: «¿Quieres crear» → «videos así?» → «Entra al link» → «de la descripción».
+- Logos: el del canal (Tierra con corona) para seguirnos; el de KometaSym (cometa) solo cuando se habla del sistema.
+- El fondo de cada cierre es la escena final de su propio vídeo (la demo usa uno genérico).
 - Frase arriba en píldora de cristal, palabra a palabra (blanco / gris / dorado). Tarjeta en y≈915, encima de los botones de IG/TikTok.
 - La voz del cierre dice lo mismo que el tipo elegido. Nunca se mezclan dos cierres en el mismo vídeo.
 - Nada de insignia de verificado (el canal no la tiene).

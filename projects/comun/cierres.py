@@ -14,7 +14,9 @@ FD = RAIZ + '/assets/fonts/'
 W, H = 1080, 1920
 B, GR, GO = (255, 255, 255), (170, 170, 178), (226, 196, 92)
 AZ, AZ2, GRIS = (66, 150, 240), (100, 175, 255), (112, 112, 122)
-CANAL = dict(nombre='Y Si Te Tocará', handle='@YSiTeTocaraATi', logo=RAIZ + '/home/logo_ytt.jpg')
+CANAL = dict(nombre='Y Si Te Tocará', handle='@YSiTeTocaraATi', logo=RAIZ + '/assets/marca/logo_canal.png')
+LOGO_KS = RAIZ + '/assets/marca/logo_kometasym.png'
+PERFIL = dict(usuario='y.si.te.tocara.a.ti', nombre='Crea tus videos con Kometa', bio=[('🏆', '#1 Top en creación 3D'), ('⭐', '¿Quieres crear videos así?'), ('👇', '- Te enseño -', '👇')], link='kometasym.com')
 DUR_MIN = 3.6   # lo que necesita cada cierre para leerse
 
 Fo = lru_cache(None)(lambda n, s: ImageFont.truetype(FD + n + '.ttf', s))
@@ -56,7 +58,8 @@ def avatar(diam, fn=None, cometa=False):
         D = diam * s; d.ellipse((0, 0, D - 1, D - 1), fill=(255, 255, 255, 255))
     m = _aa(diam, diam, d_).getchannel('A')
     if cometa: ic = icono_cometa(diam)
-    else: ic = Image.open(fn).convert('RGBA').resize((diam, diam), Image.LANCZOS)
+    else:
+        ic = Image.open(fn).convert('RGBA'); m0 = int(ic.width * .015); ic = ic.crop((m0, m0, ic.width - m0, ic.height - m0)).resize((diam, diam), Image.LANCZOS)
     ic.putalpha(Image.composite(ic.getchannel('A'), Image.new('L', (diam, diam), 0), m))
     out = Image.new('RGBA', (diam + 12, diam + 12), (0, 0, 0, 0))
     out.alpha_composite(_aa(diam + 12, diam + 12, lambda d, s: d.ellipse((0, 0, (diam + 12) * s - 1, (diam + 12) * s - 1), outline=(255, 255, 255, 110), width=3 * s)))
@@ -83,6 +86,10 @@ def icono(nombre, tam, col, lleno=False):
             p = [(T * .22, T * .08), (T * .78, T * .08), (T * .78, T * .92), (T * .5, T * .68), (T * .22, T * .92)]
             if lleno: d.polygon(p, fill=c)
             else: d.line(p + [p[0]], fill=c, width=w, joint='curve')
+        elif nombre == 'enlace':
+            for dx in (-.16, .16):
+                cx, cy = T * (.5 + dx), T * (.5 - dx)
+                d.rounded_rectangle((cx - T * .3, cy - T * .13, cx + T * .3, cy + T * .13), int(T * .13), outline=c, width=w)
         elif nombre == 'flecha':
             d.line([(T * .5, T * .12), (T * .5, T * .82)], fill=c, width=w)
             d.line([(T * .22, T * .56), (T * .5, T * .86), (T * .78, T * .56)], fill=c, width=w, joint='curve')
@@ -167,22 +174,67 @@ def guardar(base, t, t0, tap1=1.1, tap2=1.9):
     x, y, z = _entrada(base, t, t0, c)
     for i, tp in enumerate((tap1, tap2)): onda(base, x + (tw / 2 + (i * 2 - 1) * 170) * z, y + 92 * z, a - tp, 30, 120)
 
-def link(base, t, t0, tap=1.5):
-    """tarjeta KometaSym + botón Link en la descripción"""
-    a = t - t0; on = a >= tap; k = math.exp(-max(a - tap, 0) / .11) if on else 0
-    bw, bh = 330, 96; col = AZ2 if on and k > .2 else AZ
-    btn = escala(boton('Descripción', bw, bh, col, fz=42, icon='flecha'), 1 - .08 * k)
-    c = _tarjeta_perfil(base, 915, 'KometaSym', 'Crea videos como este', avatar(130, cometa=True), btn, bw)
-    x, y, z = _entrada(base, t, t0, c)
-    onda(base, x + (960 - 32 - bw / 2) * z, y + 100 * z, a - tap)
-    if on:   # flechita que rebota hacia abajo (la descripción)
-        q = a - tap; al = eo(q / .3); g = con_alfa(icono('flecha', 70, B), al)
-        base.alpha_composite(g, (int(x + (960 - 32 - bw / 2) * z - 35), int(y + 225 * z + 18 * abs(math.sin(q * 5)))))
+@lru_cache(None)
+def emoji(ch, tam):
+    f = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109); im = Image.new('RGBA', (160, 140), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4, 4), ch, font=f, embedded_color=True); im = im.crop(im.getbbox())
+    return im.resize((int(im.width * tam / im.height), tam), Image.LANCZOS)
+
+@lru_cache(None)
+def anillo_historia(diam):
+    """aro degradado tipo historia de Instagram"""
+    D = diam + 16; g = Image.new('RGBA', (D, D)); px = g.load()
+    for y in range(D):
+        for x in range(D):
+            u = (x + (D - y)) / (2 * D); c0, c1, c2 = (250, 200, 60), (235, 60, 90), (180, 60, 200)
+            c = tuple(int(a + (b - a) * (u * 2)) for a, b in zip(c0, c1)) if u < .5 else tuple(int(a + (b - a) * (u * 2 - 1)) for a, b in zip(c1, c2))
+            px[x, y] = c + (255,)
+    m = _aa(D, D, lambda d, s: (d.ellipse((0, 0, D * s - 1, D * s - 1), fill=(255, 255, 255, 255)), d.ellipse((5 * s, 5 * s, (D - 5) * s, (D - 5) * s), fill=(0, 0, 0, 0))))
+    g.putalpha(m.getchannel('A') if m.mode == 'RGBA' else m); return g
+
+def link(base, t, t0, tap=2.15):
+    """perfil animado: avatar, bio que se escribe línea a línea y el link kometasym.com que se pulsa"""
+    a = t - t0; P = PERFIL; tw, th = 900, 560; x0, y0 = W // 2 - tw // 2, 900 - th // 2
+    c = cristal(base, (x0, y0, x0 + tw, y0 + th), 46); d = ImageDraw.Draw(c)
+    av = avatar(150, CANAL['logo']); rg = anillo_historia(162)
+    rot = rg.rotate(-a * 40, resample=Image.BICUBIC) if a < 1.2 else rg
+    c.alpha_composite(rot, (36, 36)); c.alpha_composite(av, (36 + 8 + (162 - av.width) // 2 + 0, 36 + 8 + (162 - av.height) // 2))
+    d.text((240, 92), P['usuario'], font=Fo('Nunito-Black', 50), fill=B + (255,), anchor='ls')
+    d.text((240, 150), P['nombre'], font=Fo('Nunito-Black', 38), fill=(220, 220, 228, 255), anchor='ls')
+    e = emoji('🚀', 36); c.alpha_composite(e, (int(248 + Fo('Nunito-Black', 38).getlength(P['nombre'])), 116))
+    fb = Fo('Nunito-Black', 40)
+    for i, (em, tx, *em2) in enumerate(P['bio']):
+        q = eo((a - .45 - .28 * i) / .3)
+        if q <= 0: continue
+        yy = 270 + 62 * i + 12 * (1 - q); ei = con_alfa(emoji(em, 40), q); c.alpha_composite(ei, (44, int(yy - 34)))
+        n = int(len(tx) * min(1, (a - .45 - .28 * i) / .35)); d.text((100, yy), tx[:n], font=fb, fill=B + (int(255 * q),), anchor='ls')
+        if em2 and n == len(tx): c.alpha_composite(con_alfa(emoji(em2[0], 40), q), (int(112 + fb.getlength(tx)), int(yy - 34)))
+    ql = eo((a - 1.45) / .3)
+    if ql > 0:   # fila del link
+        on = a >= tap; k = math.exp(-max(a - tap, 0) / .16) if on else 0
+        fl = Fo('Nunito-Black', 46); lw = fl.getlength(P['link']); yl = 470
+        if on: d.rounded_rectangle((28, yl - 44, 112 + lw + 24, yl + 24), 34, fill=AZ + (int(70 + 80 * k),))
+        g = emoji('🔗', 40); c.alpha_composite(con_alfa(g, ql), (46, yl - 38))
+        d.text((104, yl + 2), P['link'], font=fl, fill=(AZ2 if not on else B) + (int(255 * ql),), anchor='ls')
+        d.line((104, yl + 10, 104 + lw, yl + 10), fill=AZ2 + (int(200 * ql * (1 - k) if on else 200 * ql),), width=3)
+    x, y, z = _entrada(base, t, t0, c, cy=900)
+    onda(base, x + (104 + Fo('Nunito-Black', 46).getlength(P['link']) / 2) * z, y + 455 * z, a - tap, 30, 140)
+    if a > tap + .35:   # al pulsar: se abre KometaSym
+        q = a - tap - .35; kw, kh = 760, 150; kx, ky = W // 2 - kw // 2, int(y + th * z + 30)
+        k = cristal(base, (kx, ky, kx + kw, ky + kh), 40, tinte=(40, 30, 12), k=.62, borde=110); dk = ImageDraw.Draw(k)
+        lg = avatar(112, LOGO_KS); k.alpha_composite(lg, (22, kh // 2 - lg.height // 2))
+        dk.text((160, 68), 'KometaSym', font=Fo('Nunito-Black', 50), fill=GO + (255,), anchor='ls')
+        dk.text((160, 116), 'Crea videos como este', font=Fo('Nunito-Black', 36), fill=(235, 230, 220, 255), anchor='ls')
+        k = escala(con_alfa(k, eo(q / .3)), .9 + .1 * rebote(q / .35))
+        base.alpha_composite(k, (W // 2 - k.width // 2, ky + int(30 * (1 - eo(q / .35)))))
+    if False:
+        q = a - tap - .25; g = con_alfa(emoji('👆', 96), eo(q / .3))
+        base.alpha_composite(g, (int(x + (120 + Fo('Nunito-Black', 46).getlength(P['link'])) * z), int(y + 470 * z + 14 * abs(math.sin(q * 5)))))
 
 FRASES = {
     'seguir': [(0, [('Síguenos', GO)]), (1.0, [('para', B), ('no', GR), ('perderte', GO)]), (2.2, [('nada', B), ('del', GR), ('espacio.', GO)])],
     'guardar': [(0, [('Compártelo', GO)]), (1.0, [('y', GR), ('guarda', B), ('este', GR), ('video', GO)]), (2.2, [('para', B), ('verlo', GR), ('otra', B), ('vez.', GO)])],
-    'link': [(0, [('¿Quieres', B), ('crear', GO)]), (.9, [('videos', B), ('así?', GO)]), (2.0, [('Link', GO), ('en', GR), ('la', GR), ('descripción', B)])],
+    'link': [(0, [('¿Quieres', B), ('crear', GO)]), (.9, [('videos', B), ('así?', GO)]), (1.9, [('Entra', B), ('al', GR), ('link', GO)]), (2.9, [('de', GR), ('la', GR), ('descripción', GO)])],
 }
 
 def aplicar(im, t, tipo, t0, frases=None, fin=None):
@@ -198,7 +250,7 @@ def sonidos(tipo, t0):
     ev = [(t0, 'whoosh'), (t0 + .05, 'pop')]
     if tipo == 'seguir': ev += [(t0 + 1.35, 'clic'), (t0 + 1.4, 'ding')]
     if tipo == 'guardar': ev += [(t0 + 1.1, 'clic'), (t0 + 1.9, 'clic'), (t0 + 1.95, 'ding')]
-    if tipo == 'link': ev += [(t0 + 1.5, 'clic'), (t0 + 1.55, 'pop')]
+    if tipo == 'link': ev += [(t0 + .45, 'pop'), (t0 + 2.15, 'clic'), (t0 + 2.2, 'ding')]
     return ev
 
 ROTACION = ['seguir', 'guardar', 'link']   # alternar en este orden entre vídeos
