@@ -259,7 +259,6 @@ def e_solos(img, t):
     img += (g + cv2.GaussianBlur(g, (0, 0), 8) * 1.5) * ke
     M.glow_pts(img, np.array([[ex, ey]]), 5, (.7, .9, 1.4), ke)
     Pz.texto(img, 'LA TIERRA', ex, ey + 115, 44, (.7, .88, 1), ke); Pz.texto(img, 'todos estamos aquí', ex, ey + 160, 30, (.85, .9, 1), ke * .9)
-    if t > T('compártelo') - .2: Pz.boton(img, 500, 1000, 'COMPÁRTELO', t, col=(.1, .45, .95), k=ease((t - T('compártelo') + .2) / .3))
 rot('¿ESTAMOS\nSOLOS?', T('estamos solos') - .5, T('te leo') + .4, 1500, 150, ORO)
 rot('COMENTA', T('te leo') + .4, T('compártelo') - .05, 1500, 170, ORO)
 rot('¿QUÉ TAN LEJOS?', T('qué tan', 120) + .1, D, 1450, 150, ORO)
@@ -275,6 +274,8 @@ def e_vuelta(img, t):
     t0 = SC[-1][0]; u = (t - t0) / (D - t0); img[:] = M.fondo(t, 'espacio', 3, 1.0)
     sistema(img, t * 1.5, 540, 960, lerp(60, 150, ease(u)), inc=.45)
 SC[-1] = (SC[-1][0], e_vuelta)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'comun')); import cierres as CI
+CIERRE, T_CI = 'guardar', T('compártelo') - .25
 SIN_ENC = {e_voyager, e_andromeda, e_borde, e_solos}
 
 def cuadro(t):
@@ -287,8 +288,13 @@ def cuadro(t):
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
     for txt, a, b, y, s, c2 in TX: M.rotulo_clave(img, txt, t, a, b, s, c2)   # más arriba y más pequeño: lejos de los textos de la app
-    M.subtitulo(img, V.G, t, 300); M.pie(img)
-    return M.grano(img, t)
+    if t < T_CI: M.subtitulo(img, V.G, t, 300)
+    M.pie(img); img = M.grano(img, t)
+    if t >= T_CI:   # cierre rotativo (projects/comun/cierres.py)
+        from PIL import Image as _I
+        im = _I.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); CI.aplicar(im, t, CIERRE, T_CI, cy=1275)
+        img = np.asarray(im.convert('RGB')).astype(np.float32) / 255
+    return img
 
 if __name__ == '__main__':
     import time

@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import giro3d as G3
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comun')); import cierres as CI
+CIERRE, T_CIERRE = 'guardar', 36.5
 G0, L, fp, f, F32 = G3.G0, G3.L, G3.fp, G3.f, G3.F32
 W, H, FPS, DUR = 1080, 1920, 30, 41.0
 TAU = 2 * math.pi; K = G3.K; S0 = G3.S0
@@ -162,8 +164,7 @@ CAP = [(0.25, 4.8, [('Hay un planeta que', B, 74), ('GIRA TUMBADO', CY, 150), ('
        (13.6, 23.6, [('Por eso, en su vuelta al Sol (84 años)', B, 56), ('CADA POLO TIENE', GO, 112), ('42 AÑOS DE DÍA', GO, 112), ('y luego 42 de noche', (170, 185, 240), 62)]),
        (24.4, 26.6, [('El porqué:', B, 80), ('REBOBINEMOS…', CY, 130)]),
        (26.8, 30.9, [('Hace 4.000 millones de años', B, 66), ('UN CHOQUE', RJ, 150), ('lo dejó tumbado para siempre', B, 60)]),
-       (31.4, 36.0, [('Ese golpe es la razón de', B, 70), ('42 AÑOS DE DÍA', GO, 124), ('Y 42 DE NOCHE', (170, 185, 240), 124), ('sigue tumbado hasta hoy', B, 58)]),
-       (36.4, 41.0, [('¿Te voló la cabeza?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
+       (31.4, 36.0, [('Ese golpe es la razón de', B, 70), ('42 AÑOS DE DÍA', GO, 124), ('Y 42 DE NOCHE', (170, 185, 240), 124), ('sigue tumbado hasta hoy', B, 58)])]
 def eje(d, cam, P, ax, r, col, al, lab=None, w=5):
     x0, y0, _ = proy(cam, wp(P - ax * r * 1.9)); x1, y1, _ = proy(cam, wp(P + ax * r * 1.9))
     d.line((x0, y0, x1, y1), fill=col + (int(220 * al),), width=w)
@@ -273,10 +274,9 @@ def textos(im, t, cam):
         d.rounded_rectangle((X - 12, yl, X + 12, Y1 - 6), 12, fill=CY + (int(235 * al),)); d.ellipse((X - 40, Y1 - 30, X + 40, Y1 + 50), fill=CY + (int(235 * al),))
         v = int(round(15 + (-224 - 15) * eo((t - 32.2) / 1.6)))
         d.text((X - 60, yl + 14), f'{v} °C'.replace('-', '−'), font=Fo(A, 64), fill=CY + (int(255 * al),), anchor='rs', stroke_width=4, stroke_fill=(0, 0, 0, 170))
-    al = bump(36.6, 37.0, 42, 43, t)
-    if al > 0: cta(o, d, t, al)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
+    CI.aplicar(im, t, CIERRE, T_CIERRE)
 def cuadro(t):
     o, cam = escena(t); x = G3.pelicula(o, t)
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); textos(im, t, cam)
@@ -315,7 +315,7 @@ def audio():
     for tt in (14.6, 18.5, 23.4): put(ding(1318, .3), tt)
     Lr = int(1.5 * sr); k = np.arange(Lr) / sr; put(np.sin(2 * np.pi * np.cumsum(900 - 500 * k / 1.5) / sr) * .15 * np.sin(np.pi * k / 1.5) + bp(r.normal(size=Lr), 800, 4000) * .2 * np.sin(np.pi * k / 1.5), 25.2)   # rebobinado
     put(whoosh(1.6, .45, 120, 1200), TIMP - 1.6)
-    put(clic(1.2), 37.6); put(ding(1568, .5), 37.65); put(pop(1200, 420, .9), 38.4)
+    [put({'whoosh': whoosh(.8, .25), 'pop': pop(1200, 420, .8), 'clic': clic(1.2), 'ding': ding(1568, .5)}[k_], at_ - (.4 if k_ == 'whoosh' else 0)) for at_, k_ in CI.sonidos(CIERRE, T_CIERRE)]
     last = None
     for tt in np.arange(25.2, TIMP + 3.0, 1 / 300):   # clic cada 10° de inclinación (rebobinado y vuelco)
         dd = int(tilt(tt) // 10)

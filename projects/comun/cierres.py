@@ -17,7 +17,8 @@ AZ, AZ2, GRIS = (66, 150, 240), (100, 175, 255), (112, 112, 122)
 CANAL = dict(nombre='Y Si Te Tocará', handle='@YSiTeTocaraATi', logo=RAIZ + '/assets/marca/logo_canal.png')
 LOGO_KS = RAIZ + '/assets/marca/logo_kometasym.png'
 PERFIL = dict(usuario='y.si.te.tocara.a.ti', nombre='Crea tus videos con Kometa', bio=[('🏆', '#1 Top en creación 3D'), ('⭐', '¿Quieres crear videos así?'), ('👇', '- Te enseño -', '👇')], link='kometasym.com')
-DUR_MIN = 3.6   # lo que necesita cada cierre para leerse
+DUR_MIN = 3.6
+CY = 915   # centro vertical de la tarjeta (se puede bajar por vídeo con aplicar(..., cy=))
 
 Fo = lru_cache(None)(lambda n, s: ImageFont.truetype(FD + n + '.ttf', s))
 eo = lambda x: 1 - (1 - min(1., max(0., x))) ** 3
@@ -134,8 +135,8 @@ def boton(texto, w, h, col, txtcol=B, fz=52, icon=None):
 
 
 # ---------- tarjetas
-def _entrada(base, t, t0, tarjeta, cy=915):
-    a = t - t0; ap = eo(a / .4); z = .94 + .06 * rebote(a / .45)
+def _entrada(base, t, t0, tarjeta, cy=None):
+    cy = CY if cy is None else cy; a = t - t0; ap = eo(a / .4); z = .94 + .06 * rebote(a / .45)
     c = escala(con_alfa(tarjeta, ap), z); x = int(W / 2 - c.width / 2); y = int(cy - c.height / 2 + 70 * (1 - eo(a / .45)))
     base.alpha_composite(con_alfa(sombra(c.width, c.height, 40, 130), ap), (x - 60, y - 70)); base.alpha_composite(c, (x, y))
     return x, y, z
@@ -155,13 +156,13 @@ def seguir(base, t, t0, tap=1.35):
     a = t - t0; on = a >= tap; k = math.exp(-max(a - tap, 0) / .11) if on else 0
     bw = int(250 + (40 * eo((a - tap) / .25) if on else 0)); bh = 96
     btn = escala(boton('Siguiendo' if on else 'Seguir', bw, bh, GRIS if on else AZ, fz=46), 1 - .08 * k)
-    c = _tarjeta_perfil(base, 915, CANAL['nombre'], CANAL['handle'], avatar(130, CANAL['logo']), btn, bw)
+    c = _tarjeta_perfil(base, CY, CANAL['nombre'], CANAL['handle'], avatar(130, CANAL['logo']), btn, bw)
     x, y, z = _entrada(base, t, t0, c)
     onda(base, x + (960 - 32 - bw / 2) * z, y + 100 * z, a - tap)
 
 def guardar(base, t, t0, tap1=1.1, tap2=1.9):
     """dos botones redondos: Compartir (avión) y Guardar (marcador que se rellena dorado)"""
-    a = t - t0; tw, th = 700, 230; x0, y0 = W // 2 - tw // 2, 915 - th // 2
+    a = t - t0; tw, th = 700, 230; x0, y0 = W // 2 - tw // 2, CY - th // 2
     c = cristal(base, (x0, y0, x0 + tw, y0 + th), 48); d = ImageDraw.Draw(c)
     for i, (ic, lab, tp) in enumerate((('avion', 'Compartir', tap1), ('marcador', 'Guardar', tap2))):
         cx = tw / 2 + (i * 2 - 1) * 170; on = a >= tp; k = math.exp(-max(a - tp, 0) / .12) if on else 0
@@ -194,7 +195,7 @@ def anillo_historia(diam):
 
 def link(base, t, t0, tap=2.15):
     """perfil animado: avatar, bio que se escribe línea a línea y el link kometasym.com que se pulsa"""
-    a = t - t0; P = PERFIL; tw, th = 900, 560; x0, y0 = W // 2 - tw // 2, 900 - th // 2
+    a = t - t0; P = PERFIL; tw, th = 900, 560; x0, y0 = W // 2 - tw // 2, CY - 15 - th // 2
     c = cristal(base, (x0, y0, x0 + tw, y0 + th), 46); d = ImageDraw.Draw(c)
     av = avatar(150, CANAL['logo']); rg = anillo_historia(162)
     rot = rg.rotate(-a * 40, resample=Image.BICUBIC) if a < 1.2 else rg
@@ -217,7 +218,7 @@ def link(base, t, t0, tap=2.15):
         g = emoji('🔗', 40); c.alpha_composite(con_alfa(g, ql), (46, yl - 38))
         d.text((104, yl + 2), P['link'], font=fl, fill=(AZ2 if not on else B) + (int(255 * ql),), anchor='ls')
         d.line((104, yl + 10, 104 + lw, yl + 10), fill=AZ2 + (int(200 * ql * (1 - k) if on else 200 * ql),), width=3)
-    x, y, z = _entrada(base, t, t0, c, cy=900)
+    x, y, z = _entrada(base, t, t0, c, cy=CY - 15)
     onda(base, x + (104 + Fo('Nunito-Black', 46).getlength(P['link']) / 2) * z, y + 455 * z, a - tap, 30, 140)
     if a > tap + .35:   # al pulsar: se abre KometaSym
         q = a - tap - .35; kw, kh = 760, 150; kx, ky = W // 2 - kw // 2, int(y + th * z + 30)
@@ -237,7 +238,8 @@ FRASES = {
     'link': [(0, [('¿Quieres', B), ('crear', GO)]), (.9, [('videos', B), ('así?', GO)]), (1.9, [('Entra', B), ('al', GR), ('link', GO)]), (2.9, [('de', GR), ('la', GR), ('descripción', GO)])],
 }
 
-def aplicar(im, t, tipo, t0, frases=None, fin=None):
+def aplicar(im, t, tipo, t0, frases=None, fin=None, cy=915):
+    global CY; CY = cy
     """dibuja el cierre 'tipo' que empieza en t0 (segundos). fin: desvanecer al final (opcional)"""
     if t < t0: return im
     base = im if im.mode == 'RGBA' else im.convert('RGBA')

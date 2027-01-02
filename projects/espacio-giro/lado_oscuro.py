@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import luna_cara as LC
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comun')); import cierres as CI
+CIERRE, T_CIERRE = 'link', 37.25
 G3, G0, L, fp, f, F32 = LC.G3, LC.G0, LC.L, LC.fp, LC.f, LC.F32
 W, H, FPS, DUR = 1080, 1920, 30, 42.0
 TAU = 2 * math.pi; K = LC.K; S0 = LC.S0
@@ -65,8 +67,7 @@ CAP = [(0.25, 3.7, [('El lado oscuro de la Luna…', B, 74), ('¿DE VERDAD', GO,
        (25.8, 27.0, [('Nadie la vio hasta', B, 74), ('1959', GO, 160), ('la sonda soviética Luna 3', B, 60)]),
        (27.05, 29.4, [('Y en 2026, con ojos humanos:', B, 66), ('ARTEMIS II', GO, 150), ('la Tierra ocultándose tras la cara oculta', B, 52)]),
        (29.6, 33.4, [('Y nadie la pisó hasta', B, 74), ('2019', GO, 160), ('China aterrizó allí con Chang\u2019e 4', B, 58)]),
-       (33.6, 37.0, [('¿Entonces por qué «oscuro»?', B, 66), ('PORQUE ERA', GO, 132), ('DESCONOCIDO', RJ, 150)]),
-       (37.2, 42.0, [('¿Te gustó?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
+       (33.6, 37.0, [('¿Entonces por qué «oscuro»?', B, 66), ('PORQUE ERA', GO, 132), ('DESCONOCIDO', RJ, 150)])]
 PINES = [(22.6, 25.6, 'MAR DE MOSCÚ', 'uno de sus pocos mares', 27, 148), (23.2, 25.6, 'TSIOLKOVSKI', 'cráter de 185 km', -20, 129),
          (29.9, 33.4, 'CHANG\u2019E 4 · 🇨🇳', 'cráter Von Kármán', -45.4, 177.6)]
 ZK = [1.0]
@@ -185,10 +186,9 @@ def textos(im, t, cam):
             xo, yo = int(cxp - c2.width / 2), int(cyp - c2.height / 2 + (1 - al) * 30)
             o.alpha_composite(sh, (xo + 12, yo + 16)); o.alpha_composite(c2, (xo, yo))
             if k == 0 and mv < 1: d.text((W / 2, yo + c2.height + 50), 'la primera foto de la cara oculta', font=Fo(N, 42), fill=(235, 235, 240, int(240 * al * (1 - mv))), anchor='ms', stroke_width=3, stroke_fill=(0, 0, 0, int(170 * al * (1 - mv))))
-    al = bump(37.3, 37.7, 60, 61, t)
-    if al > 0: cta(o, d, t, al, 38.2, 39.7)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
+    CI.aplicar(im, t, CIERRE, T_CIERRE)
 def cuadro(t):
     o, cam = escena(t); x = G3.pelicula(o, t)
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); textos(im, t, cam)
@@ -220,7 +220,7 @@ def audio():
     pad = sum(np.sin(2 * np.pi * fq * t + r.uniform(0, 6)) * (1 + .3 * np.sin(2 * np.pi * .06 * t + k)) for k, fq in enumerate([55, 82.4, 110, 164.8]))
     out += (pad * .05 * env + lp(r.normal(size=n), 120) * .3 * env)[:, None]
     for a, b, lin in CAP: put(clic(.8), a + .05)
-    put(clic(1.2), 38.2); put(ding(1568, .5), 38.25); put(pop(1200, 420, .9), 39.7)
+    [put({'whoosh': whoosh(.8, .25), 'pop': pop(1200, 420, .8), 'clic': clic(1.2), 'ding': ding(1568, .5)}[k_], at_ - (.4 if k_ == 'whoosh' else 0)) for at_, k_ in CI.sonidos(CIERRE, T_CIERRE)]
     for a in (3.7, 10.7, 17.7, 32.1): put(whoosh(2.0, .32), a)
     put(bouum(.9), 7.4); put(ding(1568, .45), 7.6)
     for tt in (13.1, 13.35, 13.6): put(pop(1150, 400, .8), tt)

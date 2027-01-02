@@ -268,7 +268,6 @@ def e_cierre(img, t):
         Pz.globo(img, 540, 800, t, ease((t - T('déjamelo') + .2) / .3))
 rot('¿QUÉ EXPLORAMOS?', T('qué exploramos') - .05, T('déjamelo') - .05, 1150, 130, ORO)
 rot('COMENTA', T('déjamelo'), T('y el más') - .05, 1150, 170, ORO)
-rot('EL MÁS VOTADO\nSERÁ EL PRÓXIMO', T('y el más') + .1, D, 1150, 110, ORO)
 
 SC = [(0, e_comentario), (T('hoy vamos'), e_intro), (T('primero'), e_compo), (T('no tiene'), e_capas), (T('segundo', 25), e_tam),
       (T('y pesa'), e_balanza), (T('es tan pesado'), e_baricentro), (T('y tercero'), e_calor), (T('de dónde'), e_encoge),
@@ -277,6 +276,8 @@ SC = [(0, e_comentario), (T('hoy vamos'), e_intro), (T('primero'), e_compo), (T(
 SC = [(max(0, a - .12) if i else 0, f) for i, (a, f) in enumerate(SC)]
 CORTES = [a for a, _ in SC[1:]]
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'comun')); import cierres as CI
+CIERRE, T_CI = 'seguir', T('y el más') - .15
 SIN_ENC = {e_dos_soles, e_hermano, e_intro, e_tack}
 def cuadro(t):
     i = max(k for k, (a, _) in enumerate(SC) if a <= t)
@@ -288,8 +289,13 @@ def cuadro(t):
     d = min([abs(t - c) for c in CORTES] + [9])
     if d < .1: img = M.latigo(img, (1 - d / .1) * .75, 0 if i % 2 else 90)
     for txt, a, b, y, s, c2 in TX: M.rotulo_clave(img, txt, t, a, b, s, c2)   # más arriba y más pequeño: lejos de los textos de la app
-    M.subtitulo(img, V.G, t, 300); M.pie(img)
-    return M.grano(img, t)
+    if t < T_CI: M.subtitulo(img, V.G, t, 300)
+    M.pie(img); img = M.grano(img, t)
+    if t >= T_CI:   # cierre rotativo (projects/comun/cierres.py)
+        from PIL import Image as _I
+        im = _I.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); CI.aplicar(im, t, CIERRE, T_CI)
+        img = np.asarray(im.convert('RGB')).astype(np.float32) / 255
+    return img
 
 if __name__ == '__main__':
     import time
