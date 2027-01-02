@@ -7,6 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 import giro3d as G3
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'comun')); import cierres as CI
+CIERRE, T_CIERRE = 'seguir', 50.2
 G0, L, fp, f, F32 = G3.G0, G3.L, G3.fp, G3.f, G3.F32
 W, H, FPS, DUR = 1080, 1920, 30, 55.5
 TAU = 2 * math.pi; K = G3.K; S0 = G3.S0
@@ -207,8 +209,7 @@ CAP = [(0.3, 6.3, [('Si te tocara vivir en Venus', B, 66), ('VERÍAS EL SOL SALI
        (29.6, 35.5, [('El segundo:', B, 70), ('SU ATMÓSFERA', GO, 140), ('90 veces más densa que la nuestra:', B, 54), ('la frenó… y le dio la vuelta', B, 54)]),
        (35.7, 38.3, [('¿Cuál fue?', B, 80), ('TE LO DIGO AL FINAL', GO, 130)]),
        (38.6, 45.2, [('Y no, no vino', B, 76), ('DE OTRA GALAXIA', GO, 136), ('nació con la Tierra, del mismo disco,', B, 54), ('hace 4.500 millones de años', B, 54)]),
-       (45.4, 49.8, [('La respuesta:', B, 76), ('FUERON LAS DOS', GO, 146), ('el choque la tumbó y la atmósfera la frenó', B, 50)]),
-       (50.0, 55.5, [('¿Te gustó?', B, 76), ('SÍGUENOS', GO, 160), ('para más videos así', B, 64)])]
+       (45.4, 49.8, [('La respuesta:', B, 76), ('FUERON LAS DOS', GO, 146), ('el choque la tumbó y la atmósfera la frenó', B, 50)])]
 def cta(o, d, t, al, tap=49.1, t2=50.6):
     """cierre: botón de seguir que se pulsa y compartir"""
     on = t >= tap; k = math.exp(-max(t - tap, 0) / .12) if on else 0
@@ -331,10 +332,9 @@ def textos(im, t, cam):
         av_ = min(1, eo((t - t0c - .35) / .3)) * al; zz = int(84 * (1 + .25 * math.exp(-max(t - t0c - .35, 0) / .15)))
         d.ellipse((W / 2 - 62, 1000 - 62, W / 2 + 62, 1000 + 62), fill=(12, 10, 16, int(230 * av_)), outline=B + (int(255 * av_),), width=4)
         d.text((W / 2, 1000), '+' if t > 42 else 'VS', font=Fo(A, int(zz * (1.3 if t > 42 else 1))), fill=B + (int(255 * av_),), anchor='mm')
-    al = bump(50.1, 50.5, 60, 61, t)
-    if al > 0: cta(o, d, t, al, 51.0, 52.7)
     d.text((W / 2, 1560), 'Video creado con KometaSym.com', font=Fo(CS, 22), fill=(220, 220, 228, 85), anchor='ms')
     im.alpha_composite(o)
+    CI.aplicar(im, t, CIERRE, T_CIERRE)
 def cuadro(t):
     o, cam = escena(t); x = G3.pelicula(o, t)
     im = Image.fromarray((np.clip(x, 0, 1) * 255 + .5).astype(np.uint8)).convert('RGBA'); textos(im, t, cam)
@@ -379,13 +379,13 @@ def audio():
     # viento de la superrotación
     Lw = int(7 * sr); k = np.arange(Lw) / sr; put(bp(r.normal(size=Lw), 200, 1600) * np.sin(np.pi * k / 7) ** 2 * (1 + .4 * np.sin(2 * np.pi * .6 * k)) * .45, 29.4)
     put(pop(1250, 420, .95), 35.8); put(pop(1000, 360, .95), 36.0)
-    put(clic(1.2), 51.0); put(ding(1568, .5), 51.05); put(pop(1200, 420, .9), 52.7); put(pop(1250, 420, .95), 45.6); put(pop(1000, 360, .95), 45.8)
+    [put({'whoosh': whoosh(.8, .25), 'pop': pop(1200, 420, .8), 'clic': clic(1.2), 'ding': ding(1568, .5)}[k_], at_ - (.4 if k_ == 'whoosh' else 0)) for at_, k_ in CI.sonidos(CIERRE, T_CIERRE)]; put(pop(1250, 420, .95), 45.6); put(pop(1000, 360, .95), 45.8)
     Lz = int(.35 * sr); k = np.arange(Lz) / sr; put((np.sin(2 * np.pi * 70 * k) * 1.2 + bp(r.normal(size=Lz), 100, 800) * 2) * np.exp(-k / .12), 42.15)   # sello
     Lg = int(5 * sr); k = np.arange(Lg) / sr; put(sum(np.sin(2 * np.pi * fq * k + j) for j, fq in enumerate((523, 659, 784, 1046))) * np.sin(np.pi * k / 5) ** 2 * .05, 45.4)
     out = np.tanh(out / np.abs(out).max() * 1.5) / np.tanh(1.5) * .9
     # voz del narrador (ElevenLabs) con la música y efectos agachados debajo
     vz = np.zeros(n)
-    for fn, at in (('l1', .4), ('l2', 7.5), ('l3', 15.4), ('m4', 21.9), ('m5', 29.4), ('m6', 36.0), ('m7', 38.5), ('m8', 45.4), ('n9', 50.0)):
+    for fn, at in (('l1', .4), ('l2', 7.5), ('l3', 15.4), ('m4', 21.9), ('m5', 29.4), ('m6', 36.0), ('m7', 38.5), ('m8', 45.4), ('n9s', 50.0)):
         with wave.open(HERE + f'/voz_venus/{fn}.wav') as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768.
         i = int(at * sr); vz[i:i + len(x)] += x[:n - i]
     vz = vz / (np.sqrt(np.mean(vz[np.abs(vz) > .02] ** 2)) + 1e-9) * .16
